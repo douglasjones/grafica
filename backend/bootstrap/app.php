@@ -39,6 +39,15 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         },
     )
+    ->withCommands([
+        // SPEC M3.2 §1 — `database/migrations-core` é o caminho operacional padrão
+        // do GPROS Gráfica; o caminho legado (`database/migrations`) é recusado.
+        \App\Console\Commands\Migrations\CoreMigrateCommand::class,
+        \App\Console\Commands\Migrations\CoreResetCommand::class,
+        \App\Console\Commands\Migrations\CoreRollbackCommand::class,
+        \App\Console\Commands\Migrations\CoreStatusCommand::class,
+        \App\Console\Commands\Migrations\CoreMakeMigrationCommand::class,
+    ])
     ->withMiddleware(function ($middleware) {
         $middleware->redirectGuestsTo(function (Request $request) {
             return $request->is('api/*') ? null : route('login');

@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('roles', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_id')->constrained('companies');
+            $table->string('name', 120);
+            $table->string('status', 20)->default('ACTIVE');
+            $table->timestamps();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->softDeletes();
+            $table->unique(['company_id', 'name'], 'uq_roles_company_name');
+            $table->unique(['company_id', 'id'], 'uq_roles_company_id');
+            $table->index(['company_id', 'status'], 'idx_roles_company_status');
+        });
+    }
+
+    public function down(): void
+    {
+        // Handled by migrate:fresh in reverse order.
+    }
+};

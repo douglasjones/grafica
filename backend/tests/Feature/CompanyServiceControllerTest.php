@@ -122,7 +122,7 @@ class CompanyServiceControllerTest extends TestCase
         $company = Company::create([
             'name' => 'Services Company ' . uniqid(),
             'cnpj' => (string) random_int(10000000000000, 99999999999999),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'settings' => [],
         ]);

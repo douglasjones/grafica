@@ -1,0 +1,30 @@
+# ============================================================================
+# M2.10-C — protecao local do ambiente descartavel.
+# Objetivo unico: garantir que NENHUM segredo real, dump ou exportacao gerada
+# dentro desta pasta seja versionado. Nenhum arquivo e removido do disco:
+# apenas regras de versionamento.
+# ============================================================================
+
+# --- Arquivos de segredos reais (o molde `env.mysql.example` e preservado) ---
+/env.mysql.sanit
+/env.mysql.local
+/env.mysql
+/.env
+/.env.*
+!/env.mysql.example
+
+# --- Dumps, exportacoes e artefatos gerados na inspecao (O-1/O-3) ---
+*.sql
+*.sql.gz
+*.sql.bz2
+*.dump
+*.bak
+*.csv
+*.tsv
+/exports/
+/handoff/
+
+# --- Logs e temporarios ---
+*.log
+*.tmp
+*.temp

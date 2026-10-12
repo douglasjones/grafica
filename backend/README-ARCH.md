@@ -25,3 +25,22 @@
   - Aplica `password_hash`.
   - Persiste via `UserRepositoryInterface`.
 - `CreateUserAction` delega ao `UserService`, que delega ao `CreateUserUseCase`.
+
+## Migrations e provisionamento (SPEC M3.2)
+
+- **Caminho operacional:** `database/migrations-core`. `php artisan migrate` (sem `--path`)
+  executa apenas esse diretório; `migrate:status`, `migrate:reset`, `migrate:rollback` e
+  `make:migration` seguem a mesma política.
+- **Caminho histórico congelado:** `database/migrations` (87 migrations) é preservado e
+  **recusado** em tempo de execução (`App\Support\Migrations\CoreMigrationPaths`), para que
+  migrations exclusivas do Facilities nunca rodem neste produto.
+- **Implementação:** `app/Support/Migrations/CoreMigrationPaths.php`,
+  `app/Console/Commands/Migrations/*` (registrados em `bootstrap/app.php` com
+  `->withCommands([...])`), bindings em `App\Providers\CoreMigrationServiceProvider`.
+- **Infraestrutura do framework:** `sessions`, `password_reset_tokens`, `jobs` e `failed_jobs`
+  vivem em `2026_10_12_000001_create_core_infrastructure_tables.php` (caminho operacional);
+  `cache`/`cache_locks` vieram da M3.1.
+- **Provisionamento de desenvolvimento:** `php artisan gpros:provision-core` (idempotente,
+  restrito a local/development/testing; senha aleatória gravada fora do repositório, modo 0600).
+- Relatório da etapa: `docs/m3_2_nucleo_saas_operacional.md`.
+

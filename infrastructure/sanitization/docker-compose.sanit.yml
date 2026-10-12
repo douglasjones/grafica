@@ -1,0 +1,123 @@
+# ============================================================================
+# GPROS Grafica — ambiente MySQL 8.0 descartavel e exclusivo (SPEC M2.10-C)
+#
+# Este arquivo e INDEPENDENTE do docker-compose.yml principal do repositorio:
+# nao o inclui, nao o estende e nao redefine nenhum recurso dele. Subir a raiz
+# com `docker compose up` continua operando apenas o docker-compose.yml.
+#
+# Escopo: UM servico MySQL 8.0 vazio, exclusivo para inspecao/ensaio do banco
+# legado. Nada de nginx/backend/frontend/redis/worker/scheduler.
+#
+# ESTA TAREFA (M2.10-C) NAO EXECUTA DOCKER: nenhum container, rede ou volume
+# foi criado; `docker compose config` tambem nao foi executado. A criacao
+# depende das pre-condicoes da M2.10-B §8 (E1-E8) e de autorizacao expressa.
+#
+# Uso futuro (somente autorizado):
+#   docker compose -p gpros-grafica-sanit \
+#     -f infrastructure/sanitization/docker-compose.sanit.yml \
+#     --env-file "$HOME/.config/gpros-grafica-sanit/env.mysql" up -d
+# ============================================================================
+
+# Projeto Compose exclusivo (prefixo de rede/volume). Os nomes globais de
+# container/rede/volume sao fixados explicitamente abaixo, de modo que o
+# isolamento independe de passar (ou nao) `-p`.
+name: gpros-grafica-sanit
+
+services:
+  sanit-mysql:
+    # Mesma imagem/serie do ambiente oficial (mysql:8.0), sem tag flutuante
+    # maior, para compatibilidade estrutural de schema e de client CLI.
+    image: mysql:8.0
+
+    # Container exclusivo: distinto de `gpros_mysql` (oficial) e de qualquer
+    # container de outro projeto do workspace.
+    container_name: gpros_sanit_mysql
+
+    # Ambiente descartavel nao sobe sozinho depois de reboot/restart do host.
+    restart: "no"
+
+    # ------------------------------------------------------------------------
+    # PORTA: nenhuma porta publicada. A chave `ports:` foi deliberadamente
+    # OMITIDA (isolamento por ausencia, SPEC M2.10-C §2.5). Nao publicar 3306
+    # nem 3320. Toda a inspecao ocorre por `docker compose exec` (mysql,
+    # mysqldump, mysqladmin), sem listener no host.
+    # ------------------------------------------------------------------------
+
+    # Sem `command:` e sem `entrypoint:`: os defaults da propria imagem
+    # mysql:8.0 sao mantidos (utf8mb4 / utf8mb4_0900_ai_ci), exatamente como no
+    # ambiente oficial — que tambem nao sobrescreve charset/collation.
+    # Sem scripts de inicializacao montados: o ambiente nasce VAZIO.
+
+    environment:
+      # Senhas exigidas explicitamente, sem valor padrao no arquivo. Se a
+      # variavel estiver ausente OU vazia, o Compose aborta com mensagem clara
+      # em vez de subir com senha insegura/padrao.
+      MYSQL_ROOT_PASSWORD: "${SANIT_MYSQL_ROOT_PASSWORD:?SANIT_MYSQL_ROOT_PASSWORD nao definida - crie o arquivo de segredos a partir de infrastructure/sanitization/env.mysql.example}"
+      MYSQL_PASSWORD: "${SANIT_MYSQL_APP_PASSWORD:?SANIT_MYSQL_APP_PASSWORD nao definida - crie o arquivo de segredos a partir de infrastructure/sanitization/env.mysql.example}"
+
+      # Base e usuario exclusivos deste ambiente (NUNCA `gpros`, que e o nome
+      # compartilhado com o projeto base). Fixados aqui para evitar divergencia
+      # entre documentacao, inspecao e exportacao.
+      MYSQL_DATABASE: gpros_sanit
+      MYSQL_USER: gpros_sanit
+
+      # `MYSQL_ROOT_HOST` NAO e definido de proposito: o root permanece restrito
+      # ao proprio container (mesmo comportamento do ambiente oficial).
+
+    volumes:
+      # Volume nomeado exclusivo. Nenhum bind mount do host e nenhum caminho do
+      # repositorio: o banco oficial nunca e montado aqui.
+      - gpros_sanit_mysql_data:/var/lib/mysql
+
+    networks:
+      - gpros_sanit_network
+
+    healthcheck:
+      # Prontidao comprovada COM credencial e por CONSULTA REAL ao servidor
+      # (evita o falso "MySQL pronto" dos scripts atuais — M2.10-B R-6).
+      # M2.10-C.1: `mysqladmin ping` foi substituido por `SELECT 1` autenticado
+      # — o ping responde "mysqld is alive" mesmo com a autenticacao recusada.
+      # A consulta autenticada falha (codigo de saida != 0 -> health `unhealthy`)
+      # tanto com o servidor indisponivel quanto com a autenticacao recusada.
+      # Conexao com o usuario de aplicacao `gpros_sanit` e senha repassada
+      # apenas por MYSQL_PWD (nunca `-p`), fora da lista de processos
+      # (M2.10-B §5.4); a saida e descartada para nao registrar detalhes no log.
+      test:
+        - CMD-SHELL
+        - MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u gpros_sanit -e "SELECT 1" >/dev/null 2>&1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+    # Etiquetas de identificacao inequivoca para criacao e descarte (§5/§7 do
+    # relatorio M2.10-C): permitem listar/derrubar APENAS este ambiente.
+    labels:
+      com.gpros.ambiente: descartavel
+      com.gpros.etapa: M2.10-C
+      com.gpros.escopo: inspecao-banco-legado
+      com.gpros.projeto-compose: gpros-grafica-sanit
+
+networks:
+  gpros_sanit_network:
+    # Nome global fixado: nao colide com `gpros_network` (oficial).
+    name: gpros_sanit_network
+    driver: bridge
+    # Rede interna: sem rota para o host/Internet e sem publicacao de portas.
+    # O container nao alcanca nem e alcancado pela rede do ambiente oficial.
+    internal: true
+    labels:
+      com.gpros.ambiente: descartavel
+      com.gpros.etapa: M2.10-C
+      com.gpros.projeto-compose: gpros-grafica-sanit
+
+volumes:
+  gpros_sanit_mysql_data:
+    # Nome global fixado: nao colide com `gpros_mysql_data` (oficial) nem com
+    # volumes de outros projetos.
+    name: gpros_sanit_mysql_data
+    labels:
+      com.gpros.ambiente: descartavel
+      com.gpros.etapa: M2.10-C
+      com.gpros.escopo: inspecao-banco-legado
+      com.gpros.projeto-compose: gpros-grafica-sanit

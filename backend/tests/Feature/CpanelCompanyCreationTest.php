@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Modules\Auth\Models\Company;
 use App\Modules\Auth\Models\User;
 use App\Modules\Auth\Models\UserCompanyAccess;
+use App\Modules\Permissions\Models\Group;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -39,24 +40,29 @@ class CpanelCompanyCreationTest extends TestCase
             ->postJson('/api/v1/cpanel/companies', $payload);
 
         $response->assertCreated()
-            ->assertJsonPath('message', 'Empresa criada com sucesso');
+            ->assertJsonPath('message', 'Empresa criada com sucesso.');
 
-        $companyId = (int) $response->json('company_id');
+        $companyId = (int) $response->json('data.company_id');
+        $groupId = (int) $response->json('data.group_id');
 
         $this->assertDatabaseHas('companies', [
             'id' => $companyId,
-            'name' => $payload['name'],
-            'cnpj' => $payload['cnpj'],
-            'plan' => 'pro',
+            'name' => $payload['company']['name'],
+            'cnpj' => $payload['company']['cnpj'],
+            'plan_id' => $payload['settings']['plan_id'],
             'status' => 'active',
         ]);
 
-        $createdUser = User::query()->where('email', $payload['admin_email'])->firstOrFail();
+        $createdUser = User::query()->where('email', $payload['admin']['email'])->firstOrFail();
 
         $this->assertSame($companyId, $createdUser->company_id);
-        $this->assertSame(1, $createdUser->group_id);
+        $this->assertSame($groupId, $createdUser->group_id);
+        $this->assertSame($companyId, (int) Group::query()->findOrFail($groupId)->company_id);
         $this->assertSame('admin', $createdUser->role);
-        $this->assertTrue(Hash::check($payload['password'], $createdUser->password));
+        $this->assertTrue(Hash::check(
+            (string) $response->json('data.temporary_credentials.password'),
+            $createdUser->password
+        ));
 
         $this->assertDatabaseHas('user_company_access', [
             'user_id' => $createdUser->id,
@@ -79,8 +85,8 @@ class CpanelCompanyCreationTest extends TestCase
         [$user, $company] = $this->createUserWithAccess('superadmin');
         $superadminToken = $this->login($user, $company);
         $payload = $this->payload([
-            'admin_email' => 'novo-admin-' . uniqid() . '@example.com',
-            'cnpj' => $this->uniqueCnpj(),
+            'admin' => ['email' => 'novo-admin-' . uniqid() . '@example.com'],
+            'company' => ['cnpj' => $this->uniqueCnpj()],
         ]);
 
         $creation = $this->withToken($superadminToken)
@@ -88,14 +94,14 @@ class CpanelCompanyCreationTest extends TestCase
             ->assertCreated();
 
         $login = $this->postJson('/api/v1/auth/login', [
-            'email' => $payload['admin_email'],
-            'password' => $payload['password'],
+            'email' => $payload['admin']['email'],
+            'password' => (string) $creation->json('data.temporary_credentials.password'),
         ]);
 
         $login->assertOk()
             ->assertJsonPath('data.user.role', 'admin');
 
-        $this->assertSame((int) $creation->json('company_id'), (int) $login->json('data.company.id'));
+        $this->assertSame((int) $creation->json('data.company_id'), (int) $login->json('data.company.id'));
     }
 
     private function createUserWithAccess(string $accessRole): array
@@ -103,7 +109,7 @@ class CpanelCompanyCreationTest extends TestCase
         $company = Company::create([
             'name' => 'Base Company ' . uniqid(),
             'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'enterprise',
+            'plan_id' => $this->planId('enterprise'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -165,14 +171,52 @@ class CpanelCompanyCreationTest extends TestCase
 
     private function payload(array $overrides = []): array
     {
-        return array_merge([
-            'name' => 'Empresa SaaS ' . uniqid(),
-            'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'pro',
-            'admin_name' => 'Admin Inicial',
-            'admin_email' => 'admin-inicial-' . uniqid() . '@example.com',
-            'password' => 'Password#123',
-        ], $overrides);
+        $payload = [
+            'company' => [
+                'name' => 'Empresa SaaS ' . uniqid(),
+                'razao_social' => 'Empresa SaaS LTDA ' . uniqid(),
+                'cnpj' => $this->uniqueCnpj(),
+                'email' => 'empresa-saas-' . uniqid() . '@example.com',
+            ],
+            'address' => [
+                'cep' => '01310100',
+                'rua' => 'Avenida Paulista',
+                'numero' => '1000',
+                'bairro' => 'Bela Vista',
+                'cidade' => 'Sao Paulo',
+                'uf' => 'SP',
+            ],
+            'settings' => [
+                'plan_id' => $this->planId('pro'),
+                'services' => $this->activeServiceIds(),
+                'geolocation_radius_meters' => 500,
+                'facial_recognition_enabled' => true,
+                'facial_recognition_threshold' => 80,
+            ],
+            'admin' => [
+                'name' => 'Admin Inicial',
+                'email' => 'admin-inicial-' . uniqid() . '@example.com',
+            ],
+        ];
+
+        foreach ($overrides as $section => $values) {
+            $payload[$section] = array_merge($payload[$section] ?? [], (array) $values);
+        }
+
+        return $payload;
+    }
+
+    /**
+     * @return array<int, int>
+     */
+    private function activeServiceIds(): array
+    {
+        return DB::table('available_services')
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
     }
 
     private function uniqueCnpj(): string

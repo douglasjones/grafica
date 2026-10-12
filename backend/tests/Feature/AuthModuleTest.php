@@ -75,7 +75,7 @@ class AuthModuleTest extends TestCase
         $secondCompany = Company::create([
             'name' => 'Second Company',
             'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -111,7 +111,7 @@ class AuthModuleTest extends TestCase
         $defaultCompany = Company::create([
             'name' => 'Default Company',
             'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'pro',
+            'plan_id' => $this->planId('pro'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -145,7 +145,7 @@ class AuthModuleTest extends TestCase
         $secondCompany = Company::create([
             'name' => 'Later Company',
             'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -324,7 +324,7 @@ class AuthModuleTest extends TestCase
         $secondCompany = Company::create([
             'name' => 'Audit Company',
             'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -374,7 +374,7 @@ class AuthModuleTest extends TestCase
         $company = Company::create([
             'name' => 'Auth Company',
             'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'settings' => [],
         ]);

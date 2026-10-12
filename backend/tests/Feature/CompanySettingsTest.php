@@ -5,6 +5,9 @@ namespace Tests\Feature;
 use App\Modules\Auth\Models\Company;
 use App\Modules\Auth\Models\User;
 use App\Modules\Auth\Models\UserCompanyAccess;
+use App\Modules\Permissions\Models\Group;
+use App\Modules\Permissions\Models\GroupModulePermission;
+use App\Modules\Permissions\Models\Module;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -55,13 +58,19 @@ class CompanySettingsTest extends TestCase
 
         $company->refresh();
 
+        // Colunas JSON do MySQL reordenam as chaves (por tamanho), então a
+        // comparação normaliza a ordem para manter a checagem estrita de conteúdo.
+        $persistedSettings = array_intersect_key($company->settings ?? [], array_flip([
+            'max_late_minutes',
+            'payroll_period',
+        ]));
+
+        ksort($persistedSettings);
+
         $this->assertSame([
             'max_late_minutes' => 35,
             'payroll_period' => 'meio_20',
-        ], array_intersect_key($company->settings ?? [], array_flip([
-            'max_late_minutes',
-            'payroll_period',
-        ])));
+        ], $persistedSettings);
     }
 
     private function createAdminUser(): array
@@ -69,7 +78,7 @@ class CompanySettingsTest extends TestCase
         $company = Company::create([
             'name' => 'Config Company',
             'cnpj' => (string) random_int(10000000000000, 99999999999999),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'timezone' => 'America/Sao_Paulo',
             'payroll_start_day' => 5,
@@ -82,8 +91,15 @@ class CompanySettingsTest extends TestCase
             ],
         ]);
 
+        $group = Group::create([
+            'company_id' => $company->id,
+            'name' => 'Config Group ' . uniqid(),
+            'is_active' => true,
+        ]);
+
         $user = User::create([
             'company_id' => $company->id,
+            'group_id' => $group->id,
             'name' => 'Config Admin',
             'email' => 'config-admin-' . uniqid() . '@example.com',
             'password' => Hash::make('Password#123'),
@@ -97,6 +113,20 @@ class CompanySettingsTest extends TestCase
             'role' => 'admin',
             'is_active' => true,
             'is_default' => true,
+        ]);
+
+        // A rota /company/settings é protegida por module.permission:settings.parametros,
+        // que exige group_id no usuário e permissão direta ou herdada do módulo pai 'settings'.
+        $settingsModule = Module::query()->where('slug', 'settings')->firstOrFail();
+
+        GroupModulePermission::create([
+            'company_id' => $company->id,
+            'group_id' => $group->id,
+            'module_id' => $settingsModule->id,
+            'can_view' => true,
+            'can_create' => false,
+            'can_update' => true,
+            'can_delete' => false,
         ]);
 
         $token = $this->postJson('/api/v1/auth/login', [

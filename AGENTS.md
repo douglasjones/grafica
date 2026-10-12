@@ -44,3 +44,16 @@
 - Novas navegações internas não devem criar estilos paralelos quando o caso couber no padrão de `cpanel-tab`.
 - Ao refatorar telas antigas com abas internas, priorizar convergência para esse padrão.
 - Exceção definida: o formulário/construtor de proposta comercial continua sendo tratado como fluxo especial e não precisa seguir esse padrão de navegação interna.
+
+## Fluxo obrigatório de migrations e provisionamento (SPEC M3.2)
+
+- O caminho operacional de migrations do GPROS Gráfica é `backend/database/migrations-core`.
+  `php artisan migrate` (sem `--path`) executa exclusivamente esse diretório.
+- `backend/database/migrations` (87 migrations históricas) está **congelado**: não recebe
+  migrations novas, não deve ser executado por este produto e pedir `--path=database/migrations`
+  aborta com mensagem clara (`App\Support\Migrations\CoreMigrationPaths`).
+- Migrations novas do produto devem ser criadas com `php artisan make:migration` (que já grava
+  em `migrations-core`) — um único fluxo, sem duplicação entre diretórios.
+- O provisionamento de desenvolvimento é feito por `php artisan gpros:provision-core`
+  (idempotente, bloqueado fora de local/development/testing); credenciais de teste são geradas
+  aleatoriamente e gravadas fora do repositório, nunca em arquivo versionado.

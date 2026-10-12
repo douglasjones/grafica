@@ -217,6 +217,62 @@ class CoreContractStructureTest extends TestCase
         }
     }
 
+    public function test_contracts_module_keeps_the_contratos_label_and_the_current_route(): void
+    {
+        $coreSeeder = $this->source('database/seeders/CoreModuleSeeder.php');
+
+        $this->assertStringContainsString("'slug' => 'contracts'", $coreSeeder);
+        $this->assertStringContainsString("'name' => 'Contratos'", $coreSeeder);
+        $this->assertStringContainsString("'route' => '/comercial/contratos'", $coreSeeder);
+        $this->assertStringNotContainsString("'name' => 'Propostas'", $coreSeeder);
+        $this->assertStringNotContainsString("'route' => '/contracts'", $coreSeeder);
+
+        $legacySeeder = $this->source('database/seeders/ModuleSeeder.php');
+        $this->assertStringContainsString("'name'=>'Contratos'", $legacySeeder);
+        $this->assertStringNotContainsString("'name'=>'Propostas'", $legacySeeder);
+
+        // A tela apontada pelo item de menu mantém o mesmo rótulo do módulo.
+        $contractsPage = $this->source('../frontend/app/(main)/comercial/contratos/page.tsx');
+        $this->assertStringContainsString('<h1>Contratos</h1>', $contractsPage);
+        $this->assertStringNotContainsString('Propostas', $contractsPage);
+    }
+
+    public function test_core_navigation_only_exposes_the_approved_core_modules(): void
+    {
+        $coreSeeder = $this->source('database/seeders/CoreModuleSeeder.php');
+
+        preg_match_all("/'slug' => '([^']+)'/", $coreSeeder, $matches);
+        $slugs = $matches[1];
+        sort($slugs);
+
+        $approved = [
+            'adm',
+            'clients',
+            'comercial',
+            'contracts',
+            'cpanel',
+            'dashboard',
+            'global-settings',
+            'manage-companies',
+            'settings',
+            'users',
+        ];
+        sort($approved);
+
+        $this->assertSame(
+            $approved,
+            $slugs,
+            'A navegação do núcleo deve expor exatamente os módulos aprovados na M3.1/M3.2/M3.3.'
+        );
+
+        // Nenhum módulo operacional do Facilities e nenhum módulo futuro (PCP,
+        // produção, estoque, financeiro) pode entrar pela navegação do núcleo.
+        foreach (['operacional', 'implantacao', 'pcp', 'estoque', 'producao', 'financeiro', 'analytics', 'work-sites'] as $forbidden) {
+            $this->assertNotContains($forbidden, $slugs, "Módulo fora do escopo do núcleo: {$forbidden}");
+            $this->assertStringNotContainsString("'{$forbidden}'", $coreSeeder, "Módulo fora do escopo do núcleo: {$forbidden}");
+        }
+    }
+
     public function test_core_seeders_exist_and_keep_dependency_order(): void
     {
         $databaseSeeder = $this->source('database/seeders/DatabaseSeeder.php');

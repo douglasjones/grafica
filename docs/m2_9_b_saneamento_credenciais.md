@@ -318,12 +318,20 @@ Lista preservada para QA: `/tmp/gpros_m2tb/cand_m2_9_b.txt` (comparável a `/tmp
 
 | # | Item | Situação / recomendação |
 |---|---|---|
-| **I-1** | Serviço `db` e container `crm-db` **não existem** neste projeto | `scripts/preparar_para_hd.sh:27,30` e `scripts/implantar_no_mac_m1.sh:41,45,52,58` usam `docker compose … db` / `docker inspect crm-db`, mas o compose tem serviço **`mysql`** e container **`gpros_mysql`** (herança do projeto base). **Pré-existente e não corrigido** (fora do escopo de credenciais da SPEC §2/§3 — mudaria comportamento de scripts não listados). Recomendação: tarefa própria para alinhar os nomes |
+| **I-1** | Serviço `db` e container `crm-db` **não existem** neste projeto | `scripts/preparar_para_hd.sh:27,30` e `scripts/implantar_no_mac_m1.sh:41,45,52,58` usam `docker compose … db` / `docker inspect crm-db`, mas o compose tem serviço **`mysql`** e container **`gpros_mysql`** (herança do projeto base). **Pré-existente e não corrigido** (fora do escopo de credenciais da SPEC §2/§3 — mudaria comportamento de scripts não listados). Recomendação: tarefa própria para alinhar os nomes (**encaminhado na M2.10-B** — `docs/m2_10_b_preparacao_ambiente.md` §4.4 DV-4 e §12 D-B6; **não corrigido**, por ser arquivo de script/configuração fora do escopo desta SPEC) |
 | **I-2** | Layout de dump inconsistente entre scripts | `preparar_para_hd.sh` grava `crm_db_dump_*.sql` na **raiz**; `dump_database.sh` grava em **`database/`**; `implantar_no_mac_m1.sh` procura na raiz. Ambos os locais já são ignorados pelo Git. Pré-existente, sem impacto de segurança |
 | **I-3** | Pasta `database/` **não existe** no disco | `dump_database.sh` falharia no redirecionamento (`No such file or directory`) até a pasta ser criada. **Não corrigido** (comportamento pré-existente; a SPEC pede preservar a finalidade, não ampliar escopo — na execução em sandbox a pasta existia). Recomendação: `mkdir -p database` no script, em tarefa própria |
 | **I-4** | `-p"${DB_ROOT_PASS}"` em outros dois scripts | `preparar_para_hd.sh:30` e `implantar_no_mac_m1.sh:58` ainda passam a senha por argumento (visível em `ps`). **Não contêm senha fixa** (leem do `.env`), logo não são alvo da SPEC §3. Recomendação: aplicar o mesmo padrão `MYSQL_PWD` do `dump_database.sh` |
 | **I-5** | Interpolação `${VAR:?msg}` do Compose validada só estaticamente | Sem executar Docker (SPEC §5) não é possível rodar `docker compose config`; a validação de runtime ocorre na primeira subida real do stack. Risco baixo: é sintaxe padrão do Compose v1/v2, e o projeto invoca `docker compose` (v2) em todos os scripts |
 | **I-6** | `REDIS_PASSWORD=null` / `MAIL_PASSWORD=null` | Placeholders do esqueleto Laravel em `backend/.env.example`; nenhum segredo. Nada a fazer (informativo) |
+
+> **Encaminhamento para a M2.10-B** (`docs/m2_10_b_preparacao_ambiente.md`): os itens **I-1**, **I-3** e **I-4** continuam **pré-existentes e não corrigidos**, mas passaram a ter destino formal no plano de ambiente isolado da M2.10-B:
+>
+> - **I-1** (serviço `db`/container `crm-db`/porta 8080 inexistentes) → M2.10-B §4.4 (**DV-4**) e §12 (**D-B6**). A M2.10-B acrescenta um risco que agrava o item: `scripts/implantar_no_mac_m1.sh` começa com `docker compose down -v`, que **apaga o volume MySQL** do projeto em que for executado (M2.10-B §6, **R-2**). **Não executar esse script.**
+> - **I-3** (pasta `database/` ausente) → M2.10-B §4.6.
+> - **I-4** (senha por argumento `-p` em `preparar_para_hd.sh`/`implantar_no_mac_m1.sh`) → M2.10-B §4.6 e §5.4 (padrão obrigatório `MYSQL_PWD`).
+>
+> A M2.10-B também registra a **ausência de `healthcheck`** no Compose (M2.10-B §4.2/§6, **R-6**), que impede `dump_database.sh` de concluir a espera de prontidão, e reforça que **nenhum `.env` real** deve ser criado nesta fase (M2.10-B §8, E5).
 
 ## 7. Riscos, decisões e avaliação da regra STOP
 

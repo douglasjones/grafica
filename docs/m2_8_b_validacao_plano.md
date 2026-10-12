@@ -238,11 +238,11 @@ M2.8-B **não** alterou: código funcional, migrations, seeders, `.env`, `docker
 
 **Nada foi autorizado por este documento.** A F0 continua bloqueada até que:
 
-1. **P1** — commit inicial do repositório (hoje `main` sem commits, sem remotes, 12 entradas não rastreadas — condição verificada nesta etapa);
+1. **P1** — commit inicial do repositório; ✅ **atendido** (`f2af7b1`, M2.9-C);
 2. **P2** — aprovação expressa da Gerência sobre inventário + plano corrigido;
 3. **P3/V10** — definição da instância alvo;
 4. **P4/P5/P7** — backup verificado, janela de manutenção, `.env` configurado;
-5. **D-1, D-2, D-3, D-4** — decisões registradas por escrito.
+5. **D-1, D-2, D-3, D-4** — decisões registradas por escrito; ✅ **atendido**: D-1/D-2 na M2.10-A (`docs/m2_10_a_consolidacao_dominio.md`) e D-3/D-4 = O-3/O-4 na M2.10-B (`docs/m2_10_b_preparacao_ambiente.md` §3).
 
 **Reprodução das medições:** `php /tmp/gpros_m28b/edges2.php` (arestas + ordem), `php /tmp/gpros_m28b/check_order.php` (verificador da sequência) e `php /tmp/gpros_m28b/check_docs.php` (verificador das tabelas publicadas); saídas em `edges2.txt`, `edges_v2.json`, `check.log` e no §5.6 deste relatório.
 

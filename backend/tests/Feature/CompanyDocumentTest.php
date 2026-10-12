@@ -9,6 +9,7 @@ use App\Modules\Permissions\Models\Group;
 use App\Modules\Permissions\Models\GroupModulePermission;
 use App\Modules\Permissions\Models\Module;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -55,7 +56,7 @@ class CompanyDocumentTest extends TestCase
         $otherCompany = Company::create([
             'name' => 'Other Company ' . uniqid(),
             'cnpj' => (string) random_int(10000000000000, 99999999999999),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -239,27 +240,50 @@ class CompanyDocumentTest extends TestCase
 
     public function test_cpanel_company_creation_creates_main_company_document(): void
     {
+        $this->seedAvailableServices();
         [$user, $company] = $this->createSuperadminUser();
         $token = $this->login($user, $company);
+        $cnpj = $this->uniqueCnpj();
+        $razaoSocial = 'Nova Empresa Doc ' . uniqid();
+
         $payload = [
-            'name' => 'Nova Empresa Doc ' . uniqid(),
-            'cnpj' => $this->uniqueCnpj(),
-            'plan' => 'pro',
-            'admin_name' => 'Admin Doc',
-            'admin_email' => 'doc-admin-' . uniqid() . '@example.com',
-            'password' => 'Password#123',
+            'company' => [
+                'name' => 'Nova Empresa Doc ' . uniqid(),
+                'razao_social' => $razaoSocial,
+                'cnpj' => $cnpj,
+                'email' => 'nova-empresa-doc-' . uniqid() . '@example.com',
+            ],
+            'address' => [
+                'cep' => '01310100',
+                'rua' => 'Avenida Paulista',
+                'numero' => '1000',
+                'bairro' => 'Bela Vista',
+                'cidade' => 'Sao Paulo',
+                'uf' => 'SP',
+            ],
+            'settings' => [
+                'plan_id' => $this->planId('pro'),
+                'services' => $this->activeServiceIds(),
+                'geolocation_radius_meters' => 500,
+                'facial_recognition_enabled' => true,
+                'facial_recognition_threshold' => 80,
+            ],
+            'admin' => [
+                'name' => 'Admin Doc',
+                'email' => 'doc-admin-' . uniqid() . '@example.com',
+            ],
         ];
 
         $response = $this->withToken($token)
             ->postJson('/api/v1/cpanel/companies', $payload)
             ->assertCreated();
 
-        $companyId = (int) $response->json('company_id');
+        $companyId = (int) $response->json('data.company_id');
 
         $this->assertDatabaseHas('company_documents', [
             'company_id' => $companyId,
-            'cnpj' => $payload['cnpj'],
-            'razao_social' => $payload['name'],
+            'cnpj' => $cnpj,
+            'razao_social' => $razaoSocial,
             'is_main' => 1,
         ]);
     }
@@ -269,7 +293,7 @@ class CompanyDocumentTest extends TestCase
         $company = Company::create([
             'name' => 'Docs Company ' . uniqid(),
             'cnpj' => (string) random_int(10000000000000, 99999999999999),
-            'plan' => 'basic',
+            'plan_id' => $this->planId('basic'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -320,7 +344,7 @@ class CompanyDocumentTest extends TestCase
         $company = Company::create([
             'name' => 'Docs Super Company ' . uniqid(),
             'cnpj' => (string) random_int(10000000000000, 99999999999999),
-            'plan' => 'enterprise',
+            'plan_id' => $this->planId('enterprise'),
             'status' => 'active',
             'settings' => [],
         ]);
@@ -373,6 +397,41 @@ class CompanyDocumentTest extends TestCase
             'status' => 'ativo',
             'is_main' => false,
         ], $overrides);
+    }
+
+    private function seedAvailableServices(): void
+    {
+        DB::table('available_services')->insert([
+            [
+                'name' => 'Comercial',
+                'slug' => 'comercial-' . uniqid(),
+                'type' => 'modulo',
+                'is_active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Test Service',
+                'slug' => 'test-service-' . uniqid(),
+                'type' => 'modulo',
+                'is_active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+    }
+
+    /**
+     * @return array<int, int>
+     */
+    private function activeServiceIds(): array
+    {
+        return DB::table('available_services')
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
     }
 
     private function uniqueCnpj(): string

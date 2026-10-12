@@ -22,7 +22,7 @@ class ModuleSeeder extends Seeder
             // COMERCIAL
             ['id'=>2,'parent_id'=>null,'name'=>'Comercial','slug'=>'comercial','route'=>null,'icon'=>'briefcase','order'=>2,'role_required'=>'admin'],
             ['id'=>3,'parent_id'=>2,'name'=>'Clientes','slug'=>'clients','route'=>'/clients','icon'=>'building','order'=>1,'role_required'=>null],
-            ['id'=>5,'parent_id'=>2,'name'=>'Propostas','slug'=>'contracts','route'=>'/contracts','icon'=>'file-text','order'=>3,'role_required'=>null],
+            ['id'=>5,'parent_id'=>2,'name'=>'Contratos','slug'=>'contracts','route'=>'/contracts','icon'=>'file-text','order'=>3,'role_required'=>null],
 
             // FINANCEIRO
             ['id'=>14,'parent_id'=>null,'name'=>'Financeiro','slug'=>'financeiro','route'=>null,'icon'=>'dollar-sign','order'=>6,'role_required'=>'admin'],

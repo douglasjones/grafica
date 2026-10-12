@@ -109,7 +109,6 @@ class CpanelGroupTemplateTest extends TestCase
             'name' => 'Base Company ' . uniqid(),
             'cnpj' => $this->uniqueCnpj(),
             'plan_id' => $this->ensurePlanId(),
-            'plan' => 'enterprise',
             'status' => 'active',
             'settings' => [],
         ]);
