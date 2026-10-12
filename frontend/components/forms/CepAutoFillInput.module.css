@@ -1,0 +1,12 @@
+.wrapper {
+  display: grid;
+  gap: 4px;
+}
+
+.hint {
+  margin: 0;
+  color: #5f7486;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+

@@ -1,0 +1,51 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--gpros-space-2);
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--gpros-space-2) var(--gpros-space-3);
+  border: 1px solid var(--gpros-border-default);
+  border-radius: var(--gpros-radius-lg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gpros-brand-primary-soft) 52%, var(--gpros-bg-surface) 48%) 0%,
+    var(--gpros-bg-surface) 100%
+  );
+  box-shadow: var(--gpros-shadow-xs);
+}
+
+.accent {
+  width: 5px;
+  height: 22px;
+  border-radius: var(--gpros-radius-sm);
+  background: linear-gradient(
+    180deg,
+    var(--gpros-brand-accent) 0%,
+    color-mix(in srgb, var(--gpros-brand-accent) 72%, white) 100%
+  );
+  flex-shrink: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--gpros-brand-primary);
+  font-size: var(--gpros-font-size-lg);
+  font-weight: var(--gpros-font-weight-bold);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+  line-height: 1.4;
+}

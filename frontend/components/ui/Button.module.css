@@ -1,0 +1,97 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gpros-space-2);
+  min-height: 42px;
+  padding: var(--gpros-space-3) var(--gpros-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--gpros-radius-md);
+  box-shadow: var(--gpros-shadow-xs);
+  font-size: var(--gpros-font-size-md);
+  font-weight: var(--gpros-font-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--gpros-state-focus-ring), var(--gpros-shadow-xs);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: var(--gpros-state-disabled-opacity);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: var(--gpros-brand-primary);
+  color: var(--gpros-text-inverse);
+  box-shadow: var(--gpros-shadow-sm);
+}
+
+.primary:hover {
+  background: var(--gpros-brand-primary-hover);
+}
+
+.secondary {
+  background: var(--gpros-bg-surface);
+  border-color: var(--gpros-border-default);
+  color: var(--gpros-text-secondary);
+}
+
+.secondary:hover {
+  background: var(--gpros-bg-surface-hover);
+  color: var(--gpros-text-primary);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--gpros-text-secondary);
+  box-shadow: none;
+}
+
+.ghost:hover {
+  background: var(--gpros-bg-surface-hover);
+  color: var(--gpros-text-primary);
+}
+
+.danger {
+  border-color: color-mix(in srgb, var(--gpros-danger) 22%, var(--gpros-border-default));
+  color: var(--gpros-danger);
+}
+
+.danger:hover {
+  background: color-mix(in srgb, var(--gpros-danger) 8%, var(--gpros-bg-surface));
+  border-color: color-mix(in srgb, var(--gpros-danger) 30%, var(--gpros-border-default));
+  color: color-mix(in srgb, var(--gpros-danger) 88%, black);
+}
+
+.md {
+  min-width: fit-content;
+}
+
+.icon {
+  width: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: var(--gpros-radius-md);
+}
+
+.fullWidth {
+  width: 100%;
+}

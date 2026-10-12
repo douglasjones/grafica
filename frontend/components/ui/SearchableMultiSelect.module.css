@@ -1,0 +1,105 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.triggerOpen {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.triggerDisabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.placeholder {
+  color: #9ca3af;
+}
+
+.menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
+  padding: 8px;
+}
+
+.searchRow {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 34px 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.searchIcon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.list {
+  max-height: 260px;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+.item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item:hover {
+  background-color: #f3f4f6;
+}
+
+.itemSelected {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.itemCheck {
+  width: 18px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.empty {
+  padding: 8px 10px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+

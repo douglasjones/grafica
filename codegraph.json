@@ -1,0 +1,11 @@
+{
+  "exclude": [
+    ".next/",
+    "frontend/.next/",
+    "frontend/.next_stale_20260507_0946/",
+    "frontend/tsconfig.tsbuildinfo",
+    "backend/bootstrap/cache/",
+    "backend/storage/",
+    "database/"
+  ]
+}

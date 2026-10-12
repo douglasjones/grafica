@@ -1,0 +1,116 @@
+# Dependencies
+/node_modules
+/frontend/node_modules
+/backend/vendor
+
+# Next.js
+/frontend/.next
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+backend/logs/*.log
+backend/logs/debug.log
+backend/logs/app.log
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Docker
+docker-compose.override.yml
+
+# macOS
+.DS_Store
+
+# Agent History
+historicoIA.md
+.aider*
+
+# CodeGraph local index
+.codegraph/
+
+# Root Next.js artifact
+/.next/
+
+# Local backup archives
+*.tar.gz
+
+# ============================================================================
+# Saneamento M2.9-A — preparação do primeiro commit (bloco aditivo)
+# Nenhum arquivo foi removido do disco: apenas regras de versionamento.
+# ============================================================================
+
+# --- Arquivos .env reais (os .env.example são preservados) ---
+/.env
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+/frontend/.env
+/frontend/.env.*
+!/frontend/.env.example
+
+# --- M2.9-B: variantes de .env na raiz (antes só '/.env' e as quatro do template) ---
+/.env*
+!/.env.example
+
+# --- Logs (backend/storage/logs/*.log não era coberto por 'backend/logs/*.log') ---
+*.log
+!/backend/storage/logs/.gitignore
+
+# --- Artefatos de execução do Laravel ---
+/backend/storage/framework/cache/
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+/backend/storage/framework/views/*
+!/backend/storage/framework/views/.gitignore
+/backend/storage/framework/testing/*
+!/backend/storage/framework/testing/.gitignore
+/backend/bootstrap/cache/*
+!/backend/bootstrap/cache/.gitignore
+/backend/database/*.sqlite
+/backend/database/*.sqlite3
+/backend/public/storage
+
+# --- Dumps, backups e pacotes locais (scripts/dump_database.sh / preparar_para_hd.sh) ---
+/database/
+crm_db_dump_*.sql
+*.sql.gz
+*.sql.bz2
+*.dump
+*.tgz
+*.bak
+*.orig
+*.tmp
+*.temp
+*.swp
+
+# --- Chaves privadas e certificados ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+
+# --- Artefatos de build e tooling ---
+*.tsbuildinfo
+/frontend/.next_stale_*/
+/frontend/out/
+/frontend/.turbo/
+/frontend/coverage/
+/coverage/
+/.idea/
+/.vscode/
+/.fleet/
+/__pycache__/
+.pytest_cache/
+Thumbs.db

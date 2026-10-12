@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--gpros-radius-pill);
+  padding: var(--gpros-space-1) var(--gpros-space-3);
+  font-size: var(--gpros-font-size-xs);
+  font-weight: var(--gpros-font-weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.default {
+  background: var(--gpros-bg-surface-secondary);
+  border-color: var(--gpros-border-default);
+  color: var(--gpros-text-secondary);
+}
+
+.success {
+  background: var(--gpros-success-soft);
+  border-color: color-mix(in srgb, var(--gpros-success) 28%, var(--gpros-bg-surface));
+  color: color-mix(in srgb, var(--gpros-success) 82%, black);
+}
+
+.warning {
+  background: var(--gpros-warning-soft);
+  border-color: color-mix(in srgb, var(--gpros-warning) 28%, var(--gpros-bg-surface));
+  color: color-mix(in srgb, var(--gpros-warning) 82%, black);
+}
+
+.danger {
+  background: var(--gpros-danger-soft);
+  border-color: color-mix(in srgb, var(--gpros-danger) 26%, var(--gpros-bg-surface));
+  color: color-mix(in srgb, var(--gpros-danger) 82%, black);
+}
+
+.info {
+  background: var(--gpros-info-soft);
+  border-color: color-mix(in srgb, var(--gpros-info) 26%, var(--gpros-bg-surface));
+  color: color-mix(in srgb, var(--gpros-info) 82%, black);
+}

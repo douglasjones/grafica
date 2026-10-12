@@ -1,0 +1,7 @@
+vendor
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+.git
+.DS_Store

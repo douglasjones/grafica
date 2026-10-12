@@ -1,0 +1,65 @@
+.page {
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5);
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 28%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 78%, white) 0%, color-mix(in srgb, var(--color-bg) 92%, #dbe5f0) 100%);
+}
+
+.shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  padding: var(--space-5);
+}
+
+.cardTitle {
+  margin: 0 0 var(--space-5) 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.feedbackBlock {
+  margin-bottom: var(--space-4);
+}
+
+.statusCell {
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iconAction {
+  box-shadow: none;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.inlineLoading {
+  justify-content: flex-start;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+}

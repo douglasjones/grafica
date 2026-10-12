@@ -1,0 +1,145 @@
+:root {
+  /* ================================================================
+     GPROS DESIGN SYSTEM V2 — OFFICIAL TOKENS
+     Reference: docs/template/gpros-ui-kit-gpros-v2.html
+     Institutional primary color is fixed by business rule:
+     --gpros-brand-primary: #003F77
+     ================================================================ */
+
+  /* Brand */
+  --gpros-brand-primary: #003f77;
+  --gpros-brand-primary-hover: #0b4a82;
+  --gpros-brand-primary-soft: #e8f1f8;
+  --gpros-brand-accent: #f4be20;
+  --gpros-brand-accent-soft: #fff7d6;
+
+  /* Background / Surfaces */
+  --gpros-bg-app: #eef3f8;
+  --gpros-bg-surface: #ffffff;
+  --gpros-bg-surface-secondary: #f3f8fc;
+  --gpros-bg-surface-hover: #f5f8fb;
+  --gpros-bg-surface-selected: #edf5fc;
+  --gpros-bg-overlay: rgba(0, 0, 0, 0.45);
+
+  /* Text */
+  --gpros-text-primary: #122033;
+  --gpros-text-secondary: #607086;
+  --gpros-text-muted: #8a99aa;
+  --gpros-text-inverse: #ffffff;
+  --gpros-text-link: #0f6fbd;
+
+  /* Border */
+  --gpros-border-default: #d8e2ec;
+  --gpros-border-subtle: #e8eef4;
+  --gpros-border-focus: #0f6fbd;
+
+  /* Status */
+  --gpros-success: #10b981;
+  --gpros-success-soft: #ecfdf5;
+  --gpros-warning: #d99b00;
+  --gpros-warning-soft: #fff8df;
+  --gpros-danger: #ef4444;
+  --gpros-danger-soft: #fef2f2;
+  --gpros-info: #3b82f6;
+  --gpros-info-soft: #eff6ff;
+
+  /* Typography */
+  --gpros-font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --gpros-font-size-xs: 11px;
+  --gpros-font-size-sm: 12.5px;
+  --gpros-font-size-md: 14px;
+  --gpros-font-size-lg: 16px;
+  --gpros-font-size-xl: 20px;
+  --gpros-font-size-2xl: 26px;
+  --gpros-font-weight-regular: 400;
+  --gpros-font-weight-medium: 500;
+  --gpros-font-weight-semibold: 600;
+  --gpros-font-weight-bold: 700;
+
+  /* Spacing — 4px scale */
+  --gpros-space-1: 4px;
+  --gpros-space-2: 8px;
+  --gpros-space-3: 12px;
+  --gpros-space-4: 16px;
+  --gpros-space-5: 20px;
+  --gpros-space-6: 24px;
+  --gpros-space-8: 32px;
+  --gpros-space-10: 40px;
+  --gpros-space-12: 48px;
+
+  /* Radius */
+  --gpros-radius-sm: 6px;
+  --gpros-radius-md: 10px;
+  --gpros-radius-lg: 14px;
+  --gpros-radius-xl: 20px;
+  --gpros-radius-pill: 9999px;
+
+  /* Shadow */
+  --gpros-shadow-xs: 0 1px 2px rgba(10, 46, 78, 0.04);
+  --gpros-shadow-sm: 0 2px 6px rgba(10, 46, 78, 0.06);
+  --gpros-shadow-md: 0 6px 18px rgba(10, 46, 78, 0.07);
+
+  /* Interactions */
+  --gpros-state-hover: rgba(0, 63, 119, 0.04);
+  --gpros-state-selected: rgba(0, 63, 119, 0.08);
+  --gpros-state-focus-ring: 0 0 0 3px rgba(15, 111, 189, 0.14);
+  --gpros-state-disabled-opacity: 0.6;
+
+  /* ================================================================
+     LEGACY COMPATIBILITY — TEMPORARY
+     These aliases preserve current visuals while Tarefa 03 migrates
+     components and pages to the official GPROS V2 token names.
+     Login and Sidebar must not change indirectly in this task.
+     ================================================================ */
+
+  /* Primary */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+
+  /* Background */
+  --color-bg: #f9fafb;
+  --color-bg-muted: #f3f6fb;
+  --color-card: #ffffff;
+
+  /* Sidebar */
+  --color-sidebar: #101828;
+  --color-sidebar-text: #f9fafb;
+  --color-sidebar-text-secondary: #98a2b3;
+
+  /* Text */
+  --color-text: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #667085;
+
+  /* Border */
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  /* Status */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* Typography */
+  --font-base: 'Inter', sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius / Shadow */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+}

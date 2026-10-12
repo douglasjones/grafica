@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPROS UI Kit — Design System Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   GPROS DESIGN SYSTEM v1.0
+   ────────────────────────────────────────────────────────────────
+   Este arquivo é o CONTRATO VISUAL do SaaS.
+   O Codex deve usar estas classes, tokens e padrões
+   em TODAS as telas do sistema.
+   ================================================================ */
+
+/* ── DESIGN TOKENS ── */
+:root {
+  /* Colors — Core */
+  --bg-body: #f5f6fa;
+  --bg-sidebar: #101828;
+  --bg-sidebar-hover: #1d2939;
+  --bg-sidebar-active: rgba(99,152,255,0.12);
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --bg-input-disabled: #f9fafb;
+  --bg-hover: #f9fafb;
+  --bg-selected: #f0f4ff;
+  --bg-overlay: rgba(0,0,0,0.45);
+
+  /* Colors — Border */
+  --border: #e5e7eb;
+  --border-light: #f0f1f3;
+  --border-focus: #3b6cf5;
+
+  /* Colors — Text */
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --text-inverse: #ffffff;
+  --text-sidebar: #94a3b8;
+  --text-sidebar-active: #ffffff;
+
+  /* Colors — Brand */
+  --accent: #3b6cf5;
+  --accent-hover: #2b5ae0;
+  --accent-light: #eff3fe;
+  --accent-glow: rgba(59,108,245,0.12);
+
+  /* Colors — Semantic */
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --info: #3b82f6;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+
+  /* Spacing */
+  --sp-xs: 4px;  --sp-sm: 8px;  --sp-md: 16px;
+  --sp-lg: 24px; --sp-xl: 32px; --sp-2xl: 48px;
+
+  /* Radius */
+  --r-xs: 4px; --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px; --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+  --shadow-btn: 0 1px 3px rgba(59,108,245,0.2);
+  --shadow-focus: 0 0 0 3px var(--accent-glow);
+
+  /* Typography */
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fs-xs: 11px;  --fs-sm: 12.5px; --fs-base: 13.5px;
+  --fs-md: 14px;  --fs-lg: 16px;   --fs-xl: 20px;
+  --fs-2xl: 26px; --fs-3xl: 32px;
+
+  /* Layout */
+  --sidebar-w: 260px;
+  --topbar-h: 0px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 0.15s;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body); background: var(--bg-body);
+  color: var(--text-primary); display: flex; min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================================================================
+   SIDEBAR
+   ================================================================ */
+.sidebar {
+  width: var(--sidebar-w); background: var(--bg-sidebar);
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+  overflow-y: auto; overflow-x: hidden;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+.sb-brand {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 12px;
+}
+.sb-logo {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--accent), #818cf8);
+  border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 15px; color: #fff; font-family: var(--font-heading);
+}
+.sb-brand-info h2 { font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: #fff; }
+.sb-tenant {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; background: rgba(255,255,255,0.06);
+  border-radius: var(--r-full); cursor: pointer; margin-top: 5px; transition: background var(--duration);
+}
+.sb-tenant:hover { background: rgba(255,255,255,0.1); }
+.sb-tenant-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+.sb-tenant span { font-size: 11px; color: var(--text-sidebar); font-weight: 500; }
+.sb-tenant svg { width: 12px; height: 12px; color: var(--text-sidebar); opacity: 0.5; }
+
+.sb-section { padding: 14px 12px 6px; }
+.sb-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.2px; color: rgba(148,163,184,0.45); padding: 0 8px 8px;
+}
+.sb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: var(--r-sm);
+  color: var(--text-sidebar); font-size: var(--fs-base); font-weight: 500;
+  cursor: pointer; transition: all var(--duration) var(--ease);
+  text-decoration: none; position: relative;
+}
+.sb-item:hover { background: var(--bg-sidebar-hover); color: #e2e8f0; }
+.sb-item.active { background: var(--bg-sidebar-active); color: var(--text-sidebar-active); }
+.sb-item.active::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 20px; background: var(--accent); border-radius: 0 3px 3px 0;
+}
+.sb-icon { width: 20px; height: 20px; opacity: 0.55; flex-shrink: 0; }
+.sb-item.active .sb-icon { opacity: 1; }
+.sb-badge {
+  margin-left: auto; background: var(--danger); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; line-height: 1.4;
+}
+.sb-footer {
+  margin-top: auto; padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.sb-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-radius: var(--r-sm); cursor: pointer;
+  transition: background var(--duration);
+}
+.sb-user:hover { background: var(--bg-sidebar-hover); }
+.sb-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 13px; font-family: var(--font-heading);
+}
+.sb-user-info h4 { font-size: 13px; color: #e2e8f0; font-weight: 600; }
+.sb-user-info span { font-size: 11px; color: var(--text-sidebar); }
+
+/* ================================================================
+   MAIN AREA
+   ================================================================ */
+.main {
+  margin-left: var(--sidebar-w); flex: 1;
+  padding: var(--sp-xl) 40px; min-height: 100vh;
+}
+
+/* ── Tab Navigation (UI Kit sections) ── */
+.kit-tabs {
+  display: flex; gap: 4px; margin-bottom: var(--sp-xl);
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: var(--r-md); padding: 4px;
+  box-shadow: var(--shadow-xs); flex-wrap: wrap;
+}
+.kit-tab {
+  padding: 10px 20px; border-radius: var(--r-sm);
+  font-size: var(--fs-sm); font-weight: 600; font-family: var(--font-body);
+  color: var(--text-secondary); cursor: pointer; border: none;
+  background: transparent; transition: all var(--duration);
+}
+.kit-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.kit-tab.active { background: var(--accent); color: #fff; box-shadow: var(--shadow-btn); }
+
+.kit-section { display: none; }
+.kit-section.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── Section Title ── */
+.section-title {
+  font-family: var(--font-heading); font-size: var(--fs-2xl);
+  font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px;
+}
+.section-desc {
+  font-size: var(--fs-md); color: var(--text-secondary); margin-bottom: var(--sp-xl);
+}
+
+/* ================================================================
+   BREADCRUMB
+   ================================================================ */
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  font-size: var(--fs-sm); color: var(--text-tertiary); margin-bottom: var(--sp-md);
+}
+.breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb .current { color: var(--text-primary); font-weight: 600; }
+.breadcrumb .sep { opacity: 0.4; }
+
+/* ================================================================
+   PAGE HEADER
+   ================================================================ */
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: var(--sp-lg);
+}
+.page-header h1 {
+  font-family: var(--font-heading); font-size: var(--fs-2xl);
+  font-weight: 800; letter-spacing: -0.5px;
+}
+.page-header p { font-size: var(--fs-md); color: var(--text-secondary); margin-top: 4px; }
+.header-actions { display: flex; gap: 10px; align-items: center; }
+
+/* ================================================================
+   BUTTONS — Complete Library
+   ================================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px; border-radius: var(--r-sm);
+  font-size: var(--fs-base); font-weight: 600; font-family: var(--font-body);
+  cursor: pointer; transition: all var(--duration) var(--ease);
+  border: none; text-decoration: none; line-height: 1.4; white-space: nowrap;
+}
+.btn:active { transform: scale(0.98); }
+
+/* Variants */
+.btn-primary { background: var(--accent); color: #fff; box-shadow: var(--shadow-btn); }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59,108,245,0.3); }
+
+.btn-secondary { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--bg-hover); }
+
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { color: var(--text-primary); background: rgba(0,0,0,0.03); }
+
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #dc2626; }
+
+.btn-danger-outline { background: transparent; color: var(--danger); border: 1px solid var(--danger-border); }
+.btn-danger-outline:hover { background: var(--danger-bg); }
+
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: #059669; }
+
+.btn-warning { background: var(--warning); color: #fff; }
+
+/* Sizes */
+.btn-xs { padding: 5px 10px; font-size: var(--fs-xs); }
+.btn-sm { padding: 7px 14px; font-size: var(--fs-sm); }
+.btn-lg { padding: 13px 28px; font-size: 15px; }
+
+/* Icon only */
+.btn-icon-only {
+  width: 36px; height: 36px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-sm); background: transparent;
+  border: 1px solid var(--border); color: var(--text-secondary); cursor: pointer;
+  transition: all var(--duration);
+}
+.btn-icon-only:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.btn-icon-only.danger:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-bg); }
+
+.btn .bi { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Loading */
+.btn.loading { pointer-events: none; opacity: 0.7; }
+.btn .spinner {
+  display: none; width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+  border-radius: 50%; animation: spin 0.6s linear infinite;
+}
+.btn.loading .spinner { display: block; }
+.btn.loading .btn-text { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Disabled */
+.btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* ================================================================
+   STAT CARDS
+   ================================================================ */
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--sp-md); margin-bottom: var(--sp-lg); }
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: var(--r-md); padding: 20px; transition: box-shadow var(--duration);
+}
+.stat-card:hover { box-shadow: var(--shadow-md); }
+.stat-icon {
+  width: 40px; height: 40px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.stat-icon svg { width: 20px; height: 20px; }
+.stat-icon.blue { background: var(--accent-light); color: var(--accent); }
+.stat-icon.green { background: var(--success-bg); color: var(--success); }
+.stat-icon.yellow { background: var(--warning-bg); color: var(--warning); }
+.stat-icon.red { background: var(--danger-bg); color: var(--danger); }
+.stat-label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.stat-value { font-family: var(--font-heading); font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+.stat-sub { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 4px; }
+.stat-up { color: var(--success); font-weight: 700; }
+.stat-down { color: var(--danger); font-weight: 700; }
+
+/* ================================================================
+   TABLE CARD — Listing / Grid
+   ================================================================ */
+.table-card {
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-xs);
+  margin-bottom: var(--sp-lg);
+}
+.table-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-bottom: 1px solid var(--border-light); gap: 12px;
+}
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-hover); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 8px 14px; flex: 1; max-width: 360px;
+  transition: border-color var(--duration);
+}
+.search-box:focus-within { border-color: var(--accent); box-shadow: var(--shadow-focus); }
+.search-box input {
+  border: none; background: transparent; font-family: var(--font-body);
+  font-size: 13px; color: var(--text-primary); outline: none; width: 100%;
+}
+.search-box input::placeholder { color: var(--text-tertiary); }
+.search-box svg { width: 16px; height: 16px; color: var(--text-tertiary); flex-shrink: 0; }
+
+.filter-group { display: flex; gap: 6px; }
+.filter-chip {
+  padding: 6px 14px; border-radius: var(--r-full);
+  font-size: var(--fs-sm); font-weight: 500; font-family: var(--font-body);
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-secondary); cursor: pointer; transition: all var(--duration);
+}
+.filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.filter-chip.active { background: var(--accent-light); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; padding: 12px 20px;
+  font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text-tertiary);
+  background: var(--bg-hover); border-bottom: 1px solid var(--border-light);
+  white-space: nowrap; user-select: none;
+}
+thead th.center { text-align: center; }
+thead th.sortable { cursor: pointer; }
+thead th.sortable:hover { color: var(--text-primary); }
+tbody tr { border-bottom: 1px solid var(--border-light); transition: background 0.1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--bg-selected); }
+tbody td { padding: 14px 20px; font-size: var(--fs-base); vertical-align: middle; }
+tbody td.center { text-align: center; }
+tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(--fs-sm); }
+
+.user-cell { display: flex; align-items: center; gap: 12px; }
+.cell-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; font-family: var(--font-heading); color: #fff; flex-shrink: 0;
+}
+.cell-info h4 { font-size: var(--fs-base); font-weight: 600; }
+.cell-info span { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+.actions-cell { display: flex; gap: 4px; justify-content: center; }
+
+/* Pagination */
+.table-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-top: 1px solid var(--border-light);
+  font-size: 13px; color: var(--text-secondary);
+}
+.pagination { display: flex; gap: 4px; }
+.page-btn {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--bg-card);
+  color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-body); transition: all var(--duration);
+}
+.page-btn:hover { border-color: var(--accent); color: var(--accent); }
+.page-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Empty State */
+.empty-state {
+  padding: 60px 20px; text-align: center;
+}
+.empty-state svg { width: 56px; height: 56px; color: var(--text-tertiary); opacity: 0.4; margin-bottom: 16px; }
+.empty-state h3 { font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 700; margin-bottom: 6px; }
+.empty-state p { font-size: var(--fs-md); color: var(--text-secondary); margin-bottom: 20px; }
+
+/* ================================================================
+   BADGES
+   ================================================================ */
+.badge {
+  display: inline-flex; align-items: center; padding: 4px 10px;
+  border-radius: var(--r-full); font-size: 11.5px; font-weight: 600;
+}
+.badge-active { background: var(--success-bg); color: var(--success); }
+.badge-inactive { background: #f3f4f6; color: var(--text-secondary); }
+.badge-suspended { background: var(--warning-bg); color: var(--warning); }
+.badge-admin { background: #f3e8ff; color: #7c3aed; }
+.badge-manager { background: var(--accent-light); color: var(--accent); }
+.badge-user { background: #f3f4f6; color: var(--text-secondary); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+/* ================================================================
+   FORM COMPONENTS
+   ================================================================ */
+.form-card {
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-xs);
+  margin-bottom: var(--sp-lg); overflow: hidden;
+}
+.form-card-header {
+  padding: 20px 28px; border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.form-card-header h3 {
+  font-family: var(--font-heading); font-size: var(--fs-lg);
+  font-weight: 700; letter-spacing: -0.2px;
+}
+.form-card-header p { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.form-card-header .badge-optional {
+  font-size: var(--fs-xs); font-weight: 600; padding: 3px 10px;
+  border-radius: var(--r-full); background: var(--bg-hover); color: var(--text-tertiary);
+}
+.form-card-body { padding: 28px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.form-grid .full-width { grid-column: 1/-1; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px 24px; }
+
+.form-group { display: flex; flex-direction: column; }
+.form-label {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;
+}
+.form-label .req { color: var(--danger); font-size: 14px; line-height: 1; }
+
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-family: var(--font-body); font-size: var(--fs-md);
+  color: var(--text-primary); background: var(--bg-input);
+  box-shadow: var(--shadow-xs); transition: all var(--duration) var(--ease);
+  outline: none;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-tertiary); }
+.form-input:hover, .form-select:hover, .form-textarea:hover { border-color: #d1d5db; }
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--border-focus); box-shadow: var(--shadow-focus);
+}
+.form-input:disabled, .form-select:disabled {
+  background: var(--bg-input-disabled); color: var(--text-tertiary); cursor: not-allowed;
+}
+.form-select {
+  appearance: none; cursor: pointer; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+}
+.form-textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+
+/* Input with icon */
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap .icon-l {
+  position: absolute; left: 12px; width: 18px; height: 18px;
+  color: var(--text-tertiary); pointer-events: none; transition: color var(--duration);
+}
+.input-wrap .form-input.has-icon { padding-left: 40px; }
+.input-wrap .form-input:focus ~ .icon-l { color: var(--accent); }
+.input-wrap .icon-r {
+  position: absolute; right: 12px; width: 18px; height: 18px;
+  color: var(--text-tertiary); cursor: pointer;
+}
+
+.form-hint { font-size: var(--fs-sm); color: var(--text-tertiary); margin-top: 5px; }
+
+/* Validation */
+.form-group.has-error .form-input,
+.form-group.has-error .form-select { border-color: var(--danger); }
+.form-group.has-error .form-input:focus,
+.form-group.has-error .form-select:focus { box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+.form-error { display: none; font-size: var(--fs-sm); color: var(--danger); margin-top: 5px; align-items: center; gap: 4px; }
+.form-error svg { width: 14px; height: 14px; flex-shrink: 0; }
+.form-group.has-error .form-error { display: flex; }
+
+.form-group.has-success .form-input { border-color: var(--success); }
+.form-success { display: none; font-size: var(--fs-sm); color: var(--success); margin-top: 5px; align-items: center; gap: 4px; }
+.form-group.has-success .form-success { display: flex; }
+
+/* Checkbox / Radio */
+.form-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 4px 0; }
+.form-check input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; margin-top: 1px; flex-shrink: 0; }
+.form-check-label { font-size: var(--fs-base); font-weight: 500; }
+.form-check-desc { font-size: var(--fs-sm); color: var(--text-secondary); margin-top: 2px; }
+
+/* Toggle */
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid var(--border-light);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-row h4 { font-size: var(--fs-base); font-weight: 600; }
+.toggle-row p { font-size: var(--fs-sm); color: var(--text-secondary); margin-top: 2px; }
+.toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute; cursor: pointer; inset: 0;
+  background: #d1d5db; border-radius: 24px; transition: background 0.2s;
+}
+.toggle-track::after {
+  content: ''; position: absolute; width: 18px; height: 18px;
+  left: 3px; bottom: 3px; background: #fff; border-radius: 50%;
+  transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.toggle input:checked + .toggle-track { background: var(--accent); }
+.toggle input:checked + .toggle-track::after { transform: translateX(20px); }
+
+/* File Upload */
+.file-zone {
+  border: 2px dashed var(--border); border-radius: var(--r-md);
+  padding: 32px; text-align: center; cursor: pointer;
+  transition: all 0.2s; background: var(--bg-input);
+}
+.file-zone:hover { border-color: var(--accent); background: var(--accent-light); }
+.file-zone svg { width: 40px; height: 40px; color: var(--text-tertiary); margin: 0 auto 12px; }
+.file-zone p { font-size: var(--fs-base); color: var(--text-secondary); }
+.file-zone strong { color: var(--accent); }
+.file-zone .types { font-size: var(--fs-sm); color: var(--text-tertiary); margin-top: 6px; }
+
+/* Form Divider */
+.form-divider { border: none; border-top: 1px solid var(--border-light); margin: var(--sp-lg) 0; }
+
+/* Form Footer */
+.form-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px; border-top: 1px solid var(--border-light); background: var(--bg-hover);
+}
+.form-footer-hint { font-size: var(--fs-sm); color: var(--text-tertiary); display: flex; align-items: center; gap: 5px; }
+.form-footer-hint svg { width: 14px; height: 14px; }
+.form-footer-actions { display: flex; gap: 10px; }
+
+/* ================================================================
+   ALERTS
+   ================================================================ */
+.alert {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 18px; border-radius: var(--r-md);
+  font-size: var(--fs-base); margin-bottom: var(--sp-md); line-height: 1.5;
+}
+.alert svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+.alert-info { background: var(--info-bg); border: 1px solid var(--info-border); color: #1e40af; }
+.alert-info svg { color: var(--info); }
+.alert-success { background: var(--success-bg); border: 1px solid var(--success-border); color: #065f46; }
+.alert-success svg { color: var(--success); }
+.alert-warning { background: var(--warning-bg); border: 1px solid var(--warning-border); color: #92400e; }
+.alert-warning svg { color: var(--warning); }
+.alert-danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: #991b1b; }
+.alert-danger svg { color: var(--danger); }
+
+/* ================================================================
+   MODAL
+   ================================================================ */
+.modal-backdrop {
+  position: fixed; inset: 0; background: var(--bg-overlay);
+  display: none; align-items: center; justify-content: center; z-index: 1000;
+  animation: fadeOverlay 0.2s;
+}
+.modal-backdrop.show { display: flex; }
+@keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--bg-card); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xl); width: 100%; max-width: 500px;
+  animation: modalIn 0.25s var(--ease);
+  overflow: hidden;
+}
+@keyframes modalIn { from { opacity:0; transform:scale(0.95) translateY(10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border-light);
+}
+.modal-header h3 { font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 700; }
+.modal-close {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  border: none; background: transparent; cursor: pointer;
+  color: var(--text-tertiary); display: flex; align-items: center; justify-content: center;
+  transition: all var(--duration);
+}
+.modal-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+.modal-close svg { width: 18px; height: 18px; }
+.modal-body { padding: 24px; }
+.modal-body p { font-size: var(--fs-md); color: var(--text-secondary); line-height: 1.6; }
+.modal-footer {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding: 16px 24px; border-top: 1px solid var(--border-light); background: var(--bg-hover);
+}
+
+/* ================================================================
+   TOAST
+   ================================================================ */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 2000;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.toast {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px; border-radius: var(--r-md);
+  background: var(--bg-card); box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  font-size: var(--fs-base); font-weight: 500;
+  animation: toastIn 0.3s var(--ease);
+  min-width: 320px;
+}
+@keyframes toastIn { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }
+.toast svg { width: 20px; height: 20px; flex-shrink: 0; }
+.toast-success svg { color: var(--success); }
+.toast-danger svg { color: var(--danger); }
+.toast-warning svg { color: var(--warning); }
+.toast-info svg { color: var(--info); }
+.toast-close {
+  margin-left: auto; background: none; border: none;
+  color: var(--text-tertiary); cursor: pointer; padding: 4px;
+}
+
+/* ================================================================
+   CHART PLACEHOLDER
+   ================================================================ */
+.chart-card {
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-xs);
+}
+.chart-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; border-bottom: 1px solid var(--border-light);
+}
+.chart-header h3 { font-family: var(--font-heading); font-size: var(--fs-base); font-weight: 700; }
+.chart-body { padding: 24px; position: relative; }
+.chart-placeholder {
+  height: 220px; display: flex; align-items: flex-end; gap: 12px; padding: 0 10px;
+}
+.chart-bar {
+  flex: 1; border-radius: 6px 6px 0 0; background: var(--accent-light);
+  position: relative; transition: all 0.3s var(--ease);
+  min-height: 20px;
+}
+.chart-bar:hover { background: var(--accent); }
+.chart-bar .bar-label {
+  position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; color: var(--text-tertiary); font-weight: 600; white-space: nowrap;
+}
+.chart-bar .bar-value {
+  position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; color: var(--text-secondary); font-weight: 700;
+  opacity: 0; transition: opacity 0.2s;
+}
+.chart-bar:hover .bar-value { opacity: 1; }
+
+/* Activity Feed */
+.activity-list { list-style: none; }
+.activity-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--border-light);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  margin-top: 6px; flex-shrink: 0;
+}
+.activity-dot.blue { background: var(--accent); }
+.activity-dot.green { background: var(--success); }
+.activity-dot.yellow { background: var(--warning); }
+.activity-dot.red { background: var(--danger); }
+.activity-text { font-size: var(--fs-base); color: var(--text-primary); line-height: 1.5; }
+.activity-text strong { font-weight: 600; }
+.activity-time { font-size: var(--fs-xs); color: var(--text-tertiary); margin-top: 3px; }
+
+/* ================================================================
+   DASHBOARD GRID
+   ================================================================ */
+.dash-grid {
+  display: grid; grid-template-columns: 2fr 1fr; gap: var(--sp-lg);
+  margin-bottom: var(--sp-lg);
+}
+
+/* ================================================================
+   LOADING SKELETON
+   ================================================================ */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--r-sm);
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton-text { height: 14px; margin-bottom: 10px; }
+.skeleton-text.short { width: 40%; }
+.skeleton-circle { width: 36px; height: 36px; border-radius: 50%; }
+.skeleton-box { height: 40px; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 1024px) {
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+  .form-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: var(--sp-lg) var(--sp-md); }
+  .stats-row { grid-template-columns: 1fr; }
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; gap: 12px; }
+  .table-toolbar { flex-direction: column; }
+  .search-box { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+     ═══════════════════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">G</div>
+    <div class="sb-brand-info">
+      <h2>Admin GPROS</h2>
+      <div class="sb-tenant">
+        <div class="sb-tenant-dot"></div>
+        <span>Gpros Tecnologia</span>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Principal</div>
+    <a class="sb-item active" href="#" data-tab="dashboard">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Gestão</div>
+    <a class="sb-item" href="#">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      Comercial
+    </a>
+    <a class="sb-item" href="#">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      Operacional
+    </a>
+    <a class="sb-item" href="#">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      RH
+    </a>
+    <a class="sb-item" href="#">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Ocorrências
+      <span class="sb-badge">3</span>
+    </a>
+    <a class="sb-item" href="#">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Financeiro
+    </a>
+    <a class="sb-item" href="#">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytics
+    </a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Administração</div>
+    <a class="sb-item" href="#" data-tab="listing">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Usuários
+    </a>
+    <a class="sb-item" href="#">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Configurações
+    </a>
+  </div>
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar">D</div>
+      <div class="sb-user-info">
+        <h4>Douglas</h4>
+        <span>Administrador</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN CONTENT
+     ═══════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- Tab Navigation -->
+  <div class="kit-tabs">
+    <button class="kit-tab active" data-target="dashboard">Dashboard</button>
+    <button class="kit-tab" data-target="listing">Pesquisa / Grid</button>
+    <button class="kit-tab" data-target="form">Formulário</button>
+    <button class="kit-tab" data-target="buttons">Botões & Badges</button>
+    <button class="kit-tab" data-target="feedback">Modais & Feedback</button>
+    <button class="kit-tab" data-target="states">Estados</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB 1: DASHBOARD
+       ══════════════════════════════════════════════════ -->
+  <div class="kit-section active" id="dashboard">
+    <div class="breadcrumb">
+      <a href="#">Home</a><span class="sep">/</span><span class="current">Dashboard</span>
+    </div>
+    <div class="page-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Visão geral da operação — dados atualizados em tempo real</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm">
+          <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-text">Exportar</span>
+        </button>
+        <button class="btn btn-secondary btn-sm">
+          <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="btn-text">Últimos 30 dias</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="stat-label">Clientes Ativos</div>
+        <div class="stat-value">1.284</div>
+        <div class="stat-sub"><span class="stat-up">↑ 12%</span> vs. mês anterior</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div class="stat-label">Receita Mensal</div>
+        <div class="stat-value">R$ 47.8k</div>
+        <div class="stat-sub"><span class="stat-up">↑ 8.3%</span> vs. mês anterior</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="stat-label">Tickets Abertos</div>
+        <div class="stat-value">23</div>
+        <div class="stat-sub"><span class="stat-down">↓ 15%</span> vs. mês anterior</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="stat-label">Churn Rate</div>
+        <div class="stat-value">2.1%</div>
+        <div class="stat-sub"><span class="stat-up">↓ 0.3pp</span> melhoria</div>
+      </div>
+    </div>
+
+    <!-- Chart + Activity -->
+    <div class="dash-grid">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Receita por mês</h3>
+          <div class="filter-group">
+            <button class="filter-chip active">6 meses</button>
+            <button class="filter-chip">12 meses</button>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="chart-placeholder" style="padding-bottom:30px">
+            <div class="chart-bar" style="height:45%"><span class="bar-value">R$32k</span><span class="bar-label">Dez</span></div>
+            <div class="chart-bar" style="height:52%"><span class="bar-value">R$35k</span><span class="bar-label">Jan</span></div>
+            <div class="chart-bar" style="height:48%"><span class="bar-value">R$33k</span><span class="bar-label">Fev</span></div>
+            <div class="chart-bar" style="height:65%"><span class="bar-value">R$41k</span><span class="bar-label">Mar</span></div>
+            <div class="chart-bar" style="height:72%"><span class="bar-value">R$44k</span><span class="bar-label">Abr</span></div>
+            <div class="chart-bar" style="height:85%;background:var(--accent)"><span class="bar-value" style="opacity:1;color:var(--accent);font-size:12px">R$48k</span><span class="bar-label" style="font-weight:700;color:var(--text-primary)">Mai</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header"><h3>Atividade recente</h3></div>
+        <div class="chart-body" style="padding:16px 24px">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <div class="activity-dot green"></div>
+              <div>
+                <div class="activity-text"><strong>Maria Oliveira</strong> foi adicionada como Gerente</div>
+                <div class="activity-time">Há 5 minutos</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-dot blue"></div>
+              <div>
+                <div class="activity-text"><strong>Sistema</strong> executou backup automático</div>
+                <div class="activity-time">Há 1 hora</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-dot yellow"></div>
+              <div>
+                <div class="activity-text"><strong>Ticket #1204</strong> aguardando resposta do cliente</div>
+                <div class="activity-time">Há 3 horas</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-dot red"></div>
+              <div>
+                <div class="activity-text"><strong>Ana Costa</strong> teve acesso suspenso</div>
+                <div class="activity-time">Há 1 dia</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-dot blue"></div>
+              <div>
+                <div class="activity-text"><strong>Novo contrato</strong> assinado — LogiTech Ltda</div>
+                <div class="activity-time">Há 2 dias</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Table -->
+    <div class="table-card">
+      <div class="table-toolbar">
+        <h3 style="font-family:var(--font-heading);font-size:var(--fs-base);font-weight:700">Últimos clientes cadastrados</h3>
+        <button class="btn btn-ghost btn-sm">Ver todos →</button>
+      </div>
+      <table>
+        <thead><tr><th>Cliente</th><th>Plano</th><th>MRR</th><th class="center">Status</th><th>Desde</th></tr></thead>
+        <tbody>
+          <tr><td><div class="user-cell"><div class="cell-avatar" style="background:linear-gradient(135deg,#6366f1,#a78bfa)">L</div><div class="cell-info"><h4>LogiTech Ltda</h4><span>logistica@logitech.com.br</span></div></div></td><td>Enterprise</td><td style="font-weight:700">R$ 2.400</td><td class="center"><span class="badge badge-active">Ativo</span></td><td style="color:var(--text-secondary)">28/04/2026</td></tr>
+          <tr><td><div class="user-cell"><div class="cell-avatar" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">S</div><div class="cell-info"><h4>SolTech S.A.</h4><span>contato@soltech.com.br</span></div></div></td><td>Pro</td><td style="font-weight:700">R$ 890</td><td class="center"><span class="badge badge-active">Ativo</span></td><td style="color:var(--text-secondary)">22/04/2026</td></tr>
+          <tr><td><div class="user-cell"><div class="cell-avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">M</div><div class="cell-info"><h4>MegaStore</h4><span>admin@megastore.com.br</span></div></div></td><td>Starter</td><td style="font-weight:700">R$ 290</td><td class="center"><span class="badge badge-suspended">Trial</span></td><td style="color:var(--text-secondary)">18/04/2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB 2: LISTING / GRID
+       ══════════════════════════════════════════════════ -->
+  <div class="kit-section" id="listing">
+    <div class="breadcrumb">
+      <a href="#">Administração</a><span class="sep">/</span><span class="current">Usuários</span>
+    </div>
+    <div class="page-header">
+      <div>
+        <h1>Usuários</h1>
+        <p>Gerencie acessos, perfis e status de usuários do sistema</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary">
+          <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-text">Exportar</span>
+        </button>
+        <button class="btn btn-primary">
+          <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="btn-text">Novo Usuário</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-label">Total</div><div class="stat-value">47</div><div class="stat-sub"><span class="stat-up">↑ 12%</span> vs. mês</div></div>
+      <div class="stat-card"><div class="stat-label">Ativos</div><div class="stat-value">38</div><div class="stat-sub">80.9%</div></div>
+      <div class="stat-card"><div class="stat-label">Inativos</div><div class="stat-value">7</div><div class="stat-sub">14.9%</div></div>
+      <div class="stat-card"><div class="stat-label">Suspensos</div><div class="stat-value">2</div><div class="stat-sub"><span class="stat-down">↓ 50%</span></div></div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar por nome, e-mail ou login...">
+        </div>
+        <div class="filter-group">
+          <button class="filter-chip active">Todos</button>
+          <button class="filter-chip">Ativos</button>
+          <button class="filter-chip">Inativos</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:44px;padding-left:20px"><input type="checkbox" style="accent-color:var(--accent)"></th>
+          <th class="sortable">Usuário ↕</th><th>Login</th><th class="center">Perfil</th><th class="center">Status</th><th>Último Acesso</th><th class="center">Ações</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td style="padding-left:20px"><input type="checkbox" style="accent-color:var(--accent)"></td>
+            <td><div class="user-cell"><div class="cell-avatar" style="background:linear-gradient(135deg,#6366f1,#a78bfa)">D</div><div class="cell-info"><h4>Douglas Silva</h4><span>douglas@gpros.com.br</span></div></div></td>
+            <td>douglas.silva</td>
+            <td class="center"><span class="badge badge-admin">Admin</span></td>
+            <td class="center"><span class="badge badge-active">Ativo</span></td>
+            <td style="color:var(--text-secondary)">Hoje, 14:32</td>
+            <td class="center"><div class="actions-cell">
+              <button class="btn-icon-only" title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="btn-icon-only" title="Permissões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+              <button class="btn-icon-only danger" title="Desativar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button>
+            </div></td>
+          </tr>
+          <tr>
+            <td style="padding-left:20px"><input type="checkbox" style="accent-color:var(--accent)"></td>
+            <td><div class="user-cell"><div class="cell-avatar" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">M</div><div class="cell-info"><h4>Maria Oliveira</h4><span>maria@cliente1.com.br</span></div></div></td>
+            <td>maria.oliveira</td>
+            <td class="center"><span class="badge badge-manager">Gerente</span></td>
+            <td class="center"><span class="badge badge-active">Ativo</span></td>
+            <td style="color:var(--text-secondary)">Hoje, 11:05</td>
+            <td class="center"><div class="actions-cell">
+              <button class="btn-icon-only" title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="btn-icon-only" title="Permissões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+              <button class="btn-icon-only danger" title="Desativar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button>
+            </div></td>
+          </tr>
+          <tr>
+            <td style="padding-left:20px"><input type="checkbox" style="accent-color:var(--accent)"></td>
+            <td><div class="user-cell"><div class="cell-avatar" style="background:linear-gradient(135deg,#94a3b8,#cbd5e1)">P</div><div class="cell-info"><h4>Pedro Lima</h4><span>pedro@cliente3.com.br</span></div></div></td>
+            <td>pedro.lima</td>
+            <td class="center"><span class="badge badge-user">Usuário</span></td>
+            <td class="center"><span class="badge badge-inactive">Inativo</span></td>
+            <td style="color:var(--text-secondary)">02/03/2026</td>
+            <td class="center"><div class="actions-cell">
+              <button class="btn-icon-only" title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="btn-icon-only" title="Permissões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+              <button class="btn-icon-only danger" title="Desativar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button>
+            </div></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <span>Exibindo <strong>1–3</strong> de <strong>47</strong> usuários</span>
+        <div class="pagination">
+          <button class="page-btn">‹</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">…</button>
+          <button class="page-btn">10</button>
+          <button class="page-btn">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB 3: FORM
+       ══════════════════════════════════════════════════ -->
+  <div class="kit-section" id="form">
+    <div class="breadcrumb">
+      <a href="#">Administração</a><span class="sep">/</span><a href="#">Usuários</a><span class="sep">/</span><span class="current">Novo Usuário</span>
+    </div>
+    <div class="page-header">
+      <div><h1>Novo Usuário</h1><p>Preencha os dados e vincule o perfil de acesso</p></div>
+      <div class="header-actions">
+        <button class="btn btn-secondary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span class="btn-text">Voltar</span></button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Dados do Usuário</h3><p>Informações principais da conta</p></div></div>
+      <div class="form-card-body">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Nome completo <span class="req">*</span></label><input type="text" class="form-input" placeholder="Ex: João da Silva"><span class="form-hint">Nome exibido no sistema</span></div>
+          <div class="form-group has-error"><label class="form-label">Login (e-mail) <span class="req">*</span></label><div class="input-wrap"><svg class="icon-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><input type="email" class="form-input has-icon" placeholder="usuario@empresa.com" value="email-invalido"></div><div class="form-error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Informe um e-mail válido</div></div>
+          <div class="form-group"><label class="form-label">Celular <span class="req">*</span></label><div class="input-wrap"><svg class="icon-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><input type="tel" class="form-input has-icon" placeholder="(19) 99999-0000"></div><span class="form-hint">Usado para notificações WhatsApp/SMS</span></div>
+          <div class="form-group has-success"><label class="form-label">CPF</label><input type="text" class="form-input" value="123.456.789-09"><div class="form-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>CPF válido</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Perfil e Acesso</h3><p>Permissões e nível de acesso</p></div></div>
+      <div class="form-card-body">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Perfil <span class="req">*</span></label><select class="form-select"><option value="">Selecione um perfil</option><option>Administrador</option><option>Gerente</option><option>Usuário</option><option>Somente Leitura</option></select><span class="form-hint">Define as permissões de acesso</span></div>
+          <div class="form-group"><label class="form-label">Status</label><select class="form-select"><option selected>Ativo</option><option>Inativo</option><option>Suspenso</option></select></div>
+          <div class="form-group"><label class="form-label">Departamento</label><select class="form-select"><option value="">Selecione</option><option>Tecnologia</option><option>Comercial</option><option>Operações</option><option>RH</option><option>Financeiro</option></select></div>
+          <div class="form-group"><label class="form-label">Cargo</label><input type="text" class="form-input" placeholder="Ex: Analista de Sistemas"></div>
+        </div>
+        <hr class="form-divider">
+        <div class="toggle-row"><div><h4>Notificações por e-mail</h4><p>Alertas de sistema e relatórios</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label></div>
+        <div class="toggle-row"><div><h4>Autenticação 2FA</h4><p>Verificação em dois fatores no login</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label></div>
+        <div class="toggle-row"><div><h4>Acesso à API</h4><p>Permite gerar tokens de integração</p></div><label class="toggle"><input type="checkbox"><span class="toggle-track"></span></label></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Observações</h3><p>Notas internas sobre este usuário</p></div><span class="badge-optional">Opcional</span></div>
+      <div class="form-card-body">
+        <div class="form-group"><label class="form-label">Notas internas</label><textarea class="form-textarea" placeholder="Adicione observações relevantes..."></textarea><span class="form-hint">Visível apenas para administradores</span></div>
+        <div style="margin-top:20px"><label class="form-label">Anexar documento</label><div class="file-zone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><p><strong>Clique para enviar</strong> ou arraste o arquivo</p><div class="types">PDF, PNG, JPG — Máx 5MB</div></div></div>
+      </div>
+      <div class="form-footer">
+        <div class="form-footer-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Campos com <span style="color:var(--danger);margin:0 2px">*</span> são obrigatórios</div>
+        <div class="form-footer-actions">
+          <button class="btn btn-ghost">Cancelar</button>
+          <button class="btn btn-secondary">Salvar rascunho</button>
+          <button class="btn btn-primary" id="btnSaveForm"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="btn-text">Salvar usuário</span><div class="spinner"></div></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB 4: BUTTONS & BADGES
+       ══════════════════════════════════════════════════ -->
+  <div class="kit-section" id="buttons">
+    <h2 class="section-title">Botões & Badges</h2>
+    <p class="section-desc">Todos os componentes de ação e indicadores visuais do sistema</p>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Botões — Variantes</h3></div></div>
+      <div class="form-card-body" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <button class="btn btn-primary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="btn-text">Primary</span></button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-danger-outline">Danger Outline</button>
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Botões — Tamanhos</h3></div></div>
+      <div class="form-card-body" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <button class="btn btn-primary btn-xs">Extra Small</button>
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Botões — Ícone + Estados</h3></div></div>
+      <div class="form-card-body" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <button class="btn btn-primary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="btn-text">Incluir</span></button>
+        <button class="btn btn-secondary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span class="btn-text">Editar</span></button>
+        <button class="btn btn-danger-outline"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg><span class="btn-text">Excluir</span></button>
+        <button class="btn btn-secondary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Exportar</span></button>
+        <button class="btn btn-secondary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg><span class="btn-text">Atualizar</span></button>
+        <button class="btn btn-primary loading"><span class="btn-text">Salvando</span><div class="spinner"></div></button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Botões — Ação na tabela</h3></div></div>
+      <div class="form-card-body" style="display:flex;gap:8px;align-items:center">
+        <button class="btn-icon-only" title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        <button class="btn-icon-only" title="Visualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button class="btn-icon-only" title="Permissões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+        <button class="btn-icon-only" title="Duplicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+        <button class="btn-icon-only danger" title="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+        <button class="btn-icon-only danger" title="Desativar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Badges — Status & Perfil</h3></div></div>
+      <div class="form-card-body" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span class="badge badge-active">Ativo</span>
+        <span class="badge badge-inactive">Inativo</span>
+        <span class="badge badge-suspended">Suspenso</span>
+        <span class="badge badge-admin">Admin</span>
+        <span class="badge badge-manager">Gerente</span>
+        <span class="badge badge-user">Usuário</span>
+        <span class="badge badge-info">Info</span>
+        <span class="badge badge-danger">Urgente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB 5: MODALS & FEEDBACK
+       ══════════════════════════════════════════════════ -->
+  <div class="kit-section" id="feedback">
+    <h2 class="section-title">Modais & Feedback</h2>
+    <p class="section-desc">Componentes de confirmação, notificação e alertas</p>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Alertas</h3></div></div>
+      <div class="form-card-body">
+        <div class="alert alert-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div>Este usuário tem acesso pendente de aprovação pelo gestor.</div></div>
+        <div class="alert alert-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div>Usuário cadastrado com sucesso! E-mail de boas-vindas enviado.</div></div>
+        <div class="alert alert-warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div>O limite de usuários do plano atual está próximo (38/40).</div></div>
+        <div class="alert alert-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><div>Falha ao processar a requisição. Tente novamente.</div></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Modal de Confirmação</h3><p>Clique para demonstração</p></div></div>
+      <div class="form-card-body" style="display:flex;gap:12px">
+        <button class="btn btn-danger-outline" onclick="document.getElementById('modalDelete').classList.add('show')">Abrir modal de exclusão</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('modalConfirm').classList.add('show')">Abrir modal de confirmação</button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Toasts / Notificações</h3></div></div>
+      <div class="form-card-body" style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-success btn-sm" onclick="showToast('success')">Toast Sucesso</button>
+        <button class="btn btn-danger btn-sm" onclick="showToast('danger')">Toast Erro</button>
+        <button class="btn btn-warning btn-sm" onclick="showToast('warning')">Toast Aviso</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB 6: STATES
+       ══════════════════════════════════════════════════ -->
+  <div class="kit-section" id="states">
+    <h2 class="section-title">Estados de Interface</h2>
+    <p class="section-desc">Empty states, loading skeletons e estados de erro</p>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Empty State — Tabela sem dados</h3></div></div>
+      <div class="form-card-body">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <h3>Nenhum usuário encontrado</h3>
+          <p>Cadastre o primeiro usuário para começar a gerenciar sua equipe.</p>
+          <button class="btn btn-primary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="btn-text">Novo Usuário</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Empty State — Busca sem resultado</h3></div></div>
+      <div class="form-card-body">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          <h3>Sem resultados para "xyzabc"</h3>
+          <p>Tente ajustar os filtros ou buscar por outro termo.</p>
+          <button class="btn btn-secondary">Limpar filtros</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Loading Skeleton — Tabela</h3></div></div>
+      <div class="form-card-body">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:14px"><div class="skeleton skeleton-circle"></div><div style="flex:1"><div class="skeleton skeleton-text" style="width:60%"></div><div class="skeleton skeleton-text short" style="width:30%"></div></div><div class="skeleton skeleton-box" style="width:80px"></div><div class="skeleton skeleton-box" style="width:60px"></div></div>
+          <div style="display:flex;align-items:center;gap:14px"><div class="skeleton skeleton-circle"></div><div style="flex:1"><div class="skeleton skeleton-text" style="width:50%"></div><div class="skeleton skeleton-text short" style="width:25%"></div></div><div class="skeleton skeleton-box" style="width:80px"></div><div class="skeleton skeleton-box" style="width:60px"></div></div>
+          <div style="display:flex;align-items:center;gap:14px"><div class="skeleton skeleton-circle"></div><div style="flex:1"><div class="skeleton skeleton-text" style="width:70%"></div><div class="skeleton skeleton-text short" style="width:35%"></div></div><div class="skeleton skeleton-box" style="width:80px"></div><div class="skeleton skeleton-box" style="width:60px"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Loading Skeleton — Cards KPI</h3></div></div>
+      <div class="form-card-body">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+          <div style="padding:20px;border:1px solid var(--border-light);border-radius:var(--r-md)"><div class="skeleton skeleton-text short"></div><div class="skeleton skeleton-box" style="height:28px;width:60%;margin:8px 0"></div><div class="skeleton skeleton-text" style="width:50%"></div></div>
+          <div style="padding:20px;border:1px solid var(--border-light);border-radius:var(--r-md)"><div class="skeleton skeleton-text short"></div><div class="skeleton skeleton-box" style="height:28px;width:50%;margin:8px 0"></div><div class="skeleton skeleton-text" style="width:45%"></div></div>
+          <div style="padding:20px;border:1px solid var(--border-light);border-radius:var(--r-md)"><div class="skeleton skeleton-text short"></div><div class="skeleton skeleton-box" style="height:28px;width:40%;margin:8px 0"></div><div class="skeleton skeleton-text" style="width:55%"></div></div>
+          <div style="padding:20px;border:1px solid var(--border-light);border-radius:var(--r-md)"><div class="skeleton skeleton-text short"></div><div class="skeleton skeleton-box" style="height:28px;width:35%;margin:8px 0"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><div><h3>Estado de Erro — Falha na API</h3></div></div>
+      <div class="form-card-body">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--danger)"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <h3>Erro ao carregar dados</h3>
+          <p>Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.</p>
+          <button class="btn btn-primary"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg><span class="btn-text">Tentar novamente</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODALS
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modalDelete" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Confirmar exclusão</h3>
+      <button class="modal-close" onclick="this.closest('.modal-backdrop').classList.remove('show')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>Tem certeza que deseja excluir o usuário <strong>Pedro Lima</strong>? Esta ação não poderá ser desfeita.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="this.closest('.modal-backdrop').classList.remove('show')">Cancelar</button>
+      <button class="btn btn-danger" onclick="this.closest('.modal-backdrop').classList.remove('show')">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalConfirm" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Salvar alterações?</h3>
+      <button class="modal-close" onclick="this.closest('.modal-backdrop').classList.remove('show')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>Você tem alterações não salvas. Deseja salvá-las antes de sair?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="this.closest('.modal-backdrop').classList.remove('show')">Descartar</button>
+      <button class="btn btn-primary" onclick="this.closest('.modal-backdrop').classList.remove('show')">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// Tab navigation
+document.querySelectorAll('.kit-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.kit-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.kit-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.target).classList.add('active');
+  });
+});
+
+// Sidebar nav sync
+document.querySelectorAll('.sb-item[data-tab]').forEach(item => {
+  item.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = item.dataset.tab;
+    document.querySelectorAll('.kit-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.target === target);
+    });
+    document.querySelectorAll('.kit-section').forEach(s => {
+      s.classList.toggle('active', s.id === target);
+    });
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// Save button loading demo
+const btnSave = document.getElementById('btnSaveForm');
+if(btnSave) btnSave.addEventListener('click', function(){ this.classList.add('loading'); setTimeout(()=>this.classList.remove('loading'),2000); });
+
+// Toast system
+function showToast(type) {
+  const container = document.getElementById('toastContainer');
+  const icons = {
+    success: '<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    danger: '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+    warning: '<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+  };
+  const msgs = {
+    success: 'Operação realizada com sucesso!',
+    danger: 'Erro ao processar a requisição.',
+    warning: 'Atenção: verifique os dados informados.'
+  };
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${icons[type]}</svg><span>${msgs[type]}</span><button class="toast-close" onclick="this.parentElement.remove()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+</script>
+</body>
+</html>

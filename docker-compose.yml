@@ -1,0 +1,108 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gpros_frontend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - gpros_frontend_node_modules:/app/node_modules
+      - gpros_frontend_next:/app/.next
+    environment:
+      - NEXT_PUBLIC_API_URL=http://nginx/api/v1
+    networks:
+      - gpros_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gpros_backend
+    restart: unless-stopped
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - gpros_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: gpros_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./backend:/var/www/html
+    depends_on:
+      - backend
+    networks:
+      - gpros_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: gpros_mysql
+    restart: unless-stopped
+    environment:
+      # Credenciais obrigatorias, definidas no arquivo .env local (veja .env.example).
+      # Sem senha padrao no Compose: se a variavel faltar, o compose falha com erro
+      # claro de configuracao em vez de subir com uma senha insegura.
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASS:?DB_ROOT_PASS nao definida - crie o arquivo .env a partir do .env.example}"
+      MYSQL_DATABASE: gpros
+      MYSQL_USER: gpros
+      MYSQL_PASSWORD: "${DB_PASS:?DB_PASS nao definida - crie o arquivo .env a partir do .env.example}"
+    ports:
+      - "3306:3306"
+    volumes:
+      - gpros_mysql_data:/var/lib/mysql
+    networks:
+      - gpros_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: gpros_redis
+    restart: unless-stopped
+    networks:
+      - gpros_network
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gpros_worker
+    restart: unless-stopped
+    command: php artisan queue:work redis --sleep=3 --tries=3 --timeout=90
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - gpros_network
+
+  scheduler:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gpros_scheduler
+    restart: unless-stopped
+    command: sh -c "while true; do php artisan schedule:run; sleep 60; done"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - gpros_network
+
+networks:
+  gpros_network:
+    driver: bridge
+
+volumes:
+  gpros_mysql_data:
+  gpros_frontend_node_modules:
+  gpros_frontend_next:

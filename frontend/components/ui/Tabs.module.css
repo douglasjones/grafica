@@ -1,0 +1,74 @@
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gpros-space-1);
+  width: 100%;
+  overflow-x: auto;
+  padding: var(--gpros-space-1);
+  border: 1px solid var(--gpros-border-default);
+  border-radius: var(--gpros-radius-lg);
+  background: var(--gpros-bg-surface);
+  box-shadow: var(--gpros-shadow-xs);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gpros-space-2);
+  min-height: 40px;
+  padding: var(--gpros-space-2) var(--gpros-space-3);
+  border: 0;
+  border-radius: var(--gpros-radius-md);
+  background: transparent;
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+  font-weight: var(--gpros-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tab:hover {
+  background: var(--gpros-bg-surface-hover);
+  color: var(--gpros-brand-primary);
+}
+
+.tab:focus-visible {
+  outline: none;
+  box-shadow: var(--gpros-state-focus-ring);
+}
+
+.tabActive {
+  background: var(--gpros-brand-primary);
+  color: var(--gpros-text-inverse);
+  font-weight: var(--gpros-font-weight-semibold);
+  border-radius: var(--gpros-radius-sm);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .tabs {
+    padding: var(--gpros-space-1);
+  }
+
+  .tab {
+    min-height: 38px;
+    padding: var(--gpros-space-2);
+  }
+}

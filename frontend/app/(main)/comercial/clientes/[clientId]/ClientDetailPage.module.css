@@ -1,0 +1,273 @@
+.page {
+  display: grid;
+  gap: var(--gpros-space-4);
+  width: 100%;
+}
+
+.loadingPage {
+  min-height: 240px;
+}
+
+.topSection {
+  display: grid;
+  gap: var(--gpros-space-3);
+}
+
+.metaSurface {
+  display: grid;
+  gap: var(--gpros-space-3);
+  padding: var(--gpros-space-3);
+  border: 1px solid var(--gpros-border-default);
+  border-radius: var(--gpros-radius-xl);
+  background: var(--gpros-bg-surface);
+  box-shadow: var(--gpros-shadow-xs);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gpros-space-3);
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gpros-space-2);
+}
+
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--gpros-space-2);
+}
+
+.statusLabel {
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-xs);
+  font-weight: var(--gpros-font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tabsWrap {
+  width: 100%;
+}
+
+.tabButton {
+  justify-content: flex-start;
+}
+
+.sectionStack {
+  display: grid;
+  gap: var(--gpros-space-4);
+}
+
+.surfaceCard {
+  padding: var(--gpros-space-4);
+}
+
+.surfaceCardCompact {
+  padding: var(--gpros-space-3);
+}
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gpros-space-3);
+  margin-bottom: var(--gpros-space-3);
+}
+
+.sectionHeaderFill {
+  flex: 1 1 320px;
+}
+
+.sectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gpros-space-2);
+  justify-content: flex-end;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gpros-space-3);
+}
+
+.summaryCard {
+  display: grid;
+  gap: var(--gpros-space-1);
+  min-width: 0;
+  padding: var(--gpros-space-3);
+  border: 1px solid var(--gpros-border-default);
+  border-radius: var(--gpros-radius-lg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gpros-bg-surface) 88%, var(--gpros-brand-primary-soft) 12%) 0%,
+    var(--gpros-bg-surface-secondary) 100%
+  );
+}
+
+.summaryLabel {
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-xs);
+  font-weight: var(--gpros-font-weight-bold);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.summaryValue {
+  color: var(--gpros-text-primary);
+  font-size: var(--gpros-font-size-lg);
+  font-weight: var(--gpros-font-weight-bold);
+  line-height: 1.3;
+}
+
+.summaryHelper {
+  margin: 0;
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+  line-height: 1.45;
+}
+
+.dualGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: var(--gpros-space-4);
+}
+
+.detailsGrid {
+  display: grid;
+  gap: var(--gpros-space-3);
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gpros-space-3);
+  padding-bottom: var(--gpros-space-3);
+  border-bottom: 1px solid var(--gpros-border-subtle);
+}
+
+.detailLabel {
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+  font-weight: var(--gpros-font-weight-semibold);
+}
+
+.detailValue {
+  color: var(--gpros-text-primary);
+  font-size: var(--gpros-font-size-sm);
+  font-weight: var(--gpros-font-weight-semibold);
+  text-align: right;
+}
+
+.notesText {
+  margin: 0;
+  color: var(--gpros-text-secondary);
+  line-height: 1.65;
+}
+
+.contentGrid {
+  display: grid;
+  gap: var(--gpros-space-4);
+}
+
+.gridCardBody {
+  padding-top: var(--gpros-space-1);
+}
+
+.emptyState {
+  padding: var(--gpros-space-6);
+  text-align: center;
+  color: var(--gpros-text-muted);
+}
+
+.formBody {
+  display: grid;
+  gap: var(--gpros-space-4);
+  padding: var(--gpros-space-4);
+}
+
+.subsectionGrid {
+  display: grid;
+  gap: var(--gpros-space-3);
+}
+
+.subsectionTitle {
+  margin: 0;
+  color: var(--gpros-text-primary);
+  font-size: var(--gpros-font-size-md);
+  font-weight: var(--gpros-font-weight-semibold);
+}
+
+/* ---- Icon buttons de ação: contraste (escopo do módulo Clientes) ----
+   Os botões de ação por ícone reutilizam as classes oficiais do UI Kit
+   (.btn-icon-only, .icon-action-btn e <Button size="icon">). O reforço de
+   cor abaixo usa o azul oficial do Design System (--gpros-brand-primary)
+   e é aplicado apenas dentro desta tela para não alterar outras áreas do
+   produto. Ações destrutivas mantêm a semântica vermelha (--gpros-danger). */
+.page :global(.btn-icon-only):not(:disabled),
+.page :global(.icon-action-btn):not(:disabled),
+.page .iconAction:not(:disabled) {
+  background: var(--gpros-bg-surface);
+  border-color: var(--gpros-brand-primary);
+  color: var(--gpros-brand-primary);
+}
+
+.page :global(.btn-icon-only):not(:disabled):hover,
+.page :global(.icon-action-btn):not(:disabled):hover,
+.page .iconAction:not(:disabled):hover {
+  background: var(--gpros-brand-primary-soft);
+  border-color: var(--gpros-brand-primary-hover);
+  color: var(--gpros-brand-primary-hover);
+}
+
+.page :global(.btn-icon-only.danger):not(:disabled),
+.page :global(.icon-action-btn.danger):not(:disabled) {
+  background: transparent;
+  border-color: var(--gpros-danger);
+  color: var(--gpros-danger);
+}
+
+.page :global(.btn-icon-only.danger):not(:disabled):hover,
+.page :global(.icon-action-btn.danger):not(:disabled):hover {
+  background: var(--gpros-danger-soft);
+  border-color: var(--gpros-danger);
+  color: var(--gpros-danger);
+}
+
+@media (max-width: 1024px) {
+  .dualGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .page,
+  .sectionStack,
+  .contentGrid {
+    gap: var(--gpros-space-3);
+  }
+
+  .surfaceCard,
+  .formBody {
+    padding: var(--gpros-space-3);
+  }
+
+  .detailRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detailValue {
+    text-align: left;
+  }
+
+}
