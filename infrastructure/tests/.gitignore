@@ -1,0 +1,26 @@
+# ============================================================================
+# GRAF-INF-P1 — protecao local do ambiente EXCLUSIVO de testes.
+# Objetivo unico: garantir que NENHUM segredo real, log ou artefato de execucao
+# gerado dentro desta pasta seja versionado. Nenhum arquivo e removido do
+# disco: apenas regras de versionamento.
+# ============================================================================
+
+# --- Arquivos de segredos reais (o molde `env.mysql.example` e preservado) ---
+/env.mysql.tests
+/env.mysql.local
+/env.mysql
+/.env
+/.env.*
+!/env.mysql.example
+
+# --- Runners e ambientes derivados ---
+/runner.env
+/runner.env.*
+/secrets/
+
+# --- Logs e artefatos de evidencia ---
+/out/
+*.log
+*.tmp
+*.temp
+*.result.cache

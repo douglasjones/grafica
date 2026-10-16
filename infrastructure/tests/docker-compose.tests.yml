@@ -1,0 +1,118 @@
+# ============================================================================
+# GPROS Grafica — ambiente MySQL 8.0 EXCLUSIVO de testes (SPEC GRAF-INF-P1)
+#
+# Este arquivo e INDEPENDENTE do docker-compose.yml principal do repositorio e
+# do infrastructure/sanitization/docker-compose.sanit.yml: nao os inclui, nao os
+# estende e nao redefine nenhum recurso deles. Subir a raiz do repositorio com
+# `docker compose up` continua operando apenas o docker-compose.yml.
+#
+# Escopo: UM servico MySQL 8.0 vazio, exclusivo para execucao da suite de testes
+# do GPROS Grafica. Nada de nginx/backend/frontend/redis/worker/scheduler.
+#
+# Uso (somente via infrastructure/tests/run-suites.sh, que aplica as recusas):
+#   docker compose -p gpros-grafica-tests \
+#     -f infrastructure/tests/docker-compose.tests.yml \
+#     --env-file "$HOME/.config/gpros-grafica-tests/env.mysql" up -d --wait
+#
+# Relatorio: docs/reports/GRAF-INF-P1-isolamento-testes.md
+# ============================================================================
+
+# Projeto Compose exclusivo. Os nomes globais de container/rede/volume tambem
+# sao fixados explicitamente, de modo que o isolamento independe de passar
+# (ou nao) `-p`.
+name: gpros-grafica-tests
+
+services:
+  tests-mysql:
+    # Mesma imagem/serie do ambiente oficial (mysql:8.0), sem tag flutuante
+    # maior, para compatibilidade estrutural de schema e de client CLI.
+    image: mysql:8.0
+
+    # Container exclusivo: distinto de `gpros_mysql`, `gpros_sanit_mysql` e de
+    # qualquer container de outro projeto do workspace.
+    container_name: gpros_grafica_tests_mysql
+
+    # Ambiente descartavel/efemero nao sobe sozinho depois de reboot/restart.
+    restart: "no"
+
+    # ------------------------------------------------------------------------
+    # PORTA: nenhuma porta publicada. A chave `ports:` foi deliberadamente
+    # OMITIDA (SPEC GRAF-INF-P1 §2.3). Nao publicar 3306, 3320 nem qualquer
+    # outra. Todo acesso ocorre pela rede interna, a partir do runner efemero.
+    # ------------------------------------------------------------------------
+
+    # Sem `command:` e sem `entrypoint:`: os defaults da imagem mysql:8.0 sao
+    # mantidos (utf8mb4 / utf8mb4_0900_ai_ci), exatamente como no ambiente
+    # oficial — que tambem nao sobrescreve charset/collation.
+    # Sem scripts de inicializacao montados: o ambiente nasce VAZIO.
+
+    environment:
+      # Senhas exigidas explicitamente, sem valor padrao no arquivo. Se a
+      # variavel estiver ausente OU vazia, o Compose aborta com mensagem clara
+      # em vez de subir com senha insegura/padrao.
+      MYSQL_ROOT_PASSWORD: "${TESTS_MYSQL_ROOT_PASSWORD:?TESTS_MYSQL_ROOT_PASSWORD nao definida - crie o arquivo de segredos a partir de infrastructure/tests/env.mysql.example}"
+      MYSQL_PASSWORD: "${TESTS_MYSQL_APP_PASSWORD:?TESTS_MYSQL_APP_PASSWORD nao definida - crie o arquivo de segredos a partir de infrastructure/tests/env.mysql.example}"
+
+      # Base e usuario EXCLUSIVOS deste ambiente (nunca `gpros`, que e o banco
+      # persistente, nem `gpros_sanit`, que e o banco descartavel do M2.10).
+      MYSQL_DATABASE: gpros_grafica_tests
+      MYSQL_USER: gpros_grafica_tests
+
+      # `MYSQL_ROOT_HOST` NAO e definido de proposito: o root permanece restrito
+      # ao proprio container.
+
+    volumes:
+      # Volume nomeado EXCLUSIVO (SPEC §2.4). Nenhum bind mount do host e nenhum
+      # reaproveitamento de `gpros_mysql_data` ou `gpros_sanit_mysql_data`.
+      - gpros_grafica_tests_mysql_data:/var/lib/mysql
+
+    networks:
+      - gpros_grafica_tests_network
+
+    healthcheck:
+      # Prontidao comprovada COM credencial e por CONSULTA REAL ao servidor
+      # (padrao homologado em M2.10-C.1): `mysqladmin ping` responde
+      # "mysqld is alive" mesmo com autenticacao recusada, portanto nao serve.
+      # A senha e repassada apenas por MYSQL_PWD (nunca `-p`), fora da lista de
+      # processos, e a saida e descartada para nao registrar detalhes no log.
+      test:
+        - CMD-SHELL
+        - MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u gpros_grafica_tests -e "SELECT 1" >/dev/null 2>&1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+    # Etiquetas de identificacao inequivoca: permitem listar, verificar e
+    # remover APENAS este ambiente (nunca outro recurso do host).
+    labels:
+      com.gpros.ambiente: testes
+      com.gpros.etapa: GRAF-INF-P1
+      com.gpros.escopo: testes-isolados
+      com.gpros.projeto-compose: gpros-grafica-tests
+
+networks:
+  gpros_grafica_tests_network:
+    # Nome global fixado: nao colide com `gpros_network`, `gpros_grafica_local`
+    # nem `gpros_sanit_network`.
+    name: gpros_grafica_tests_network
+    driver: bridge
+    # Rede interna: sem rota para o host/Internet e sem publicacao de portas.
+    # O container nao alcanca nem e alcancado por outras redes do host
+    # (SPEC §2.2). O runner efemero e anexado SOMENTE a esta rede.
+    internal: true
+    labels:
+      com.gpros.ambiente: testes
+      com.gpros.etapa: GRAF-INF-P1
+      com.gpros.projeto-compose: gpros-grafica-tests
+
+volumes:
+  gpros_grafica_tests_mysql_data:
+    # Nome global fixado: nao colide com `gpros_mysql_data` (oficial) nem
+    # `gpros_sanit_mysql_data` (descartavel do M2.10).
+    name: gpros_grafica_tests_mysql_data
+    labels:
+      com.gpros.ambiente: testes
+      com.gpros.etapa: GRAF-INF-P1
+      com.gpros.escopo: testes-isolados
+      com.gpros.projeto-compose: gpros-grafica-tests

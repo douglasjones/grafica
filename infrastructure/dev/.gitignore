@@ -1,0 +1,26 @@
+# ============================================================================
+# GPROS Grafica — infrastructure/dev (SPEC GRAF-INF-DEF-01)
+# Nada de credencial, segredo ou artefato de runtime entra no repositorio.
+# O arquivo .gitignore desta pasta cobre o conteudo local do ambiente.
+# ============================================================================
+
+# Arquivos de segredos de desenvolvimento (o real fica FORA do repositorio,
+# em $HOME/.config/gpros-grafica-core/dev/env.dev). O molde segue versionado.
+/.env
+/.env.*
+/env.dev
+/env.dev.*
+!/env.example
+
+# Diretorio de segredos/artefatos locais, caso alguem opte por usar um
+# subdiretorio desta pasta em vez do $HOME do usuario.
+/secrets/
+/run/
+/tmp/
+
+# Artefatos de operacao/observabilidade local
+*.log
+*.pid
+*.bak
+*.orig
+*.rej
