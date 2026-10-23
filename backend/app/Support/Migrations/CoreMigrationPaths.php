@@ -8,8 +8,9 @@ use RuntimeException;
  * Política de caminho de migrations do GPROS Gráfica (SPEC M3.2 §1 / decisão D-M3.1-4).
  *
  * O produto possui dois diretórios de migrations:
- *  - `database/migrations-core/` — caminho OPERACIONAL (57 migrations do núcleo
- *    SaaS + comercial, em uso desde a M3.1);
+ *  - `database/migrations-core/` — caminho OPERACIONAL (61 migrations: 57 do núcleo
+ *    SaaS herdadas da M3.1 + 4 criadas pelo próprio produto, já sem os domínios de
+ *    negócio após o saneamento da SPEC GRAF-SAN-EXEC-01);
  *  - `database/migrations/`      — 87 migrations históricas, preservadas
  *    integralmente, que incluem migrations exclusivas do Facilities e NÃO devem
  *    ser executadas por este produto.

@@ -16,17 +16,21 @@ use Illuminate\Support\Facades\Hash;
 use RuntimeException;
 
 /**
- * SPEC M3.2 §3 — provisionamento MÍNIMO e idempotente do núcleo SaaS.
+ * SPEC M3.2 §3 / SPEC GRAF-SAN-EXEC-01 §2 — provisionamento MÍNIMO e idempotente
+ * do núcleo SaaS.
  *
  * Cria exclusivamente o necessário para o núcleo operar: planos (reuso de
- * `PlanSeeder`), módulos válidos (`CoreModuleSeeder`), serviços contratáveis
- * (`CoreAvailableServicesSeeder`), templates de perfil (reuso de
- * `GroupTemplateSeeder`), uma empresa de teste, um grupo administrativo, um
- * usuário administrador de teste e os vínculos/permissões obrigatórios.
+ * `PlanSeeder`), módulos estruturais (`CoreModuleSeeder`), catálogo de serviços
+ * contratáveis (`CoreAvailableServicesSeeder`, hoje vazio), templates de perfil
+ * (reuso de `GroupTemplateSeeder`), uma empresa de teste, um grupo
+ * administrativo, um usuário administrador de teste e os
+ * vínculos/permissões obrigatórios.
  *
- * Não importa dados do Facilities, não cria dados comerciais (clientes,
- * contratos, propostas, segmentos) e não reutiliza as credenciais fixas do
- * legado (`admin@teste.com.br` / `123456`): a senha é recebida pelo comando
+ * Não cria nenhum domínio de negócio além do cadastro de clientes do Núcleo
+ * Comercial (SPEC GRAF-COM-01): os módulos Contratos/Financeiro/Analytics e a
+ * parametrização operacional continuam removidos do produto na
+ * SPEC GRAF-SAN-EXEC-01. Também não reutiliza as credenciais fixas do legado
+ * (`admin@teste.com.br` / `123456`): a senha é recebida pelo comando
  * `gpros:provision-core`, gerada com aleatoriedade criptográfica e gravada fora
  * do repositório.
  *

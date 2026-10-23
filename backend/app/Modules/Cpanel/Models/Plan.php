@@ -13,7 +13,6 @@ class Plan extends Model
         'slug',
         'description',
         'max_users',
-        'max_employees',
         'price_monthly',
         'is_active',
     ];
@@ -22,7 +21,6 @@ class Plan extends Model
     {
         return [
             'max_users' => 'integer',
-            'max_employees' => 'integer',
             'price_monthly' => 'decimal:2',
             'is_active' => 'boolean',
         ];

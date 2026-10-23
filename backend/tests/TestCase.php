@@ -21,7 +21,6 @@ abstract class TestCase extends BaseTestCase
                 'name' => $name,
                 'description' => 'Plano de teste: ' . $name,
                 'max_users' => null,
-                'max_employees' => null,
                 'price_monthly' => 0,
                 'is_active' => true,
             ]

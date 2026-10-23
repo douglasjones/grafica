@@ -176,14 +176,31 @@ class CoreContractStructureTest extends TestCase
             $this->assertStringContainsString($mapping, $permissionService);
         }
 
-        $modules = $this->source('database/seeders/ModuleSeeder.php');
-        foreach (['dashboard', 'users', 'settings', 'cpanel', 'manage-companies', 'global-settings'] as $slug) {
-            $this->assertStringContainsString("'slug'=>'{$slug}'", $modules);
+        // SPEC GRAF-SAN-EXEC-01 §2 — a fonte de verdade do provisionamento
+        // estrutural é o `CoreModuleSeeder`; os seeders legados de módulos e
+        // funcionalidades foram removidos do produto.
+        $modules = $this->source('database/seeders/CoreModuleSeeder.php');
+        foreach (['dashboard', 'adm', 'users', 'settings', 'cpanel', 'manage-companies', 'global-settings'] as $slug) {
+            $this->assertStringContainsString("'slug' => '{$slug}'", $modules);
         }
 
-        $functionalities = $this->source('database/seeders/ModuleFunctionalitySeeder.php');
+        // Funcionalidades de nível 3 são declaradas no seeder como tuplas
+        // [nome, slug, ordem] ou [nome, slug, ordem, rota]; o slug é o
+        // identificador usado nas permissões e a rota (quando existe) é o que
+        // transforma a funcionalidade em item navegável do menu.
         foreach (['users.cadastro', 'users.perfis', 'settings.empresa', 'settings.cnpjs'] as $slug) {
-            $this->assertStringContainsString("'slug' => '{$slug}'", $functionalities);
+            $this->assertMatchesRegularExpression(
+                "/\['[^']+', '{$slug}', \d+(?:, (?:null|'[^']*'))?\]/",
+                $modules,
+                "Funcionalidade do núcleo ausente no CoreModuleSeeder: {$slug}"
+            );
+        }
+
+        foreach (['ModuleSeeder', 'ModuleFunctionalitySeeder'] as $removedSeeder) {
+            $this->assertFileDoesNotExist(
+                $this->backendPath('database/seeders/' . $removedSeeder . '.php'),
+                "Seeder legado de módulos/funcionalidades deve permanecer removido: {$removedSeeder}"
+            );
         }
     }
 
@@ -202,8 +219,16 @@ class CoreContractStructureTest extends TestCase
         $this->assertStringContainsString('menuService.getMenu()', $authContext);
         $this->assertStringContainsString('menu: MenuItem[]', $authContext);
         $this->assertStringContainsString('useAuth()', $sidebar);
-        $this->assertStringContainsString('const effectiveMenu = useMemo(', $sidebar);
+        // SPEC GRAF-COM-01.1 §3 — a Sidebar consome o contrato de navegação
+        // compartilhado (`lib/navigation`) para separar áreas e montar atalhos,
+        // em vez de reimplementar filtros localmente.
+        $this->assertStringContainsString('splitMenu(menu)', $sidebar);
+        $this->assertStringContainsString('collectMenuRoutes(menu)', $sidebar);
         $this->assertStringNotContainsString('filterFacilitiesMenuItems', $sidebar);
+
+        $navigation = $this->source('../frontend/lib/navigation.ts');
+        $this->assertStringContainsString('export const splitMenu', $navigation);
+        $this->assertStringContainsString('export const collectMenuRoutes', $navigation);
 
         foreach ([
             'id: number',
@@ -217,24 +242,99 @@ class CoreContractStructureTest extends TestCase
         }
     }
 
-    public function test_contracts_module_keeps_the_contratos_label_and_the_current_route(): void
+    public function test_business_domains_are_absent_from_the_core_seeder_and_templates(): void
     {
+        // SPEC GRAF-SAN-EXEC-01 §2 — o seeder do núcleo não provisiona nenhum
+        // domínio de negócio herdado (Comercial — clientes, demandas, propostas,
+        // ocorrências —, Contratos, Financeiro, Analytics e a parametrização
+        // operacional de Facilities).
         $coreSeeder = $this->source('database/seeders/CoreModuleSeeder.php');
 
-        $this->assertStringContainsString("'slug' => 'contracts'", $coreSeeder);
-        $this->assertStringContainsString("'name' => 'Contratos'", $coreSeeder);
-        $this->assertStringContainsString("'route' => '/comercial/contratos'", $coreSeeder);
-        $this->assertStringNotContainsString("'name' => 'Propostas'", $coreSeeder);
-        $this->assertStringNotContainsString("'route' => '/contracts'", $coreSeeder);
+        // SPEC GRAF-COM-01 §3 / GRAF-COM-01.1 §3 — o agrupador "Comercial" foi
+        // REINTRODUZIDO de forma controlada (apenas o cadastro de clientes).
+        // Por isso o rótulo e o slug novo `commercial` são permitidos; todo o
+        // legado do domínio (`clients`, contratos, demandas, propostas,
+        // financeiro e analytics) permanece proibido.
+        foreach ([
+            "'slug' => 'contracts'",
+            "'slug' => 'clients'",
+            "'slug' => 'comercial'",
+            "'slug' => 'demands'",
+            "'name' => 'Contratos'",
+            "'/comercial/contratos'",
+            "'/comercial/clientes'",
+            "'/comercial/demandas'",
+            "'/financeiro/contas'",
+            "'/analytics'",
+            "'contracts.cadastro'",
+            "'contracts.servicos'",
+            "'contracts.aditivos'",
+            "'clients.cadastro'",
+            "'demands.levantamento'",
+        ] as $removed) {
+            $this->assertStringNotContainsString($removed, $coreSeeder, "Domínio de negócio ainda provisionado: {$removed}");
+        }
 
-        $legacySeeder = $this->source('database/seeders/ModuleSeeder.php');
-        $this->assertStringContainsString("'name'=>'Contratos'", $legacySeeder);
-        $this->assertStringNotContainsString("'name'=>'Propostas'", $legacySeeder);
+        // O único domínio de negócio readmitido é `commercial` → `commercial.customers`.
+        $this->assertStringContainsString("'slug' => 'commercial'", $coreSeeder);
+        $this->assertStringContainsString("'commercial.customers', 1, '/clientes'", $coreSeeder);
 
-        // A tela apontada pelo item de menu mantém o mesmo rótulo do módulo.
-        $contractsPage = $this->source('../frontend/app/(main)/comercial/contratos/page.tsx');
-        $this->assertStringContainsString('<h1>Contratos</h1>', $contractsPage);
-        $this->assertStringNotContainsString('Propostas', $contractsPage);
+        // O template de perfil não concede mais nenhum módulo de negócio.
+        $groupTemplate = $this->source('database/seeders/GroupTemplateSeeder.php');
+
+        foreach (['contracts', 'clients', 'comercial', 'demands', 'financeiro', 'analytics'] as $removed) {
+            $this->assertStringNotContainsString($removed, $groupTemplate, "Template de perfil ainda concede: {$removed}");
+        }
+
+        // O catálogo de serviços contratáveis do núcleo está vazio por decisão de
+        // produto: `available_services` permanece como mecanismo estrutural de
+        // entitlement do tenant, sem nenhum serviço funcional associado.
+        $services = $this->source('database/seeders/CoreAvailableServicesSeeder.php');
+        $this->assertStringContainsString('private const SERVICES = [];', $services);
+        $this->assertStringNotContainsString("'comercial'", $services);
+    }
+
+    public function test_contracts_placeholder_page_was_removed_and_has_no_replacement(): void
+    {
+        // SPEC GRAF-COR-R2 §4.2 — a página independente /comercial/contratos era um
+        // placeholder de 7 linhas, sem funcionalidade, imports ou consumidores; foi
+        // removida e nenhum redirecionamento para tela sem equivalência funcional
+        // comprovada foi criado.
+        $this->assertFileDoesNotExist(
+            $this->backendPath('../frontend/app/(main)/comercial/contratos/page.tsx')
+        );
+        $this->assertDirectoryDoesNotExist(
+            $this->backendPath('../frontend/app/(main)/comercial/contratos')
+        );
+
+        // SPEC GRAF-COR-R2-D §5 — a remoção integral extingue também o serviço de
+        // frontend, os models, o controller e o service do domínio.
+        foreach ([
+            '../frontend/services/clientContractService.ts',
+            'app/Models/Contract.php',
+            'app/Models/ContractService.php',
+            'app/Modules/Clients/Controllers/ClientContractController.php',
+            'app/Modules/Clients/Services/ClientContractService.php',
+        ] as $removed) {
+            $this->assertFileDoesNotExist(
+                $this->backendPath($removed),
+                "Artefato do domínio Contratos deve permanecer removido: {$removed}"
+            );
+        }
+
+        // SPEC GRAF-SAN-EXEC-01 §2 — a remoção integral do domínio de negócio
+        // extingue toda a árvore do Comercial no frontend, inclusive a página de
+        // detalhe do cliente que ainda era coberta pela GRAF-COR-R2-D.
+        foreach ([
+            '../frontend/app/(main)/comercial',
+            '../frontend/app/(main)/financeiro',
+            '../frontend/app/(main)/analytics',
+        ] as $removedDirectory) {
+            $this->assertDirectoryDoesNotExist(
+                $this->backendPath($removedDirectory),
+                "Área de negócio deve permanecer removida do frontend: {$removedDirectory}"
+            );
+        }
     }
 
     public function test_core_navigation_only_exposes_the_approved_core_modules(): void
@@ -245,15 +345,19 @@ class CoreContractStructureTest extends TestCase
         $slugs = $matches[1];
         sort($slugs);
 
+        // SPEC GRAF-SAN-EXEC-01 §2 + SPEC GRAF-COM-01.1 §3 + SPEC GRAF-BASE-01
+        // §3.4 — a navegação do núcleo SaaS expõe apenas os módulos estruturais
+        // (painel, Comercial restrito a clientes, Recursos produtivos com
+        // materiais/insumos, administração de usuários, configurações, Cpainel e
+        // settings globais). Nenhum outro módulo de negócio é provisionado.
         $approved = [
             'adm',
-            'clients',
-            'comercial',
-            'contracts',
+            'commercial',
             'cpanel',
             'dashboard',
             'global-settings',
             'manage-companies',
+            'productive',
             'settings',
             'users',
         ];
@@ -262,39 +366,106 @@ class CoreContractStructureTest extends TestCase
         $this->assertSame(
             $approved,
             $slugs,
-            'A navegação do núcleo deve expor exatamente os módulos aprovados na M3.1/M3.2/M3.3.'
+            'A navegação do núcleo deve expor exatamente os módulos estruturais (GRAF-SAN-EXEC-01 §2).'
         );
 
-        // Nenhum módulo operacional do Facilities e nenhum módulo futuro (PCP,
-        // produção, estoque, financeiro) pode entrar pela navegação do núcleo.
-        foreach (['operacional', 'implantacao', 'pcp', 'estoque', 'producao', 'financeiro', 'analytics', 'work-sites'] as $forbidden) {
+        // Nenhum domínio de negócio herdado e nenhum módulo operacional do
+        // Facilities pode entrar pela navegação do núcleo.
+        foreach ([
+            'contracts',
+            'clients',
+            'comercial',
+            'demands',
+            'propostas',
+            'ocorrencias',
+            'operacional',
+            'implantacao',
+            'parametrizacao',
+            'pcp',
+            'estoque',
+            'producao',
+            'financeiro',
+            'analytics',
+            'work-sites',
+        ] as $forbidden) {
             $this->assertNotContains($forbidden, $slugs, "Módulo fora do escopo do núcleo: {$forbidden}");
             $this->assertStringNotContainsString("'{$forbidden}'", $coreSeeder, "Módulo fora do escopo do núcleo: {$forbidden}");
         }
     }
 
-    public function test_core_seeders_exist_and_keep_dependency_order(): void
+    public function test_root_seeder_is_neutralized_and_official_core_chain_keeps_dependency_order(): void
     {
+        // SPEC GRAF-COR-R1 §2.1 — o seeder raiz do GPROS Gráfica não pode acionar
+        // nenhum seeder (nem legado, nem do núcleo): `db:seed`/`migrate --seed`
+        // deixaram de ser um atalho de reintrodução de herança (R1 da GRAF-AUD-01).
         $databaseSeeder = $this->source('database/seeders/DatabaseSeeder.php');
+
         preg_match_all('/([A-Za-z_][A-Za-z0-9_]*)::class/', $databaseSeeder, $matches);
-        $seeders = $matches[1];
+        $this->assertSame(
+            [],
+            $matches[1],
+            'DatabaseSeeder deve permanecer neutralizado: nenhuma referência a classe de seeder.'
+        );
+        $this->assertStringNotContainsString('$this->call(', $databaseSeeder, 'DatabaseSeeder não pode chamar seeders.');
+        $this->assertStringNotContainsString('Seeder::class', $databaseSeeder);
+
+        // SPEC GRAF-SAN-EXEC-01 §2 — os seeders de domínio de negócio e de dados
+        // de teste do legado saíram do produto: não existem mais em disco e o
+        // seeder raiz continua neutralizado (não pode reintroduzi-los).
+        $removedSeeders = [
+            'AvailableServicesSeeder',
+            'ClientSegmentSeeder',
+            'CompanySeeder',
+            'GroupModulePermissionFixSeeder',
+            'GroupModulePermissionSeeder',
+            'GroupSeeder',
+            'MasterCompanySeeder',
+            'ModuleFixSeeder',
+            'ModuleFunctionalitySeeder',
+            'ModuleSeeder',
+            'RoleSeeder',
+            'ServiceSeeder',
+            'UserCompanyAccessSeeder',
+            'UserSeeder',
+        ];
+
+        foreach ($removedSeeders as $removedSeeder) {
+            $this->assertFileDoesNotExist(
+                $this->backendPath('database/seeders/' . $removedSeeder . '.php'),
+                "Seeder de domínio de negócio deve permanecer removido (GRAF-SAN-EXEC-01 §2): {$removedSeeder}"
+            );
+            $this->assertStringNotContainsString(
+                $removedSeeder . '::class',
+                $databaseSeeder,
+                "DatabaseSeeder não pode referenciar o seeder removido: {$removedSeeder}"
+            );
+        }
+
+        // Os seeders reaproveitados pelo núcleo continuam disponíveis em disco.
+        foreach (['PlanSeeder', 'GroupTemplateSeeder'] as $coreSeederFile) {
+            $this->assertFileExists(
+                $this->backendPath('database/seeders/' . $coreSeederFile . '.php'),
+                "Seeder do núcleo deve ser preservado: {$coreSeederFile}"
+            );
+        }
+
+        // A cadeia oficial do provisionamento (RESUMO: `gpros:provision-core`) mantém a
+        // ordem de dependência — agora sob a responsabilidade de `CoreProvisionSeeder`.
+        $coreSeeder = $this->source('database/seeders/CoreProvisionSeeder.php');
+        preg_match_all('/([A-Za-z_][A-Za-z0-9_]*)::class/', $coreSeeder, $coreMatches);
+        $coreSeeders = $coreMatches[1];
 
         $coreOrder = [
             'PlanSeeder',
-            'CompanySeeder',
-            'ModuleSeeder',
-            'ModuleFunctionalitySeeder',
-            'GroupSeeder',
-            'UserSeeder',
-            'UserCompanyAccessSeeder',
-            'GroupModulePermissionSeeder',
+            'CoreModuleSeeder',
+            'CoreAvailableServicesSeeder',
             'GroupTemplateSeeder',
         ];
 
         $previousPosition = -1;
         foreach ($coreOrder as $seeder) {
-            $position = array_search($seeder, $seeders, true);
-            $this->assertNotFalse($position, "Core seeder must remain in DatabaseSeeder: {$seeder}");
+            $position = array_search($seeder, $coreSeeders, true);
+            $this->assertNotFalse($position, "Core seeder must remain in CoreProvisionSeeder: {$seeder}");
             $this->assertGreaterThan($previousPosition, $position, "Unexpected dependency order for {$seeder}");
             $this->assertFileExists(
                 $this->backendPath('database/seeders/' . $seeder . '.php'),
@@ -303,14 +474,19 @@ class CoreContractStructureTest extends TestCase
             $previousPosition = $position;
         }
 
-        $companySeeder = $this->source('database/seeders/CompanySeeder.php');
-        $groupSeeder = $this->source('database/seeders/GroupSeeder.php');
-        $accessSeeder = $this->source('database/seeders/UserCompanyAccessSeeder.php');
+        foreach (['CoreModuleSeeder', 'CoreAvailableServicesSeeder', 'CoreProvisionSeeder'] as $coreSeederFile) {
+            $this->assertFileExists(
+                $this->backendPath('database/seeders/' . $coreSeederFile . '.php'),
+                "Seeder do núcleo deve ser preservado: {$coreSeederFile}"
+            );
+        }
 
-        $this->assertStringContainsString("['id' => 1]", $companySeeder);
-        $this->assertStringContainsString("'name' => 'Admin'", $groupSeeder);
-        $this->assertStringContainsString("'user_id' => 1", $accessSeeder);
-        $this->assertStringContainsString("'company_id' => 1", $accessSeeder);
-        $this->assertStringContainsString("'is_default' => 1", $accessSeeder);
+        // SPEC GRAF-SAN-EXEC-01 §2 — o provisionamento oficial cria empresa, grupo
+        // e vínculo via `gpros:provision-core` (`CoreProvisionSeeder`), de forma
+        // idempotente e com senha gerada aleatoriamente — não há mais seeders de
+        // dados de teste fixos do legado.
+        $provisionSeeder = $this->source('database/seeders/CoreProvisionSeeder.php');
+        $this->assertStringContainsString('updateOrCreate(', $provisionSeeder);
+        $this->assertStringContainsString('Hash::make(', $provisionSeeder);
     }
 }

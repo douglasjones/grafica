@@ -75,15 +75,18 @@ class UpdateCompanyRequest extends FormRequest
             'address.uf' => ['required', 'string', 'size:2'],
 
             'settings.plan_id' => ['required', 'integer', 'exists:plans,id'],
-            'settings.services' => ['required', 'array', 'min:1'],
+
+            /*
+             * O catálogo de serviços (`available_services`) é o mecanismo estrutural de
+             * entitlements do tenant. Neste produto o catálogo é intencionalmente vazio,
+             * portanto a seleção de serviços é opcional e apenas validada quando enviada.
+             */
+            'settings.services' => ['sometimes', 'array'],
             'settings.services.*' => [
                 'integer',
                 'distinct',
                 Rule::exists('available_services', 'id')->where(fn ($query) => $query->where('is_active', true)),
             ],
-            'settings.geolocation_radius_meters' => ['required', 'integer', 'min:50', 'max:100000'],
-            'settings.facial_recognition_enabled' => ['required', 'boolean'],
-            'settings.facial_recognition_threshold' => ['required_if:settings.facial_recognition_enabled,true', 'nullable', 'integer', 'min:50', 'max:100'],
 
             'documents' => ['sometimes', 'array'],
             'documents.*.id' => ['nullable', 'integer'],
@@ -154,9 +157,6 @@ class UpdateCompanyRequest extends FormRequest
             'settings.plan_id' => 'plano',
             'settings.services' => 'serviços',
             'settings.services.*' => 'serviços',
-            'settings.geolocation_radius_meters' => 'raio de geolocalização',
-            'settings.facial_recognition_enabled' => 'reconhecimento facial',
-            'settings.facial_recognition_threshold' => 'acurácia facial',
             'documents' => 'CNPJs secundários',
             'documents.*.id' => 'identificador do CNPJ secundário',
             'documents.*.cnpj' => 'CNPJ secundário',

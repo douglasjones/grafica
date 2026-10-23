@@ -151,16 +151,16 @@ class CpanelCompanyCreationTest extends TestCase
     {
         DB::table('available_services')->insert([
             [
-                'name' => 'Comercial',
-                'slug' => 'comercial-' . uniqid(),
+                'name' => 'Serviço de Teste A',
+                'slug' => 'servico-teste-a-' . uniqid(),
                 'type' => 'modulo',
                 'is_active' => true,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'name' => 'Test Service',
-                'slug' => 'test-service-' . uniqid(),
+                'name' => 'Serviço de Teste B',
+                'slug' => 'servico-teste-b-' . uniqid(),
                 'type' => 'modulo',
                 'is_active' => true,
                 'created_at' => now(),
@@ -189,9 +189,6 @@ class CpanelCompanyCreationTest extends TestCase
             'settings' => [
                 'plan_id' => $this->planId('pro'),
                 'services' => $this->activeServiceIds(),
-                'geolocation_radius_meters' => 500,
-                'facial_recognition_enabled' => true,
-                'facial_recognition_threshold' => 80,
             ],
             'admin' => [
                 'name' => 'Admin Inicial',

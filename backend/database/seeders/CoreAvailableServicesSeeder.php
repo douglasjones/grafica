@@ -6,24 +6,29 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * SPEC M3.2 §3 — serviços (módulos contratáveis) do núcleo SaaS.
+ * SPEC GRAF-SAN-EXEC-01 §2 — catálogo de serviços contratáveis do núcleo SaaS.
  *
- * Derivado de `AvailableServicesSeeder`, preservando literalmente o registro
- * `comercial` (`is_required`), que é o serviço cujo módulo existe no caminho
- * limpo da M3.1. `financeiro` e `analytics` foram omitidos junto com os módulos
- * correspondentes (ver `CoreModuleSeeder`): sem tabela e sem tela no núcleo, o
- * serviço só geraria configuração órfã em `company_module_settings`.
+ * O catálogo herdado mantinha o serviço funcional `comercial`. Com o saneamento
+ * integral dos domínios de negócio, o catálogo fica VAZIO: `available_services`
+ * (e `company_module_settings`) são o mecanismo ESTRUTURAL de entitlement do
+ * tenant — alimentam `MenuService` e `PermissionService` — e permanecem no
+ * produto, apenas sem nenhum serviço funcional associado.
  *
- * Idempotente: resolvido pelo `slug` (coluna única).
+ * A remoção do registro `comercial` em bancos instalados é feita pela migration
+ * `sanitize_graphics_business_domains` (migrations-core), que o restaura em
+ * `down()`. Este seeder é a única fonte de verdade do provisionamento futuro.
  */
 class CoreAvailableServicesSeeder extends Seeder
 {
     /**
+     * Catálogo vazio por decisão de produto: nenhum serviço funcional é
+     * contratável no GPROS Gráfica saneado. O método `run()` é mantido para que
+     * a cadeia oficial de provisionamento (`CoreProvisionSeeder`) continue
+     * declarando o passo de forma idempotente.
+     *
      * @var array<int, array<string, mixed>>
      */
-    private const SERVICES = [
-        ['name' => 'Comercial', 'slug' => 'comercial', 'type' => 'modulo', 'is_active' => true, 'is_required' => true],
-    ];
+    private const SERVICES = [];
 
     public function run(): void
     {

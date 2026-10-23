@@ -21,7 +21,6 @@ class Company extends Model
         'razao_social',
         'nome_fantasia',
         'timezone',
-        'payroll_start_day',
         'corporate_email',
         'email',
         'telefone',
@@ -37,7 +36,6 @@ class Company extends Model
         return [
             'settings' => 'array',
             'endereco' => 'array',
-            'payroll_start_day' => 'integer',
             'deleted_at' => 'datetime',
         ];
     }

@@ -10,6 +10,7 @@ use App\Console\Commands\Migrations\CoreStatusCommand;
 use App\Modules\Auth\Models\Company;
 use App\Modules\Auth\Models\User;
 use App\Modules\Cpanel\Models\Plan;
+use App\Modules\Permissions\Models\Module;
 use App\Support\Migrations\CoreMigrationPaths;
 use Illuminate\Console\Application as ArtisanApplication;
 use Illuminate\Contracts\Console\Kernel;
@@ -207,24 +208,54 @@ class CoreSaasBootstrapTest extends TestCase
         $menu = $this->withToken($token)->getJson('/api/v1/me/modules')->assertOk();
         $slugs = $this->moduleSlugs((array) $menu->json('data'));
 
-        $this->assertContains('clients', $slugs);
-        $this->assertContains('contracts', $slugs);
+        // SPEC GRAF-SAN-EXEC-01 §2 — a navegação do tenant passa a ser
+        // exclusivamente a estrutural do núcleo SaaS (dashboard + ADM SaaS).
+        $this->assertContains('dashboard', $slugs);
         $this->assertContains('users', $slugs);
         $this->assertContains('settings', $slugs);
         $this->assertNotContains('manage-companies', $slugs, 'O Cpainel é exclusivo do papel superadmin.');
         $this->assertNotContains('global-settings', $slugs, 'O Cpainel é exclusivo do papel superadmin.');
 
-        // SPEC M3.3 §1 — o rótulo do módulo `contracts` é "Contratos" e a rota
-        // atual é preservada; nenhum módulo Facilities/futuro chega à navegação.
-        $contracts = $this->menuNode((array) $menu->json('data'), 'contracts');
+        // O ADM SaaS mantém apenas os dois filhos estruturais, na ordem de cadastro.
+        $menuTree = (array) $menu->json('data');
 
-        $this->assertNotNull($contracts, 'O módulo de contratos deve permanecer na navegação.');
-        $this->assertSame('Contratos', $contracts['name']);
-        $this->assertSame('/comercial/contratos', $contracts['route']);
+        $this->assertSame(['users', 'settings'], $this->menuChildSlugs($menuTree, 'adm'));
 
-        foreach (['operacional', 'implantacao', 'pcp', 'estoque', 'producao', 'financeiro', 'analytics'] as $outOfScope) {
-            $this->assertNotContains($outOfScope, $slugs, "Módulo fora do escopo do núcleo na navegação: {$outOfScope}");
+        // Nenhum domínio de negócio herdado permanece provisionado, na árvore de
+        // menu ou nas rotas de navegação.
+        $routes = $this->menuRoutes($menuTree);
+
+        foreach ([
+            'clients',
+            'comercial',
+            'demands',
+            'contracts',
+            'propostas',
+            'servicos',
+            'operacional',
+            'implantacao',
+            'pcp',
+            'estoque',
+            'producao',
+            'financeiro',
+            'analytics',
+        ] as $removed) {
+            $this->assertNotContains($removed, $slugs, "Domínio removido não pode existir como módulo: {$removed}");
+            $this->assertNull($this->menuNode($menuTree, $removed), "Domínio removido não pode existir no menu: {$removed}");
+            $this->assertNull(
+                Module::query()->where('slug', 'like', $removed . '%')->first(),
+                "Nenhum módulo {$removed}* pode permanecer provisionado (GRAF-SAN-EXEC-01)."
+            );
         }
+
+        $this->assertEmpty(
+            array_filter($routes, static fn (string $route): bool => str_starts_with($route, '/comercial')),
+            'Nenhuma rota de navegação do Comercial pode permanecer: ' . implode(', ', $routes)
+        );
+        $this->assertEmpty(
+            array_filter($routes, static fn (string $route): bool => str_starts_with($route, '/financeiro')),
+            'Nenhuma rota de navegação do Financeiro pode permanecer: ' . implode(', ', $routes)
+        );
 
         // A permissão carregada é efetivamente aplicada pelo middleware module.permission.
         $this->withToken($token)->getJson('/api/v1/users')->assertOk();
@@ -333,8 +364,9 @@ class CoreSaasBootstrapTest extends TestCase
             ->pluck('modules.slug')
             ->all();
 
-        $this->assertContains('clients', $granted);
+        $this->assertContains('dashboard', $granted);
         $this->assertContains('users.cadastro', $granted);
+        $this->assertNotContains('clients', $granted, 'Domínios de negócio não podem ser concedidos ao grupo administrativo.');
         $this->assertNotContains('cpanel', $granted);
         $this->assertNotContains('manage-companies', $granted);
 
@@ -483,6 +515,49 @@ class CoreSaasBootstrapTest extends TestCase
         }
 
         return $slugs;
+    }
+
+    /**
+     * Rotas expostas pela árvore de menu (todas as profundidades).
+     *
+     * @param  array<int, array<string, mixed>>  $modules
+     * @return array<int, string>
+     */
+    private function menuRoutes(array $modules): array
+    {
+        $routes = [];
+
+        foreach ($modules as $module) {
+            if (!empty($module['route'])) {
+                $routes[] = (string) $module['route'];
+            }
+
+            foreach ($this->menuRoutes((array) ($module['children'] ?? [])) as $route) {
+                $routes[] = $route;
+            }
+        }
+
+        return $routes;
+    }
+
+    /**
+     * Slugs dos filhos diretos de um nó da árvore de menu, na ordem recebida.
+     *
+     * @param  array<int, array<string, mixed>>  $modules
+     * @return array<int, string>
+     */
+    private function menuChildSlugs(array $modules, string $parentSlug): array
+    {
+        $parent = $this->menuNode($modules, $parentSlug);
+
+        if ($parent === null) {
+            return [];
+        }
+
+        return array_map(
+            static fn ($child) => (string) ($child['slug'] ?? ''),
+            array_values((array) ($parent['children'] ?? []))
+        );
     }
 
     /**

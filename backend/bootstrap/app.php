@@ -57,6 +57,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
             'superadmin' => \App\Http\Middleware\EnsureSuperAdmin::class,
             'company.context' => \App\Modules\Auth\Middleware\CompanyContext::class,
+            'company.admin' => \App\Http\Middleware\EnsureCompanyAdmin::class,
             'password.changed' => \App\Http\Middleware\EnsurePasswordChanged::class,
             'force.https' => \App\Http\Middleware\ForceHttps::class,
             'security.headers' => \App\Http\Middleware\SecurityHeaders::class,

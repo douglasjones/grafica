@@ -6,17 +6,32 @@ use App\Modules\Permissions\Models\Module;
 use Illuminate\Database\Seeder;
 
 /**
- * SPEC M3.2 §3 — módulos válidos do núcleo SaaS + comercial do GPROS Gráfica.
+ * SPEC GRAF-SAN-EXEC-01 §2 — módulos válidos do núcleo SaaS do GPROS Gráfica.
  *
- * Derivado dos seeders legados `ModuleSeeder`, `ModuleFunctionalitySeeder` e
- * `ModuleFixSeeder`, mantendo literalmente nomes, slugs, rotas, ícones, ordem,
- * níveis e `role_required` — com uma única diferença de escopo: os módulos cujas
- * tabelas NÃO existem no caminho limpo da M3.1 (`financeiro`, `analytics` e seus
- * filhos) foram omitidos, porque apontariam para telas/recursos sem lastro no
- * núcleo. Nada de Facilities é criado.
+ * Este seeder provisiona a navegação estrutural do núcleo — `dashboard`,
+ * `commercial` → `commercial.customers`/`commercial.catalog`/
+ * `commercial.categories` (agrupador Comercial com clientes, catálogo e
+ * categorias do catálogo), `productive` → `productive.materials`/
+ * `productive.material_categories`/`productive.resources` (agrupador Recursos
+ * produtivos com materiais/insumos gráficos, suas categorias e máquinas e
+ * equipamentos — SPEC GRAF-BASE-02, somados aos processos de produção e às
+ * operações/acabamentos da SPEC GRAF-BASE-03), `adm` → `users`/`settings` e
+ * `cpanel` → `manage-companies`/`global-settings`. Os demais domínios de negócio
+ * herdados — demandas, propostas, ocorrências, Contratos, Financeiro, Analytics
+ * e a parametrização operacional de Facilities — foram removidos do produto e
+ * não são provisionados.
  *
- * SPEC M3.3 §1 — o rótulo do módulo `contracts` foi corrigido de "Propostas"
- * para "Contratos", preservando o `slug` e a rota `/comercial/contratos`.
+ * SPEC GRAF-COM-01 §3: o domínio Comercial foi REINTRODUZIDO de forma
+ * controlada, restrito ao cadastro de clientes (pessoa física/jurídica,
+ * endereço e contatos). O slug `commercial` é novo e não reativa nenhum
+ * artefato do legado (`clients`, `client_*`, `commercial_demands`, propostas),
+ * que permanecem removidos do banco e do código.
+ *
+ * A remoção dos registros correspondentes em bancos instalados (módulos,
+ * funcionalidades e permissões) é feita pela migration
+ * `sanitize_graphics_business_domains` (migrations-core), que restaura módulos
+ * e permissões em `down()`. Abaixo dela, este seeder é a única fonte de verdade
+ * do provisionamento futuro.
  *
  * Idempotente: cada módulo é resolvido pelo `slug` (coluna única).
  */
@@ -35,43 +50,37 @@ class CoreModuleSeeder extends Seeder
             'parent' => null,
             'level' => 2,
             'permissionable' => true,
-            'route' => '/comercial/clientes',
+            'route' => '/dashboard',
             'icon' => 'home',
             'order' => 1,
             'role_required' => null,
         ],
 
-        // Comercial.
+        // Comercial (SPEC GRAF-COM-01.1 §3): agrupador retrátil do menu.
+        // Não tem rota própria — a navegação acontece pela funcionalidade
+        // "Clientes" (nível 3, `/clientes`).
         [
-            'slug' => 'comercial',
+            'slug' => 'commercial',
             'name' => 'Comercial',
             'parent' => null,
-            'level' => 1,
-            'permissionable' => false,
+            'level' => 2,
+            'permissionable' => true,
             'route' => null,
-            'icon' => 'briefcase',
+            'icon' => 'commercial',
             'order' => 2,
             'role_required' => null,
         ],
+
+        // Recursos produtivos (SPEC GRAF-BASE-01 §3.4): agrupador retrátil com
+        // o cadastro de materiais e insumos gráficos.
         [
-            'slug' => 'clients',
-            'name' => 'Clientes',
-            'parent' => 'comercial',
+            'slug' => 'productive',
+            'name' => 'Recursos produtivos',
+            'parent' => null,
             'level' => 2,
             'permissionable' => true,
-            'route' => '/comercial/clientes',
-            'icon' => 'building',
-            'order' => 1,
-            'role_required' => null,
-        ],
-        [
-            'slug' => 'contracts',
-            'name' => 'Contratos',
-            'parent' => 'comercial',
-            'level' => 2,
-            'permissionable' => true,
-            'route' => '/comercial/contratos',
-            'icon' => 'file-text',
+            'route' => null,
+            'icon' => 'productive',
             'order' => 3,
             'role_required' => null,
         ],
@@ -148,29 +157,53 @@ class CoreModuleSeeder extends Seeder
     ];
 
     /**
-     * Funcionalidades (nível 3) por módulo pai, iguais às do legado.
+     * Funcionalidades (nível 3) por módulo pai.
      *
-     * @var array<string, array<int, array{0: string, 1: string, 2: int}>>
+     * O quarto elemento é a rota da funcionalidade: só funcionalidades com rota
+     * própria viram item de menu (`MenuService`). As demais permanecem como
+     * escopo de permissão na matriz de perfis.
+     *
+     * @var array<string, array<int, array{0: string, 1: string, 2: int, 3: string|null}>>
      */
     private const FUNCTIONALITIES = [
-        'clients' => [
-            ['Cadastro de clientes', 'clients.cadastro', 1],
-            ['Contatos do cliente', 'clients.contatos', 2],
-            ['Endereços do cliente', 'clients.enderecos', 3],
-        ],
-        'contracts' => [
-            ['Cadastro de contratos', 'contracts.cadastro', 1],
-            ['Serviços do contrato', 'contracts.servicos', 2],
-            ['Aditivos', 'contracts.aditivos', 3],
-        ],
         'users' => [
-            ['Cadastro de usuários', 'users.cadastro', 1],
-            ['Gestão de perfis/grupos', 'users.perfis', 2],
+            ['Cadastro de usuários', 'users.cadastro', 1, null],
+            ['Gestão de perfis/grupos', 'users.perfis', 2, null],
         ],
         'settings' => [
-            ['Dados da empresa', 'settings.empresa', 1],
-            ['CNPJs vinculados', 'settings.cnpjs', 2],
-            ['Parâmetros operacionais', 'settings.parametros', 3],
+            ['Dados da empresa', 'settings.empresa', 1, null],
+            ['CNPJs vinculados', 'settings.cnpjs', 2, null],
+        ],
+        // SPEC GRAF-COM-01.1 §3 — item navegável do agrupador "Comercial".
+        // SPEC GRAF-COM-02 §3.4 — Catálogo e Categorias completam o domínio.
+        // SPEC GRAF-COM-02.1 §2 — "Categorias" não é item autônomo de menu: a
+        // rota fica nula (escopo de permissão) e a tela é acessada pela aba
+        // interna de Catálogo, em `/catalogo/categorias`.
+        'commercial' => [
+            ['Clientes', 'commercial.customers', 1, '/clientes'],
+            ['Catálogo', 'commercial.catalog', 2, '/catalogo'],
+            ['Categorias', 'commercial.categories', 3, null],
+        ],
+        // SPEC GRAF-BASE-01 §3.4 — "Categorias de materiais" não é item
+        // autônomo de menu: a rota fica nula (escopo de permissão) e a tela é
+        // acessada pela aba interna de Materiais e insumos, em
+        // `/materiais/categorias`.
+        //
+        // SPEC GRAF-UX-03 §3.2 / DP-01 — "Fichas técnicas" abre o agrupador:
+        // é o ponto de entrada do domínio (o usuário parte da ficha e chega
+        // às etapas, recursos e materiais). A ordem abaixo é a mesma aplicada
+        // por `2026_10_21_152812_reorder_productive_technical_sheets_navigation`.
+        'productive' => [
+            ['Fichas técnicas', 'productive.technical_sheets', 1, '/fichas-tecnicas'],
+            ['Materiais e insumos', 'productive.materials', 2, '/materiais'],
+            ['Categorias de materiais', 'productive.material_categories', 3, null],
+            // SPEC GRAF-BASE-02 §3.4 — máquinas e equipamentos produtivos.
+            ['Máquinas e equipamentos', 'productive.resources', 4, '/recursos-produtivos'],
+            // SPEC GRAF-BASE-03 §3.6 — processos e operações produtivas. As
+            // categorias de processo não são item de menu: são aba interna de
+            // Processos e compartilham o escopo `productive.processes`.
+            ['Processos de produção', 'productive.processes', 5, '/processos-produtivos'],
+            ['Operações e acabamentos', 'productive.operations', 6, '/operacoes-produtivas'],
         ],
     ];
 
@@ -204,7 +237,7 @@ class CoreModuleSeeder extends Seeder
                 continue;
             }
 
-            foreach ($items as [$name, $slug, $order]) {
+            foreach ($items as [$name, $slug, $order, $route]) {
                 Module::query()->updateOrCreate(
                     ['slug' => $slug],
                     [
@@ -212,7 +245,7 @@ class CoreModuleSeeder extends Seeder
                         'parent_id' => $ids[$parentSlug],
                         'level' => 3,
                         'is_permissionable' => true,
-                        'route' => null,
+                        'route' => $route,
                         'icon' => null,
                         'order' => $order,
                         'role_required' => null,

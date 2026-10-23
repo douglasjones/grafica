@@ -520,7 +520,7 @@ class PermissionsModuleTest extends TestCase
 
         $user->forceFill(['group_id' => $group->id])->save();
 
-        $requiredSlugs = ['users.perfis', 'users.cadastro', 'settings', 'settings.empresa', 'settings.cnpjs', 'settings.parametros'];
+        $requiredSlugs = ['users.perfis', 'users.cadastro', 'settings', 'settings.empresa', 'settings.cnpjs'];
 
         foreach (Module::whereIn('slug', $requiredSlugs)->get() as $module) {
             GroupModulePermission::updateOrCreate(

@@ -10,7 +10,11 @@ SPEC M3.2, é também o **caminho operacional padrão** do produto.
   (mesmo conteúdo, mesmo nome de arquivo, `sha256` idêntico) ou **cópia adaptada**
   (só quando a original dependia do domínio Facilities; cada uma traz no topo um
   cabeçalho `M3.1 — CÓPIA ADAPTADA` explicando a alteração exata) — ou é uma migration
-  **nova do próprio núcleo** (a partir da M3.2 a única é a de infraestrutura, § abaixo).
+  **nova do próprio núcleo**: `2026_10_12_000001_create_core_infrastructure_tables.php`
+  (M3.2), `2026_10_12_162929_create_commercial_demands_table.php`,
+  `2026_10_14_172439_remove_contracts_legacy_domain.php` (GRAF-COR-R2) e
+  `2026_10_16_100000_sanitize_graphics_business_domains.php`
+  (SPEC GRAF-SAN-EXEC-01, § «Saneamento dos domínios de negócio» abaixo).
 
 ## Caminho operacional padrão (SPEC M3.2 §1)
 
@@ -38,7 +42,10 @@ php artisan migrate --force
 ```
 
 O comando **não** executa as 87 migrations históricas e **não** executa seeder algum:
-o banco nasce vazio de dados, apenas com estrutura.
+o banco nasce vazio de dados, apenas com estrutura. Ao final da sequência, o banco contém
+**apenas o núcleo SaaS** (21 tabelas): as tabelas dos domínios de negócio são criadas ao
+longo do caminho e removidas pelas migrations de saneamento
+(`remove_contracts_legacy_domain` e `sanitize_graphics_business_domains`).
 
 ## Provisionamento mínimo (SPEC M3.2 §3)
 
@@ -47,21 +54,24 @@ php artisan gpros:provision-core \
   --credentials-file="$HOME/.config/gpros-grafica-core/core-credentials.json"
 ```
 
-Cria (idempotente e somente em ambiente local/desenvolvimento): planos, módulos válidos,
-serviço contratável `comercial`, templates de perfil, uma empresa de teste, um grupo
+Cria (idempotente e somente em ambiente local/desenvolvimento): planos, módulos válidos
+do núcleo (`CoreModuleSeeder`), templates de perfil, uma empresa de teste, um grupo
 administrativo, um usuário administrador de teste e os vínculos/permissões obrigatórios.
-A senha é gerada aleatoriamente (`Str::password(24)`) e gravada **fora do repositório**,
+O catálogo de serviços contratáveis (`CoreAvailableServicesSeeder`) está **vazio** desde a
+SPEC GRAF-SAN-EXEC-01: nenhum serviço funcional é provisionado. A senha é gerada
+aleatoriamente (`Str::password(24)`) e gravada **fora do repositório**,
 com permissão `0600`. Detalhes em `docs/m3_2_nucleo_saas_operacional.md`.
 
 ## Conteúdo
 
 | Item | Quantidade |
 |---|---|
-| Migrations no caminho operacional | **58** |
+| Migrations no caminho operacional | **61** |
 | — 57 da M3.1 (52 cópias fiéis + 5 adaptadas) | 57 |
-| — nova do núcleo (M3.2: infraestrutura) | 1 |
+| — novas do próprio núcleo | 4 |
 | Migrations históricas excluídas | 30 |
-| Tabelas criadas | 28 (`Schema::create`) + `migrations` na M3.1; +4 de infraestrutura na M3.2 |
+| Tabelas criadas pela sequência | 34 (28 `Schema::create` + `migrations` na M3.1; +4 de infraestrutura na M3.2; +`commercial_demands`) |
+| Tabelas em banco limpo **após** o saneamento | **21** (§ abaixo) |
 
 ### Infraestrutura adicionada na M3.2 (§2)
 
@@ -85,6 +95,57 @@ externo (Redis/SQS) foi adotado. A migration usa `Schema::hasTable()` antes de c
 `client_addresses`, `client_contacts`, `client_segments`, `client_groups`,
 `client_proposals`, `client_proposal_items`, `client_occurrences`, `contracts`,
 `contract_services`, `roles`, `services`.
+
+**Após o saneamento (SPEC GRAF-SAN-EXEC-01):** 13 das 34 tabelas criadas pela sequência
+saem do banco na própria sequência — 2 (`contracts`, `contract_services`) pela migration
+de remoção do domínio Contratos (`2026_10_14_172439`) e 11 pela migration de saneamento
+(`clients`, `client_addresses`, `client_contacts`, `client_segments`, `client_groups`,
+`client_proposals`, `client_proposal_items`, `client_occurrences`, `commercial_demands`,
+`services`, `roles`). Banco limpo termina com **21 tabelas** (medido em banco descartável):
+`audit_log`, `available_services`, `cache`, `cache_locks`, `companies`,
+`company_documents`, `company_module_settings`, `failed_jobs`,
+`group_module_permissions`, `group_template_permissions`, `group_templates`, `groups`,
+`jobs`, `migrations`, `modules`, `password_reset_tokens`, `personal_access_tokens`,
+`plans`, `sessions`, `user_company_access`, `users`.
+
+## Saneamento dos domínios de negócio (SPEC GRAF-SAN-EXEC-01)
+
+`2026_10_16_100000_sanitize_graphics_business_domains.php` é a última migration da
+sequência e deixa o banco apenas com o núcleo SaaS. `up()`, em ordem:
+
+1. **Snapshot integral** das tabelas funcionais, dos módulos funcionais, das permissões de
+   grupo/template, de `available_services` e dos entitlements de tenant em
+   `storage/app/legacy-business-domains/` (`metadata-snapshot.json` + `manifest.json` com
+   as contagens antes/depois) — fora do versionamento.
+2. **Guarda de FK:** se alguma tabela fora do conjunto funcional referenciar uma das
+   tabelas removidas, a migration **aborta** (dependência de tabela do núcleo é situação
+   não documentada).
+3. **Módulos e permissões:** remove todo módulo cujo `slug` não esteja em
+   `CORE_MODULE_SLUGS` (`dashboard`, `adm`, `users`, `users.cadastro`, `users.perfis`,
+   `settings`, `settings.empresa`, `settings.cnpjs`, `cpanel`, `manage-companies`,
+   `global-settings`) e as permissões de grupo/template correspondentes.
+4. **Catálogo de serviços:** remove o serviço funcional `comercial` de
+   `available_services` e os `company_module_settings` associados — o catálogo do núcleo
+   fica vazio.
+5. **Tabelas funcionais:** `dropIfExists` filho→mãe de `client_proposal_items`,
+   `client_proposals`, `client_occurrences`, `client_contacts`, `client_addresses`,
+   `client_groups`, `client_segments`, `commercial_demands`, `services`, `roles`,
+   `clients`. As checagens de FK são desativadas **somente** durante a remoção
+   (`Schema::disableForeignKeyConstraints()` em `try/finally`) e restauradas em seguida; a
+   guarda externa roda **antes**.
+
+`down()` recria as tabelas reexecutando as 21 migrations originais listadas em
+`DOMAIN_MIGRATIONS` — por isso esses arquivos **permanecem** neste diretório — e restaura
+os registros do snapshot, remapeando os IDs de módulo e de serviço. O `down()` também
+depende de `2026_10_12_162929_create_commercial_demands_table.php`.
+
+**Desvio documentado (decisão PN-2, opção b — relatório GRAF-SAN-02A §3.5):** ao contrário
+de `remove_contracts_legacy_domain`, esta migration **não aborta** na presença de dados:
+elimina-os com snapshot integral prévio, restaurável pelo `down()`. Requer assinatura do
+decisor no relatório de entrega (`docs/reports/GRAF-SAN-EXEC-01-relatorio-entrega.md`).
+
+**Idempotência:** reaplicar não falha; se não há tabela funcional, módulo funcional nem
+serviço funcional, `up()` retorna sem tocar em nada.
 
 ## Adaptações (5)
 

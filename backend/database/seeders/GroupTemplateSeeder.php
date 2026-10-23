@@ -19,17 +19,6 @@ class GroupTemplateSeeder extends Seeder
                 'permissions' => 'all',
             ],
             [
-                'name' => 'Financeiro',
-                'slug' => 'financeiro',
-                'description' => 'Gestão financeira completa com leitura comercial.',
-                'permissions' => function (): array {
-                    return array_merge(
-                        $this->fullAccess(['bank-accounts', 'bank-accounts.cadastro', 'chart-accounts', 'chart-accounts.cadastro', 'payables', 'payables.cadastro', 'payables.conciliacao']),
-                        $this->viewOnly(['contracts', 'contracts.cadastro', 'contracts.servicos', 'contracts.aditivos', 'clients', 'clients.cadastro', 'clients.contatos', 'clients.enderecos'])
-                    );
-                },
-            ],
-            [
                 'name' => 'Colaborador',
                 'slug' => 'colaborador',
                 'description' => 'Perfil base sem acesso administrativo.',
@@ -51,10 +40,13 @@ class GroupTemplateSeeder extends Seeder
 
             $permissions = $templateData['permissions'];
             if ($permissions === 'all') {
+                // O Cpainel é exclusivo do papel superadmin: nunca é concedido por
+                // template de perfil de empresa.
                 $permissions = $this->fullAccess(
                     Module::query()
                         ->where('is_active', true)
                         ->where('is_permissionable', true)
+                        ->whereNotIn('slug', CoreProvisionSeeder::CPANEL_SLUGS)
                         ->pluck('slug')
                         ->all()
                 );
@@ -88,21 +80,6 @@ class GroupTemplateSeeder extends Seeder
                 'can_create' => true,
                 'can_update' => true,
                 'can_delete' => true,
-            ];
-        }
-
-        return $result;
-    }
-
-    private function viewOnly(array $slugs): array
-    {
-        $result = [];
-        foreach ($slugs as $slug) {
-            $result[$slug] = [
-                'can_view' => true,
-                'can_create' => false,
-                'can_update' => false,
-                'can_delete' => false,
             ];
         }
 

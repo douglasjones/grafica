@@ -195,25 +195,50 @@ class PermissionService
             return $modules;
         }
 
+        // O catálogo de serviços contratáveis (`available_services`) é o único
+        // mecanismo de entitlement do tenant. Quando ele está VAZIO — decisão de
+        // produto da SPEC GRAF-SAN-EXEC-01 — nenhum módulo é gated por
+        // entitlement, exatamente como em `MenuService::getUserMenu()`.
+        // Sem essa simetria a matriz de permissões escondia todos os módulos de
+        // nível 2 (Comercial, Recursos produtivos), tornando impossível conceder
+        // pela interface exatamente as permissões que liberam o menu.
+        $catalogSlugs = DB::table('available_services')
+            ->where('is_active', true)
+            ->pluck('slug')
+            ->all();
+
         $activeServiceSlugs = DB::table('company_module_settings')
             ->join('available_services', 'available_services.id', '=', 'company_module_settings.service_id')
             ->where('company_module_settings.company_id', $companyId)
             ->where('company_module_settings.is_enabled', true)
+            ->where('available_services.is_active', true)
             ->pluck('available_services.slug')
             ->all();
 
-        return $modules->filter(function (Module $module) use ($activeServiceSlugs) {
+        return $modules->filter(function (Module $module) use ($activeServiceSlugs, $catalogSlugs) {
             if ($module->level === 1) {
                 return true;
             }
 
             if ($module->level === 2) {
+                if (!in_array($module->slug, $catalogSlugs, true)) {
+                    return true;
+                }
+
                 return in_array($module->slug, $activeServiceSlugs, true) || !$module->is_permissionable;
             }
 
             $parent = $module->parent;
 
-            return $parent ? in_array($parent->slug, $activeServiceSlugs, true) : false;
+            if (!$parent) {
+                return false;
+            }
+
+            if (!in_array($parent->slug, $catalogSlugs, true)) {
+                return true;
+            }
+
+            return in_array($parent->slug, $activeServiceSlugs, true);
         })->values();
     }
 

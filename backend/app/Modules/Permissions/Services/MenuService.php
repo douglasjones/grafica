@@ -23,9 +23,20 @@ class MenuService
             ? (int) app('company_id')
             : (int) ($user->company_id ?? 0);
 
-        // Buscar módulos ativos
+        // Módulos elegíveis para a navegação:
+        // - níveis 1 e 2: estrutura (grupos e telas de topo);
+        // - nível 3: funcionalidade navegável, somente quando possui rota
+        //   própria (ex.: `commercial.customers` → `/clientes`).
+        // Funcionalidades de nível 3 usadas apenas como escopo de permissão
+        // (ex.: `users.cadastro`, `settings.cnpjs`) continuam fora do menu e
+        // seguem disponíveis na matriz de permissões.
         $modules = Module::where('is_active', true)
-            ->where('level', '<=', 2)
+            ->where(function ($query) {
+                $query->where('level', '<=', 2)
+                    ->orWhere(function ($query) {
+                        $query->where('level', 3)->whereNotNull('route');
+                    });
+            })
             ->with('children')
             ->orderBy('order')
             ->get();

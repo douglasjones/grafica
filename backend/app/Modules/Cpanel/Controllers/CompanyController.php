@@ -150,7 +150,7 @@ class CompanyController extends Controller
         try {
             $plan = Plan::query()->findOrFail((int) $settingsData['plan_id']);
 
-            $serviceIds = collect($settingsData['services'])
+            $serviceIds = collect($settingsData['services'] ?? [])
                 ->map(fn ($serviceId) => (int) $serviceId)
                 ->unique()
                 ->values();
@@ -195,10 +195,8 @@ class CompanyController extends Controller
                 ],
                 'address' => trim($addressData['rua'] . ', ' . $addressData['numero']),
                 'timezone' => 'America/Sao_Paulo',
-                'payroll_start_day' => 1,
                 'plan_id' => $plan->id,
                 'status' => 'active',
-                'settings' => $this->buildCompanySettingsPayload($settingsData),
                 'created_by' => $actorId,
                 'updated_by' => $actorId,
             ]);
@@ -353,7 +351,7 @@ class CompanyController extends Controller
         try {
             $plan = Plan::query()->findOrFail((int) $settingsData['plan_id']);
 
-            $serviceIds = collect($settingsData['services'])
+            $serviceIds = collect($settingsData['services'] ?? [])
                 ->map(fn ($serviceId) => (int) $serviceId)
                 ->unique()
                 ->values();
@@ -388,7 +386,6 @@ class CompanyController extends Controller
                 'address' => trim($addressData['rua'] . ', ' . $addressData['numero']),
                 'plan_id' => $plan->id,
                 'status' => $companyData['status'] ?? $company->status,
-                'settings' => array_merge($company->settings ?? [], $this->buildCpanelSettingsPayload($settingsData)),
                 'updated_by' => $actorId,
             ])->save();
 
@@ -759,33 +756,11 @@ class CompanyController extends Controller
                 ->values()
                 ->all(),
             'services' => $serviceIds,
-            'settings' => [
-                'geolocation_radius_meters' => $company->settings['geolocation_radius_meters'] ?? 500,
-                'facial_recognition_enabled' => $company->settings['facial_recognition_enabled'] ?? true,
-                'facial_recognition_threshold' => $company->settings['facial_recognition_threshold'] ?? $company->settings['facial_accuracy_percent'] ?? 80,
-            ],
             'admin' => [
                 'id' => (int) $adminUser->id,
                 'name' => (string) $adminUser->name,
                 'email' => (string) $adminUser->email,
             ],
-        ];
-    }
-
-    private function buildCompanySettingsPayload(array $settingsData): array
-    {
-        return array_merge([
-            'max_late_minutes' => 30,
-            'payroll_period' => 'mes_padrao',
-        ], $this->buildCpanelSettingsPayload($settingsData));
-    }
-
-    private function buildCpanelSettingsPayload(array $settingsData): array
-    {
-        return [
-            'geolocation_radius_meters' => (int) ($settingsData['geolocation_radius_meters'] ?? 500),
-            'facial_recognition_enabled' => (bool) ($settingsData['facial_recognition_enabled'] ?? true),
-            'facial_recognition_threshold' => (int) ($settingsData['facial_recognition_threshold'] ?? 80),
         ];
     }
 
