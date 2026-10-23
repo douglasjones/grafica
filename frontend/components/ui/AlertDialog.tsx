@@ -35,6 +35,11 @@ interface AlertDialogProps {
   onClose?: () => void;
   onConfirm?: () => void;
   confirmText?: string;
+  /**
+   * Rótulo do botão secundário (o que mantém a ação em andamento). O padrão
+   * continua "Cancelar" para os diálogos que só confirmam uma operação.
+   */
+  cancelText?: string;
   backdropClassName?: string;
 }
 
@@ -45,6 +50,7 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
   onClose,
   onConfirm,
   confirmText,
+  cancelText,
   backdropClassName,
 }) => {
   const variantClass = `app-alert-dialog-${type}`;
@@ -72,7 +78,7 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
               onClick={onClose}
               className="btn btn-secondary"
             >
-              Cancelar
+              {cancelText || 'Cancelar'}
             </button>
           ) : null}
 

@@ -139,17 +139,20 @@
 .footerMeta {
   color: var(--gpros-text-secondary);
   font-size: var(--gpros-font-size-sm);
+  min-width: 0;
 }
 
 .pagination {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--gpros-space-2);
 }
 
 .pageIndicator {
   min-width: 92px;
   text-align: center;
+  white-space: nowrap;
   color: var(--gpros-text-primary);
   font-size: var(--gpros-font-size-sm);
   font-weight: var(--gpros-font-weight-semibold);
@@ -163,6 +166,7 @@
 
   .toolbarEnd,
   .pagination {
+    width: 100%;
     justify-content: space-between;
   }
 

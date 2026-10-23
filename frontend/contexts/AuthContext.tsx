@@ -3,7 +3,7 @@
 import { createContext, useState, ReactNode, useEffect, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import LoadingOverlay from '@/components/ui/LoadingOverlay';
-import { setAuthFlashMessage } from '@/lib/authFlash';
+import { resolveSessionExpiredMessage, setAuthFlashMessage } from '@/lib/authFlash';
 import { authService } from '@/services/authService';
 import { menuService } from '@/services/menuService';
 import type { MenuItem } from '@/types/menu';
@@ -31,12 +31,29 @@ interface Company {
   cnpj?: string;
 }
 
+export type MenuLoadState = 'loading' | 'ready' | 'empty' | 'error';
+export type MenuErrorReason = 'forbidden' | 'unauthorized' | 'network' | 'server';
+export type SessionErrorReason = 'forbidden' | 'network' | 'server';
+
+export interface SessionError {
+  reason: SessionErrorReason;
+  message: string;
+}
+
 interface AuthContextType {
   user: User | null;
   company: Company | null;
   companies: Company[];
   menu: MenuItem[];
+  /** Derivado de `menuState` e mantido por compatibilidade com telas existentes. */
   menuLoading: boolean;
+  menuState: MenuLoadState;
+  menuErrorReason: MenuErrorReason | null;
+  reloadMenu: () => Promise<void>;
+  /** `false` enquanto a sessão ainda não foi validada (evita redirecionamento precoce). */
+  isSessionResolved: boolean;
+  sessionError: SessionError | null;
+  refreshSession: () => void;
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -81,12 +98,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [company, setCompany] = useState<Company | null>(null);
   const [companies, setCompanies] = useState<Company[]>([]);
   const [menu, setMenu] = useState<MenuItem[]>([]);
-  const [menuLoading, setMenuLoading] = useState<boolean>(true);
+  const [menuState, setMenuState] = useState<MenuLoadState>('loading');
+  const [menuErrorReason, setMenuErrorReason] = useState<MenuErrorReason | null>(null);
+  const menuLoading = menuState === 'loading';
+  const [isSessionResolved, setIsSessionResolved] = useState<boolean>(false);
+  const [sessionError, setSessionError] = useState<SessionError | null>(null);
+  const [sessionKey, setSessionKey] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
   const [isIdleWarningVisible, setIsIdleWarningVisible] = useState<boolean>(false);
 
+  // SPEC GRAF-ESTAB-01 §3.1 — token cuja sessão já foi validada contra a API.
+  // Enquanto o token não mudar, a navegação interna entre módulos NÃO refaz
+  // `/auth/me` nem `/me/modules` (isso custava 2 requisições + refetch de
+  // permissões + piscar do menu a cada clique). A invalidação continua sendo
+  // detectada pela primeira resposta 401 de qualquer requisição (interceptor
+  // de `services/api.ts`) ou por `refreshSession()`.
+  const validatedTokenRef = useRef<string | null>(null);
+
   const idleTimer = useRef<NodeJS.Timeout>();
+
   const warningTimer = useRef<NodeJS.Timeout>();
 
   const clearTimers = () => {
@@ -95,6 +126,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const clearStorage = () => {
+    validatedTokenRef.current = null;
     localStorage.removeItem('gpros_token');
     localStorage.removeItem('gpros_user');
     localStorage.removeItem('gpros_company');
@@ -109,15 +141,44 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const loadMenu = useCallback(async () => {
+    setMenuState('loading');
+    setMenuErrorReason(null);
+
     try {
-      setMenuLoading(true);
       const data = await menuService.getMenu();
-      setMenu(Array.isArray(data) ? data : []);
-    } catch {
+      const items = Array.isArray(data) ? data : [];
+      setMenu(items);
+      setMenuState(items.length > 0 ? 'ready' : 'empty');
+    } catch (error: any) {
+      const status = error?.response?.status;
       setMenu([]);
-    } finally {
-      setMenuLoading(false);
+
+      if (status === 403) {
+        setMenuErrorReason('forbidden');
+        setMenuState('error');
+        return;
+      }
+
+      if (status === 401 || status === 423) {
+        setMenuErrorReason('unauthorized');
+        setMenuState('empty');
+        return;
+      }
+
+      setMenuErrorReason(status ? 'server' : 'network');
+      setMenuState('error');
     }
+  }, []);
+
+  const reloadMenu = useCallback(async () => {
+    await loadMenu();
+  }, [loadMenu]);
+
+  const refreshSession = useCallback(() => {
+    // Revalidação explícita (troca de senha, reentrada, retry): libera o cache
+    // de validação e força um novo ciclo de `/auth/me` + menu.
+    validatedTokenRef.current = null;
+    setSessionKey((current) => current + 1);
   }, []);
 
   const logout = useCallback(async () => {
@@ -146,6 +207,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setCompany(normalizeCompany(data.company));
           setCompanies(normalizeCompanies(data.companies));
           setIsIdleWarningVisible(false);
+          validatedTokenRef.current = originToken;
           await loadMenu();
           window.location.href = '/cpanel/empresas';
           return;
@@ -161,7 +223,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setCompany(null);
       setCompanies([]);
       setMenu([]);
-      setMenuLoading(false);
+      setMenuState('empty');
+      setMenuErrorReason(null);
+      setSessionError(null);
+      setIsSessionResolved(true);
       setIsTransitioning(false);
       setIsIdleWarningVisible(false);
       window.location.href = '/login';
@@ -190,29 +255,49 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (payload: { email: string; password: string; company_id?: number }) => {
     setIsTransitioning(true);
-    const response = await authService.login(payload);
-    const data = responsePayload(response);
 
-    const rawToken = data?.token;
-    if (typeof rawToken !== 'string' || !rawToken.trim()) {
-      throw new Error('Resposta de autenticação inválida (token ausente).');
+    try {
+      const response = await authService.login(payload);
+      const data = responsePayload(response);
+
+      const rawToken = data?.token;
+      if (typeof rawToken !== 'string' || !rawToken.trim()) {
+        throw new Error('Resposta de autenticação inválida (token ausente).');
+      }
+
+      localStorage.setItem('gpros_token', rawToken);
+      localStorage.setItem('gpros_user', JSON.stringify(data.user ?? null));
+      localStorage.setItem('gpros_company', JSON.stringify(data.company ?? null));
+      localStorage.setItem('gpros_companies', JSON.stringify(data.companies ?? []));
+
+      setToken(rawToken);
+      setUser(data.user);
+      setCompany(normalizeCompany(data.company));
+      setCompanies(normalizeCompanies(data.companies));
+      setIsSessionResolved(true);
+      setSessionError(null);
+      setMenuErrorReason(null);
+      // O login já devolve usuário/empresas; o menu lateral continua vindo de
+      // `/me/modules`, carregado aqui para que o cache de validação (abaixo) só
+      // seja considerado completo quando token E menu estiverem prontos
+      // (SPEC GRAF-ESTAB-01 §3.1). Sem isso, a primeira navegação pularia a
+      // validação e o menu lateral ficaria vazio.
+      await loadMenu();
+      validatedTokenRef.current = rawToken;
+      if (data.user?.id ?? data.user?.pk) {
+        localStorage.setItem('user_pk', String(data.user.id ?? data.user.pk));
+      }
+
+      resetTimers();
+      return data;
+    } finally {
+      // SPEC GRAF-ESTAB-02.D2 — o overlay "Entrando no sistema..." pertence a
+      // este provider. Sem liberar a transição em sucesso, erro e exceção, a
+      // tela permanecia bloqueada após o login: ao navegar para a rota
+      // protegida o efeito de validação retorna cedo (token já validado) e
+      // ninguém mais desligava `isTransitioning`.
+      setIsTransitioning(false);
     }
-
-    localStorage.setItem('gpros_token', rawToken);
-    localStorage.setItem('gpros_user', JSON.stringify(data.user ?? null));
-    localStorage.setItem('gpros_company', JSON.stringify(data.company ?? null));
-    localStorage.setItem('gpros_companies', JSON.stringify(data.companies ?? []));
-
-    setToken(rawToken);
-    setUser(data.user);
-    setCompany(normalizeCompany(data.company));
-    setCompanies(normalizeCompanies(data.companies));
-    if (data.user?.id ?? data.user?.pk) {
-      localStorage.setItem('user_pk', String(data.user.id ?? data.user.pk));
-    }
-
-    resetTimers();
-    return data;
   };
 
   const switchCompany = async (companyId: number) => {
@@ -227,6 +312,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const response = await authService.me();
     const data = responsePayload(response);
     const nextCompany = normalizeCompany(data.company);
+
+    // `switchCompany` já revalida a sessão com `/auth/me`; o token resultante
+    // entra no cache para não repetir a validação na navegação seguinte.
+    validatedTokenRef.current =
+      (typeof switchData.token === 'string' && switchData.token)
+      || localStorage.getItem('gpros_token');
 
     localStorage.setItem('gpros_company', JSON.stringify(nextCompany));
     setCompany(nextCompany);
@@ -249,12 +340,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const path = pathname ?? (typeof window !== 'undefined' ? window.location.pathname : null);
 
     if (isPublicPathname(path)) {
+      validatedTokenRef.current = null;
       setToken(null);
       setUser(null);
       setCompany(null);
       setCompanies([]);
       setMenu([]);
-      setMenuLoading(false);
+      setMenuState('empty');
+      setMenuErrorReason(null);
+      setSessionError(null);
+      setIsSessionResolved(true);
       setIsLoading(false);
       setIsTransitioning(false);
       setIsIdleWarningVisible(false);
@@ -264,12 +359,29 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const storedToken = localStorage.getItem('gpros_token');
     if (!storedToken) {
-      setMenuLoading(false);
+      validatedTokenRef.current = null;
+      setMenuState('empty');
+      setMenuErrorReason(null);
+      setSessionError(null);
+      setIsSessionResolved(true);
+      setIsTransitioning(false);
+      return;
+    }
+
+    // Sessão já validada para este mesmo token: navegação interna segue sem
+    // refazer `/auth/me` + `/me/modules`. Evita 2 requisições (e o refetch de
+    // permissões que depende de `menu`) a cada troca de módulo.
+    if (validatedTokenRef.current === storedToken) {
+      // SPEC GRAF-ESTAB-02.D2 — a navegação interna continua sem refazer
+      // `/auth/me`, mas a transição iniciada no login precisa terminar aqui.
+      // Antes deste ajuste o retorno antecipado mantinha o overlay ativo de
+      // forma permanente.
       setIsTransitioning(false);
       return;
     }
 
     setIsLoading(true);
+    setSessionError(null);
     authService.me()
       .then(async (response) => {
         const data = responsePayload(response);
@@ -277,12 +389,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setCompany(normalizeCompany(data.company));
         setCompanies(normalizeCompanies(data.companies));
         setToken(storedToken);
+        setIsSessionResolved(true);
+        // Marca a sessão como validada para este token: as próximas navegações
+        // internas não repetem `/auth/me` nem `/me/modules`.
+        validatedTokenRef.current = storedToken;
         resetTimers();
         await loadMenu();
       })
       .catch((error) => {
-        if (error?.response?.status === 423 && error?.response?.data?.needsPasswordChange) {
-          setMenuLoading(false);
+        const status = error?.response?.status;
+
+        if (status === 423 && error?.response?.data?.needsPasswordChange) {
+          setMenuState('empty');
+          setMenuErrorReason(null);
           setIsLoading(false);
           setIsTransitioning(false);
           window.location.href = '/change-password';
@@ -291,10 +410,42 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
         const apiMessage =
           typeof error?.response?.data?.message === 'string' ? error.response.data.message : null;
-        const fallback =
-          error?.response?.status === 403
-            ? apiMessage || 'Acesso negado para esta empresa ou contexto.'
-            : apiMessage || 'Não foi possível validar a sessão. Entre novamente.';
+
+        // 403 não significa sessão inválida: o token segue válido, mas o
+        // contexto/empresa atual não está autorizado. Não deslogamos.
+        if (status === 403) {
+          setSessionError({
+            reason: 'forbidden',
+            message: apiMessage || 'Acesso negado para esta empresa ou contexto.',
+          });
+          setMenu([]);
+          setMenuState('empty');
+          setMenuErrorReason('forbidden');
+          setIsSessionResolved(true);
+          setIsLoading(false);
+          setIsTransitioning(false);
+          return;
+        }
+
+        // Falhas transitórias (rede/5xx) também preservam a sessão; a tela
+        // oferece nova tentativa em vez de expulsar o usuário.
+        if (!status || status >= 500) {
+          setSessionError({
+            reason: status ? 'server' : 'network',
+            message:
+              apiMessage
+              || 'Não foi possível validar a sessão agora. Verifique a conexão e tente novamente.',
+          });
+          setMenu([]);
+          setMenuState('error');
+          setMenuErrorReason(status ? 'server' : 'network');
+          setIsSessionResolved(true);
+          setIsLoading(false);
+          setIsTransitioning(false);
+          return;
+        }
+
+        const fallback = resolveSessionExpiredMessage(apiMessage);
 
         clearStorage();
         setToken(null);
@@ -302,7 +453,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setCompany(null);
         setCompanies([]);
         setMenu([]);
-        setMenuLoading(false);
+        setMenuState('empty');
+        setMenuErrorReason(null);
+        setSessionError(null);
+        setIsSessionResolved(true);
         setIsTransitioning(false);
 
         if (!isPublicPathname(path)) {
@@ -314,7 +468,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setIsLoading(false);
         setIsTransitioning(false);
       });
-  }, [pathname, loadMenu, resetTimers]);
+  }, [pathname, sessionKey, loadMenu, resetTimers]);
 
   useEffect(() => {
     const events = ['mousemove', 'keydown', 'click', 'scroll'];
@@ -336,6 +490,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     companies,
     menu,
     menuLoading,
+    menuState,
+    menuErrorReason,
+    reloadMenu,
+    isSessionResolved,
+    sessionError,
+    refreshSession,
     token,
     isAuthenticated: Boolean(token),
     isLoading,

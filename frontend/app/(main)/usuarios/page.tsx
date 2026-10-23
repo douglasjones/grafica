@@ -1,11 +1,15 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import React, { useState, useEffect, useCallback } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { userService, User } from '@/services/userService';
 import { useLayout } from '@/hooks/useLayout';
+import ContextualBreadcrumbBar from '@/components/layout/ContextualBreadcrumbBar';
 import IconActionButton from '@/components/ui/IconActionButton';
+import PageSkeleton from '@/components/ui/PageSkeleton';
+import { consumeFlashMessage } from '@/lib/flashMessage';
 import AlertDialog from '@/components/ui/AlertDialog';
+import SuperAgentTrigger from '@/components/super-agent/SuperAgentTrigger';
 import Tabs, { type TabsItem } from '@/components/ui/Tabs';
 import TemporaryCredentialsModal from '@/components/users/TemporaryCredentialsModal';
 import {
@@ -19,9 +23,21 @@ import {
   KeyIcon,
 } from '@heroicons/react/24/outline';
 
-export default function UsuariosPage() {
+export default function UsuariosPageWrapper() {
+  return (
+    <Suspense
+      fallback={<PageSkeleton breadcrumb="Administração / Usuários" title="Usuários" />}
+    >
+      <UsuariosPage />
+    </Suspense>
+  );
+}
+
+function UsuariosPage() {
   const { setIsRouting } = useLayout();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const contextualOrigin = searchParams.get('from');
   const [users, setUsers] = useState<User[]>([]);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'Todos' | 'Ativo' | 'Inativo' | 'Suspenso'>('Todos');
@@ -64,6 +80,14 @@ export default function UsuariosPage() {
   useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
+
+  // Aviso vindo de /usuarios/novo ou /usuarios/[id] (consumo único).
+  useEffect(() => {
+    const flash = consumeFlashMessage();
+    if (flash) {
+      setToastMessage(flash);
+    }
+  }, []);
 
   useEffect(() => {
     router.prefetch('/usuarios/novo');
@@ -127,17 +151,9 @@ export default function UsuariosPage() {
     }
   }, [closeConfirmDialog, fetchUsers]);
 
-  useEffect(() => {
-    if (!toastMessage) {
-      return undefined;
-    }
-
-    const timeout = window.setTimeout(() => {
-      setToastMessage('');
-    }, 4000);
-
-    return () => window.clearTimeout(timeout);
-  }, [toastMessage]);
+  // SPEC GRAF-ESTAB-01 §5 — a confirmação permanece visível até ser fechada
+  // pelo usuário (WCAG 2.2.1: nada desaparece sozinho antes de ser lido).
+  // Para manter o padrão, a notificação só sai por ação explícita no "x".
 
   const totalUsers = users.length;
   const activeUsers = users.filter((user) => user.ic_status === 1).length;
@@ -238,7 +254,7 @@ export default function UsuariosPage() {
     <div>
       {toastMessage ? (
         <div className="toast-container">
-          <div className="toast toast-success">
+          <div className="toast toast-success" role="status" aria-live="polite">
             <div>{toastMessage}</div>
             <button
               type="button"
@@ -273,9 +289,7 @@ export default function UsuariosPage() {
         />
       ) : null}
 
-      <div className="breadcrumb">
-        Administração / Usuários
-      </div>
+      <ContextualBreadcrumbBar breadcrumb="Administração / Usuários" origin={contextualOrigin} />
 
       <div className="page-header">
         <div>
@@ -284,6 +298,7 @@ export default function UsuariosPage() {
         </div>
 
         <div className="header-actions">
+          <SuperAgentTrigger mode="contextual" pageTitle="Usuários" />
           <button type="button" className="btn btn-secondary" onClick={handleExportUsers}>
             <ArrowDownTrayIcon className="bi" />
             Exportar

@@ -7,6 +7,7 @@ import { EyeIcon, EyeSlashIcon, LockClosedIcon, UserIcon } from '@heroicons/reac
 import AlertDialog, { AlertDialogType } from '@/components/ui/AlertDialog';
 import LoadingOverlay from '@/components/ui/LoadingOverlay';
 import { consumeAuthFlashMessage } from '@/lib/authFlash';
+import { resolvePostLoginRedirect } from '@/lib/authRedirect';
 import { useAuth } from '@/hooks/useAuth';
 import { api } from '@/services/api';
 import { alertMessages } from '@/lib/alertMessages';
@@ -139,7 +140,12 @@ export default function LoginPage() {
         return;
       }
 
-      router.replace('/comercial/clientes');
+      const redirectParam =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('from')
+          : null;
+
+      router.replace(resolvePostLoginRedirect(redirectParam));
 
     } catch (err: any) {
       const errorMessage =

@@ -247,25 +247,27 @@ export default function DataGrid<T>({
       </div>
 
       {paginate ? <div className={styles.footer}>
-        <span className={styles.footerMeta}>
+        <span className={styles.footerMeta} aria-live="polite">
           {rangeStart}-{rangeEnd} de {totalItems}
         </span>
 
-        <div className={styles.pagination}>
+        <div className={styles.pagination} role="group" aria-label="Paginação">
           <Button
             variant="secondary"
             onClick={() => setPage((current) => Math.max(1, current - 1))}
             disabled={currentPage === 1}
+            aria-label="Página anterior"
           >
             Anterior
           </Button>
-          <span className={styles.pageIndicator}>
+          <span className={styles.pageIndicator} aria-live="polite">
             Página {currentPage} de {totalPages}
           </span>
           <Button
             variant="secondary"
             onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
             disabled={currentPage === totalPages}
+            aria-label="Próxima página"
           >
             Próxima
           </Button>

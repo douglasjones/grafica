@@ -1,0 +1,343 @@
+/* ================================================================
+   Super Agente — entrada global/contextual e painel informativo
+   GRAF-UI-02.3
+   ================================================================ */
+
+/* ---------------------------------------------------------------
+   Entrada (global no AppHeader, contextual no cabeçalho da página)
+   --------------------------------------------------------------- */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gpros-space-2);
+  min-height: 36px;
+  padding: 0 var(--gpros-space-3);
+  border: 1px solid var(--gpros-border-default);
+  border-radius: var(--gpros-radius-pill);
+  background: var(--gpros-bg-surface);
+  color: var(--gpros-text-primary);
+  font-family: inherit;
+  font-size: var(--gpros-font-size-sm);
+  font-weight: var(--gpros-font-weight-semibold);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.trigger:hover {
+  background: var(--gpros-brand-primary-soft);
+  border-color: color-mix(in srgb, var(--gpros-brand-primary) 26%, var(--gpros-border-default));
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--gpros-brand-primary);
+  outline-offset: 2px;
+}
+
+.triggerIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--gpros-brand-primary);
+}
+
+.triggerLabel {
+  white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--gpros-space-2);
+  border: 1px solid color-mix(in srgb, var(--gpros-brand-accent) 42%, #ffffff);
+  border-radius: var(--gpros-radius-pill);
+  background: var(--gpros-brand-accent-soft);
+  color: var(--gpros-text-primary);
+  font-size: var(--gpros-font-size-xs);
+  font-weight: var(--gpros-font-weight-bold);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------
+   Painel — diálogo central provisório desta fase
+   --------------------------------------------------------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* GRAF-UI-02.3.1 — camada entre SearchableSelect (1100) e o bloqueio de
+     autenticação (--gpros-z-auth-gate: 1200), acima do header (900) e da
+     gaveta (1000). Valor local ao módulo, sem token global nesta etapa. */
+  z-index: 1150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gpros-space-4);
+  overflow-y: auto;
+  background: var(--gpros-bg-overlay);
+  animation: superAgentOverlayIn 0.16s ease-out;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border: 1px solid var(--gpros-border-subtle);
+  border-radius: var(--gpros-radius-xl);
+  background: var(--gpros-bg-surface);
+  box-shadow: var(--gpros-shadow-md);
+  outline: none;
+  animation: superAgentPanelIn 0.18s ease-out;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--gpros-space-3);
+  flex-shrink: 0;
+  padding: var(--gpros-space-5);
+  border-bottom: 1px solid var(--gpros-border-subtle);
+}
+
+.panelIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--gpros-radius-md);
+  background: var(--gpros-brand-primary-soft);
+  color: var(--gpros-brand-primary);
+}
+
+.panelIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--gpros-space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.panelTitle {
+  margin: 0;
+  color: var(--gpros-text-primary);
+  font-family: inherit;
+  font-size: var(--gpros-font-size-lg);
+  font-weight: var(--gpros-font-weight-bold);
+  line-height: 1.25;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: var(--gpros-radius-md);
+  background: transparent;
+  color: var(--gpros-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.closeButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.closeButton:hover {
+  background: var(--gpros-bg-surface-hover);
+  color: var(--gpros-text-primary);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--gpros-brand-primary);
+  outline-offset: 2px;
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gpros-space-4);
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--gpros-space-5);
+  overflow-y: auto;
+}
+
+.lead {
+  margin: 0;
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-md);
+  line-height: 1.55;
+}
+
+.contextBox {
+  padding: var(--gpros-space-4);
+  border: 1px solid var(--gpros-border-subtle);
+  border-radius: var(--gpros-radius-md);
+  background: var(--gpros-bg-surface-secondary);
+}
+
+.contextTitle {
+  margin: 0 0 var(--gpros-space-3);
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-xs);
+  font-weight: var(--gpros-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contextList {
+  display: grid;
+  gap: var(--gpros-space-2);
+  margin: 0;
+}
+
+.contextRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--gpros-space-3);
+}
+
+.contextList dt {
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+}
+
+.contextList dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--gpros-text-primary);
+  font-size: var(--gpros-font-size-sm);
+  font-weight: var(--gpros-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.contextCode {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--gpros-font-size-xs);
+  word-break: break-all;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gpros-space-2);
+  margin: 0;
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+  line-height: 1.5;
+}
+
+.note svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--gpros-info);
+}
+
+.panelFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gpros-space-2);
+  flex-shrink: 0;
+  padding: var(--gpros-space-4) var(--gpros-space-5);
+  border-top: 1px solid var(--gpros-border-subtle);
+  background: var(--gpros-bg-surface-secondary);
+}
+
+@keyframes superAgentOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes superAgentPanelIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------------------------------------------------------------
+   Responsividade
+   --------------------------------------------------------------- */
+@media (max-width: 720px) {
+  /* Em telas menores, a entrada do cabeçalho fica somente com o ícone.
+     O rótulo e o indicador permanecem no nome acessível do botão. */
+  .triggerLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .trigger {
+    padding: 0 var(--gpros-space-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: var(--gpros-space-2);
+  }
+
+  .panel {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: var(--gpros-radius-lg);
+  }
+
+  .panelHeader,
+  .panelBody {
+    padding: var(--gpros-space-4);
+  }
+
+  .panelFooter {
+    padding: var(--gpros-space-3) var(--gpros-space-4);
+  }
+
+  .contextRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel {
+    animation: none;
+  }
+}

@@ -5,6 +5,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { userService, UserPayload } from '@/services/userService';
 import { groupService, GroupListItem } from '@/services/groupService';
 import { alertMessages } from '@/lib/alertMessages';
+import { setFlashMessage } from '@/lib/flashMessage';
 import TemporaryCredentialsModal from '@/components/users/TemporaryCredentialsModal';
 
 export default function UsuarioFormPage() {
@@ -76,17 +77,8 @@ export default function UsuarioFormPage() {
     void fetchGroups();
   }, []);
 
-  useEffect(() => {
-    if (!toastMessage) {
-      return undefined;
-    }
-
-    const timeout = window.setTimeout(() => {
-      setToastMessage('');
-    }, 4000);
-
-    return () => window.clearTimeout(timeout);
-  }, [toastMessage]);
+  // SPEC GRAF-ESTAB-01 §5 — a confirmação permanece visível até ser fechada
+  // pelo usuário (WCAG 2.2.1: nada desaparece sozinho antes de ser lido).
 
   const formatPhoneNumber = (value: string) => {
     if (!value) return value;
@@ -182,10 +174,10 @@ export default function UsuarioFormPage() {
       if (isEditMode) {
         await userService.updateUser(parseInt(id, 10), finalPayload);
         const successMessage = alertMessages.users.saveSuccess(isEditMode).message;
-        setToastMessage(successMessage);
-        window.setTimeout(() => {
-          router.push('/usuarios');
-        }, 1200);
+        // O aviso é levado para a listagem (flash) em vez de sumir junto com o
+        // redirecionamento: permanece visível até o usuário fechá-lo.
+        setFlashMessage(successMessage);
+        router.push('/usuarios');
       } else {
         const created = await userService.createUser(finalPayload);
         const temporaryCredentials = created?.data?.temporary_credentials;
@@ -199,10 +191,8 @@ export default function UsuarioFormPage() {
         }
 
         const successMessage = alertMessages.users.saveSuccess(isEditMode).message;
-        setToastMessage(successMessage);
-        window.setTimeout(() => {
-          router.push('/usuarios');
-        }, 1200);
+        setFlashMessage(successMessage);
+        router.push('/usuarios');
       }
     } catch (error: any) {
       console.error('Erro ao salvar usuário:', error);
@@ -239,7 +229,7 @@ export default function UsuarioFormPage() {
     <>
       {toastMessage ? (
         <div className="toast-container">
-          <div className="toast toast-success">
+          <div className="toast toast-success" role="status" aria-live="polite">
             <div>{toastMessage}</div>
             <button
               type="button"

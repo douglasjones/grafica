@@ -7,6 +7,7 @@ import authService from '@/services/authService';
 import AlertDialog, { AlertDialogType } from '@/components/ui/AlertDialog';
 import LoadingOverlay from '@/components/ui/LoadingOverlay';
 import { alertMessages } from '@/lib/alertMessages';
+import { DEFAULT_AUTHENTICATED_ROUTE } from '@/lib/authRedirect';
 
 const ChangePasswordStyles = () => (
   <style>{`
@@ -129,7 +130,7 @@ export default function ChangePasswordPage() {
         message: alertMessages.changePassword.success.message,
         onClose: () => {
           closeAlert();
-          router.push('/comercial/clientes');
+          router.push(DEFAULT_AUTHENTICATED_ROUTE);
         },
       });
     } catch (err: any) {

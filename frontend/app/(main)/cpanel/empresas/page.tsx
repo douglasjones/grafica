@@ -13,6 +13,7 @@ import {
 import IconActionButton from '@/components/ui/IconActionButton'
 import LoadingOverlay from '@/components/ui/LoadingOverlay'
 import { cpanelCompanyService, CpanelCompanyItem } from '@/services/cpanelCompanyService'
+import { DEFAULT_AUTHENTICATED_ROUTE } from '@/lib/authRedirect'
 
 const PAGE_SIZE = 20
 const IMPERSONATION_ORIGIN_TOKEN_KEY = 'gpros_impersonation_origin_token'
@@ -164,15 +165,8 @@ export default function CpanelEmpresasPage() {
     void loadCompanies()
   }, [loadCompanies])
 
-  useEffect(() => {
-    if (!toastMessage) return
-
-    const timeout = window.setTimeout(() => {
-      setToastMessage(null)
-    }, 4000)
-
-    return () => window.clearTimeout(timeout)
-  }, [toastMessage])
+  // SPEC GRAF-ESTAB-01 §5 — a confirmação permanece visível até ser fechada
+  // pelo usuário (WCAG 2.2.1: nada desaparece sozinho antes de ser lido).
 
   const handleConfirmAction = async () => {
     if (!confirmAction) return
@@ -217,7 +211,7 @@ export default function CpanelEmpresasPage() {
       const response = await cpanelCompanyService.impersonate(company.id)
 
       localStorage.setItem('gpros_token', response.token)
-      window.location.href = '/comercial/clientes'
+      window.location.href = DEFAULT_AUTHENTICATED_ROUTE
     } catch (err: any) {
       localStorage.removeItem(IMPERSONATION_ORIGIN_TOKEN_KEY)
       localStorage.removeItem(IMPERSONATION_ACTIVE_KEY)
@@ -447,9 +441,14 @@ export default function CpanelEmpresasPage() {
 
       {toastMessage ? (
         <div className="toast-container">
-          <div className="toast toast-success">
+          <div className="toast toast-success" role="status" aria-live="polite">
             <div>{toastMessage}</div>
-            <button type="button" className="toast-close" onClick={() => setToastMessage(null)}>
+            <button
+              type="button"
+              className="toast-close"
+              aria-label="Fechar notificação"
+              onClick={() => setToastMessage(null)}
+            >
               x
             </button>
           </div>

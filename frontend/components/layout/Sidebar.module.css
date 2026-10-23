@@ -1,39 +1,71 @@
-/* Variacoes para teste visual */
-.sidebar-dark-1 {
-  background: #0a3564;
-}
-
-.sidebar-dark-2 {
-  background: #082b52;
-}
-
-.sidebar-dark-3 {
-  background: #061f3a;
-}
+/* ==========================================================================
+   Menu lateral — navegação principal do shell autenticado.
+   Desktop: coluna fixa (288px) com recolhimento (88px).
+   Até 1024px: gaveta fora da tela, aberta por botão do cabeçalho.
+   ========================================================================== */
 
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
-  z-index: 1000;
+  z-index: var(--gpros-z-drawer, 1000);
   width: 288px;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #003f77;
   color: #ffffff;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-  transition: width 0.2s ease-in-out;
+  /*
+   * Sem recorte: o botão de recolhimento avança 14px para fora da coluna e
+   * era cortado ao meio. A navegação tem o próprio recorte vertical.
+   * Na gaveta (≤1024px) o recorte é restaurado abaixo.
+   */
+  overflow: visible;
+  transition: width 0.2s ease-in-out, transform 0.22s ease;
 }
 
 .collapsed {
   width: 88px;
 }
 
+/* --------------------------------------------------------------- gaveta -- */
+
+.drawer {
+  width: min(320px, 86vw);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 48px rgba(4, 26, 48, 0.36);
+  transform: translateX(-100%);
+  visibility: hidden;
+}
+
+.sidebarOpen {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gpros-z-drawer-backdrop, 999);
+  background: rgba(9, 30, 52, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.backdropOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ------------------------------------------------------------ controles -- */
+
 .toggleButton {
   position: absolute;
   top: 78px;
   right: -14px;
+  z-index: 2;
   width: 28px;
   height: 28px;
   display: flex;
@@ -61,8 +93,40 @@
   transform: rotate(180deg);
 }
 
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.closeButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.toggleButton:focus-visible,
+.closeButton:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------- topo ---- */
+
 .top {
-  padding: var(--space-5) 20px 18px;
+  padding: var(--space-5, 20px) 20px 18px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   flex-shrink: 0;
 }
@@ -91,10 +155,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #ffffff;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brandMarkImage {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .brandText {
@@ -109,7 +177,7 @@
   display: block;
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-sidebar-text);
+  color: var(--color-sidebar-text, #ffffff);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -144,7 +212,7 @@
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.08);
-  color: var(--color-sidebar-text);
+  color: var(--color-sidebar-text, #ffffff);
   padding: 0 12px;
   font-size: 0.875rem;
   outline: none;
@@ -154,29 +222,18 @@
   color: #111827;
 }
 
-.logoutButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border: 0;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  cursor: pointer;
+.tenantSelector:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
 }
 
-.logoutButton:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+.tenantSelector:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
-.logoutButton svg {
-  width: 18px;
-  height: 18px;
-}
+
+/* ------------------------------------------------------ navegação -------- */
 
 .nav {
   flex: 1;
@@ -221,18 +278,46 @@
   background: rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.84);
   font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.navError {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 6px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.retryButton {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.retryButton:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
 }
 
 .navItem {
   margin-bottom: 6px;
-}
-
-.navLinkContainer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: 12px;
-  position: relative;
 }
 
 .navLink {
@@ -246,6 +331,7 @@
   border-radius: 12px;
   background: transparent;
   color: #d0d5dd;
+  font-family: inherit;
   text-decoration: none;
   text-align: left;
   cursor: pointer;
@@ -261,26 +347,48 @@
   color: #ffffff;
 }
 
-.navLinkContainer.active .navLink {
-  background: rgba(255, 255, 255, 0.16);
+.navLink:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
+}
+
+/* Item ativo: preenchimento real, não apenas contorno. */
+.active {
+  background: #f2c94c;
+  color: #1b2230;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(1, 28, 56, 0.24);
+}
+
+.active:hover {
+  background: #f5d169;
+  color: #1b2230;
+}
+
+/* Ramo que contém a rota atual aberto. */
+.parentActive {
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 8px 18px rgba(1, 28, 56, 0.22);
 }
 
-.navLinkContainer.expanded .navLink {
-  background: rgba(255, 255, 255, 0.1);
-  color: #f8fbff;
-  font-weight: 600;
+.parentActive::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 22px;
+  border-radius: 0 3px 3px 0;
+  background: #ffd60a;
 }
 
-.submenuItemContainer .navLink {
-  min-height: 40px;
-  margin: 1px 8px;
-  padding: 8px 12px 8px 26px;
-  color: #d7e3ef;
-  border-radius: 10px;
+.navLinkStatic {
+  cursor: default;
+  color: rgba(255, 255, 255, 0.72);
 }
+
 
 .icon {
   flex-shrink: 0;
@@ -301,6 +409,14 @@
 .chevronIcon {
   width: 16px;
   height: 16px;
+  margin-left: auto;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
 }
 
 .name {
@@ -315,56 +431,27 @@
   opacity: 0.75;
 }
 
-.navLinkContainer.active .icon {
+.active .icon,
+.parentActive .icon {
   opacity: 1;
-}
-
-.navLinkContainer.expanded .icon {
-  opacity: 0.8;
-}
-
-.submenuToggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  margin-right: 8px;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.82);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.submenuToggle:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-}
-
-.submenuToggleOpen {
-  transform: rotate(180deg);
-}
-
-.expanded .submenuToggle {
-  color: #f8fbff;
-}
-
-.active .submenuToggle {
-  color: #ffffff;
 }
 
 .submenu {
   margin-top: 6px;
-  margin-left: 0;
-  padding: 4px 0;
-  border-left: 0;
+  padding: 4px 0 4px 0;
 }
 
-.submenu .navLink {
+.submenuLink {
+  min-height: 40px;
+  margin: 1px 8px;
+  padding: 8px 12px 8px 30px;
   color: #d7e3ef;
-  background: transparent;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.submenuLink .name {
+  font-size: 0.85rem;
 }
 
 .submenu .navLink:hover {
@@ -372,67 +459,13 @@
   color: #ffffff;
 }
 
-.submenu .name {
-  font-size: 0.85rem;
-}
-
-.submenuItemContainer.active .navLink {
+.submenu .active,
+.submenu .active:hover {
   background: #f2c94c;
   color: #1b2230;
-  border: 0;
-  box-shadow: none;
 }
 
-.submenuItemContainer.active .navLink::before {
-  content: '';
-  position: absolute;
-  left: -8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 22px;
-  background: #ffd60a;
-  border-radius: 0 3px 3px 0;
-}
-
-.submenuItemContainer .icon {
-  width: 18px;
-  height: 18px;
-  opacity: 0.45;
-}
-
-.submenuItemContainer:hover .icon {
-  opacity: 0.65;
-}
-
-.submenuItemContainer.active .icon {
-  opacity: 1;
-  color: #1b2230;
-}
-
-.collapsed .navLink::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: calc(100% + 12px);
-  top: 50%;
-  transform: translateY(-50%);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: #111827;
-  color: var(--color-card);
-  font-size: var(--text-xs);
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  box-shadow: var(--shadow-md);
-  transition: opacity 0.16s ease;
-}
-
-.collapsed .navLink:hover::after,
-.collapsed .navLink:focus-visible::after {
-  opacity: 1;
-}
+/* ------------------------------------------------------------ rodapé ----- */
 
 .footer {
   flex-shrink: 0;
@@ -480,13 +513,18 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
+/* ------------------------------------------------ desktop recolhido ------ */
+
 .collapsed .brandText,
 .collapsed .tenantSelectorWrap,
 .collapsed .sectionTitle,
 .collapsed .name,
-.collapsed .submenuToggle,
+.collapsed .chevronIcon,
+.collapsed .navState,
+.collapsed .navError,
 .collapsed .footerBrand,
-.collapsed .version {
+.collapsed .version,
+.collapsed .submenu {
   display: none;
 }
 
@@ -500,6 +538,15 @@
   justify-content: center;
 }
 
+.collapsed .brandIdentity {
+  justify-content: center;
+}
+
+.collapsed .brandMark {
+  width: 40px;
+  height: 40px;
+}
+
 .collapsed .nav {
   padding-left: 10px;
   padding-right: 10px;
@@ -507,47 +554,80 @@
 
 .collapsed .navLink {
   justify-content: center;
+  gap: 0;
   padding-left: 0;
   padding-right: 0;
 }
 
-.collapsed .submenu {
-  display: none;
+.collapsed .iconWrap {
+  width: 24px;
+  min-width: 24px;
 }
 
-@media (max-width: 960px) {
+/* Tooltip de ícone no modo recolhido. */
+.collapsed .navLink::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  z-index: 20;
+  transform: translateY(-50%);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm, 6px);
+  background: #111827;
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: var(--shadow-md, 0 8px 20px rgba(0, 0, 0, 0.25));
+  transition: opacity 0.16s ease;
+}
+
+.collapsed .navLink:hover::after,
+.collapsed .navLink:focus-visible::after {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ responsivo -- */
+
+/* A gaveta é sempre o modo abaixo de 1025px; o recolhimento é exclusivo do desktop. */
+@media (max-width: 1024px) {
+  /* Na gaveta o recorte volta a valer (painel fixo sobre o conteúdo). */
   .sidebar {
-    width: 88px;
+    overflow: hidden;
   }
 
-  .brandText,
-  .tenantSelectorWrap,
-  .sectionTitle,
-  .name,
-  .submenuToggle,
-  .brand,
-  .version {
+  /* Antes da hidratação (e enquanto fechada) a coluna fixa nunca aparece. */
+  .sidebar:not(.sidebarOpen) {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  .collapsed {
+    width: min(320px, 86vw);
+  }
+
+  .toggleButton {
     display: none;
   }
 
-  .top,
-  .footer {
-    padding-left: 14px;
-    padding-right: 14px;
+  .top {
+    padding-top: 18px;
   }
 
-  .brand {
-    justify-content: center;
-  }
-
+  /* Repousa o último item acima da área segura inferior. */
   .nav {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .navLink {
-    justify-content: center;
-    padding-left: 0;
-    padding-right: 0;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .backdrop,
+  .chevronIcon {
+    transition: none;
+  }
+}
+

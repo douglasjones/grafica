@@ -111,10 +111,12 @@ export interface CreateCpanelCompanyPayload {
   }
   settings: {
     plan_id: number | null
+    /*
+     * Entitlements estruturais do tenant (company_module_settings). O catálogo
+     * `available_services` deste produto é intencionalmente vazio, por isso a
+     * lista pode ser enviada vazia.
+     */
     services: number[]
-    geolocation_radius_meters: number
-    facial_recognition_enabled: boolean
-    facial_recognition_threshold: number
   }
   admin: {
     name: string
@@ -170,11 +172,6 @@ export interface CpanelCompanyDetailResponse {
     uf: string
   }
   services: number[]
-  settings: {
-    geolocation_radius_meters: number
-    facial_recognition_enabled: boolean
-    facial_recognition_threshold: number
-  }
   admin: {
     id: number
     name: string

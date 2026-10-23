@@ -1,6 +1,10 @@
 'use client';
 
 import React from 'react';
+import AppHeader from '@/components/layout/AppHeader';
+import AuthGuard from '@/components/shared/AuthGuard';
+import { useLayout } from '@/hooks/useLayout';
+import styles from './AppShell.module.css';
 
 interface AppLayoutProps {
   sidebar: React.ReactNode;
@@ -8,10 +12,24 @@ interface AppLayoutProps {
 }
 
 export default function AppLayout({ sidebar, children }: AppLayoutProps) {
+  const { isSidebarCollapsed } = useLayout();
+
   return (
     <>
+      <a href="#conteudo" className={styles.skipLink}>
+        Ir para o conteúdo principal
+      </a>
+
       {sidebar}
-      <main className="main">{children}</main>
+
+      <div className={styles.shell} data-sidebar-collapsed={isSidebarCollapsed}>
+        <AppHeader />
+
+        <main id="conteudo" tabIndex={-1} className="main">
+          <AuthGuard>{children}</AuthGuard>
+        </main>
+      </div>
     </>
   );
 }
+

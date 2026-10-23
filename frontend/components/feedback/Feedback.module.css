@@ -9,9 +9,34 @@
   color: var(--color-text-secondary);
 }
 
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--gpros-radius-pill);
+  background: var(--gpros-bg-surface-secondary);
+  color: var(--gpros-brand-primary);
+}
+
+.emptyIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: var(--gpros-font-size-md);
+  font-weight: var(--gpros-font-weight-semibold);
+  color: var(--gpros-text-primary);
+}
+
 .message {
   margin: 0;
+  max-width: 52ch;
   font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 .action {

@@ -1,0 +1,73 @@
+.skipLink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: var(--gpros-z-skip-link, 3000);
+  padding: 10px 16px;
+  border-radius: var(--gpros-radius-md);
+  background: var(--gpros-brand-accent);
+  color: #1b2230;
+  font-size: var(--gpros-font-size-sm);
+  font-weight: var(--gpros-font-weight-bold);
+  text-decoration: none;
+  box-shadow: var(--gpros-shadow-md);
+  transform: translateY(-160%);
+  transition: transform 0.18s ease;
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+  outline: 2px solid #1b2230;
+  outline-offset: 2px;
+}
+
+/*
+ * Única fonte de verdade do offset do conteúdo.
+ * O menu lateral (fixo) nunca sobrepõe o cabeçalho nem o conteúdo:
+ * a shell inteira é deslocada pela largura real do menu.
+ */
+.shell {
+  --shell-sidebar-width: 288px;
+  --shell-header-h: 64px;
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--shell-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.2s ease-in-out;
+}
+
+.shell[data-sidebar-collapsed='true'] {
+  --shell-sidebar-width: 88px;
+}
+
+@media (max-width: 1024px) {
+  .shell,
+  .shell[data-sidebar-collapsed='true'] {
+    --shell-sidebar-width: 0px;
+    --shell-header-h: 56px;
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/*
+ * A `.main` do ui-kit é um elemento global (`class="main"`), não um módulo.
+ * Sem `:global`, o CSS Module reescreve o seletor para um hash que nunca
+ * casa com o DOM — era a causa do conteúdo deslocado em 260px e do overflow
+ * horizontal (GRAF-UI-01.2).
+ */
+.shell :global(.main) {
+  margin-left: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  flex: 1;
+}
+
+.shell :global(.main):focus {
+  outline: none;
+}
+

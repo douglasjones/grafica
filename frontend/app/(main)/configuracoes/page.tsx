@@ -16,11 +16,13 @@ import {
   companyDocumentService,
   CompanyDocumentData,
 } from '@/services/companyDocumentService';
-import companySettingsService, { CompanySettingsData, PAYROLL_PERIOD_OPTIONS } from '@/services/companySettingsService';
 import { CNPJService } from '@/services/cnpj.service';
 import { settingsPermissionService, SettingsPermissionFlags } from '@/services/settingsPermissionService';
-import serviceCatalogService, { CompanyServiceCatalogItem } from '@/services/serviceCatalogService';
+import { companyService, CompanyServiceItem } from '@/services/companyService';
 import Tabs, { type TabsItem } from '@/components/ui/Tabs';
+import DataGrid, { type DataGridColumn, type DataGridFilter } from '@/components/ui/DataGrid';
+import ContextualBreadcrumbBar from '@/components/layout/ContextualBreadcrumbBar';
+import SuperAgentTrigger from '@/components/super-agent/SuperAgentTrigger';
 import { useAuth } from '@/hooks/useAuth';
 import type { MenuItem } from '@/types/menu';
 
@@ -31,13 +33,9 @@ type ConfirmState = {
   onConfirm: (() => Promise<void>) | null
 }
 
-type SettingsTab = 'perfil' | 'parametros' | 'cnpjs' | 'servicos'
+type SettingsTab = 'perfil' | 'cnpjs' | 'modulos'
 type ProfileFormState = UpdateCompanyProfilePayload
 type ProfileFormErrors = Record<string, string>
-type ServiceFormState = {
-  name: string
-  description: string
-}
 const emptyAddress = {
   cep: '',
   rua: '',
@@ -57,11 +55,6 @@ const emptyProfileForm: ProfileFormState = {
   corporate_email: '',
   timezone: '',
   endereco: emptyAddress,
-}
-
-const emptyServiceForm: ServiceFormState = {
-  name: '',
-  description: '',
 }
 
 const hasSettingsModuleAccess = (items: MenuItem[]): boolean =>
@@ -163,6 +156,7 @@ export default function SettingsPageWrapper() {
 function SettingsPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const contextualOrigin = searchParams.get('from')
   const { user, menu, company } = useAuth()
   const razaoSocialRef = useRef<HTMLInputElement | null>(null)
   const [profile, setProfile] = useState<CompanyProfileData | null>(null)
@@ -171,7 +165,6 @@ function SettingsPage() {
   const [isEditingProfile, setIsEditingProfile] = useState(false)
   const [isSavingProfile, setIsSavingProfile] = useState(false)
   const [documents, setDocuments] = useState<CompanyDocumentData[]>([])
-  const [settings, setSettings] = useState<CompanySettingsData | null>(null)
   const [permissions, setPermissions] = useState<SettingsPermissionFlags>({
     canView: false,
     canCreate: false,
@@ -182,23 +175,15 @@ function SettingsPage() {
   const [busyDocumentId, setBusyDocumentId] = useState<number | null>(null)
   const [documentError, setDocumentError] = useState<string | null>(null)
   const [pageError, setPageError] = useState<string | null>(null)
-  const [settingsError, setSettingsError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
-  const [settingsSuccessMessage, setSettingsSuccessMessage] = useState<string | null>(null)
-  const [isSavingSettings, setIsSavingSettings] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [principalFilter, setPrincipalFilter] = useState('')
   const [activeTab, setActiveTab] = useState<SettingsTab>('perfil')
-  const [services, setServices] = useState<CompanyServiceCatalogItem[]>([])
-  const [serviceError, setServiceError] = useState<string | null>(null)
-  const [serviceSuccessMessage, setServiceSuccessMessage] = useState<string | null>(null)
-  const [showServiceModal, setShowServiceModal] = useState(false)
-  const [editingService, setEditingService] = useState<CompanyServiceCatalogItem | null>(null)
-  const [serviceForm, setServiceForm] = useState<ServiceFormState>(emptyServiceForm)
-  const [serviceFormError, setServiceFormError] = useState<string | null>(null)
-  const [isSavingService, setIsSavingService] = useState(false)
-  const [busyServiceId, setBusyServiceId] = useState<number | null>(null)
+  const [modules, setModules] = useState<CompanyServiceItem[]>([])
+  const [modulesError, setModulesError] = useState<string | null>(null)
+  const [modulesSuccessMessage, setModulesSuccessMessage] = useState<string | null>(null)
+  const [busyModuleId, setBusyModuleId] = useState<number | null>(null)
   const [confirmState, setConfirmState] = useState<ConfirmState>({
     open: false,
     title: '',
@@ -212,9 +197,8 @@ function SettingsPage() {
   const canDeleteDocument = permissions.canDelete
   const tabs: Array<TabsItem<SettingsTab>> = [
     { key: 'perfil', label: 'Perfil da Empresa' },
-    { key: 'parametros', label: 'Parâmetros' },
     { key: 'cnpjs', label: 'CNPJs' },
-    { key: 'servicos', label: 'Serviços' },
+    { key: 'modulos', label: 'Módulos' },
   ]
 
   const filteredDocuments = useMemo(() => {
@@ -278,18 +262,16 @@ function SettingsPage() {
         return
       }
 
-      const [nextProfile, nextDocuments, nextSettings, nextServices] = await Promise.all([
+      const [nextProfile, nextDocuments, nextModules] = await Promise.all([
         companyProfileService.get(),
         companyDocumentService.list(),
-        companySettingsService.get(),
-        serviceCatalogService.list(true),
+        companyService.list(),
       ])
 
       setProfile(nextProfile)
       setProfileForm(normalizeProfileForm(nextProfile))
       setDocuments(nextDocuments)
-      setSettings(nextSettings)
-      setServices(nextServices)
+      setModules(nextModules)
     } catch (err: any) {
       setPageError(err?.response?.data?.message || err?.message || 'Falha ao carregar configurações da empresa.')
     } finally {
@@ -303,7 +285,7 @@ function SettingsPage() {
 
   useEffect(() => {
     const tab = searchParams.get('tab')
-    if (tab === 'perfil' || tab === 'parametros' || tab === 'cnpjs' || tab === 'servicos') {
+    if (tab === 'perfil' || tab === 'cnpjs' || tab === 'modulos') {
       setActiveTab(tab)
       return
     }
@@ -318,107 +300,42 @@ function SettingsPage() {
   }
 
   const reloadDocumentsAndProfile = async () => {
-    const [nextProfile, nextDocuments, nextSettings, nextServices] = await Promise.all([
+    const [nextProfile, nextDocuments, nextModules] = await Promise.all([
       companyProfileService.get(),
       companyDocumentService.list(),
-      companySettingsService.get(),
-      serviceCatalogService.list(true),
+      companyService.list(),
     ])
 
     setProfile(nextProfile)
     setProfileForm(normalizeProfileForm(nextProfile))
     setDocuments(nextDocuments)
-    setSettings(nextSettings)
-    setServices(nextServices)
+    setModules(nextModules)
   }
 
-  const reloadServices = async () => {
-    const nextServices = await serviceCatalogService.list(true)
-    setServices(nextServices)
+  const reloadModules = async () => {
+    const nextModules = await companyService.list()
+    setModules(nextModules)
   }
 
-  const openCreateServiceModal = () => {
-    setEditingService(null)
-    setServiceForm(emptyServiceForm)
-    setServiceFormError(null)
-    setShowServiceModal(true)
-  }
-
-  const openEditServiceModal = (service: CompanyServiceCatalogItem) => {
-    setEditingService(service)
-    setServiceForm({
-      name: service.name,
-      description: service.description || '',
-    })
-    setServiceFormError(null)
-    setShowServiceModal(true)
-  }
-
-  const closeServiceModal = () => {
-    setShowServiceModal(false)
-    setEditingService(null)
-    setServiceForm(emptyServiceForm)
-    setServiceFormError(null)
-  }
-
-  const handleSaveService = async () => {
-    if (!serviceForm.name.trim()) {
-      setServiceFormError('Informe o nome do serviço.')
-      return
-    }
-
+  const handleToggleModule = async (module: CompanyServiceItem) => {
     try {
-      setIsSavingService(true)
-      setServiceFormError(null)
-      setServiceError(null)
-      setServiceSuccessMessage(null)
+      setBusyModuleId(module.id)
+      setModulesError(null)
+      setModulesSuccessMessage(null)
 
-      const payload = {
-        name: serviceForm.name.trim(),
-        description: serviceForm.description.trim() || null,
-        is_active: editingService?.is_active ?? true,
-      }
+      await companyService.update(module.id, !module.is_enabled)
 
-      if (editingService) {
-        await serviceCatalogService.update(editingService.id, payload)
-        setServiceSuccessMessage('Serviço atualizado com sucesso.')
-      } else {
-        await serviceCatalogService.create(payload)
-        setServiceSuccessMessage('Serviço criado com sucesso.')
-      }
+      setModulesSuccessMessage(
+        module.is_enabled
+          ? `Módulo "${module.name}" desativado para esta empresa.`
+          : `Módulo "${module.name}" ativado para esta empresa.`
+      )
 
-      await reloadServices()
-      closeServiceModal()
+      await reloadModules()
     } catch (err: any) {
-      setServiceFormError(firstValidationError(err) || err?.response?.data?.message || err?.message || 'Falha ao salvar o serviço.')
+      setModulesError(firstValidationError(err) || err?.response?.data?.message || err?.message || 'Falha ao atualizar o módulo.')
     } finally {
-      setIsSavingService(false)
-    }
-  }
-
-  const handleToggleService = async (service: CompanyServiceCatalogItem) => {
-    try {
-      setBusyServiceId(service.id)
-      setServiceError(null)
-      setServiceSuccessMessage(null)
-
-      if (service.is_active) {
-        await serviceCatalogService.deactivate(service.id)
-        setServiceSuccessMessage('Serviço desativado com sucesso.')
-      } else {
-        await serviceCatalogService.update(service.id, {
-          name: service.name,
-          description: service.description,
-          is_active: true,
-        })
-        setServiceSuccessMessage('Serviço ativado com sucesso.')
-      }
-
-      await reloadServices()
-    } catch (err: any) {
-      setServiceError(firstValidationError(err) || err?.response?.data?.message || err?.message || 'Falha ao atualizar o serviço.')
-    } finally {
-      setBusyServiceId(null)
+      setBusyModuleId(null)
     }
   }
 
@@ -525,30 +442,6 @@ function SettingsPage() {
     }
   }
 
-  const handleSaveSettings = async () => {
-    if (!settings || !permissions.canUpdate) {
-      return
-    }
-
-    try {
-      setIsSavingSettings(true)
-      setSettingsError(null)
-      setSettingsSuccessMessage(null)
-
-      const updated = await companySettingsService.update({
-        max_late_minutes: settings.max_late_minutes,
-        payroll_period: settings.payroll_period,
-      })
-
-      setSettings(updated)
-      setSettingsSuccessMessage('Parâmetros operacionais atualizados com sucesso.')
-    } catch (err: any) {
-      setSettingsError(firstValidationError(err) || err?.response?.data?.message || err?.message || 'Falha ao salvar os parâmetros operacionais.')
-    } finally {
-      setIsSavingSettings(false)
-    }
-  }
-
   const requestConfirm = (title: string, message: string, onConfirm: () => Promise<void>) => {
     setConfirmState({
       open: true,
@@ -603,6 +496,86 @@ function SettingsPage() {
     })
   }
 
+  const moduleColumns: DataGridColumn<CompanyServiceItem>[] = [
+    {
+      key: 'name',
+      header: 'Módulo',
+      sortable: true,
+      accessor: (module) => module.name,
+      render: (module) => (
+        <div>
+          <strong>{module.name}</strong>
+          {module.description ? <div style={{ fontSize: 12, color: '#64748b' }}>{module.description}</div> : null}
+        </div>
+      ),
+    },
+    {
+      key: 'slug',
+      header: 'Slug',
+      sortable: true,
+      accessor: (module) => module.slug,
+      render: (module) => module.slug,
+    },
+    {
+      key: 'type',
+      header: 'Tipo',
+      sortable: true,
+      accessor: (module) => module.type,
+      render: (module) => module.type,
+    },
+    {
+      key: 'status',
+      header: 'Status na empresa',
+      sortable: true,
+      accessor: (module) => (module.is_enabled ? 'Habilitado' : 'Desabilitado'),
+      render: (module) => (
+        <span className={`badge ${module.is_enabled ? 'badge-active' : 'badge-inactive'}`}>
+          {module.is_enabled ? 'Habilitado' : 'Desabilitado'}
+        </span>
+      ),
+    },
+    {
+      key: 'actions',
+      header: 'Ações',
+      align: 'right',
+      render: (module) => {
+        if (module.is_required) {
+          return <span style={{ fontSize: 12, color: '#64748b' }}>Módulo obrigatório</span>
+        }
+
+        if (!permissions.canUpdate) {
+          return <span style={{ fontSize: 12, color: '#64748b' }}>Sem permissão</span>
+        }
+
+        return (
+          <div className="table-actions">
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => void handleToggleModule(module)}
+              disabled={busyModuleId === module.id}
+              title={module.is_enabled ? 'Desabilitar módulo para esta empresa' : 'Habilitar módulo para esta empresa'}
+            >
+              {module.is_enabled ? <NoSymbolIcon className="bi" /> : <CheckCircleIcon className="bi" />}
+            </button>
+          </div>
+        )
+      },
+    },
+  ]
+
+  const moduleFilters: DataGridFilter<CompanyServiceItem>[] = [
+    {
+      key: 'status',
+      label: 'Status',
+      options: [
+        { label: 'Habilitado', value: 'true' },
+        { label: 'Desabilitado', value: 'false' },
+      ],
+      getValue: (module) => String(module.is_enabled),
+    },
+  ]
+
   if (isLoading) {
     return <LoadingOverlay />
   }
@@ -613,14 +586,19 @@ function SettingsPage() {
 
   return (
     <>
-      <div className="breadcrumb">
-        Administração / Configurações
-      </div>
+      <ContextualBreadcrumbBar
+        breadcrumb="Administração / Configurações"
+        origin={contextualOrigin}
+      />
 
       <div className="page-header">
         <div>
           <h1>Configurações da Empresa</h1>
-          <p>Revise o perfil da empresa, ajuste os parâmetros operacionais e gerencie os CNPJs vinculados.</p>
+          <p>Revise o perfil da empresa, gerencie os CNPJs vinculados e consulte os módulos liberados pelo GPROS.</p>
+        </div>
+
+        <div className="header-actions">
+          <SuperAgentTrigger mode="contextual" pageTitle="Configurações da Empresa" />
         </div>
       </div>
 
@@ -634,10 +612,8 @@ function SettingsPage() {
       {pageError ? <div className="alert alert-danger">{pageError}</div> : null}
       {successMessage ? <div className="alert alert-success">{successMessage}</div> : null}
       {documentError ? <div className="alert alert-danger">{documentError}</div> : null}
-      {settingsError ? <div className="alert alert-danger">{settingsError}</div> : null}
-      {settingsSuccessMessage ? <div className="alert alert-success">{settingsSuccessMessage}</div> : null}
-      {serviceError ? <div className="alert alert-danger">{serviceError}</div> : null}
-      {serviceSuccessMessage ? <div className="alert alert-success">{serviceSuccessMessage}</div> : null}
+      {modulesError ? <div className="alert alert-danger">{modulesError}</div> : null}
+      {modulesSuccessMessage ? <div className="alert alert-success">{modulesSuccessMessage}</div> : null}
 
       {!pageError ? (
         <>
@@ -646,7 +622,7 @@ function SettingsPage() {
               <div className="form-card-header">
                 <div>
                   <h3>Perfil da Empresa</h3>
-                  <p>Dados institucionais da conta, separados dos parâmetros operacionais.</p>
+                  <p>Dados institucionais da conta da empresa.</p>
                 </div>
 
                 <div className="header-actions">
@@ -863,100 +839,6 @@ function SettingsPage() {
             </div>
           ) : null}
 
-          {activeTab === 'parametros' && settings ? (
-            <>
-              <div className="form-card">
-              <div className="form-card-header">
-                <div>
-                  <h3>Parâmetros Operacionais</h3>
-                  <p>Ajuste as regras operacionais que a empresa pode alterar no dia a dia.</p>
-                </div>
-              </div>
-
-                <div className="form-card-body">
-                  <div className="form-grid" style={{ marginTop: 20 }}>
-                    <div className="form-group">
-                      <label className="form-label">Considerar falta após quantos minutos de atraso</label>
-                      <input
-                        type="number"
-                        min={5}
-                        max={120}
-                        className="form-input"
-                        value={settings.max_late_minutes}
-                        disabled={!permissions.canUpdate || isSavingSettings}
-                        onChange={(event) =>
-                          setSettings((current) => current ? ({
-                              ...current,
-                              max_late_minutes: Number(event.target.value),
-                            }) : current)
-                        }
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label className="form-label">Período de apuração da folha</label>
-                      <select
-                        className="form-select"
-                        value={settings.payroll_period}
-                        disabled={!permissions.canUpdate || isSavingSettings}
-                        onChange={(event) =>
-                          setSettings((current) => current ? ({
-                            ...current,
-                            payroll_period: event.target.value as CompanySettingsData['payroll_period'],
-                          }) : current)
-                        }
-                      >
-                        {(settings.payroll_period_options ?? PAYROLL_PERIOD_OPTIONS).map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {permissions.canUpdate ? (
-                    <div className="form-footer" style={{ marginTop: 24, paddingInline: 0, paddingBottom: 0 }}>
-                      <div className="form-footer-actions">
-                        <button type="button" className="btn btn-primary" onClick={() => void handleSaveSettings()} disabled={isSavingSettings}>
-                          {isSavingSettings ? 'Salvando...' : 'Salvar parâmetros'}
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="form-card">
-                <div className="form-card-header">
-                  <div>
-                    <h3>{settings.readonly_source_label || 'Definido pelo GPROS'}</h3>
-                    <p>Esses parâmetros são geridos pelo GPROS e ficam disponíveis apenas para consulta.</p>
-                  </div>
-                </div>
-
-                <div className="form-card-body" style={{ background: '#f8fafc', borderLeft: '4px solid #3b82f6' }}>
-                  <div className="form-grid">
-                    <div className="form-group">
-                      <label className="form-label">Raio de geolocalização</label>
-                      <input className="form-input" style={{ background: '#f1f5f9', borderColor: '#e2e8f0' }} value={`${settings.geolocation_radius_meters} metros`} readOnly />
-                    </div>
-                    <div className="form-group">
-                      <label className="form-label">Reconhecimento facial</label>
-                      <input className="form-input" style={{ background: '#f1f5f9', borderColor: '#e2e8f0' }} value={settings.facial_recognition_enabled ? 'Ativo' : 'Inativo'} readOnly />
-                    </div>
-                    {settings.facial_recognition_enabled ? (
-                      <div className="form-group">
-                        <label className="form-label">Acurácia facial</label>
-                        <input className="form-input" style={{ background: '#f1f5f9', borderColor: '#e2e8f0' }} value={`${settings.facial_recognition_threshold}%`} readOnly />
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            </>
-          ) : null}
-
           {activeTab === 'cnpjs' ? (
           <div className="table-card">
             <div className="form-card-header">
@@ -1100,140 +982,31 @@ function SettingsPage() {
           </div>
           ) : null}
 
-          {activeTab === 'servicos' ? (
+          {activeTab === 'modulos' ? (
             <div className="table-card">
               <div className="form-card-header">
                 <div>
-                  <h3>Serviços</h3>
-                  <p>Cadastre os serviços prestados pela empresa para uso em propostas, contratos e configurações comerciais.</p>
-                </div>
-
-                <div className="header-actions">
-                  {permissions.canCreate ? (
-                    <button type="button" className="btn btn-primary" onClick={openCreateServiceModal}>
-                      + Novo Serviço
-                    </button>
-                  ) : null}
+                  <h3>Módulos</h3>
+                  <p>Módulos liberados pelo GPROS para esta empresa. O catálogo, o tipo e os itens obrigatórios são definidos pelo GPROS.</p>
                 </div>
               </div>
 
-              {services.length === 0 ? (
-                <div className="empty-state">
-                  <p>Nenhum serviço cadastrado</p>
-                  {permissions.canCreate ? (
-                    <button type="button" className="btn btn-primary" onClick={openCreateServiceModal}>
-                      + Novo Serviço
-                    </button>
-                  ) : null}
-                </div>
-              ) : (
-                <div className="table-wrap">
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        <th>Nome</th>
-                        <th>Descrição</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {services.map((service) => (
-                        <tr key={service.id}>
-                          <td>{service.name}</td>
-                          <td>{service.description || '-'}</td>
-                          <td>
-                            <span className={`badge ${service.is_active ? 'badge-active' : 'badge-inactive'}`}>
-                              {service.is_active ? 'Ativo' : 'Inativo'}
-                            </span>
-                          </td>
-                          <td>
-                            <div className="table-actions">
-                              {permissions.canUpdate ? (
-                                <button
-                                  type="button"
-                                  className="btn btn-secondary btn-sm"
-                                  onClick={() => openEditServiceModal(service)}
-                                  disabled={busyServiceId === service.id}
-                                  title="Editar serviço"
-                                >
-                                  <PencilSquareIcon className="bi" />
-                                </button>
-                              ) : null}
-
-                              {(permissions.canDelete || permissions.canUpdate) ? (
-                                <button
-                                  type="button"
-                                  className="btn btn-secondary btn-sm"
-                                  onClick={() => void handleToggleService(service)}
-                                  disabled={busyServiceId === service.id}
-                                  title={service.is_active ? 'Desativar serviço' : 'Ativar serviço'}
-                                >
-                                  <CheckCircleIcon className="bi" />
-                                </button>
-                              ) : null}
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+              <DataGrid
+                data={modules}
+                columns={moduleColumns}
+                rowKey={(module) => String(module.id)}
+                searchable
+                searchPlaceholder="Buscar módulo..."
+                searchBy={[(module) => module.name, (module) => module.slug, (module) => module.type]}
+                filters={moduleFilters}
+                paginate={false}
+                emptyMessage="Nenhum módulo habilitado para esta empresa."
+              />
             </div>
           ) : null}
 
         </>
       ) : null}
-
-      <div className={`modal-backdrop ${showServiceModal ? 'show' : ''}`}>
-        <div className="modal">
-          <div className="modal-header">
-            <h3>{editingService ? 'Editar Serviço' : 'Novo Serviço'}</h3>
-            <button type="button" className="modal-close" onClick={closeServiceModal} aria-label="Fechar">
-              ×
-            </button>
-          </div>
-
-          <div className="modal-body">
-            <div className="form-grid">
-              <div className="form-group full-width">
-                <label className="form-label">Nome <span className="req">*</span></label>
-                <input
-                  className="form-input"
-                  value={serviceForm.name}
-                  onChange={(event) => setServiceForm((prev) => ({ ...prev, name: event.target.value }))}
-                />
-              </div>
-
-              <div className="form-group full-width">
-                <label className="form-label">Descrição</label>
-                <textarea
-                  className="form-textarea"
-                  rows={4}
-                  value={serviceForm.description}
-                  onChange={(event) => setServiceForm((prev) => ({ ...prev, description: event.target.value }))}
-                />
-              </div>
-            </div>
-
-            {serviceFormError ? (
-              <div className="alert alert-danger" style={{ marginTop: 16 }}>
-                {serviceFormError}
-              </div>
-            ) : null}
-          </div>
-
-          <div className="modal-footer">
-            <button type="button" className="btn btn-secondary" onClick={closeServiceModal}>
-              Cancelar
-            </button>
-            <button type="button" className="btn btn-primary" onClick={() => void handleSaveService()} disabled={isSavingService}>
-              {isSavingService ? 'Salvando...' : 'Salvar Serviço'}
-            </button>
-          </div>
-        </div>
-      </div>
 
       {confirmState.open && confirmState.onConfirm ? (
         <AlertDialog

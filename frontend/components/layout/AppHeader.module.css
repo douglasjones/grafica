@@ -1,0 +1,205 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--gpros-z-header, 900);
+  display: flex;
+  align-items: center;
+  gap: var(--gpros-space-4);
+  min-height: var(--shell-header-h, 64px);
+  padding: 0 24px;
+  background: var(--gpros-bg-surface);
+  border-bottom: 1px solid var(--gpros-border-subtle);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--gpros-border-subtle);
+  border-radius: var(--gpros-radius-md);
+  background: var(--gpros-bg-surface-secondary);
+  color: var(--gpros-text-primary);
+  cursor: pointer;
+}
+
+.menuButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.menuButton:hover {
+  background: var(--gpros-bg-surface-hover);
+}
+
+.context {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contextArea {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gpros-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contextPage {
+  font-size: var(--gpros-font-size-md);
+  font-weight: var(--gpros-font-weight-bold);
+  line-height: 1.2;
+  color: var(--gpros-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gpros-space-4);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.companyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gpros-space-2);
+  max-width: 260px;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--gpros-border-subtle);
+  border-radius: var(--gpros-radius-pill);
+  background: var(--gpros-bg-surface-secondary);
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+  line-height: 1.2;
+}
+
+.companyIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--gpros-text-tertiary, #7b8a9d);
+}
+
+.companyName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--gpros-font-weight-semibold, 600);
+  color: var(--gpros-text-primary);
+}
+
+.userBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  max-width: 200px;
+}
+
+.userName {
+  font-size: var(--gpros-font-size-sm);
+  font-weight: 600;
+  color: var(--gpros-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.userRole {
+  font-size: 11px;
+  color: var(--gpros-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.logoutButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--gpros-border-subtle);
+  border-radius: var(--gpros-radius-md);
+  background: transparent;
+  color: var(--gpros-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.logoutButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.logoutButton:hover {
+  background: color-mix(in srgb, var(--gpros-danger) 8%, var(--gpros-bg-surface));
+  border-color: color-mix(in srgb, var(--gpros-danger) 28%, var(--gpros-border-default));
+  color: var(--gpros-danger);
+}
+
+.menuButton:focus-visible,
+.logoutButton:focus-visible {
+  outline: 2px solid var(--gpros-brand-primary);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 1025px) {
+  .menuButton {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header {
+    padding: 0 16px;
+    gap: var(--gpros-space-3);
+  }
+}
+
+@media (max-width: 720px) {
+  .companyChip {
+    padding: 6px 8px;
+  }
+
+  .companyName {
+    display: none;
+  }
+
+  .userBlock {
+    display: none;
+  }
+
+  .actions {
+    gap: var(--gpros-space-2);
+  }
+}

@@ -59,10 +59,12 @@ export type CompanyFormState = {
   }
   settings: {
     plan_id: number | null
+    /*
+     * `available_services` é o catálogo estrutural de entitlements do tenant
+     * (company_module_settings). O catálogo deste produto é intencionalmente vazio,
+     * portanto a seleção é opcional e pode seguir vazia.
+     */
     services: number[]
-    geolocation_radius_meters: number
-    facial_recognition_enabled: boolean
-    facial_recognition_threshold: number
   }
   admin: {
     name: string
@@ -109,9 +111,6 @@ const emptyFormData: CompanyFormState = {
   settings: {
     plan_id: null,
     services: [],
-    geolocation_radius_meters: 500,
-    facial_recognition_enabled: true,
-    facial_recognition_threshold: 80,
   },
   admin: {
     name: '',
@@ -210,9 +209,6 @@ export const mapToFormData = (data: CpanelCompanyDetailResponse): CompanyFormSta
   settings: {
     plan_id: data.company.plan_id ?? null,
     services: Array.isArray(data.services) ? data.services : [],
-    geolocation_radius_meters: data.settings?.geolocation_radius_meters ?? 500,
-    facial_recognition_enabled: data.settings?.facial_recognition_enabled ?? true,
-    facial_recognition_threshold: data.settings?.facial_recognition_threshold ?? 80,
   },
   admin: {
     name: data.admin.name ?? '',
@@ -272,9 +268,6 @@ export const buildPayload = (
     settings: {
       plan_id: formData.settings.plan_id,
       services: formData.settings.services,
-      geolocation_radius_meters: formData.settings.geolocation_radius_meters,
-      facial_recognition_enabled: formData.settings.facial_recognition_enabled,
-      facial_recognition_threshold: formData.settings.facial_recognition_threshold,
     },
     admin: {
       name: formData.admin.name.trim(),
@@ -357,20 +350,6 @@ export default function CompanyForm({
     if (formData.address.uf.trim().length !== 2) nextErrors['address.uf'] = 'Informe a UF com 2 letras.'
 
     if (!formData.settings.plan_id) nextErrors['settings.plan_id'] = 'Selecione o plano.'
-    if (formData.settings.services.length === 0) nextErrors['settings.services'] = 'Selecione pelo menos um serviço.'
-    if (!Number.isFinite(formData.settings.geolocation_radius_meters) || formData.settings.geolocation_radius_meters < 50 || formData.settings.geolocation_radius_meters > 100000) {
-      nextErrors['settings.geolocation_radius_meters'] = 'Informe um raio entre 50 e 100000 metros.'
-    }
-    if (
-      formData.settings.facial_recognition_enabled
-      && (
-        !Number.isFinite(formData.settings.facial_recognition_threshold)
-        || formData.settings.facial_recognition_threshold < 50
-        || formData.settings.facial_recognition_threshold > 100
-      )
-    ) {
-      nextErrors['settings.facial_recognition_threshold'] = 'Informe uma acurácia entre 50% e 100%.'
-    }
 
     if (!formData.admin.name.trim()) nextErrors['admin.name'] = 'Informe o nome do administrador.'
     if (!formData.admin.email.trim()) {
@@ -422,9 +401,6 @@ export default function CompanyForm({
               services: servicesResponse
                 .filter((service) => service.is_default)
                 .map((service) => service.id),
-              geolocation_radius_meters: emptyFormData.settings.geolocation_radius_meters,
-              facial_recognition_enabled: emptyFormData.settings.facial_recognition_enabled,
-              facial_recognition_threshold: emptyFormData.settings.facial_recognition_threshold,
             },
           }
           setFormData(nextFormData)
@@ -835,7 +811,7 @@ export default function CompanyForm({
           <div className="form-card-header">
             <div>
               <h3>Configuração</h3>
-              <p>Defina o plano e os serviços habilitados.</p>
+              <p>Defina o plano contratado e os módulos estruturais do tenant.</p>
             </div>
           </div>
 
@@ -859,75 +835,34 @@ export default function CompanyForm({
               </div>
 
               <div className={`form-group full-width${errors['settings.services'] ? ' has-error' : ''}`}>
-                <label className="form-label">Serviços <span className="req">*</span></label>
-                <div>
-                  {services.map((service) => (
-                    <label key={service.id} className="form-check">
-                      <input
-                        type="checkbox"
-                        checked={formData.settings.services.includes(service.id)}
-                        onChange={() => toggleService(service.id)}
-                      />
-                      <div>
-                        <div className="form-check-label">{service.name}</div>
-                        <div className="form-check-desc">
-                          {service.is_default ? 'Serviço padrão habilitado por padrão.' : 'Serviço opcional para esta empresa.'}
+                <label className="form-label">Módulos do tenant</label>
+                {services.length === 0 ? (
+                  <div className="form-hint">
+                    Nenhum módulo estrutural disponível para seleção. A empresa será criada com a configuração padrão do produto.
+                  </div>
+                ) : (
+                  <div>
+                    {services.map((service) => (
+                      <label key={service.id} className="form-check">
+                        <input
+                          type="checkbox"
+                          checked={formData.settings.services.includes(service.id)}
+                          onChange={() => toggleService(service.id)}
+                        />
+                        <div>
+                          <div className="form-check-label">{service.name}</div>
+                          <div className="form-check-desc">
+                            {service.is_default ? 'Habilitado por padrão para novas empresas.' : 'Opcional para esta empresa.'}
+                          </div>
                         </div>
-                      </div>
-                    </label>
-                  ))}
-                </div>
+                      </label>
+                    ))}
+                  </div>
+                )}
+                <div className="form-hint">Seleção estrutural de módulos (opcional).</div>
                 {errors['settings.services'] ? <div className="form-error">{errors['settings.services']}</div> : null}
               </div>
 
-              <div className={`form-group${errors['settings.geolocation_radius_meters'] ? ' has-error' : ''}`}>
-                <label className="form-label">Raio de geolocalização (m) <span className="req">*</span></label>
-                <input
-                  ref={registerFieldRef('settings.geolocation_radius_meters')}
-                  type="number"
-                  min={50}
-                  max={100000}
-                  className="form-input"
-                  value={formData.settings.geolocation_radius_meters}
-                  onChange={(event) => updateSettingsField('geolocation_radius_meters', Number(event.target.value))}
-                />
-                <div className="form-hint">Parâmetro interno do GPROS exibido como somente leitura para a empresa.</div>
-                {errors['settings.geolocation_radius_meters'] ? <div className="form-error">{errors['settings.geolocation_radius_meters']}</div> : null}
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Reconhecimento facial</label>
-                <label className="toggle-row" style={{ justifyContent: 'space-between', borderBottom: 'none', padding: '12px 0 0' }}>
-                  <div>
-                    <h4>Ativar validação facial</h4>
-                    <p>Quando ativo, a empresa verá este parâmetro apenas para consulta.</p>
-                  </div>
-                  <span className="toggle">
-                    <input
-                      type="checkbox"
-                      checked={formData.settings.facial_recognition_enabled}
-                      onChange={(event) => updateSettingsField('facial_recognition_enabled', event.target.checked)}
-                    />
-                    <span className="toggle-track" />
-                  </span>
-                </label>
-              </div>
-
-              {formData.settings.facial_recognition_enabled ? (
-                <div className={`form-group${errors['settings.facial_recognition_threshold'] ? ' has-error' : ''}`}>
-                  <label className="form-label">Acurácia facial (%) <span className="req">*</span></label>
-                  <input
-                    ref={registerFieldRef('settings.facial_recognition_threshold')}
-                    type="number"
-                    min={50}
-                    max={100}
-                    className="form-input"
-                    value={formData.settings.facial_recognition_threshold}
-                    onChange={(event) => updateSettingsField('facial_recognition_threshold', Number(event.target.value))}
-                  />
-                  {errors['settings.facial_recognition_threshold'] ? <div className="form-error">{errors['settings.facial_recognition_threshold']}</div> : null}
-                </div>
-              ) : null}
             </div>
           </div>
         </div>

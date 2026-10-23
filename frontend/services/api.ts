@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { setAuthFlashMessage } from '@/lib/authFlash'
+import { resolveSessionExpiredMessage, setAuthFlashMessage } from '@/lib/authFlash'
 
 const PUBLIC_ROUTES = ['/login', '/esqueci-senha', '/change-password']
 
@@ -49,9 +49,10 @@ api.interceptors.response.use(
       !isAuthMeRequest &&
       !isPublicRoute()
     ) {
-      const msg =
-        (typeof error.response?.data?.message === 'string' && error.response.data.message) ||
-        'Sessão inválida ou expirada. Entre novamente.'
+      // Mensagem genérica do guard ("Não autenticado.") não explica nada ao
+      // usuário; `resolveSessionExpiredMessage` troca por texto acionável
+      // (SPEC GRAF-ESTAB-01 §5) e preserva mensagens específicas da API.
+      const msg = resolveSessionExpiredMessage(error.response?.data?.message)
       setAuthFlashMessage(msg)
       clearSessionStorage()
       window.location.href = '/login'

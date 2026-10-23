@@ -1,0 +1,57 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gpros-space-3);
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-bottom: var(--gpros-space-4);
+}
+
+/* O respiro vertical passa a pertencer à linha (evita margem duplicada). */
+.row > :global(.breadcrumb) {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gpros-space-2);
+  min-height: 32px;
+  padding: 0 var(--gpros-space-2);
+  border-radius: var(--gpros-radius-sm);
+  color: var(--gpros-text-secondary);
+  font-size: var(--gpros-font-size-sm);
+  font-weight: var(--gpros-font-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.backLink:hover {
+  background: var(--gpros-bg-surface-hover);
+  color: var(--gpros-brand-primary);
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--gpros-brand-primary);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .row {
+    align-items: flex-start;
+    gap: var(--gpros-space-2);
+  }
+
+  .backLink {
+    min-height: 36px;
+  }
+}

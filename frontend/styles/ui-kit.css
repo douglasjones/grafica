@@ -293,7 +293,7 @@ body {
   font-weight: 800; letter-spacing: -0.5px;
 }
 .page-header p { font-size: var(--fs-md); color: var(--text-secondary); margin-top: 4px; }
-.header-actions { display: flex; gap: 10px; align-items: center; }
+.header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
 
 /* ================================================================
@@ -545,19 +545,31 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
 /* Pagination */
 .table-footer {
   display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px 16px;
   padding: 14px 20px; border-top: 1px solid var(--border-light);
   font-size: 13px; color: var(--text-secondary);
 }
-.pagination { display: flex; gap: 4px; }
+.pagination {
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-wrap: wrap; gap: 8px; margin-left: auto;
+}
+.pagination .page-indicator { white-space: nowrap; }
+.pagination .form-select {
+  width: auto; min-width: 118px; max-width: 100%;
+  padding: 6px 32px 6px 10px; font-size: var(--fs-sm);
+}
 .page-btn {
-  width: 32px; height: 32px; border-radius: var(--r-sm);
+  min-width: 32px; height: 32px; padding: 0 10px; border-radius: var(--r-sm);
   border: 1px solid var(--border); background: var(--bg-card);
   color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 600;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-body); transition: all var(--duration);
+  white-space: nowrap; flex: 0 0 auto;
 }
 .page-btn:hover { border-color: var(--accent); color: var(--accent); }
 .page-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.page-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.page-btn:disabled:hover { border-color: var(--border); color: var(--text-secondary); }
 
 /* Empty State */
 .empty-state { padding: 60px 20px; text-align: center; }
@@ -1126,6 +1138,121 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
 .form-footer-actions { display: flex; gap: 10px; }
 
 /* ================================================================
+   [11.1] STAGE CARD — ETAPA DA FICHA TÉCNICA (GRAF-UX-03-F3)
+   ────────────────────────────────────────────────────────────────
+   Etapa em duas camadas (P-3.3): camada 1 sempre visível, camada 2
+   recolhível. Extensão do cartão existente — sem acordeão novo.
+   ================================================================ */
+
+/* Cabeçalho: título, subtítulo e resumo em uma linha de leitura */
+.stage-card-header-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.stage-card-title {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 700;
+  color: var(--text-primary);
+}
+.stage-card-title .badge { font-family: var(--font-body); }
+.stage-card-label {
+  font-family: var(--font-body); font-size: var(--fs-md); font-weight: 500;
+  color: var(--text-secondary);
+}
+.stage-card-summary { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+/* Camada 1 */
+.stage-layer-title {
+  font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 700;
+  color: var(--text-primary); margin: 0 0 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+.stage-layer-hint { font-size: var(--fs-sm); font-weight: 400; color: var(--text-secondary); }
+.stage-primary-resource {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px 24px; align-items: start;
+}
+.stage-inline-action { margin-top: 6px; display: inline-flex; }
+.stage-blockers {
+  margin-top: 18px; padding: 12px 14px;
+  border: 1px solid var(--warning-border); background: var(--warning-bg);
+  border-radius: var(--r-sm);
+}
+.stage-blockers-title {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0 0 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-primary);
+}
+.stage-blockers-title svg { width: 14px; height: 14px; color: var(--warning); flex: 0 0 auto; }
+.stage-blockers ul {
+  margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;
+  font-size: var(--fs-sm); color: var(--text-secondary);
+}
+
+/* Camada 2 — recolhível */
+.stage-complements { margin-top: 22px; border-top: 1px solid var(--border-light); padding-top: 6px; }
+.stage-complements-toggle {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  width: 100%; min-height: 44px; padding: 12px 8px;
+  background: none; border: 0; border-radius: var(--r-sm); cursor: pointer;
+  font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 700;
+  color: var(--text-primary); text-align: left;
+}
+.stage-complements-toggle:hover { background: var(--bg-hover); }
+.stage-complements-toggle:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.stage-complements-toggle svg { width: 16px; height: 16px; color: var(--text-tertiary); flex: 0 0 auto; transition: transform var(--duration) var(--ease); }
+.stage-complements-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.stage-complements-summary { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 500; color: var(--text-secondary); }
+.stage-complements-action { margin-left: auto; font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
+.stage-complements-static { display: flex; align-items: center; padding: 12px 8px; font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 700; color: var(--text-primary); }
+.stage-complements-body { display: flex; flex-direction: column; gap: 20px; padding: 4px 0 0; }
+
+/* Blocos internos da camada 2 (recurso adicional, material, terceirização) */
+.stage-block {
+  border: 1px solid var(--border-light); border-radius: var(--r-md);
+  padding: 16px; background: var(--bg-input);
+}
+.stage-block-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 12px;
+}
+.stage-block-title { font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 600; color: var(--text-primary); margin: 0; }
+.form-group > .stage-block-title { margin-bottom: 8px; }
+.stage-block-meta { font-size: var(--fs-sm); color: var(--text-secondary); }
+.stage-conversions { border: 0; margin: 0; padding: 0; min-width: 0; }
+.stage-conversions legend { padding: 0; margin-bottom: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-secondary); }
+.stage-checkboxes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+
+@media (max-width: 1024px) {
+  .stage-primary-resource { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .stage-complements-action { margin-left: 0; }
+  .stage-block { padding: 12px; }
+}
+
+/* ================================================================
+   [11.2] CONTEXTUAL CREATE — CRIAR SEM SAIR DA FICHA (GRAF-UX-03-F4)
+   ────────────────────────────────────────────────────────────────
+   Gatilho de criação ao lado do seletor que ficaria vazio (P-4/CA-UX-16).
+   Ação secundária: o caminho principal continua sendo escolher o que já
+   existe. Quando não há permissão, o mesmo ponto mostra a orientação.
+   ================================================================ */
+.contextual-create-actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  margin-top: 6px;
+}
+.contextual-create-actions:empty { display: none; }
+.contextual-create-actions .btn { white-space: nowrap; }
+.contextual-create-actions .btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.contextual-create-hint {
+  font-size: var(--fs-sm); color: var(--text-tertiary); line-height: 1.5;
+}
+/* Variante usada dentro de um formulário (abaixo do select), para o cadastro
+   encadeado — "+ Novo processo" dentro de "+ Criar operação". */
+.contextual-create-inline {
+  margin-top: 8px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+
+/* ================================================================
    [12] ALERTS
    ────────────────────────────────────────────────────────────────
    Variants: .alert-info, .alert-success, .alert-warning, .alert-danger
@@ -1195,6 +1322,15 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
 }
 .modal-close:hover { background: var(--bg-hover); color: var(--text-primary); }
 .modal-close svg { width: 18px; height: 18px; }
+/* Formularios dentro de modais preservam a cadeia flex do `.modal`:
+   apenas o corpo rola e o rodape com as acoes permanece sempre visivel. */
+.modal > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
 .modal-body { padding: 24px; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
 .modal-body p { font-size: var(--fs-md); color: var(--text-secondary); line-height: 1.6; }
 .modal-form-flex {
@@ -1386,6 +1522,9 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
     width: 100%;
   }
   .stats-row { grid-template-columns: 1fr; }
+  .table-footer { flex-direction: column; align-items: stretch; gap: 10px; }
+  .pagination { width: 100%; margin-left: 0; justify-content: center; }
+  .pagination .form-select { flex: 1 1 140px; min-width: 0; }
   .clients-page {
     margin: calc(var(--sp-lg) * -1) calc(var(--sp-md) * -1);
     padding: var(--sp-lg) var(--sp-md);
@@ -1446,3 +1585,17 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
   .form-footer-actions { width: 100%; }
   .form-footer-actions .btn { flex: 1; justify-content: center; }
 }
+
+/* ================================================================
+   [18] SHELL AUTENTICADO — CAMADAS (GRAF-UI-01)
+   Escala única de z-index para cabeçalho, gaveta e bloqueios de tela.
+   ================================================================ */
+:root {
+  --gpros-z-header: 900;
+  --gpros-z-drawer-backdrop: 999;
+  --gpros-z-drawer: 1000;
+  --gpros-z-auth-gate: 1200;
+  --gpros-z-skip-link: 3000;
+  --gpros-shell-breakpoint: 1024px;
+}
+
