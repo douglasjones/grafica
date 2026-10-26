@@ -1,0 +1,433 @@
+{
+  "generatedAt": "2026-10-22T11:03:25.657Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true,
+    "fieldsBeforeSubmit": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24
+    }
+  },
+  "discovery": {
+    "optionsStatus": 200,
+    "operations": 8,
+    "processGroups": [
+      {
+        "name": "HML FIX-01 Processo criado 494329",
+        "options": [
+          "HML FIX-01 Operacao criada 494329"
+        ]
+      },
+      {
+        "name": "HML FIX-01 Processo criado 614534",
+        "options": [
+          "HML FIX-01 Operacao criada 614534"
+        ]
+      },
+      {
+        "name": "HML FIX-01 Processo criado 737086",
+        "options": [
+          "HML FIX-01 Operacao criada 737086"
+        ]
+      },
+      {
+        "name": "HML FIX-01 Processo criado 765662",
+        "options": [
+          "HML FIX-01 Operacao criada 765662"
+        ]
+      },
+      {
+        "name": "Acabamento HML BASE03",
+        "options": [
+          "Acabamento final HML BASE03",
+          "Acabamento final HML BASE03 B",
+          "Acabamento final HML BASE03 C",
+          "Acabamento final HML BASE03 D"
+        ]
+      }
+    ],
+    "sheetsScanned": 5,
+    "draftTarget": {
+      "sheetId": 28,
+      "code": "HML04B-407447",
+      "draftId": 43,
+      "stages": 1,
+      "blockers": [],
+      "materials": 2,
+      "primaryResources": 1
+    },
+    "emptyDraftTarget": {
+      "sheetId": 30,
+      "code": "HML04B-DIG-407447",
+      "draftId": 44,
+      "stages": 0,
+      "blockers": [
+        "stages"
+      ],
+      "materials": 0,
+      "primaryResources": 0
+    },
+    "readOnlyTarget": {
+      "sheetId": 33,
+      "code": "HML04B-ADE-407447",
+      "versionId": 38,
+      "status": "active",
+      "isEditable": false,
+      "stages": 1,
+      "materials": 1
+    }
+  },
+  "checks": {
+    "camadaUmSempreVisivel": {
+      "operation": 1,
+      "label": 1,
+      "setupTime": 1,
+      "setupCost": 1,
+      "runTime": 1,
+      "primaryResource": 1,
+      "primaryQuantity": 1,
+      "primaryResourceDisabled": false,
+      "layerTitle": [
+        "O que esta etapa faz — o essencial para o cálculo"
+      ],
+      "cards": [
+        {
+          "id": "stage-card-stage-26",
+          "title": "Etapa 1",
+          "summary": "preparação 30 min · 1 recurso · 2 materiais"
+        }
+      ],
+      "toggles": [
+        {
+          "id": "stage-complements-toggle-stage-26",
+          "tag": "BUTTON",
+          "expanded": "false",
+          "controls": "stage-complements-stage-26",
+          "controlsExists": false,
+          "text": "Complementos desta etapa 0 recursos adicionais · 2 materiais Mostrar",
+          "active": false
+        }
+      ],
+      "visibleWithoutExpanding": true,
+      "onlyPrimaryResourceInLayer1": true,
+      "layerTitlePresent": true
+    },
+    "camadaDoisRecolhida": {
+      "toggles": [
+        {
+          "id": "stage-complements-toggle-stage-26",
+          "tag": "BUTTON",
+          "expanded": "false",
+          "controls": "stage-complements-stage-26",
+          "controlsExists": false,
+          "text": "Complementos desta etapa 0 recursos adicionais · 2 materiais Mostrar",
+          "active": false
+        }
+      ],
+      "layer2": {
+        "containers": 0,
+        "containerIds": [],
+        "materialSelect": 0,
+        "materialMode": 0,
+        "materialQuantity": 0,
+        "materialWaste": 0,
+        "addMaterial": 0,
+        "addResource": 0,
+        "notes": 0,
+        "parallel": 0,
+        "blocks": [
+          "Recurso principal"
+        ],
+        "conversions": [],
+        "conversionFields": 0,
+        "primaryDisabled": null
+      },
+      "collapsedByDefault": true,
+      "controlsResolvable": true,
+      "summary": "preparação 30 min · 1 recurso · 2 materiais",
+      "summaryShowsCounters": true
+    },
+    "tecladoAlterna": {
+      "toggleId": "stage-complements-toggle-stage-26",
+      "afterEnter": {
+        "expanded": "true",
+        "controlsExists": true,
+        "materialSelects": 2,
+        "notes": 1,
+        "blocks": [
+          "Recurso principal",
+          "Como esta etapa se comporta",
+          "Recursos adicionais",
+          "Materiais consumidos",
+          "Adesivo vinilico (04.B)",
+          "Papel couche 300g (04.B)"
+        ],
+        "conversions": [
+          "Conversões de unidade"
+        ],
+        "activeElementId": "stage-complements-toggle-stage-26"
+      },
+      "afterSpace": {
+        "expanded": "false",
+        "materialSelects": 0,
+        "activeElementId": "stage-complements-toggle-stage-26"
+      },
+      "afterEnterAgain": {
+        "expanded": "true",
+        "materialSelects": 2
+      },
+      "usingKeyboardOnly": true,
+      "focusKeptOnToggle": true,
+      "containerId": "stage-complements-stage-26",
+      "ariaControlsPointsToContainer": true
+    },
+    "dp05Agrupamento": {
+      "open": true,
+      "triggerExpanded": "true",
+      "triggerControls": "stage-operation-stage-26-listbox",
+      "listboxId": "stage-operation-stage-26-listbox",
+      "listboxLabelled": "Opções disponíveis",
+      "optionCount": 8,
+      "options": [
+        "HML FIX-01 Operacao criada 494329 HMLF01-N-OP1494329",
+        "HML FIX-01 Operacao criada 614534 HMLF01-N-OP1614534",
+        "HML FIX-01 Operacao criada 737086 HMLF01-N-OP1737086",
+        "HML FIX-01 Operacao criada 765662 HMLF01-N-OP1765662",
+        "Acabamento final HML BASE03 HMLB03-OP1",
+        "Acabamento final HML BASE03 B HMLB03B-OP1",
+        "Acabamento final HML BASE03 C HMLB03C-OP1",
+        "Acabamento final HML BASE03 D HMLB03D-OP1"
+      ],
+      "groups": [
+        "HML FIX-01 Processo criado 494329",
+        "HML FIX-01 Processo criado 614534",
+        "HML FIX-01 Processo criado 737086",
+        "HML FIX-01 Processo criado 765662",
+        "Acabamento HML BASE03"
+      ],
+      "groupOptionCounts": [
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "headerTexts": [
+        "HML FIX-01 PROCESSO CRIADO 494329",
+        "HML FIX-01 PROCESSO CRIADO 614534",
+        "HML FIX-01 PROCESSO CRIADO 737086",
+        "HML FIX-01 PROCESSO CRIADO 765662",
+        "ACABAMENTO HML BASE03"
+      ],
+      "searchPlaceholder": "Buscar operação por nome ou código",
+      "searchValue": "",
+      "activeDescendant": "stage-operation-stage-26-listbox-option-5",
+      "highlightedText": "HML FIX-01 Operacao criada 494329 HMLF01-N-OP1494329",
+      "emptyMessage": null,
+      "triggerText": "HML FIX-01 Operacao criada 494329 HMLF01-N-OP1494329 ▾",
+      "expectedGroups": [
+        "HML FIX-01 Processo criado 494329",
+        "HML FIX-01 Processo criado 614534",
+        "HML FIX-01 Processo criado 737086",
+        "HML FIX-01 Processo criado 765662",
+        "Acabamento HML BASE03"
+      ],
+      "expectedGroupCounts": [
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "expectedOptions": 8,
+      "groupedByProcess": true,
+      "headersAreNotSelectable": true,
+      "searchInputPresent": true,
+      "optionShowsCodeAsMetadata": true
+    },
+    "buscaPreservada": {
+      "nameTerm": "494329",
+      "nameExpected": 1,
+      "nameResult": {
+        "count": 1,
+        "groups": [
+          "HML FIX-01 Processo criado 494329"
+        ]
+      },
+      "codeTerm": "OP1494329",
+      "codeExpected": 1,
+      "codeResult": {
+        "count": 1,
+        "options": [
+          "HML FIX-01 Operacao criada 494329 HMLF01-N-OP1494329"
+        ]
+      },
+      "emptyResult": {
+        "count": 0,
+        "message": "Nenhuma operação encontrada"
+      },
+      "clearedCount": 8,
+      "findsByName": true,
+      "findsByCode": true,
+      "showsEmptyMessage": true,
+      "restoresFullListWhenCleared": true,
+      "groupsMatchFilteredResults": true
+    },
+    "selecaoPorTeclado": {
+      "initialHighlight": "HML FIX-01 Operacao criada 494329 HMLF01-N-OP1494329",
+      "initialActiveDescendant": "stage-operation-stage-26-listbox-option-5",
+      "afterArrowHighlight": "HML FIX-01 Operacao criada 614534 HMLF01-N-OP1614534",
+      "afterArrowActiveDescendant": "stage-operation-stage-26-listbox-option-6",
+      "highlightedMoved": true,
+      "activeDescendantTracksHighlight": true,
+      "menuClosedAfterEnter": true,
+      "triggerText": "HML FIX-01 Operacao criada 614534 HMLF01-N-OP1614534 ▾",
+      "triggerShowsSelectedOption": true,
+      "saveEnabledAfterSelection": true,
+      "escapeClosesWithoutSelecting": true
+    },
+    "dadosPreservados": {
+      "typedQuantity": "7,5",
+      "preservedQuantity": "7,5",
+      "collapsedInputs": 0,
+      "expandedInputs": 2,
+      "saveEnabledWhileDirty": true,
+      "valueSurvivesCollapse": true,
+      "dirtyFlagKept": true
+    },
+    "novaEtapaExpandida": {
+      "cards": [
+        {
+          "id": "stage-card-stage-1",
+          "title": "Etapa 1",
+          "summary": "preparação não declarada · sem recurso · sem material"
+        }
+      ],
+      "toggles": [
+        {
+          "id": "stage-complements-toggle-stage-1",
+          "tag": "BUTTON",
+          "expanded": "true",
+          "controls": "stage-complements-stage-1",
+          "controlsExists": true,
+          "text": "Complementos desta etapa 0 recursos adicionais · 0 materiais Ocultar",
+          "active": false
+        }
+      ],
+      "materialSelects": 0,
+      "addMaterialButton": 1,
+      "blocks": [
+        "Recurso principal",
+        "Como esta etapa se comporta",
+        "Recursos adicionais",
+        "Materiais consumidos"
+      ],
+      "openedByDefault": true,
+      "layer1Present": true,
+      "offersPrimaryResourceCta": true
+    },
+    "pendenciaAbreComplementos": {
+      "blockerPanel": "O que falta para esta etapa ser calculável Pendência injetada na resposta (homologação F3): confirme o material consumido.",
+      "toggles": [
+        {
+          "id": "stage-complements-toggle-stage-26",
+          "tag": "BUTTON",
+          "expanded": "true",
+          "controls": "stage-complements-stage-26",
+          "controlsExists": true,
+          "text": "Complementos desta etapa 0 recursos adicionais · 2 materiais Ocultar",
+          "active": false
+        }
+      ],
+      "materialSelects": 2,
+      "blockerButtons": [
+        "Ir para o campo Material consumido"
+      ],
+      "openedBecauseOfBlocker": true,
+      "panelListsWhatIsMissing": true,
+      "checklistHasResolveButton": true
+    },
+    "resolverPendenciaFocaCampo": {
+      "collapsedBefore": "false",
+      "collapsedMaterialSelects": 0,
+      "expandedAfter": "true",
+      "materialSelectsAfter": 2,
+      "activeElement": {
+        "id": "stage-material-material-29",
+        "tag": "BUTTON"
+      },
+      "expandedOnlyWhenNeeded": true,
+      "reopenedAndFocused": true
+    },
+    "leituraSemRecolher": {
+      "toggles": [],
+      "readonlyHeading": "Complementos desta etapa",
+      "layer2": {
+        "containers": 1,
+        "containerIds": [
+          "stage-complements-stage-26"
+        ],
+        "materialSelect": 1,
+        "materialMode": 1,
+        "materialQuantity": 1,
+        "materialWaste": 1,
+        "addMaterial": 0,
+        "addResource": 0,
+        "notes": 1,
+        "parallel": 1,
+        "blocks": [
+          "Recurso principal",
+          "Como esta etapa se comporta",
+          "Recursos adicionais",
+          "Materiais consumidos",
+          "Adesivo vinilico (04.B)"
+        ],
+        "conversions": [],
+        "conversionFields": 0,
+        "primaryDisabled": true
+      },
+      "cards": [
+        {
+          "id": "stage-card-stage-26",
+          "title": "Etapa 1 Adesivacao veicular completa",
+          "summary": "preparação 25 min · 1 recurso · 1 material"
+        }
+      ],
+      "noToggle": true,
+      "staticHeading": true,
+      "dataVisible": true,
+      "fieldsDisabled": true,
+      "noSaveAction": true
+    }
+  },
+  "screenshots": [
+    "22-f3-camada-1-visivel-camada-2-recolhida.png",
+    "23-f3-complementos-abertos-por-teclado.png",
+    "24-f3-operacoes-agrupadas-por-processo.png",
+    "25-f3-dados-preservados-apos-recolher.png",
+    "26-f3-etapa-nova-abre-expandida.png",
+    "27-f3-pendencia-abre-complementos.png",
+    "28-f3-pendencia-foca-campo-na-camada-2.png",
+    "29-f3-versao-ativa-leitura-complementos-visiveis.png"
+  ],
+  "consoleErrors": [],
+  "apiErrors": [],
+  "unexpectedWrites": [],
+  "injection": {
+    "code": "qa.f3.injected_material",
+    "message": "Pendência injetada na resposta (homologação F3): confirme o material consumido.",
+    "path": "stages.0.materials.1.material_id",
+    "note": "Somente leitura: o corpo do GET da versão foi alterado no navegador; nenhum registro foi gravado."
+  },
+  "summary": {
+    "checks": 11,
+    "failedChecks": [],
+    "consoleErrors": 0,
+    "apiErrors": 0,
+    "unexpectedWrites": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "clicked": "/catalogo",
+  "redirectMs": 1062,
+  "elapsedMs": 3075,
+  "path": "/login",
+  "tokenAfter": 0,
+  "flashDialog": "Não foi possível continuar\n\nSua sessão foi encerrada. Entre novamente para continuar.\n\nOK\nAcesse sua conta\n\nInsira suas credenciais para continuar\n\nLogin\nSenha\nLembrar de mim\nEsqueci minha senha\n\nSua sessão foi encerrada. Entre novamente para continuar.\n\nEntrar\n\nPrecisa de ajuda? Fale com o suporte\n",
+  "api": [
+    {
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 401,
+      "ts": 1792598523764
+    },
+    {
+      "url": "/api/v1/catalog/items/options",
+      "status": 401,
+      "ts": 1792598523798
+    },
+    {
+      "url": "/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10",
+      "status": 401,
+      "ts": 1792598523800
+    },
+    {
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 401,
+      "ts": 1792598523813
+    },
+    {
+      "url": "/api/v1/health",
+      "status": 200,
+      "ts": 1792598524293
+    },
+    {
+      "url": "/api/v1/health",
+      "status": 200,
+      "ts": 1792598524309
+    }
+  ]
+}

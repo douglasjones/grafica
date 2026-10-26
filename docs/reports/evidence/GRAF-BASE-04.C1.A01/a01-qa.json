@@ -1,0 +1,388 @@
+{
+  "generatedAt": "2026-10-22T15:55:08.050Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "target": {
+    "sheetAptZeroCost": 33,
+    "sheetStructurallyInapt": 30,
+    "versionStructurallyInapt": 44
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "totals": {
+    "checks": 7,
+    "checksPassed": 7,
+    "assertions": 45,
+    "assertionsPassed": 45,
+    "costRequests": 3,
+    "writes": 0,
+    "unexpectedApiErrors": 0,
+    "consoleErrors": 2
+  },
+  "checks": {
+    "c1": {
+      "title": "C1 — Visão geral nomeia a aptidão como estrutural (fim do \"pronto para cálculo\")",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "card de aptidão presente",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "card intitulado \"Aptidão para cálculo\"",
+          "ok": true,
+          "actual": "Aptidão para cálculo",
+          "expected": null
+        },
+        {
+          "label": "selo diz \"Estrutura apta\"",
+          "ok": true,
+          "actual": "Estrutura apta",
+          "expected": null
+        },
+        {
+          "label": "escopo declara que o custo de cadastro não é conferido (D-2)",
+          "ok": true,
+          "actual": "Aptidão estrutural derivada pelo backend (R-16): os dados declarados bastam para calcular. Não confere custo de cadastro — material ou recurso com custo zero bloqueia a estimativa (D-2).",
+          "expected": null
+        },
+        {
+          "label": "estado vazio fala de pendências estruturais, não de custo",
+          "ok": true,
+          "actual": "Sem pendências estruturais. O custo estimado ainda depende de todos os materiais e recursos terem custo cadastrado.",
+          "expected": null
+        },
+        {
+          "label": "nenhuma ocorrência de \"pronto para cálculo\" na tela",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "painel de custo declara as duas condições antes do clique",
+          "ok": true,
+          "actual": "A estimativa exige duas condições: estrutura apta e custo cadastrado em todos os materiais e recursos. Custo zero bloqueia o cálculo (D-2).",
+          "expected": null
+        },
+        {
+          "label": "nota da condição de custo visível",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        }
+      ]
+    },
+    "c2": {
+      "title": "C2 — 422 real de custo zero explica a origem do bloqueio sem contradizer a aptidão",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem nomeia custo zero e D-2 (não \"não está pronta\")",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "pendência real do material listada",
+          "ok": true,
+          "actual": "Pendências que impedem a estimativa (1)Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Ca",
+          "expected": null
+        },
+        {
+          "label": "título da lista quantifica as pendências",
+          "ok": true,
+          "actual": "Pendências que impedem a estimativa (1)",
+          "expected": null
+        },
+        {
+          "label": "orientação aponta o cadastro de materiais/recursos",
+          "ok": true,
+          "actual": "O custo unitário dos materiais e o custo/hora dos recursos são mantidos nos cadastros de Materiais e de Recursos produtivos.",
+          "expected": null
+        },
+        {
+          "label": "reuso somente leitura (sem CTA \"Ir para o campo\")",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "nenhum total exibido com pendência",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "selo estrutural mantido durante o bloqueio de custo",
+          "ok": true,
+          "actual": "Estrutura apta",
+          "expected": null
+        },
+        {
+          "label": "HTTP 422 registrado no /cost",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "c3": {
+      "title": "C3 — com custo cadastrado o painel apresenta os números e nenhuma pendência",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "totais exibidos",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "total formatado em pt-BR",
+          "ok": true,
+          "actual": "R$ 1.094,50",
+          "expected": null
+        },
+        {
+          "label": "custo unitário com 4 casas",
+          "ok": true,
+          "actual": "R$ 1,0945",
+          "expected": null
+        },
+        {
+          "label": "composição por etapa apresentada",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        },
+        {
+          "label": "nenhuma pendência listada",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "mensagem de erro ausente",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "nota da condição de custo permanece visível",
+          "ok": true,
+          "actual": "A estimativa exige duas condições: estrutura apta e custo cadastrado em todos os materiais e recursos. Custo zero bloqueia o cálculo (D-2).",
+          "expected": null
+        },
+        {
+          "label": "vírgula convertida para ponto na API",
+          "ok": true,
+          "actual": "1000,5",
+          "expected": null
+        }
+      ]
+    },
+    "c4": {
+      "title": "C4 — pendência estrutural tem mensagem e orientação distintas do custo zero",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem aponta pendências estruturais",
+          "ok": true,
+          "actual": "A versão tem pendências estruturais que impedem a estimativa. Resolva os itens abaixo.",
+          "expected": null
+        },
+        {
+          "label": "mensagem não fala de custo zero",
+          "ok": true,
+          "actual": "A versão tem pendências estruturais que impedem a estimativa. Resolva os itens abaixo.",
+          "expected": null
+        },
+        {
+          "label": "pendência estrutural listada (version.no_stages)",
+          "ok": true,
+          "actual": "Pendências que impedem a estimativa (1)A versão não possui etapas.Campo: Roteiro da versãoResolva as pendências na aba Versão: elas pertencem ao roteiro ou ao l",
+          "expected": null
+        },
+        {
+          "label": "orientação aponta a aba Versão (roteiro/lote)",
+          "ok": true,
+          "actual": "Resolva as pendências na aba Versão: elas pertencem ao roteiro ou ao lote base da versão.",
+          "expected": null
+        },
+        {
+          "label": "nenhum total exibido com pendência",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "c5": {
+      "title": "C5 — versão sem etapas permanece \"Pendente\" e com o checklist preservado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Visão geral: selo \"Pendente\"",
+          "ok": true,
+          "actual": "Pendente",
+          "expected": null
+        },
+        {
+          "label": "Visão geral: pendência real listada (version.no_stages)",
+          "ok": true,
+          "actual": "A versão não possui etapas.Campo: Roteiro da versãoIr para o campo",
+          "expected": null
+        },
+        {
+          "label": "Visão geral: sem mensagem de estado vazio",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "Visão geral: painel de custo cai na versão ativa (D-5)",
+          "ok": true,
+          "actual": "A versão em foco não está ativa e somente versões ativas entram no cálculo. Os números abaixo são da versão ativa v1.Abrir versão ativa",
+          "expected": null
+        },
+        {
+          "label": "editor: selo conta a pendência",
+          "ok": true,
+          "actual": "1 pendência(s)",
+          "expected": null
+        },
+        {
+          "label": "editor: checklist com CTA para o campo (preservado)",
+          "ok": true,
+          "actual": {
+            "blockers": "Pendências para cálculoResolva os itens para habilitar a ativação — cada um leva ao campo que falta.1A versão não possui",
+            "buttons": 1
+          },
+          "expected": null
+        },
+        {
+          "label": "editor: nenhuma ocorrência de \"pronto para cálculo\"",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "c7": {
+      "title": "C7 — listagem usa o mesmo vocabulário e mantém a coluna de cálculo",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "linha da ficha 33 na grid",
+          "ok": true,
+          "actual": 5,
+          "expected": null
+        },
+        {
+          "label": "coluna \"Cálculo\" preservada",
+          "ok": true,
+          "actual": [
+            "Ficha / Produto",
+            "Situação",
+            "Versão",
+            "Etapas",
+            "Cálculo",
+            "Atualização",
+            "Ações"
+          ],
+          "expected": null
+        },
+        {
+          "label": "selo da linha diz \"Apta\"",
+          "ok": true,
+          "actual": "Apta",
+          "expected": null
+        },
+        {
+          "label": "title do selo explicita o escopo estrutural",
+          "ok": true,
+          "actual": "Estrutura apta para cálculo — o custo depende do cadastro de custo de cada material e recurso",
+          "expected": null
+        },
+        {
+          "label": "nenhuma ocorrência de \"pronto para cálculo\"",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "c6": {
+      "title": "C6 — homologação somente leitura (nenhuma escrita de negócio)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "zero POST/PUT/PATCH/DELETE após o login",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "login real validado",
+          "ok": true,
+          "actual": {
+            "loggedIn": true,
+            "hasToken": true
+          },
+          "expected": null
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-visao-geral-estrutura-apta.png",
+    "02-custo-bloqueio-custo-zero.png",
+    "03-custo-disponivel-apresentacao.png",
+    "04-custo-pendencia-estrutural.png",
+    "05-aptidao-pendente-visao-geral.png",
+    "06-aptidao-pendente-editor.png",
+    "07-listagem-aptidao.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "c2-zero-cost",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "c4-structural-422",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    }
+  ],
+  "apiErrors": [
+    {
+      "step": "c2-zero-cost",
+      "status": 422,
+      "url": "http://localhost:8090/api/v1/technical-sheets/33/versions/38/cost?quantity=1",
+      "type": "XHR"
+    },
+    {
+      "step": "c4-structural-422",
+      "status": 422,
+      "url": "http://localhost:8090/api/v1/technical-sheets/33/versions/38/cost?quantity=1000.5",
+      "type": "XHR"
+    }
+  ],
+  "writes": []
+}

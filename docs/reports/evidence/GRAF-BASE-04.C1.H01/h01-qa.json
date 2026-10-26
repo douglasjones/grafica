@@ -1,0 +1,1030 @@
+{
+  "generatedAt": "2026-10-22T16:31:04.816Z",
+  "baseUrl": "http://localhost:8090",
+  "expectationSource": "h01-expected.json (reimplementação independente sobre SELECTs no MySQL)",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "activeVersions": 5,
+  "draftVersions": 3,
+  "snapshotBefore": {
+    "label": "antes",
+    "at": "2026-10-22T16:30:47.620Z",
+    "sheets": 6,
+    "versions": 8,
+    "stages": 6,
+    "stageMaterials": 8,
+    "stageResources": 6,
+    "materials": 5,
+    "resources": 3,
+    "versionsMaxUpdatedAt": "2026-10-21 16:50:03",
+    "materialsCostSum": "1.8590",
+    "resourcesCostSum": "593.4000"
+  },
+  "snapshotAfter": {
+    "label": "depois",
+    "at": "2026-10-22T16:31:04.815Z",
+    "sheets": 6,
+    "versions": 8,
+    "stages": 6,
+    "stageMaterials": 8,
+    "stageResources": 6,
+    "materials": 5,
+    "resources": 3,
+    "versionsMaxUpdatedAt": "2026-10-21 16:50:03",
+    "materialsCostSum": "1.8590",
+    "resourcesCostSum": "593.4000"
+  },
+  "apiResults": [
+    {
+      "versionId": 32,
+      "sheetId": 28,
+      "sheetName": "Ficha homologacao 04.B 407447",
+      "version": 1,
+      "versionStatus": "active",
+      "sheetDeleted": false,
+      "quantity": "1000",
+      "httpStatus": 422,
+      "envelopeCode": "cost.blocked",
+      "envelopeMessage": "A versão não está pronta para o cálculo de custo.",
+      "blockerCodes": [
+        "material.zero_cost",
+        "material.zero_cost"
+      ],
+      "blockerMessages": [
+        "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.",
+        "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular."
+      ],
+      "blockerPaths": [
+        "stages.0.materials.0.material_id",
+        "stages.0.materials.1.material_id"
+      ],
+      "hasCalculatedResult": false
+    },
+    {
+      "versionId": 43,
+      "sheetId": 28,
+      "sheetName": "Ficha homologacao 04.B 407447",
+      "version": 7,
+      "versionStatus": "draft",
+      "sheetDeleted": false,
+      "quantity": "1000",
+      "httpStatus": 409,
+      "envelopeCode": "version.not_active",
+      "envelopeMessage": "Somente versões ativas podem ser usadas no cálculo de custo.",
+      "blockerCodes": [],
+      "blockerMessages": [],
+      "blockerPaths": [],
+      "hasCalculatedResult": false
+    },
+    {
+      "versionId": 34,
+      "sheetId": 29,
+      "sheetName": "Ficha descartavel 407447",
+      "version": 1,
+      "versionStatus": "draft",
+      "sheetDeleted": true,
+      "quantity": "100",
+      "httpStatus": 404,
+      "envelopeCode": null,
+      "envelopeMessage": "Ficha técnica não encontrada.",
+      "blockerCodes": [],
+      "blockerMessages": [],
+      "blockerPaths": [],
+      "hasCalculatedResult": false
+    },
+    {
+      "versionId": 35,
+      "sheetId": 30,
+      "sheetName": "Impressao digital � cartao de visita 4/4 407447",
+      "version": 1,
+      "versionStatus": "active",
+      "sheetDeleted": false,
+      "quantity": "1",
+      "httpStatus": 422,
+      "envelopeCode": "cost.blocked",
+      "envelopeMessage": "A versão não está pronta para o cálculo de custo.",
+      "blockerCodes": [
+        "material.zero_cost"
+      ],
+      "blockerMessages": [
+        "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular."
+      ],
+      "blockerPaths": [
+        "stages.0.materials.0.material_id"
+      ],
+      "hasCalculatedResult": false
+    },
+    {
+      "versionId": 44,
+      "sheetId": 30,
+      "sheetName": "Impressao digital � cartao de visita 4/4 407447",
+      "version": 2,
+      "versionStatus": "draft",
+      "sheetDeleted": false,
+      "quantity": "1",
+      "httpStatus": 409,
+      "envelopeCode": "version.not_active",
+      "envelopeMessage": "Somente versões ativas podem ser usadas no cálculo de custo.",
+      "blockerCodes": [],
+      "blockerMessages": [],
+      "blockerPaths": [],
+      "hasCalculatedResult": false
+    },
+    {
+      "versionId": 36,
+      "sheetId": 31,
+      "sheetName": "Comunicacao visual � placa ACM 3mm 407447",
+      "version": 1,
+      "versionStatus": "active",
+      "sheetDeleted": false,
+      "quantity": "1",
+      "httpStatus": 422,
+      "envelopeCode": "cost.blocked",
+      "envelopeMessage": "A versão não está pronta para o cálculo de custo.",
+      "blockerCodes": [
+        "material.zero_cost"
+      ],
+      "blockerMessages": [
+        "Etapa 1: o material \"Placa ACM 3mm (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular."
+      ],
+      "blockerPaths": [
+        "stages.0.materials.0.material_id"
+      ],
+      "hasCalculatedResult": false
+    },
+    {
+      "versionId": 37,
+      "sheetId": 32,
+      "sheetName": "Letreiro luminoso em LED 407447",
+      "version": 1,
+      "versionStatus": "active",
+      "sheetDeleted": false,
+      "quantity": "1",
+      "httpStatus": 422,
+      "envelopeCode": "cost.blocked",
+      "envelopeMessage": "A versão não está pronta para o cálculo de custo.",
+      "blockerCodes": [
+        "material.zero_cost"
+      ],
+      "blockerMessages": [
+        "Etapa 1: o material \"Modulo LED branco (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular."
+      ],
+      "blockerPaths": [
+        "stages.0.materials.0.material_id"
+      ],
+      "hasCalculatedResult": false
+    },
+    {
+      "versionId": 38,
+      "sheetId": 33,
+      "sheetName": "Adesivacao veicular completa 407447",
+      "version": 1,
+      "versionStatus": "active",
+      "sheetDeleted": false,
+      "quantity": "1",
+      "httpStatus": 422,
+      "envelopeCode": "cost.blocked",
+      "envelopeMessage": "A versão não está pronta para o cálculo de custo.",
+      "blockerCodes": [
+        "material.zero_cost"
+      ],
+      "blockerMessages": [
+        "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular."
+      ],
+      "blockerPaths": [
+        "stages.0.materials.0.material_id"
+      ],
+      "hasCalculatedResult": false
+    }
+  ],
+  "uiResults": [
+    {
+      "sheetId": 28,
+      "sheetName": "Ficha homologacao 04.B 407447",
+      "versionId": 32,
+      "version": 1,
+      "quantityTyped": "1",
+      "badge": "v1 · versão ativa",
+      "quantityInitial": "1000",
+      "blockersShown": true,
+      "blockerItems": 2,
+      "expectedBlockers": 2,
+      "apiBlockers": 2,
+      "blockerTexts": [
+        "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: Material consumido",
+        "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: Material consumido"
+      ],
+      "error": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+      "hint": "O custo unitário dos materiais e o custo/hora dos recursos são mantidos nos cadastros de Materiais e de Recursos produtivos.",
+      "readinessGate": "A estimativa exige duas condições: estrutura apta e custo cadastrado em todos os materiais e recursos. Custo zero bloqueia o cálculo (D-2).",
+      "hasTotals": false,
+      "costRequests": 1
+    },
+    {
+      "sheetId": 30,
+      "sheetName": "Impressao digital � cartao de visita 4/4 407447",
+      "versionId": 35,
+      "version": 1,
+      "quantityTyped": "1",
+      "badge": "v1 · versão ativa",
+      "quantityInitial": "1",
+      "blockersShown": true,
+      "blockerItems": 1,
+      "expectedBlockers": 1,
+      "apiBlockers": 1,
+      "blockerTexts": [
+        "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: Material consumido"
+      ],
+      "error": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+      "hint": "O custo unitário dos materiais e o custo/hora dos recursos são mantidos nos cadastros de Materiais e de Recursos produtivos.",
+      "readinessGate": "A estimativa exige duas condições: estrutura apta e custo cadastrado em todos os materiais e recursos. Custo zero bloqueia o cálculo (D-2).",
+      "hasTotals": false,
+      "costRequests": 1
+    },
+    {
+      "sheetId": 31,
+      "sheetName": "Comunicacao visual � placa ACM 3mm 407447",
+      "versionId": 36,
+      "version": 1,
+      "quantityTyped": "1",
+      "badge": "v1 · versão em foco",
+      "quantityInitial": "1",
+      "blockersShown": true,
+      "blockerItems": 1,
+      "expectedBlockers": 1,
+      "apiBlockers": 1,
+      "blockerTexts": [
+        "Etapa 1: o material \"Placa ACM 3mm (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: Material consumido"
+      ],
+      "error": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+      "hint": "O custo unitário dos materiais e o custo/hora dos recursos são mantidos nos cadastros de Materiais e de Recursos produtivos.",
+      "readinessGate": "A estimativa exige duas condições: estrutura apta e custo cadastrado em todos os materiais e recursos. Custo zero bloqueia o cálculo (D-2).",
+      "hasTotals": false,
+      "costRequests": 1
+    },
+    {
+      "sheetId": 32,
+      "sheetName": "Letreiro luminoso em LED 407447",
+      "versionId": 37,
+      "version": 1,
+      "quantityTyped": "1",
+      "badge": "v1 · versão em foco",
+      "quantityInitial": "1",
+      "blockersShown": true,
+      "blockerItems": 1,
+      "expectedBlockers": 1,
+      "apiBlockers": 1,
+      "blockerTexts": [
+        "Etapa 1: o material \"Modulo LED branco (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: Material consumido"
+      ],
+      "error": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+      "hint": "O custo unitário dos materiais e o custo/hora dos recursos são mantidos nos cadastros de Materiais e de Recursos produtivos.",
+      "readinessGate": "A estimativa exige duas condições: estrutura apta e custo cadastrado em todos os materiais e recursos. Custo zero bloqueia o cálculo (D-2).",
+      "hasTotals": false,
+      "costRequests": 1
+    },
+    {
+      "sheetId": 33,
+      "sheetName": "Adesivacao veicular completa 407447",
+      "versionId": 38,
+      "version": 1,
+      "quantityTyped": "1",
+      "badge": "v1 · versão em foco",
+      "quantityInitial": "1",
+      "blockersShown": true,
+      "blockerItems": 1,
+      "expectedBlockers": 1,
+      "apiBlockers": 1,
+      "blockerTexts": [
+        "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: Material consumido"
+      ],
+      "error": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+      "hint": "O custo unitário dos materiais e o custo/hora dos recursos são mantidos nos cadastros de Materiais e de Recursos produtivos.",
+      "readinessGate": "A estimativa exige duas condições: estrutura apta e custo cadastrado em todos os materiais e recursos. Custo zero bloqueia o cálculo (D-2).",
+      "hasTotals": false,
+      "costRequests": 1
+    }
+  ],
+  "checks": {
+    "m1": {
+      "title": "M1 — matriz da API: status e bloqueios conferem com a reimplementação independente",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "#32 (ficha 28 v1) HTTP 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "#32 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [
+            "material.zero_cost",
+            "material.zero_cost"
+          ],
+          "expected": [
+            "material.zero_cost",
+            "material.zero_cost"
+          ]
+        },
+        {
+          "label": "#43 (ficha 28 v7) HTTP 409",
+          "ok": true,
+          "actual": 409,
+          "expected": 409
+        },
+        {
+          "label": "#43 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "#34 (ficha 29 v1) HTTP 404",
+          "ok": true,
+          "actual": 404,
+          "expected": 404
+        },
+        {
+          "label": "#34 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "#35 (ficha 30 v1) HTTP 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "#35 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [
+            "material.zero_cost"
+          ],
+          "expected": [
+            "material.zero_cost"
+          ]
+        },
+        {
+          "label": "#44 (ficha 30 v2) HTTP 409",
+          "ok": true,
+          "actual": 409,
+          "expected": 409
+        },
+        {
+          "label": "#44 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "#36 (ficha 31 v1) HTTP 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "#36 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [
+            "material.zero_cost"
+          ],
+          "expected": [
+            "material.zero_cost"
+          ]
+        },
+        {
+          "label": "#37 (ficha 32 v1) HTTP 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "#37 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [
+            "material.zero_cost"
+          ],
+          "expected": [
+            "material.zero_cost"
+          ]
+        },
+        {
+          "label": "#38 (ficha 33 v1) HTTP 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "#38 bloqueios idênticos à expectativa independente",
+          "ok": true,
+          "actual": [
+            "material.zero_cost"
+          ],
+          "expected": [
+            "material.zero_cost"
+          ]
+        },
+        {
+          "label": "nenhuma versão produziu resultado calculado",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "ficha descartada responde 404 (isolamento por soft delete)",
+          "ok": true,
+          "actual": [
+            "34:404"
+          ],
+          "expected": null
+        }
+      ]
+    },
+    "m2": {
+      "title": "M2 — D-5: versão não ativa responde 409 (conflito de estado), nunca número",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "há versões não ativas na base",
+          "ok": true,
+          "actual": [
+            43,
+            44
+          ],
+          "expected": null
+        },
+        {
+          "label": "todas responderam 409",
+          "ok": true,
+          "actual": [
+            "43:409",
+            "44:409"
+          ],
+          "expected": null
+        },
+        {
+          "label": "envelope traz code version.not_active",
+          "ok": true,
+          "actual": [
+            "version.not_active",
+            "version.not_active"
+          ],
+          "expected": null
+        },
+        {
+          "label": "sem lista de pendências de cálculo no 409",
+          "ok": true,
+          "actual": [
+            0,
+            0
+          ],
+          "expected": null
+        },
+        {
+          "label": "errors.status preenchido (contrato do conflito)",
+          "ok": true,
+          "actual": [
+            "Somente versões ativas podem ser usadas no cálculo de custo."
+          ],
+          "expected": null
+        },
+        {
+          "label": "mensagem do conflito nameia versão ativa",
+          "ok": true,
+          "actual": "Somente versões ativas podem ser usadas no cálculo de custo.",
+          "expected": null
+        }
+      ]
+    },
+    "m3": {
+      "title": "M3 — quantidade inválida é 422 de formulário, sem lista de pendências de custo",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "HTTP 422",
+          "ok": true,
+          "actual": 422,
+          "expected": null
+        },
+        {
+          "label": "erro no campo quantity",
+          "ok": true,
+          "actual": [
+            "A quantidade deve ser maior que zero."
+          ],
+          "expected": null
+        },
+        {
+          "label": "não é o envelope de bloqueio de cálculo",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "sem calculation_blockers",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "u1-ficha-28": {
+      "title": "U1 — ficha 28 (v1): painel reproduz o bloqueio real do motor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel presente na Visão geral",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "painel declara a versão ativa que precifica",
+          "ok": true,
+          "actual": "v1 · versão ativa",
+          "expected": null
+        },
+        {
+          "label": "quantidade aceita pelo campo",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "quantidade de pendências exibidas = expectativa independente",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "quantidade de pendências exibidas = resposta da API",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "todas as mensagens da API aparecem na tela",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem de bloqueio do motor",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "nenhum total inventado na tela",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "uma única chamada de custo por cálculo",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "u1-ficha-30": {
+      "title": "U1 — ficha 30 (v1): painel reproduz o bloqueio real do motor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel presente na Visão geral",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "painel declara a versão ativa que precifica",
+          "ok": true,
+          "actual": "v1 · versão ativa",
+          "expected": null
+        },
+        {
+          "label": "quantidade aceita pelo campo",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "quantidade de pendências exibidas = expectativa independente",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "quantidade de pendências exibidas = resposta da API",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "todas as mensagens da API aparecem na tela",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem de bloqueio do motor",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "nenhum total inventado na tela",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "uma única chamada de custo por cálculo",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "u1-ficha-31": {
+      "title": "U1 — ficha 31 (v1): painel reproduz o bloqueio real do motor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel presente na Visão geral",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "painel declara a versão ativa que precifica",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "quantidade aceita pelo campo",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "quantidade de pendências exibidas = expectativa independente",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "quantidade de pendências exibidas = resposta da API",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "todas as mensagens da API aparecem na tela",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem de bloqueio do motor",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "nenhum total inventado na tela",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "uma única chamada de custo por cálculo",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "u1-ficha-32": {
+      "title": "U1 — ficha 32 (v1): painel reproduz o bloqueio real do motor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel presente na Visão geral",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "painel declara a versão ativa que precifica",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "quantidade aceita pelo campo",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "quantidade de pendências exibidas = expectativa independente",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "quantidade de pendências exibidas = resposta da API",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "todas as mensagens da API aparecem na tela",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem de bloqueio do motor",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "nenhum total inventado na tela",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "uma única chamada de custo por cálculo",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "u1-ficha-33": {
+      "title": "U1 — ficha 33 (v1): painel reproduz o bloqueio real do motor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel presente na Visão geral",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "painel declara a versão ativa que precifica",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "quantidade aceita pelo campo",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "quantidade de pendências exibidas = expectativa independente",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "quantidade de pendências exibidas = resposta da API",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "todas as mensagens da API aparecem na tela",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem de bloqueio do motor",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "nenhum total inventado na tela",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "uma única chamada de custo por cálculo",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "r1": {
+      "title": "R1 — homologação sem escrita: contagens, custos e MAX(updated_at) intactos",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "snapshot do banco idêntico antes/depois",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "nenhuma requisição não-GET em /api",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "erros de console são apenas os 4xx esperados do /cost",
+          "ok": true,
+          "actual": [
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+            },
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+            },
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+            },
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "m1-api",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "m2-d5",
+              "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+            },
+            {
+              "step": "m3-quantity",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "u1-ficha-28",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "u1-ficha-30",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "u1-ficha-31",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "u1-ficha-32",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            },
+            {
+              "step": "u1-ficha-33",
+              "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+            }
+          ],
+          "expected": null
+        }
+      ]
+    }
+  },
+  "assertionCount": 81,
+  "assertionTotal": 81,
+  "consoleErrors": [
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "m1-api",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "m2-d5",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "step": "m3-quantity",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "u1-ficha-28",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "u1-ficha-30",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "u1-ficha-31",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "u1-ficha-32",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "u1-ficha-33",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    }
+  ],
+  "unexpectedWrites": [],
+  "costCalls": 15,
+  "screenshots": [
+    "ui-ficha-28-bloqueio.png",
+    "ui-ficha-30-bloqueio.png",
+    "ui-ficha-31-bloqueio.png",
+    "ui-ficha-32-bloqueio.png",
+    "ui-ficha-33-bloqueio.png"
+  ],
+  "verdict": "APROVADO",
+  "engineProducedNumbers": false
+}

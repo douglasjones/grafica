@@ -1,0 +1,385 @@
+{
+  "generatedAt": "2026-10-22T17:55:20.826Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "target": {
+    "sheetMixedReadiness": 30,
+    "versionReady": 35,
+    "versionPending": 44,
+    "sheetAptZeroCost": 33
+  },
+  "apiExpectation": {
+    "sheetMixedVersions": [
+      {
+        "id": 44,
+        "version": 2,
+        "status": "draft",
+        "statusLabel": "Rascunho",
+        "calculationReady": false
+      },
+      {
+        "id": 35,
+        "version": 1,
+        "status": "active",
+        "statusLabel": "Ativa",
+        "calculationReady": true
+      }
+    ],
+    "sheetAptZeroCostVersions": [
+      {
+        "id": 38,
+        "version": 1,
+        "status": "active",
+        "statusLabel": "Ativa",
+        "calculationReady": true
+      }
+    ],
+    "expectedSelectorTexts": [
+      "v2 · Rascunho",
+      "v1 · Ativa · estrutura apta"
+    ]
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "totals": {
+    "checks": 6,
+    "checksPassed": 6,
+    "assertions": 35,
+    "assertionsPassed": 35,
+    "costRequests": 1,
+    "writes": 0,
+    "unexpectedApiErrors": 0,
+    "unexpectedConsoleErrors": 0,
+    "consoleErrors": 1
+  },
+  "checks": {
+    "v1": {
+      "title": "V1 — seletor usa \"estrutura apta\" e preserva a versão com pendências",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "API confirma as duas situações na mesma ficha",
+          "ok": true,
+          "actual": {
+            "ready": true,
+            "pending": false
+          },
+          "expected": null
+        },
+        {
+          "label": "seletor presente na aba Versão",
+          "ok": true,
+          "actual": {
+            "hasSelector": true,
+            "activeTab": "Versão"
+          },
+          "expected": null
+        },
+        {
+          "label": "texto de cada opção é exatamente o derivado da API",
+          "ok": true,
+          "actual": [
+            "v2 · Rascunho",
+            "v1 · Ativa · estrutura apta"
+          ],
+          "expected": [
+            "v2 · Rascunho",
+            "v1 · Ativa · estrutura apta"
+          ]
+        },
+        {
+          "label": "opção apta diz \"estrutura apta\"",
+          "ok": true,
+          "actual": "v1 · Ativa · estrutura apta",
+          "expected": null
+        },
+        {
+          "label": "opção com pendência estrutural segue sem sufixo (comportamento anterior)",
+          "ok": true,
+          "actual": "v2 · Rascunho",
+          "expected": null
+        },
+        {
+          "label": "nenhuma opção promete cálculo",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "nenhuma ocorrência de \"pronto/pronta para cálculo\" na aba Versão",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "v2": {
+      "title": "V2 — estrutura apta com custo zero: seletor não promete cálculo e o painel bloqueia (D-2)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "opções do seletor batem com a API",
+          "ok": true,
+          "actual": [
+            "v1 · Ativa · estrutura apta"
+          ],
+          "expected": [
+            "v1 · Ativa · estrutura apta"
+          ]
+        },
+        {
+          "label": "ao menos uma versão exibe \"estrutura apta\"",
+          "ok": true,
+          "actual": "v1 · Ativa · estrutura apta",
+          "expected": null
+        },
+        {
+          "label": "nenhuma promessa de cálculo na aba Versão",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "painel devolveu bloqueio real",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "bloqueio é de custo zero (D-2), não de estrutura",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "selo estrutural mantido (\"Estrutura apta\") acima do bloqueio",
+          "ok": true,
+          "actual": "Estrutura apta",
+          "expected": null
+        },
+        {
+          "label": "nenhum total exibido com pendência",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "HTTP 422 registrado no /cost",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        },
+        {
+          "label": "nenhuma promessa de cálculo na Visão geral",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "v3": {
+      "title": "V3 — versão com pendências estruturais mantém selo negativo e checklist",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "selo do editor quantifica as pendências (não diz \"estrutura apta\")",
+          "ok": true,
+          "actual": "1 pendência(s)",
+          "expected": null
+        },
+        {
+          "label": "checklist de pendências presente",
+          "ok": true,
+          "actual": {
+            "present": true,
+            "items": 1
+          },
+          "expected": null
+        },
+        {
+          "label": "seletor mantém a opção pendente sem sufixo",
+          "ok": true,
+          "actual": "v2 · Rascunho",
+          "expected": null
+        },
+        {
+          "label": "nenhuma promessa de cálculo na aba da versão pendente",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "v4": {
+      "title": "V4 — fluxo de seleção de versões preservado (v2 → v1 → v2)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "seletor aplicou o valor escolhido nas três trocas",
+          "ok": true,
+          "actual": [
+            "44",
+            "35",
+            "44"
+          ],
+          "expected": null
+        },
+        {
+          "label": "estado inicial do seletor é a versão pedida na URL",
+          "ok": true,
+          "actual": "44",
+          "expected": null
+        },
+        {
+          "label": "versão escolhida é carregada pelo backend",
+          "ok": true,
+          "actual": [
+            "44",
+            "44",
+            "44",
+            "44",
+            "35",
+            "44"
+          ],
+          "expected": null
+        },
+        {
+          "label": "v1 (ativa) abre em somente leitura",
+          "ok": true,
+          "actual": {
+            "banner": "Versão 1 · Ativa — somente leitura. Para alterar, crie uma nova versão.",
+            "saveButton": null
+          },
+          "expected": null
+        },
+        {
+          "label": "seletor troca o conteúdo do editor (badge estrutural da v1)",
+          "ok": true,
+          "actual": "Estrutura apta",
+          "expected": null
+        },
+        {
+          "label": "v2 (rascunho) volta editável, sem faixa de leitura",
+          "ok": true,
+          "actual": {
+            "banner": null,
+            "saveButton": "Salvar rascunho",
+            "requests": [
+              "44",
+              "44",
+              "44",
+              "44",
+              "35",
+              "44"
+            ]
+          },
+          "expected": null
+        },
+        {
+          "label": "selo volta ao estado de pendências",
+          "ok": true,
+          "actual": "1 pendência(s)",
+          "expected": null
+        },
+        {
+          "label": "texto novo do seletor permanece após as trocas",
+          "ok": true,
+          "actual": [
+            "v2 · Rascunho",
+            "v1 · Ativa · estrutura apta"
+          ],
+          "expected": [
+            "v2 · Rascunho",
+            "v1 · Ativa · estrutura apta"
+          ]
+        }
+      ]
+    },
+    "v5": {
+      "title": "V5 — nenhuma ocorrência visível de \"pronto/pronta para cálculo\" no módulo",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "listagem com linhas",
+          "ok": true,
+          "actual": 5,
+          "expected": null
+        },
+        {
+          "label": "listagem sem promessa de cálculo",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "Visão geral sem promessa de cálculo",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "v6": {
+      "title": "V6 — homologação somente leitura",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "zero POST/PUT/PATCH/DELETE após o login",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "login real validado",
+          "ok": true,
+          "actual": {
+            "loggedIn": true,
+            "hasToken": true
+          },
+          "expected": null
+        },
+        {
+          "label": "nenhum erro de API inesperado",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "erros de console apenas o 422 esperado do motor de custo",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-seletor-versao-estrutura-apta.png",
+    "02-ficha-33-seletor-versao.png",
+    "03-ficha-33-estrutura-apta-custo-zero.png",
+    "04-versao-pendente-estrutural.png",
+    "05-selecao-versao-apta-somente-leitura.png",
+    "06-selecao-de-volta-rascunho.png",
+    "07-listagem-sem-promessa.png",
+    "08-visao-geral-sem-promessa.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "v2-ready-zero-cost",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    }
+  ],
+  "apiErrors": [
+    {
+      "step": "v2-ready-zero-cost",
+      "status": 422,
+      "url": "http://localhost:8090/api/v1/technical-sheets/33/versions/38/cost?quantity=1",
+      "type": "XHR"
+    }
+  ],
+  "writes": []
+}

@@ -1,0 +1,441 @@
+{
+  "generatedAt": "2026-10-22T10:44:50.509Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "discovery": {
+    "listStatus": 200,
+    "sheetsScanned": 5,
+    "draftTarget": {
+      "sheetId": 30,
+      "code": "HML04B-DIG-407447",
+      "name": "Impressao digital — cartao de visita 4/4 407447",
+      "draftId": 44,
+      "blockerCount": 1,
+      "blockers": [
+        {
+          "code": "version.no_stages",
+          "message": "A versão não possui etapas.",
+          "path": "stages"
+        }
+      ],
+      "otherVersionIds": [
+        35
+      ]
+    },
+    "draftFallback": {
+      "sheetId": 28,
+      "code": "HML04B-407447",
+      "name": "Ficha homologacao 04.B 407447",
+      "draftId": 43,
+      "blockerCount": 0,
+      "blockers": [],
+      "otherVersionIds": [
+        32
+      ]
+    },
+    "readOnlyCandidates": [
+      {
+        "sheetId": 33,
+        "code": "HML04B-ADE-407447",
+        "name": "Adesivacao veicular completa 407447",
+        "versionId": 38,
+        "versionNumber": 1,
+        "status": "active",
+        "isEditable": false,
+        "blockerCount": 0,
+        "baseQuantity": "1.0000",
+        "baseUnit": "unit"
+      },
+      {
+        "sheetId": 31,
+        "code": "HML04B-ACM-407447",
+        "name": "Comunicacao visual — placa ACM 3mm 407447",
+        "versionId": 36,
+        "versionNumber": 1,
+        "status": "active",
+        "isEditable": false,
+        "blockerCount": 0,
+        "baseQuantity": "1.0000",
+        "baseUnit": "square_meter"
+      }
+    ],
+    "readOnlyTarget": {
+      "sheetId": 33,
+      "code": "HML04B-ADE-407447",
+      "name": "Adesivacao veicular completa 407447",
+      "versionId": 38,
+      "versionNumber": 1,
+      "status": "active",
+      "isEditable": false,
+      "blockerCount": 0,
+      "baseQuantity": "1.0000",
+      "baseUnit": "unit"
+    },
+    "draftHost": {
+      "sheetId": 31,
+      "code": "HML04B-ACM-407447",
+      "name": "Comunicacao visual — placa ACM 3mm 407447",
+      "versionId": 36,
+      "versionNumber": 1,
+      "status": "active",
+      "isEditable": false,
+      "blockerCount": 0,
+      "baseQuantity": "1.0000",
+      "baseUnit": "square_meter"
+    },
+    "createdDraft": null
+  },
+  "checks": {
+    "dp02DefaultTab": {
+      "tab": "Versão",
+      "pathname": "/fichas-tecnicas/30",
+      "search": "",
+      "versionSelectorValue": "44",
+      "readOnlyBanner": "Existe um rascunho em edição (v2). Ele precisa ser salvo e ativado, ou descartado, antes de criar outra versão.",
+      "hasNewVersionButton": true,
+      "lotSummary": "Lote base e vigência 1 Milheiro · sem vigência definida 1 pendência(s) Editar lote",
+      "lotFieldsVisible": false,
+      "baseUnitDisabled": null,
+      "blockersSectionText": "Pendências para cálculo\nResolva os itens para habilitar a ativação — cada um leva ao campo que falta.\n1\nA versão não possui etapas.\nCampo: Roteiro da versão\nIr para o campo\n\nA aptidão é derivada pelo backend a partir dos dados declarados; a interface não executa cálculo (04.C).",
+      "blockerButtons": [
+        "Ir para o campo Roteiro da versão"
+      ],
+      "stagesCards": [],
+      "activeElementId": "",
+      "activeElementTag": "BODY",
+      "headerHeading": "Impressao digital — cartao de visita 4/4 407447",
+      "headerSubtitle": "Produto: Cartao de visita 4/4 - impressao digital (04.B) (HML04B-DIG) · Unidade comercial: Milheiro · Código: HML04B-DIG-407447 · Situação: Ativa",
+      "hasShowBlockersButton": true,
+      "ready": true,
+      "draftId": 44,
+      "draftBanner": "rascunho em edição (v2). Ele precisa ser salvo e ativado, ou descartado, antes de criar outra versão.",
+      "declaredBaseUnitLabel": "Milheiro",
+      "lotSummaryShowsUnit": true,
+      "lotSummaryIsNotPlaceholder": true
+    },
+    "explicitTabWins": {
+      "tab": "Histórico",
+      "pathname": "/fichas-tecnicas/30",
+      "search": "?tab=historico",
+      "versionSelectorValue": null,
+      "readOnlyBanner": "Existe um rascunho em edição (v2). Ele precisa ser salvo e ativado, ou descartado, antes de criar outra versão.",
+      "hasNewVersionButton": true,
+      "lotSummary": null,
+      "lotFieldsVisible": false,
+      "baseUnitDisabled": null,
+      "blockersSectionText": null,
+      "blockerButtons": [],
+      "stagesCards": [],
+      "activeElementId": "",
+      "activeElementTag": "BODY",
+      "headerHeading": "Impressao digital — cartao de visita 4/4 407447",
+      "headerSubtitle": "Produto: Cartao de visita 4/4 - impressao digital (04.B) (HML04B-DIG) · Unidade comercial: Milheiro · Código: HML04B-DIG-407447 · Situação: Ativa",
+      "hasShowBlockersButton": true
+    },
+    "explicitOverviewTab": {
+      "tab": "Visão geral",
+      "pathname": "/fichas-tecnicas/30",
+      "search": "?tab=visao-geral",
+      "versionSelectorValue": null,
+      "readOnlyBanner": "Existe um rascunho em edição (v2). Ele precisa ser salvo e ativado, ou descartado, antes de criar outra versão.",
+      "hasNewVersionButton": true,
+      "lotSummary": null,
+      "lotFieldsVisible": false,
+      "baseUnitDisabled": null,
+      "blockersSectionText": null,
+      "blockerButtons": [],
+      "stagesCards": [],
+      "activeElementId": "",
+      "activeElementTag": "BODY",
+      "headerHeading": "Impressao digital — cartao de visita 4/4 407447",
+      "headerSubtitle": "Produto: Cartao de visita 4/4 - impressao digital (04.B) (HML04B-DIG) · Unidade comercial: Milheiro · Código: HML04B-DIG-407447 · Situação: Ativa",
+      "hasShowBlockersButton": true
+    },
+    "deepLinkVersion": {
+      "tab": "Versão",
+      "pathname": "/fichas-tecnicas/30",
+      "search": "?tab=versao&version=35",
+      "versionSelectorValue": "35",
+      "readOnlyBanner": "Existe um rascunho em edição (v2). Ele precisa ser salvo e ativado, ou descartado, antes de criar outra versão.",
+      "hasNewVersionButton": true,
+      "lotSummary": "Lote base e vigência 1 Milheiro · vigência a partir de 21/10/2026 Pronto para cálculo",
+      "lotFieldsVisible": true,
+      "baseUnitDisabled": true,
+      "blockersSectionText": "Nenhuma pendência de cálculo nesta versão.",
+      "blockerButtons": [],
+      "stagesCards": [
+        "stage-card-stage-26"
+      ],
+      "activeElementId": "",
+      "activeElementTag": "BODY",
+      "headerHeading": "Impressao digital — cartao de visita 4/4 407447",
+      "headerSubtitle": "Produto: Cartao de visita 4/4 - impressao digital (04.B) (HML04B-DIG) · Unidade comercial: Milheiro · Código: HML04B-DIG-407447 · Situação: Ativa",
+      "hasShowBlockersButton": false,
+      "requestedVersionId": 35,
+      "url": "/fichas-tecnicas/30?tab=versao&version=35",
+      "matchesRequestedVersion": true
+    },
+    "checklistEditor": {
+      "backendBlockerCount": 1,
+      "backendBlockers": [
+        {
+          "code": "version.no_stages",
+          "path": "stages",
+          "message": "A versão não possui etapas."
+        }
+      ],
+      "renderedButtons": [
+        "Ir para o campo Roteiro da versão"
+      ],
+      "renderedButtonCount": 1,
+      "sectionText": "Pendências para cálculo\nResolva os itens para habilitar a ativação — cada um leva ao campo que falta.\n1\nA versão não possui etapas.\nCampo: Roteiro da versão\nIr para o campo\n\nA aptidão é derivada pelo backend a partir dos dados declarados; a interface não executa cálculo (04.C).",
+      "clickedFirst": true,
+      "focusedAfterClick": {
+        "id": "stage-add-stage",
+        "tag": "BUTTON"
+      },
+      "keyboardFocusedBlocker": true,
+      "keyboardWalk": [
+        {
+          "step": "foco na pendência",
+          "id": null,
+          "tag": "BUTTON",
+          "role": null,
+          "text": "Ir para o campo Roteiro da versão"
+        },
+        {
+          "step": "Tab",
+          "id": "stage-add-stage",
+          "tag": "BUTTON",
+          "role": null,
+          "text": "Adicionar etapa"
+        },
+        {
+          "step": "Shift+Tab",
+          "id": null,
+          "tag": "BUTTON",
+          "role": null,
+          "text": "Ir para o campo Roteiro da versão"
+        },
+        {
+          "step": "Enter",
+          "id": "stage-add-stage",
+          "tag": "BUTTON",
+          "role": null,
+          "text": "Adicionar etapa"
+        }
+      ],
+      "enterActivatesField": true,
+      "stagesCards": []
+    },
+    "r05CommercialFactor": {
+      "itemUnit": "thousand",
+      "itemUnitDimension": "count",
+      "baseUnitAtLoad": "thousand",
+      "factorFieldPresentAtLoad": false,
+      "offeredBaseUnits": [
+        "unit",
+        "thousand",
+        "sheet",
+        "ream"
+      ],
+      "offeredUnitsDimensions": {
+        "unit": "count",
+        "thousand": "count",
+        "sheet": "count",
+        "ream": "count"
+      },
+      "sameDimensionOnly": true,
+      "foreignDimensionUnit": "kilogram",
+      "foreignDimensionOffered": false,
+      "alternateUnit": "unit",
+      "factorWhenUnitsDiffer": {
+        "value": "",
+        "hint": "1 Milheiro = ? Unidade (un). O fator é declarado, nunca inferido."
+      },
+      "factorWhenSameUnit": {
+        "baseUnit": "thousand",
+        "factorFieldPresent": false,
+        "lotSummary": "Lote base e vigência\n1 Milheiro · sem vigência definida\n1 pendência(s)\nRecolher lote"
+      }
+    },
+    "checklistOverview": {
+      "overviewBlockers": {
+        "count": 1,
+        "labels": [
+          "Ir para o campo Roteiro da versão"
+        ],
+        "readyText": false
+      },
+      "overviewState": {
+        "heading": "Impressao digital — cartao de visita 4/4 407447",
+        "subtitle": "Produto: Cartao de visita 4/4 - impressao digital (04.B) (HML04B-DIG) · Unidade comercial: Milheiro · Código: HML04B-DIG-407447 · Situação: Ativa",
+        "identificationUnitLabel": "Milheiro",
+        "roteiroSummary": null,
+        "codeVisibleAsMetadata": true,
+        "unitLabelTranslated": true
+      },
+      "clickedFirst": true,
+      "tabAfterClick": "Versão",
+      "focusedAfterClick": {
+        "id": "stage-add-stage",
+        "tag": "BUTTON"
+      }
+    },
+    "readOnlyActiveVersion": {
+      "tab": "Versão",
+      "pathname": "/fichas-tecnicas/33",
+      "search": "?tab=versao&version=38",
+      "versionSelectorValue": "38",
+      "readOnlyBanner": "Versão 1 · Ativa — somente leitura. Para alterar, crie uma nova versão.\nNova versão",
+      "hasNewVersionButton": true,
+      "lotSummary": "Lote base e vigência 1 Unidade (un) · vigência a partir de 21/10/2026 Pronto para cálculo",
+      "lotFieldsVisible": true,
+      "baseUnitDisabled": true,
+      "blockersSectionText": "Nenhuma pendência de cálculo nesta versão.",
+      "blockerButtons": [],
+      "stagesCards": [
+        "stage-card-stage-26"
+      ],
+      "activeElementId": "",
+      "activeElementTag": "BODY",
+      "headerHeading": "Adesivacao veicular completa 407447",
+      "headerSubtitle": "Produto: Adesivacao veicular completa (04.B) (HML04B-ADE) · Unidade comercial: Unidade (un) · Código: HML04B-ADE-407447 · Situação: Ativa",
+      "hasShowBlockersButton": false,
+      "target": {
+        "sheetId": 33,
+        "code": "HML04B-ADE-407447",
+        "name": "Adesivacao veicular completa 407447",
+        "versionId": 38,
+        "versionNumber": 1,
+        "status": "active",
+        "isEditable": false,
+        "blockerCount": 0,
+        "baseQuantity": "1.0000",
+        "baseUnit": "unit"
+      },
+      "lotToggleHidden": true,
+      "disabledInputs": {
+        "version-base-quantity": true,
+        "version-base-unit": true,
+        "version-notes": true
+      },
+      "disabledStageInputs": {
+        "total": 12,
+        "disabled": 12
+      },
+      "lotSummaryText": "Lote base e vigência 1 Unidade (un) · vigência a partir de 21/10/2026 Pronto para cálculo",
+      "saveActionsHidden": true
+    },
+    "unsavedChanges": {
+      "typedValue": "ajuste de homologação GRAF-UX-03-F2 (não salvar)",
+      "lotExpanded": true,
+      "overviewTabClicked": true,
+      "dialogOpen": true,
+      "dialogText": "Alterações não salvas\n\nExistem alterações não salvas neste rascunho. Se continuar, as alterações serão perdidas.\n\nCancelar\nDescartar alterações e continuar",
+      "notesValueWhileOpen": "ajuste de homologação GRAF-UX-03-F2 (não salvar)",
+      "activeTabWhileOpen": "Versão",
+      "cancelClicked": true,
+      "afterCancel": {
+        "dialogOpen": false,
+        "activeTab": "Versão",
+        "notesValue": "ajuste de homologação GRAF-UX-03-F2 (não salvar)"
+      }
+    },
+    "roteiroSummary": {
+      "tab": "Visão geral",
+      "pathname": "/fichas-tecnicas/33",
+      "search": "?tab=visao-geral&version=38",
+      "versionSelectorValue": null,
+      "readOnlyBanner": null,
+      "hasNewVersionButton": true,
+      "lotSummary": null,
+      "lotFieldsVisible": false,
+      "baseUnitDisabled": null,
+      "blockersSectionText": null,
+      "blockerButtons": [],
+      "stagesCards": [],
+      "activeElementId": "",
+      "activeElementTag": "BODY",
+      "headerHeading": "Adesivacao veicular completa 407447",
+      "headerSubtitle": "Produto: Adesivacao veicular completa (04.B) (HML04B-ADE) · Unidade comercial: Unidade (un) · Código: HML04B-ADE-407447 · Situação: Ativa",
+      "hasShowBlockersButton": false,
+      "target": {
+        "sheetId": 33,
+        "code": "HML04B-ADE-407447",
+        "name": "Adesivacao veicular completa 407447",
+        "versionId": 38,
+        "versionNumber": 1,
+        "status": "active",
+        "isEditable": false,
+        "blockerCount": 0,
+        "baseQuantity": "1.0000",
+        "baseUnit": "unit"
+      },
+      "summary": {
+        "rows": 1,
+        "texts": [
+          "1 Adesivacao veicular completa HMLF01-N-OP1494329 · HML FIX-01 Operacao criada 494329 1 recurso(s) · 1 material(is)"
+        ],
+        "header": "Resumo do roteiro Etapas, operações e vínculos declarados na versão em foco. 1 etapa(s)"
+      },
+      "unitLabelTranslated": true
+    },
+    "lotKeyboardToggle": {
+      "before": {
+        "focused": true,
+        "expanded": "false",
+        "label": "Editar lote"
+      },
+      "afterOpen": {
+        "expanded": "true",
+        "label": "Recolher lote",
+        "lotFieldVisible": true,
+        "focusStillOnToggle": true
+      },
+      "afterClose": {
+        "expanded": "false",
+        "label": "Editar lote",
+        "lotFieldVisible": false
+      },
+      "opensAndClosesViaKeyboard": true
+    },
+    "showBlockersAction": {
+      "clicked": true,
+      "activeTab": "Versão",
+      "focus": {
+        "tag": "BUTTON",
+        "ariaLabel": "Ir para o campo Roteiro da versão",
+        "text": "Ir para o campo",
+        "insideBlockers": true,
+        "blockersVisible": true
+      },
+      "focusesFirstBlockerItem": true
+    }
+  },
+  "screenshots": [
+    "11-f2-detalhe-abre-na-versao-rascunho.png",
+    "12-f2-deep-link-versao-existente.png",
+    "13-f2-pendencias-checklist-editor-versao.png",
+    "14-f2-r05-fator-comercial-mesma-dimensao.png",
+    "15-f2-r05-fator-oculto-unidades-iguais.png",
+    "16-f2-pendencia-visao-geral-checklist.png",
+    "17-f2-pendencia-visao-geral-leva-ao-campo.png",
+    "18-f2-versao-ativa-somente-leitura.png",
+    "19-f2-alteracoes-nao-salvas-preservadas.png",
+    "20-f2-visao-geral-resumo-roteiro.png",
+    "21-f2-ver-pendencias-foco-primeiro-item.png"
+  ],
+  "consoleErrors": [],
+  "apiErrors": [],
+  "cleanup": {
+    "created": false,
+    "note": "Rascunho já existente na base: nada foi criado nem descartado."
+  }
+}

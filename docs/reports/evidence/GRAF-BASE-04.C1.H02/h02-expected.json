@@ -1,0 +1,342 @@
+{
+  "generatedAt": "2026-10-22T17:06:24.427Z",
+  "source": "MySQL gpros_grafica_dev — SELECT somente leitura via container gpros_grafica_dev_mysql",
+  "rules": [
+    "R-16/04.B §4.6 — aptidão estrutural (15 códigos)",
+    "D-2/04.C1 — material com reference_cost zero bloqueia o cálculo",
+    "C1/C6 — consumo × reference_cost, convertido por f_m (f_b fora da multiplicação)",
+    "C2 — (minutos / 60) × hourly_cost × multiplicidade",
+    "C3/D-3 — preparação e custo fixo por lote inteiro: ceil(Q / BQ)",
+    "C5 — terceirizado é adicional e não soma preparação",
+    "C7 — BCMath com escala interna 12; arredondamento comercial só na saída"
+  ],
+  "target": {
+    "companyId": 2,
+    "sheetId": 30,
+    "sheetName": "Impressao digital — cartao de visita 4/4 407447",
+    "versionId": 35,
+    "version": 1,
+    "status": "active",
+    "baseQuantity": "1.0000",
+    "baseUnit": "thousand",
+    "commercialUnitFactor": null,
+    "itemUnit": "thousand",
+    "material": {
+      "id": "2",
+      "company_id": "2",
+      "material_category_id": "1",
+      "code": "HML04B-PAPEL",
+      "name": "Papel couche 300g (04.B)",
+      "description": "Material de homologacao da SPEC GRAF-BASE-04.B.",
+      "type": "paper",
+      "unit": "sheet",
+      "reference_cost": "0.0000",
+      "cost_updated_at": "2026-10-21",
+      "status": "active",
+      "notes": "NULL",
+      "created_by": "2",
+      "updated_by": "2",
+      "created_at": "2026-10-21 10:20:48",
+      "updated_at": "2026-10-21 10:20:48",
+      "deleted_at": "NULL"
+    }
+  },
+  "structure": {
+    "stageCount": 1,
+    "materialCount": 1,
+    "resourceCount": 1,
+    "stages": [
+      {
+        "id": 28,
+        "sequence": 1,
+        "label": "Impressao digital — cartao de visita 4/4",
+        "productiveOperationId": 5,
+        "runTimeMinutes": "0.0500",
+        "setupTimeMinutes": "20.00",
+        "setupCost": "35.0000",
+        "isOutsourced": false,
+        "outsourcedCost": null,
+        "outsourcedCostBasis": null,
+        "operationStatus": "active",
+        "operationName": "HML FIX-01 Operacao criada 494329",
+        "primaryResources": 1
+      }
+    ],
+    "materials": [
+      {
+        "id": 35,
+        "sequence": 1,
+        "materialId": 2,
+        "materialCode": "HML04B-PAPEL",
+        "materialName": "Papel couche 300g (04.B)",
+        "materialUnit": "sheet",
+        "referenceCost": "0.0000",
+        "materialStatus": "active",
+        "quantity": "10.0000",
+        "consumptionMode": "per_unit",
+        "unit": "sheet",
+        "materialUnitFactor": null,
+        "baseUnitFactor": "100.000000",
+        "wastePercent": "3.00"
+      }
+    ],
+    "resources": [
+      {
+        "id": 28,
+        "sequence": 1,
+        "resourceId": 1,
+        "code": "HML-BASE02",
+        "name": "Impressora digital HML",
+        "hourlyCost": "192.4000",
+        "status": "active",
+        "multiplicity": "1.0000",
+        "isPrimary": true
+      }
+    ]
+  },
+  "testCost": "0.1250",
+  "quantities": [
+    {
+      "key": "lote-base",
+      "text": "1",
+      "batches": 1
+    },
+    {
+      "key": "abaixo-do-lote",
+      "text": "0.5",
+      "batches": 1
+    },
+    {
+      "key": "acima-do-lote-nao-multipla",
+      "text": "2.5",
+      "batches": 3
+    }
+  ],
+  "baseline": {
+    "referenceCost": "0.0000",
+    "blockers": [
+      {
+        "code": "material.zero_cost",
+        "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+        "path": "stages.0.materials.0.material_id",
+        "materialCode": "HML04B-PAPEL"
+      }
+    ],
+    "blockerCodes": [
+      "material.zero_cost"
+    ],
+    "expectedHttpStatus": 422
+  },
+  "numeric": {
+    "ready": true,
+    "blockers": [],
+    "blockerCodes": [],
+    "expectedHttpStatus": 200,
+    "quantities": [
+      {
+        "case": "lote-base",
+        "quantity": "1.0000",
+        "quantity_plain": "1",
+        "setup_batches": 1,
+        "base_quantity": "1.0000",
+        "base_unit": "thousand",
+        "commercial_unit_factor": null,
+        "commercial_quantity": null,
+        "totals": {
+          "materials": "1.2875",
+          "time": "64.2937",
+          "setup": "35.0000",
+          "outsourced": "0.0000",
+          "total": "100.5812",
+          "unit_cost": "100.581167"
+        },
+        "stages": [
+          {
+            "id": 28,
+            "sequence": 1,
+            "label": "Impressao digital — cartao de visita 4/4",
+            "productive_operation_id": 5,
+            "operation_name": "HML FIX-01 Operacao criada 494329",
+            "is_outsourced": false,
+            "run_minutes": "0.0500",
+            "setup_minutes": "20.0000",
+            "total_minutes": "20.0500",
+            "materials": [
+              {
+                "id": 35,
+                "material_id": 2,
+                "material_code": "HML04B-PAPEL",
+                "material_name": "Papel couche 300g (04.B)",
+                "consumption_mode": "per_unit",
+                "unit": "sheet",
+                "material_unit": "sheet",
+                "material_unit_factor": null,
+                "declared_quantity": "10.0000",
+                "consumed_base_quantity": "10.000000",
+                "consumed_material_quantity": "10.000000",
+                "consumed_with_waste_quantity": "10.300000",
+                "waste_percent": "3.00",
+                "unit_cost": "0.1250",
+                "cost": "1.2875"
+              }
+            ],
+            "resources": [
+              {
+                "id": 28,
+                "productive_resource_id": 1,
+                "code": "HML-BASE02",
+                "name": "Impressora digital HML",
+                "is_primary": true,
+                "quantity": "1.0000",
+                "hourly_cost": "192.4000",
+                "minutes": "20.0500",
+                "cost": "64.2937"
+              }
+            ],
+            "materials_cost": "1.2875",
+            "time_cost": "64.2937",
+            "setup_cost": "35.0000",
+            "outsourced_cost": "0.0000",
+            "total": "100.5812"
+          }
+        ]
+      },
+      {
+        "case": "abaixo-do-lote",
+        "quantity": "0.5000",
+        "quantity_plain": "0.5",
+        "setup_batches": 1,
+        "base_quantity": "1.0000",
+        "base_unit": "thousand",
+        "commercial_unit_factor": null,
+        "commercial_quantity": null,
+        "totals": {
+          "materials": "0.6438",
+          "time": "64.2135",
+          "setup": "35.0000",
+          "outsourced": "0.0000",
+          "total": "99.8573",
+          "unit_cost": "199.714500"
+        },
+        "stages": [
+          {
+            "id": 28,
+            "sequence": 1,
+            "label": "Impressao digital — cartao de visita 4/4",
+            "productive_operation_id": 5,
+            "operation_name": "HML FIX-01 Operacao criada 494329",
+            "is_outsourced": false,
+            "run_minutes": "0.0250",
+            "setup_minutes": "20.0000",
+            "total_minutes": "20.0250",
+            "materials": [
+              {
+                "id": 35,
+                "material_id": 2,
+                "material_code": "HML04B-PAPEL",
+                "material_name": "Papel couche 300g (04.B)",
+                "consumption_mode": "per_unit",
+                "unit": "sheet",
+                "material_unit": "sheet",
+                "material_unit_factor": null,
+                "declared_quantity": "10.0000",
+                "consumed_base_quantity": "5.000000",
+                "consumed_material_quantity": "5.000000",
+                "consumed_with_waste_quantity": "5.150000",
+                "waste_percent": "3.00",
+                "unit_cost": "0.1250",
+                "cost": "0.6438"
+              }
+            ],
+            "resources": [
+              {
+                "id": 28,
+                "productive_resource_id": 1,
+                "code": "HML-BASE02",
+                "name": "Impressora digital HML",
+                "is_primary": true,
+                "quantity": "1.0000",
+                "hourly_cost": "192.4000",
+                "minutes": "20.0250",
+                "cost": "64.2135"
+              }
+            ],
+            "materials_cost": "0.6438",
+            "time_cost": "64.2135",
+            "setup_cost": "35.0000",
+            "outsourced_cost": "0.0000",
+            "total": "99.8573"
+          }
+        ]
+      },
+      {
+        "case": "acima-do-lote-nao-multipla",
+        "quantity": "2.5000",
+        "quantity_plain": "2.5",
+        "setup_batches": 3,
+        "base_quantity": "1.0000",
+        "base_unit": "thousand",
+        "commercial_unit_factor": null,
+        "commercial_quantity": null,
+        "totals": {
+          "materials": "3.2188",
+          "time": "192.8008",
+          "setup": "105.0000",
+          "outsourced": "0.0000",
+          "total": "301.0196",
+          "unit_cost": "120.407833"
+        },
+        "stages": [
+          {
+            "id": 28,
+            "sequence": 1,
+            "label": "Impressao digital — cartao de visita 4/4",
+            "productive_operation_id": 5,
+            "operation_name": "HML FIX-01 Operacao criada 494329",
+            "is_outsourced": false,
+            "run_minutes": "0.1250",
+            "setup_minutes": "60.0000",
+            "total_minutes": "60.1250",
+            "materials": [
+              {
+                "id": 35,
+                "material_id": 2,
+                "material_code": "HML04B-PAPEL",
+                "material_name": "Papel couche 300g (04.B)",
+                "consumption_mode": "per_unit",
+                "unit": "sheet",
+                "material_unit": "sheet",
+                "material_unit_factor": null,
+                "declared_quantity": "10.0000",
+                "consumed_base_quantity": "25.000000",
+                "consumed_material_quantity": "25.000000",
+                "consumed_with_waste_quantity": "25.750000",
+                "waste_percent": "3.00",
+                "unit_cost": "0.1250",
+                "cost": "3.2188"
+              }
+            ],
+            "resources": [
+              {
+                "id": 28,
+                "productive_resource_id": 1,
+                "code": "HML-BASE02",
+                "name": "Impressora digital HML",
+                "is_primary": true,
+                "quantity": "1.0000",
+                "hourly_cost": "192.4000",
+                "minutes": "60.1250",
+                "cost": "192.8008"
+              }
+            ],
+            "materials_cost": "3.2188",
+            "time_cost": "192.8008",
+            "setup_cost": "105.0000",
+            "outsourced_cost": "0.0000",
+            "total": "301.0196"
+          }
+        ]
+      }
+    ]
+  }
+}

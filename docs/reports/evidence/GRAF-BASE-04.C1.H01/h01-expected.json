@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-10-22T16:30:47.469Z",
+  "source": "MySQL gpros_grafica_dev (SELECT somente leitura via container gpros_grafica_dev_mysql)",
+  "rules": [
+    "R-16/04.B §4.6 — aptidão estrutural",
+    "D-2/04.C1 — material com reference_cost zero e recurso com hourly_cost zero bloqueiam",
+    "D-5/§6.5 — somente versão active é precificada (409)",
+    "Isolamento — ficha descartada (soft delete) responde 404"
+  ],
+  "activeVersions": [
+    {
+      "versionId": 32,
+      "sheetId": 28,
+      "sheetName": "Ficha homologacao 04.B 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1000.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 2,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        },
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.1.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        },
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.1.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost",
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 35,
+      "sheetId": 30,
+      "sheetName": "Impressao digital � cartao de visita 4/4 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "thousand",
+      "itemUnit": "thousand",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 36,
+      "sheetId": 31,
+      "sheetName": "Comunicacao visual � placa ACM 3mm 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "square_meter",
+      "itemUnit": "square_meter",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Placa ACM 3mm (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ACM"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Placa ACM 3mm (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ACM"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 37,
+      "sheetId": 32,
+      "sheetName": "Letreiro luminoso em LED 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Modulo LED branco (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-LED"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Modulo LED branco (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-LED"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 38,
+      "sheetId": 33,
+      "sheetName": "Adesivacao veicular completa 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "versionId": 32,
+      "sheetId": 28,
+      "sheetName": "Ficha homologacao 04.B 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1000.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 2,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        },
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.1.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        },
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.1.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost",
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 43,
+      "sheetId": 28,
+      "sheetName": "Ficha homologacao 04.B 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 7,
+      "status": "draft",
+      "baseQuantity": "1000.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 2,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [],
+      "blockers": [],
+      "expectedHttpStatus": 409,
+      "expectedBlockerCodes": []
+    },
+    {
+      "versionId": 34,
+      "sheetId": 29,
+      "sheetName": "Ficha descartavel 407447",
+      "sheetDeleted": true,
+      "sheetDeletedAt": "2026-10-21 11:37:02",
+      "version": 1,
+      "status": "draft",
+      "baseQuantity": "100.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 0,
+      "materialCount": 0,
+      "resourceCount": 0,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [],
+      "blockers": [],
+      "expectedHttpStatus": 404,
+      "expectedBlockerCodes": []
+    },
+    {
+      "versionId": 35,
+      "sheetId": 30,
+      "sheetName": "Impressao digital � cartao de visita 4/4 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "thousand",
+      "itemUnit": "thousand",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-PAPEL"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 44,
+      "sheetId": 30,
+      "sheetName": "Impressao digital � cartao de visita 4/4 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 2,
+      "status": "draft",
+      "baseQuantity": "1.0000",
+      "baseUnit": "thousand",
+      "itemUnit": "thousand",
+      "commercialUnitFactor": null,
+      "stageCount": 0,
+      "materialCount": 0,
+      "resourceCount": 0,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [],
+      "blockers": [],
+      "expectedHttpStatus": 409,
+      "expectedBlockerCodes": []
+    },
+    {
+      "versionId": 36,
+      "sheetId": 31,
+      "sheetName": "Comunicacao visual � placa ACM 3mm 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "square_meter",
+      "itemUnit": "square_meter",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Placa ACM 3mm (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ACM"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Placa ACM 3mm (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ACM"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 37,
+      "sheetId": 32,
+      "sheetName": "Letreiro luminoso em LED 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Modulo LED branco (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-LED"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Modulo LED branco (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-LED"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    },
+    {
+      "versionId": 38,
+      "sheetId": 33,
+      "sheetName": "Adesivacao veicular completa 407447",
+      "sheetDeleted": false,
+      "sheetDeletedAt": null,
+      "version": 1,
+      "status": "active",
+      "baseQuantity": "1.0000",
+      "baseUnit": "unit",
+      "itemUnit": "unit",
+      "commercialUnitFactor": null,
+      "stageCount": 1,
+      "materialCount": 1,
+      "resourceCount": 1,
+      "readinessBlockers": [],
+      "zeroCostBlockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        }
+      ],
+      "blockers": [
+        {
+          "code": "material.zero_cost",
+          "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero.",
+          "path": "stages.0.materials.0.material_id",
+          "materialCode": "HML04B-ADESIVO"
+        }
+      ],
+      "expectedHttpStatus": 422,
+      "expectedBlockerCodes": [
+        "material.zero_cost"
+      ]
+    }
+  ]
+}

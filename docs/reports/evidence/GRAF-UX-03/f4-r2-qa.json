@@ -1,0 +1,856 @@
+{
+  "generatedAt": "2026-10-22T13:37:46.718Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true,
+    "fieldsBeforeSubmit": {
+      "attempt": 1,
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24
+    }
+  },
+  "discovery": {
+    "optionsStatus": 200,
+    "operations": 8,
+    "processGroups": [
+      {
+        "name": "HML FIX-01 Processo criado 494329",
+        "options": [
+          "HML FIX-01 Operacao criada 494329"
+        ]
+      },
+      {
+        "name": "HML FIX-01 Processo criado 614534",
+        "options": [
+          "HML FIX-01 Operacao criada 614534"
+        ]
+      },
+      {
+        "name": "HML FIX-01 Processo criado 737086",
+        "options": [
+          "HML FIX-01 Operacao criada 737086"
+        ]
+      },
+      {
+        "name": "HML FIX-01 Processo criado 765662",
+        "options": [
+          "HML FIX-01 Operacao criada 765662"
+        ]
+      },
+      {
+        "name": "Acabamento HML BASE03",
+        "options": [
+          "Acabamento final HML BASE03",
+          "Acabamento final HML BASE03 B",
+          "Acabamento final HML BASE03 C",
+          "Acabamento final HML BASE03 D"
+        ]
+      }
+    ],
+    "sheetsScanned": 5,
+    "draftTarget": {
+      "sheetId": 28,
+      "code": "HML04B-407447",
+      "draftId": 43,
+      "stages": 1,
+      "blockers": [],
+      "materials": 2,
+      "primaryResources": 1
+    },
+    "emptyDraftTarget": {
+      "sheetId": 30,
+      "code": "HML04B-DIG-407447",
+      "draftId": 44,
+      "stages": 0,
+      "blockers": [
+        "stages"
+      ],
+      "materials": 0,
+      "primaryResources": 0
+    },
+    "readOnlyTarget": {
+      "sheetId": 33,
+      "code": "HML04B-ADE-407447",
+      "versionId": 38,
+      "status": "active",
+      "isEditable": false,
+      "stages": 1,
+      "materials": 1
+    }
+  },
+  "checks": {
+    "gatilhosNoPontoDeUso": {
+      "triggers": {
+        "operation": true,
+        "operationHint": false,
+        "resourcePrimary": false,
+        "resource": true,
+        "material": true,
+        "hints": []
+      },
+      "complementsExpanded": "true",
+      "operationLabel": "HML FIX-01 Operacao criada 494329 HMLF01-N-OP1494329 ▾",
+      "primaryResource": {
+        "id": "stage-resource-resource-27",
+        "value": "",
+        "text": null
+      },
+      "labelBefore": "Etapa QA F4 (não salva)",
+      "labelAfter": "Etapa QA F4 (não salva)",
+      "operationTriggerDrawn": true,
+      "primaryResourceTriggerConsistent": true,
+      "extraResourceTriggerDrawn": true,
+      "materialTriggerDrawn": true,
+      "noPermissionHint": true,
+      "complementsOpened": true,
+      "draftSurvivesToggle": true,
+      "saveAvailable": true
+    },
+    "modalOperacaoSobreRascunho": {
+      "modals": {
+        "count": 1,
+        "dialogCount": 0,
+        "titles": [
+          "Nova operação"
+        ],
+        "operation": true,
+        "process": false,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "focus": {
+        "id": null,
+        "text": "Nova operação Processo * Selecione o processo HMLB03 · Acabamento HML BASE03 HMLB03B · Acabamento HML BASE03 HMLB03C · Acabamento HML BASE03 HMLB03D · Acabamento HML BASE03 HMLF01 · HML FIX-01 Processo base HMLF01-N765662 · HML FIX-01 Processo criado 765662 Novo processo O código da operação é único dentro do processo selecionado. Código * Letras, números, ponto, hífen e sublinhado. Nome * Ordem Ordem sugerida dentro do processo; pode ser ajustada sem renumerar as demais. Tempo de preparação (min) Tempo fixo de preparação por execução da operação, independente da quantidade produzida. Tempo de execução (min) Tempo variável por 1 unidade produzida da operação; aceita até 4 casas decimais. A base por item (peça, lote, m²) é definida na ficha técnica (BASE-04). Descrição Texto exibido abaixo do nome na listagem e usado na busca. 0/500 Recursos produtivos Vincular recurso A quantidade é quantas unidades deste recurso a operação utiliza por execução padrão. A base por item (peça, lote, m²) é definida na ficha técnica (BASE-04). Nenhum recurso vinculado. A operação pode ser cadastrada sem recursos e os vínculos podem ser adicionados depois. Materiais consumidos Vincular material A quantidade é quanto deste material a operação consome por execução padrão. A base por item (peça, lote, m²) é definida na ficha técnica (BASE-04). Nenhum material vinculado. O consumo pode ser informado depois, sem bloquear o cadastro da operação. Status * Ativo Inativo Inativar a operação não remove os vínculos já cadastrados. Observações Uso interno: não aparece na listagem. 0/2000 Cancelar Cadastrar",
+        "insideModal": true
+      },
+      "label": "Etapa QA F4 (não salva)",
+      "saveStateBeforeModal": "habilitado",
+      "stageCount": 1,
+      "stageCountBefore": 1,
+      "modalOpened": true,
+      "focusMovedIntoModal": true,
+      "draftPreserved": true,
+      "stillSavable": true,
+      "stagesUntouched": true
+    },
+    "pilhaDeDoisNiveis": {
+      "processButton": "operation-create-process",
+      "titlesWhileStacked": [
+        "Nova operação",
+        "Novo processo produtivo"
+      ],
+      "focusWhileStacked": {
+        "id": null,
+        "text": "Novo processo produtivo O processo é criado aqui e você volta para a operação em edição, sem perder o que já preencheu. Código * Letras, números, ponto, hífen e sublinhado. Nome * Ex.: Impressão offset, Corte, Acabamento. Nomes repetidos — inclusive com outra caixa, sem acento ou com espaços duplicados — são recusados. Categoria Sem categoria HML BASE03 Acabamento HML BASE03 Acabamento B HML BASE03 Acabamento C HML BASE03 Acabamento D Apenas categorias ativas ficam disponíveis para novos vínculos. Ordem de execução Sequência sugerida para ordenar as etapas no fluxo produtivo. Pode ser ajustada sem renumerar as demais. Descrição Texto exibido abaixo do nome na listagem e usado na busca. 0/500 Observações Uso interno: não aparece na listagem. 0/2000 Cancelar Cadastrar",
+        "insideModal": true
+      },
+      "titlesAfterEscape": [
+        "Nova operação"
+      ],
+      "focusAfterEscape": {
+        "id": "operation-create-process",
+        "text": "Novo processo",
+        "insideModal": true
+      },
+      "nestedProcessOpened": true,
+      "twoLevelsOpen": true,
+      "operationStillOpen": true,
+      "escClosedOnlyTop": true,
+      "focusReturnedToTrigger": true
+    },
+    "pilhaComAvisoDeDescarte": {
+      "processFormReady": true,
+      "processNameFocused": "process_name",
+      "dialogWhileStacked": {
+        "open": true,
+        "title": "Descartar preenchimento",
+        "message": "Os dados deste processo ainda não foram salvos. Fechar agora descarta o que você preencheu.",
+        "buttons": [
+          "Continuar editando",
+          "Descartar alterações"
+        ],
+        "cancelText": "Continuar editando",
+        "confirmText": "Descartar alterações"
+      },
+      "modalsWhileStacked": {
+        "count": 3,
+        "dialogCount": 1,
+        "titles": [
+          "Nova operação",
+          "Novo processo produtivo",
+          "Descartar preenchimento"
+        ],
+        "operation": true,
+        "process": true,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "focusAfterEscContinue": {
+        "id": "process_name",
+        "text": "",
+        "insideModal": true
+      },
+      "modalsAfterEscContinue": {
+        "count": 2,
+        "dialogCount": 0,
+        "titles": [
+          "Nova operação",
+          "Novo processo produtivo"
+        ],
+        "operation": true,
+        "process": true,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "continuedClicked": "Continuar editando",
+      "focusAfterButtonContinue": {
+        "id": "process_name",
+        "text": "",
+        "insideModal": true
+      },
+      "modalsAfterButtonContinue": {
+        "count": 2,
+        "dialogCount": 0,
+        "titles": [
+          "Nova operação",
+          "Novo processo produtivo"
+        ],
+        "operation": true,
+        "process": true,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "reopenedBeforeDiscard": true,
+      "modalsAfterDiscard": {
+        "count": 1,
+        "dialogCount": 0,
+        "titles": [
+          "Nova operação"
+        ],
+        "operation": true,
+        "process": false,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "focusAfterDiscard": {
+        "id": "operation-create-process",
+        "text": "Novo processo",
+        "insideModal": true
+      },
+      "clicked": "Descartar alterações",
+      "processNameKept": true,
+      "dialogOnTop": true,
+      "dialogIsSpecific": true,
+      "bothModalsStillOpen": true,
+      "escWithDialogContinuesEditing": true,
+      "focusBackToProcessFieldOnEsc": true,
+      "dialogReopensWhileDirty": true,
+      "buttonContinueKeepsBothModals": true,
+      "focusBackToProcessFieldOnButton": true,
+      "discardRequiresExplicitClick": true,
+      "discardClosedOnlyProcess": true,
+      "focusBackToProcessTrigger": true,
+      "sheetDraftPreserved": true,
+      "nothingCreated": true
+    },
+    "operacaoCriadaVinculaEtapa": {
+      "processUsed": "1",
+      "operationTrigger": "Operação QA F4 (injetada) QA-F4-INJ ▾",
+      "message": "Operação “Operação QA F4 (injetada)” criada e já selecionada nesta etapa.",
+      "modals": {
+        "count": 0,
+        "dialogCount": 0,
+        "titles": [],
+        "operation": false,
+        "process": false,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "label": "Etapa QA F4 (não salva)",
+      "stageCount": 1,
+      "injected": [
+        {
+          "step": "f4-criar-operacao",
+          "route": "operations",
+          "method": "POST",
+          "url": "http://localhost:8090/api/v1/productive-operations",
+          "payload": {
+            "productive_process_id": 1,
+            "code": "QA-F4-INJ",
+            "name": "Operação QA F4 (injetada)",
+            "description": null,
+            "sequence": 11,
+            "setup_time_minutes": null,
+            "run_time_minutes": null,
+            "status": "active",
+            "notes": null,
+            "resources": [],
+            "materials": []
+          },
+          "response": {
+            "id": 987654,
+            "company_id": 1,
+            "productive_process_id": 987654,
+            "process_id": 987654,
+            "process_name": "Processo QA F4 (injetado)",
+            "code": "QA-F4-INJ",
+            "name": "Operação QA F4 (injetada)",
+            "description": null,
+            "sequence": 1,
+            "setup_time_minutes": "0.00",
+            "run_time_minutes": "0.00",
+            "status": "active",
+            "notes": null,
+            "resources": [],
+            "materials": []
+          }
+        }
+      ],
+      "formClosed": true,
+      "operationSelected": true,
+      "confirmationShown": true,
+      "draftPreserved": true,
+      "stagesUntouched": true,
+      "noServerWrite": true
+    },
+    "recursoCriadoVinculaEtapa": {
+      "rowsBefore": 1,
+      "rowsAfter": [
+        {
+          "id": "stage-resource-resource-27",
+          "value": "Impressora digital HML HML-BASE02 ▾",
+          "text": "Impressora digital HML HML-BASE02 ▾"
+        },
+        {
+          "id": "stage-resource-resource-31",
+          "value": "Recurso QA F4 (injetado) QA-F4-REC ▾",
+          "text": "Recurso QA F4 (injetado) QA-F4-REC ▾"
+        }
+      ],
+      "message": "Recurso “Recurso QA F4 (injetado)” criado e já vinculado a esta etapa.",
+      "label": "Etapa QA F4 (não salva)",
+      "injected": [
+        {
+          "step": "f4-criar-recurso",
+          "route": "resources",
+          "method": "POST",
+          "url": "http://localhost:8090/api/v1/productive-resources",
+          "payload": {
+            "code": "QA-F4-REC",
+            "name": "Recurso QA F4 (injetado)",
+            "description": null,
+            "type": "digital_printing",
+            "manufacturer": null,
+            "model": null,
+            "serial_number": null,
+            "max_width_mm": null,
+            "max_height_mm": null,
+            "nominal_speed": null,
+            "speed_unit": null,
+            "setup_time_minutes": null,
+            "hourly_cost": 10,
+            "fixed_setup_cost": 0,
+            "cost_updated_at": "2026-10-22",
+            "status": "active",
+            "notes": null
+          },
+          "response": {
+            "id": 987655,
+            "code": "QA-F4-REC",
+            "name": "Recurso QA F4 (injetado)",
+            "type": "machine",
+            "status": "active",
+            "unit": null
+          }
+        }
+      ],
+      "modalClosed": true,
+      "linkedToStage": true,
+      "rowAdded": true,
+      "confirmationShown": true,
+      "draftPreserved": true,
+      "noServerWrite": true
+    },
+    "materialComCategoria": {
+      "materialTriggerId": "stage-create-material-stage-26",
+      "categoryButton": true,
+      "titlesWhileStacked": [
+        "Novo material",
+        "Identificação",
+        "Custo de referência",
+        "Observações",
+        "Nova categoria de material"
+      ],
+      "nameBeforeCategory": "Material QA F4 (não salvo)",
+      "nameAfterCategory": "Material QA F4 (não salvo)",
+      "categoryNotice": "Categoria \"Categoria QA F4 (injetada)\" criada e já selecionada neste material.",
+      "categorySelected": "987657",
+      "injected": [
+        {
+          "step": "f4-categoria-de-material",
+          "route": "material-categories",
+          "method": "POST",
+          "url": "http://localhost:8090/api/v1/material-categories",
+          "payload": {
+            "name": "Categoria QA F4 (injetada)",
+            "description": null,
+            "status": "active"
+          },
+          "response": {
+            "id": 987657,
+            "code": "QA-F4-CAT",
+            "name": "Categoria QA F4 (injetada)",
+            "description": null,
+            "status": "active"
+          }
+        }
+      ],
+      "categoryButtonDrawn": true,
+      "thirdLevelOpened": true,
+      "categoryModalClosed": true,
+      "materialFormKept": true,
+      "categoryAutoSelected": true,
+      "noticeShown": true,
+      "materialModalStillOpen": true,
+      "noServerWrite": true
+    },
+    "materialCriadoVinculaEtapa": {
+      "rowsBefore": 2,
+      "rowsAfter": [
+        {
+          "id": "stage-material-material-28",
+          "value": "Adesivo vinilico (04.B) HML04B-ADESIVO ▾",
+          "text": "Adesivo vinilico (04.B) HML04B-ADESIVO ▾"
+        },
+        {
+          "id": "stage-material-material-29",
+          "value": "Papel couche 300g (04.B) HML04B-PAPEL ▾",
+          "text": "Papel couche 300g (04.B) HML04B-PAPEL ▾"
+        },
+        {
+          "id": "stage-material-material-32",
+          "value": "Material QA F4 (injetado) QA-F4-MAT ▾",
+          "text": "Material QA F4 (injetado) QA-F4-MAT ▾"
+        }
+      ],
+      "message": "Material “Material QA F4 (injetado)” criado e já vinculado a esta etapa.",
+      "injected": [
+        {
+          "step": "f4-criar-material",
+          "route": "materials",
+          "method": "POST",
+          "url": "http://localhost:8090/api/v1/materials",
+          "payload": {
+            "material_category_id": 987657,
+            "code": "QA-F4-MAT",
+            "name": "Material QA F4 (não salvo)",
+            "description": null,
+            "type": "paper",
+            "unit": "sheet",
+            "reference_cost": 1,
+            "cost_updated_at": "2026-10-22",
+            "status": "active",
+            "notes": null
+          },
+          "response": {
+            "id": 987656,
+            "code": "QA-F4-MAT",
+            "name": "Material QA F4 (injetado)",
+            "unit": "sheet",
+            "status": "active"
+          }
+        }
+      ],
+      "modalClosed": true,
+      "linkedToStage": true,
+      "rowAdded": true,
+      "confirmationShown": true,
+      "unitInherited": true,
+      "draftPreserved": true,
+      "noServerWrite": true
+    },
+    "escComAlteracaoPedeConfirmacao": {
+      "focusBeforeEscape": "name",
+      "dialog": {
+        "open": true,
+        "title": "Descartar preenchimento",
+        "message": "Os dados deste material ainda não foram salvos. Fechar agora descarta o que você preencheu.",
+        "buttons": [
+          "Continuar editando",
+          "Descartar alterações"
+        ],
+        "cancelText": "Continuar editando",
+        "confirmText": "Descartar alterações"
+      },
+      "modals": {
+        "count": 2,
+        "dialogCount": 1,
+        "titles": [
+          "Novo material",
+          "Identificação",
+          "Custo de referência",
+          "Observações",
+          "Descartar preenchimento"
+        ],
+        "operation": false,
+        "process": false,
+        "resource": false,
+        "material": true,
+        "materialCategory": false
+      },
+      "name": "Material descartado (Esc)",
+      "label": "Etapa QA F4 (não salva)",
+      "dialogOpened": true,
+      "dialogTitleMatches": true,
+      "dialogIsSpecific": true,
+      "bothActionsOffered": true,
+      "formNotClosed": true,
+      "singleDialog": true,
+      "typedDataKept": true,
+      "draftPreserved": true,
+      "nothingCreated": true
+    },
+    "continuarEditandoPreserva": {
+      "clicked": "Continuar editando",
+      "dialog": {
+        "open": false
+      },
+      "modals": {
+        "count": 1,
+        "dialogCount": 0,
+        "titles": [
+          "Novo material",
+          "Identificação",
+          "Custo de referência",
+          "Observações"
+        ],
+        "operation": false,
+        "process": false,
+        "resource": false,
+        "material": true,
+        "materialCategory": false
+      },
+      "focus": {
+        "id": "name",
+        "text": "",
+        "insideModal": true
+      },
+      "name": "Material descartado (Esc)",
+      "dialogClosed": true,
+      "modalStillOpen": true,
+      "typedDataKept": true,
+      "focusBackToField": true,
+      "draftPreserved": true,
+      "nothingCreated": true
+    },
+    "descartarAlteracoesFecha": {
+      "dialogReopenedOnSecondEsc": true,
+      "clicked": "Descartar alterações",
+      "modals": {
+        "count": 0,
+        "dialogCount": 0,
+        "titles": [],
+        "operation": false,
+        "process": false,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "focus": {
+        "id": "stage-create-material-stage-26",
+        "text": "Criar material",
+        "insideModal": false
+      },
+      "materialRows": 3,
+      "materialRowsBefore": 3,
+      "dialogClosed": true,
+      "materialFormClosed": true,
+      "noModalLeft": true,
+      "focusBackToTrigger": true,
+      "rowNotAdded": true,
+      "draftPreserved": true,
+      "nothingCreated": true
+    },
+    "fechamentoSemAlteracaoImediato": {
+      "results": [
+        {
+          "kind": "operation",
+          "trigger": "stage-create-operation-stage-26",
+          "modalReady": true,
+          "dialogOpen": false,
+          "modalOpen": false,
+          "focus": {
+            "id": "stage-create-operation-stage-26",
+            "text": "Criar operação",
+            "insideModal": false
+          },
+          "label": "Etapa QA F4 (não salva)",
+          "stageCount": 1
+        },
+        {
+          "kind": "resource",
+          "trigger": "stage-create-resource-stage-26",
+          "modalReady": true,
+          "dialogOpen": false,
+          "modalOpen": false,
+          "focus": {
+            "id": "stage-create-resource-stage-26",
+            "text": "Criar recurso",
+            "insideModal": false
+          },
+          "label": "Etapa QA F4 (não salva)",
+          "stageCount": 1
+        },
+        {
+          "kind": "material",
+          "trigger": "stage-create-material-stage-26",
+          "modalReady": true,
+          "dialogOpen": false,
+          "modalOpen": false,
+          "focus": {
+            "id": "stage-create-material-stage-26",
+            "text": "Criar material",
+            "insideModal": false
+          },
+          "label": "Etapa QA F4 (não salva)",
+          "stageCount": 1
+        }
+      ],
+      "operationClosedImmediately": true,
+      "resourceClosedImmediately": true,
+      "materialClosedImmediately": true,
+      "focusReturnedToOperation": true,
+      "focusReturnedToResource": true,
+      "focusReturnedToMaterial": true,
+      "noDialogOnAnyKind": true,
+      "draftPreserved": true,
+      "stageCountPreserved": true
+    },
+    "permissaoNegadaViraOrientacao": {
+      "triggers": {
+        "operation": false,
+        "operationHint": true,
+        "resourcePrimary": false,
+        "resource": true,
+        "material": true,
+        "hints": [
+          {
+            "id": "stage-create-operation-stage-26-hint",
+            "text": "Sem permissão para criar operações. Peça a um administrador para cadastrar e volte a esta etapa."
+          }
+        ]
+      },
+      "injected": {
+        "step": "f4-permissao-negada",
+        "url": "http://localhost:8090/api/v1/productive-operations/permissions",
+        "create": false
+      },
+      "operationTriggerHidden": true,
+      "guidanceDrawn": true,
+      "guidanceIsSpecific": true,
+      "otherKindsUnchanged": true,
+      "noForbiddenRequest": true
+    },
+    "leituraSemCriacao": {
+      "triggerCount": 0,
+      "modals": {
+        "count": 0,
+        "dialogCount": 0,
+        "titles": [],
+        "operation": false,
+        "process": false,
+        "resource": false,
+        "material": false,
+        "materialCategory": false
+      },
+      "stageCount": 1,
+      "noCreationTrigger": true,
+      "noModal": true,
+      "stagesRendered": true
+    },
+    "dp08RotuloAtualizado": {
+      "h1": "Operações e acabamentos",
+      "breadcrumb": "Recursos produtivos / Operações e acabamentos",
+      "navLabels": [
+        "Meu Trabalho",
+        "Fichas técnicas",
+        "Materiais e insumos",
+        "Máquinas e equipamentos",
+        "Processos de produção",
+        "Operações e acabamentos"
+      ],
+      "title": "Gpros - SaaS",
+      "headingRenamed": true,
+      "menuRenamed": true,
+      "oldLabelGone": true,
+      "breadcrumbUpdated": true
+    },
+    "regressaoSeletorAgrupado": {
+      "groups": [
+        "HML FIX-01 Processo criado 494329",
+        "HML FIX-01 Processo criado 614534",
+        "HML FIX-01 Processo criado 737086",
+        "HML FIX-01 Processo criado 765662",
+        "Acabamento HML BASE03"
+      ],
+      "optionCount": 8,
+      "discoveryOptions": 8,
+      "searchPlaceholder": "Buscar operação por nome ou código",
+      "menuOpened": true,
+      "groupsPreserved": true,
+      "optionsPreserved": true,
+      "searchAvailable": true
+    }
+  },
+  "screenshots": [],
+  "consoleErrors": [],
+  "apiErrors": [],
+  "unexpectedWrites": [],
+  "injectedRequests": [
+    {
+      "step": "f4-criar-operacao",
+      "route": "operations",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/productive-operations",
+      "payload": {
+        "productive_process_id": 1,
+        "code": "QA-F4-INJ",
+        "name": "Operação QA F4 (injetada)",
+        "description": null,
+        "sequence": 11,
+        "setup_time_minutes": null,
+        "run_time_minutes": null,
+        "status": "active",
+        "notes": null,
+        "resources": [],
+        "materials": []
+      },
+      "response": {
+        "id": 987654,
+        "company_id": 1,
+        "productive_process_id": 987654,
+        "process_id": 987654,
+        "process_name": "Processo QA F4 (injetado)",
+        "code": "QA-F4-INJ",
+        "name": "Operação QA F4 (injetada)",
+        "description": null,
+        "sequence": 1,
+        "setup_time_minutes": "0.00",
+        "run_time_minutes": "0.00",
+        "status": "active",
+        "notes": null,
+        "resources": [],
+        "materials": []
+      }
+    },
+    {
+      "step": "f4-criar-recurso",
+      "route": "resources",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/productive-resources",
+      "payload": {
+        "code": "QA-F4-REC",
+        "name": "Recurso QA F4 (injetado)",
+        "description": null,
+        "type": "digital_printing",
+        "manufacturer": null,
+        "model": null,
+        "serial_number": null,
+        "max_width_mm": null,
+        "max_height_mm": null,
+        "nominal_speed": null,
+        "speed_unit": null,
+        "setup_time_minutes": null,
+        "hourly_cost": 10,
+        "fixed_setup_cost": 0,
+        "cost_updated_at": "2026-10-22",
+        "status": "active",
+        "notes": null
+      },
+      "response": {
+        "id": 987655,
+        "code": "QA-F4-REC",
+        "name": "Recurso QA F4 (injetado)",
+        "type": "machine",
+        "status": "active",
+        "unit": null
+      }
+    },
+    {
+      "step": "f4-categoria-de-material",
+      "route": "material-categories",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/material-categories",
+      "payload": {
+        "name": "Categoria QA F4 (injetada)",
+        "description": null,
+        "status": "active"
+      },
+      "response": {
+        "id": 987657,
+        "code": "QA-F4-CAT",
+        "name": "Categoria QA F4 (injetada)",
+        "description": null,
+        "status": "active"
+      }
+    },
+    {
+      "step": "f4-criar-material",
+      "route": "materials",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/materials",
+      "payload": {
+        "material_category_id": 987657,
+        "code": "QA-F4-MAT",
+        "name": "Material QA F4 (não salvo)",
+        "description": null,
+        "type": "paper",
+        "unit": "sheet",
+        "reference_cost": 1,
+        "cost_updated_at": "2026-10-22",
+        "status": "active",
+        "notes": null
+      },
+      "response": {
+        "id": 987656,
+        "code": "QA-F4-MAT",
+        "name": "Material QA F4 (injetado)",
+        "unit": "sheet",
+        "status": "active"
+      }
+    }
+  ],
+  "injectedPermissionDenial": {
+    "step": "f4-permissao-negada",
+    "url": "http://localhost:8090/api/v1/productive-operations/permissions",
+    "create": false
+  },
+  "notes": [
+    "Nenhuma criação foi gravada: os POSTs de operação, recurso, material e categoria foram respondidos no navegador por Fetch.fulfillRequest.",
+    "A negação de permissão de operação foi injetada na resposta de /productive-operations/permissions (nenhum 403 foi provocado).",
+    "O rótulo da etapa foi digitado apenas para provar que o rascunho sobrevive ao modal; \"Salvar rascunho\" nunca foi clicado.",
+    "F4.R1/F4.R2: o foco é colocado no campo digitado antes do Esc (focusById) porque typeById escreve pelo setter nativo e não move o foco.",
+    "F4.R2: capturas desligadas por padrão; QA_CAPTURE=1 refaz o conjunto visual."
+  ],
+  "summary": {
+    "checks": 16,
+    "approved": 16,
+    "assertions": 110,
+    "failedChecks": [],
+    "consoleErrors": 0,
+    "apiErrors": 0,
+    "injectedRequests": 4,
+    "unexpectedWrites": 0
+  },
+  "captureMode": "desligado"
+}

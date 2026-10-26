@@ -1,0 +1,386 @@
+{
+  "generatedAt": "2026-10-22T14:23:38.198Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginInvalido": {
+      "fieldsBeforeSubmit": {
+        "email": "admin@gpros-grafica.test",
+        "passwordLength": 36
+      },
+      "overlayBeforeSubmit": {
+        "count": 0,
+        "provider": false,
+        "loginScreen": false,
+        "texts": [],
+        "pathname": "/login",
+        "bodyLength": 157
+      },
+      "errorVisible": true,
+      "overlayProviderCleared": true,
+      "stateAfter": {
+        "count": 0,
+        "provider": false,
+        "loginScreen": false,
+        "texts": [],
+        "pathname": "/login",
+        "bodyLength": 232
+      },
+      "errorText": "Credenciais inválidas.",
+      "submitDisabled": false,
+      "loginRequests": [
+        {
+          "method": "POST",
+          "status": 422
+        }
+      ]
+    },
+    "loginValido": {
+      "fieldsBeforeSubmit": {
+        "email": "admin@gpros-grafica.test",
+        "passwordLength": 24
+      },
+      "overlayBeforeSubmit": {
+        "count": 0,
+        "provider": false,
+        "loginScreen": false,
+        "texts": [],
+        "pathname": "/login",
+        "bodyLength": 182
+      },
+      "providerOverlaySeen": true,
+      "providerClearedAtMs": 418,
+      "redirectedAtMs": 531,
+      "contentReady": true,
+      "stateAfter": {
+        "count": 0,
+        "provider": false,
+        "loginScreen": false,
+        "texts": [],
+        "pathname": "/meu-trabalho",
+        "bodyLength": 1080
+      },
+      "page": {
+        "pathname": "/meu-trabalho",
+        "hasToken": true,
+        "heading": "Meu Trabalho",
+        "mainTextLength": 773,
+        "sessionExpiredFlash": false
+      }
+    },
+    "navegacao": {
+      "availableLinks": [
+        "/clientes",
+        "/catalogo",
+        "/fichas-tecnicas?from=%2Fmeu-trabalho",
+        "/materiais",
+        "/recursos-produtivos",
+        "/processos-produtivos",
+        "/operacoes-produtivas",
+        "/usuarios?from=%2Fmeu-trabalho",
+        "/configuracoes?from=%2Fmeu-trabalho"
+      ],
+      "targets": [
+        "/catalogo",
+        "/clientes"
+      ],
+      "visits": [
+        {
+          "target": "/catalogo",
+          "clicked": true,
+          "navigated": true,
+          "hrefsBeforeClick": [
+            "/meu-trabalho",
+            "/clientes",
+            "/catalogo",
+            "/fichas-tecnicas?from=%2Fmeu-trabalho",
+            "/materiais",
+            "/recursos-produtivos",
+            "/processos-produtivos",
+            "/operacoes-produtivas",
+            "/usuarios?from=%2Fmeu-trabalho",
+            "/configuracoes?from=%2Fmeu-trabalho"
+          ],
+          "overlay": {
+            "count": 0,
+            "provider": false,
+            "loginScreen": false,
+            "texts": [],
+            "pathname": "/catalogo",
+            "bodyLength": 1551
+          }
+        },
+        {
+          "target": "/clientes",
+          "clicked": true,
+          "navigated": true,
+          "hrefsBeforeClick": [
+            "/meu-trabalho",
+            "/clientes",
+            "/catalogo"
+          ],
+          "overlay": {
+            "count": 0,
+            "provider": false,
+            "loginScreen": false,
+            "texts": [],
+            "pathname": "/clientes",
+            "bodyLength": 846
+          }
+        }
+      ],
+      "authMeRequests": [],
+      "menuModuleRequests": []
+    },
+    "refresh": {
+      "path": "/clientes",
+      "stateAfter": {
+        "count": 0,
+        "provider": false,
+        "loginScreen": false,
+        "texts": [],
+        "pathname": "/clientes",
+        "bodyLength": 847
+      },
+      "page": {
+        "pathname": "/clientes",
+        "hasToken": true,
+        "heading": "Clientes",
+        "loginFormVisible": false,
+        "mainTextLength": 509
+      },
+      "authMeRequests": [
+        {
+          "step": "refresh-rota-protegida",
+          "method": "GET",
+          "url": "http://localhost:8090/api/v1/auth/me",
+          "status": 200,
+          "at": 1792679027575
+        },
+        {
+          "step": "refresh-rota-protegida",
+          "method": "GET",
+          "url": "http://localhost:8090/api/v1/auth/me",
+          "status": 200,
+          "at": 1792679027575
+        }
+      ],
+      "menuModuleRequests": [
+        {
+          "step": "refresh-rota-protegida",
+          "method": "GET",
+          "url": "http://localhost:8090/api/v1/me/modules",
+          "status": 200,
+          "at": 1792679027623
+        },
+        {
+          "step": "refresh-rota-protegida",
+          "method": "GET",
+          "url": "http://localhost:8090/api/v1/me/modules",
+          "status": 200,
+          "at": 1792679027650
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "login-invalido.mensagem-erro-visivel",
+      "ok": true,
+      "detail": {
+        "errorText": "Credenciais inválidas."
+      }
+    },
+    {
+      "id": "login-invalido.overlay-provider-liberado",
+      "ok": true,
+      "detail": {
+        "provider": false,
+        "texts": []
+      }
+    },
+    {
+      "id": "login-invalido.permite-nova-tentativa",
+      "ok": true,
+      "detail": {
+        "submitDisabled": false
+      }
+    },
+    {
+      "id": "login-invalido.permanece-no-login",
+      "ok": true,
+      "detail": {
+        "pathname": "/login"
+      }
+    },
+    {
+      "id": "login-invalido.status-http-esperado",
+      "ok": true,
+      "detail": [
+        {
+          "method": "POST",
+          "status": 422
+        }
+      ]
+    },
+    {
+      "id": "login-valido.overlay-aparece-durante-login",
+      "ok": true,
+      "detail": {
+        "providerSeen": true,
+        "overlayBeforeSubmit": []
+      }
+    },
+    {
+      "id": "login-valido.redireciona-sem-recarregar",
+      "ok": true,
+      "detail": {
+        "pathname": "/meu-trabalho",
+        "redirectAfterMs": 531
+      }
+    },
+    {
+      "id": "login-valido.overlay-desaparece-sozinho",
+      "ok": true,
+      "detail": {
+        "provider": false,
+        "clearedAfterMs": 418,
+        "texts": []
+      }
+    },
+    {
+      "id": "login-valido.conteudo-renderizado",
+      "ok": true,
+      "detail": {
+        "heading": "Meu Trabalho",
+        "mainTextLength": 773
+      }
+    },
+    {
+      "id": "login-valido.sessao-gravada",
+      "ok": true,
+      "detail": {
+        "hasToken": true
+      }
+    },
+    {
+      "id": "navegacao.modulos-carregam",
+      "ok": true,
+      "detail": [
+        {
+          "target": "/catalogo",
+          "navigated": true
+        },
+        {
+          "target": "/clientes",
+          "navigated": true
+        }
+      ]
+    },
+    {
+      "id": "navegacao.sem-repeticao-auth-me",
+      "ok": true,
+      "detail": {
+        "requests": 0
+      }
+    },
+    {
+      "id": "navegacao.sem-repeticao-me-modules",
+      "ok": true,
+      "detail": {
+        "requests": 0
+      }
+    },
+    {
+      "id": "navegacao.sem-overlay-preso",
+      "ok": true,
+      "detail": [
+        {
+          "target": "/catalogo",
+          "provider": false
+        },
+        {
+          "target": "/clientes",
+          "provider": false
+        }
+      ]
+    },
+    {
+      "id": "refresh.sessao-continua-valida",
+      "ok": true,
+      "detail": {
+        "pathname": "/clientes",
+        "hasToken": true,
+        "heading": "Clientes",
+        "loginFormVisible": false,
+        "mainTextLength": 509
+      }
+    },
+    {
+      "id": "refresh.overlay-liberado",
+      "ok": true,
+      "detail": {
+        "provider": false
+      }
+    },
+    {
+      "id": "refresh.valida-a-sessao",
+      "ok": true,
+      "detail": [
+        200,
+        200
+      ]
+    }
+  ],
+  "screenshots": [
+    "d2-login-valido-apos-redirect.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "login-invalido",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    }
+  ],
+  "apiErrors": [
+    {
+      "step": "login-invalido",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "status": 422
+    }
+  ],
+  "notes": [
+    {
+      "item": "refresh.authMe-duplicado",
+      "detail": "A atualização disparou 2 GET /auth/me em 0 ms de intervalo. É a dupla invocação de efeitos do React StrictMode no `next dev` (dois mounts do provider antes de `validatedTokenRef` ser preenchido), não um laço de revalidação: as navegações do cenário 3 não repetiram nenhuma chamada."
+    }
+  ],
+  "expectedApiErrors": [
+    {
+      "step": "login-invalido",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "status": 422
+    }
+  ],
+  "unexpectedApiErrors": [],
+  "requestsSummary": {
+    "total": 111,
+    "authMe": 2,
+    "meModules": 3,
+    "authLogin": 2
+  },
+  "summary": {
+    "passed": 17,
+    "total": 17,
+    "failed": []
+  },
+  "expectedConsoleErrors": [
+    {
+      "step": "login-invalido",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    }
+  ],
+  "unexpectedConsoleErrors": []
+}

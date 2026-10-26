@@ -1,0 +1,28 @@
+{
+  "phase": "depois",
+  "login": "estab01.flash.1792598721078",
+  "userId": 3223,
+  "steps": {
+    "login": 562,
+    "formLoaded": 490,
+    "submitted": true,
+    "flash": {
+      "redirectMs": 396,
+      "toastVisibleAfterMs": 6,
+      "text": "Usuário atualizado. x",
+      "a11y": {
+        "role": "status",
+        "ariaLive": "polite",
+        "hasClose": true
+      },
+      "stillThereAfter8s": true,
+      "closed": true,
+      "goneAfterClose": true,
+      "reloadKeepsQuiet": true
+    },
+    "backendName": "Teste ESTAB Flash Editado",
+    "cleanup": 200,
+    "existsAfterCleanup": false,
+    "toastAfterReload": false
+  }
+}

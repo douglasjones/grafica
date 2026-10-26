@@ -1,0 +1,343 @@
+{
+  "ranAt": "2026-10-21T14:37:19.101Z",
+  "sheetId": 28,
+  "passed": 67,
+  "failed": 0,
+  "results": [
+    {
+      "label": "tela de login renderizada",
+      "ok": true,
+      "detail": "title=\"Gpros - SaaS\""
+    },
+    {
+      "label": "login real pela interface",
+      "ok": true,
+      "detail": "tentativas=1 rota=/meu-trabalho"
+    },
+    {
+      "label": "§5.1 GET /technical-sheets/permissions responde com habilidades",
+      "ok": true,
+      "detail": "status=200 abilities={\"view\":true,\"create\":true,\"update\":true,\"delete\":false}"
+    },
+    {
+      "label": "§5.2 GET /technical-sheets/options entrega itens, operacoes, recursos, materiais, unidades e atributos",
+      "ok": true,
+      "detail": "status=200 counts={\"items\":4,\"operations\":8,\"resources\":3,\"materials\":5,\"units\":11,\"attributes\":0}"
+    },
+    {
+      "label": "§5.1 GET /technical-sheets lista fichas com meta de paginacao",
+      "ok": true,
+      "detail": "status=200 total=0"
+    },
+    {
+      "label": "dados de apoio suficientes para a homologacao (item, operacao, recurso, material)",
+      "ok": true,
+      "detail": "item=HML04B-ADE op=HMLF01-N-OP1494329 recurso=HML-BASE02 material=HML04B-ADESIVO"
+    },
+    {
+      "label": "dados de apoio cobrem material de dimensao distinta e de mesma dimensao da saida",
+      "ok": true,
+      "detail": "outra_dimensao=HML04B-ADESIVO:square_meter mesma_dimensao=HML04B-PAPEL:sheet saida=HML04B-ADE:unit"
+    },
+    {
+      "label": "listagem de fichas tecnicas renderizada",
+      "ok": true,
+      "detail": "url=/fichas-tecnicas"
+    },
+    {
+      "label": "menu lateral expoe a entrada /fichas-tecnicas (migration 100600)",
+      "ok": true,
+      "detail": "{\"exists\":true,\"text\":\"Fichas técnicas\",\"visible\":true}"
+    },
+    {
+      "label": "listagem usa DataGrid com as colunas do contrato",
+      "ok": true,
+      "detail": "headers=[\"Ficha\",\"Produto\",\"Situação\",\"Versão\",\"Etapas\",\"Cálculo\",\"Atualização\",\"Ações\"]"
+    },
+    {
+      "label": "formulario de nova ficha aberto",
+      "ok": true,
+      "detail": "url=/fichas-tecnicas/nova"
+    },
+    {
+      "label": "unidade de saida assume a unidade comercial do item (§5.3)",
+      "ok": true,
+      "detail": "item.unit=unit base_unit=unit"
+    },
+    {
+      "label": "fator comercial nao e exigido quando a saida mantem a unidade do item (DA-07)",
+      "ok": true,
+      "detail": "campo visivel=false"
+    },
+    {
+      "label": "ficha criada pela interface e redirecionada ao detalhe",
+      "ok": true,
+      "detail": "id=28"
+    },
+    {
+      "label": "§5.4 detalhe expoe versao 1 em rascunho com aptidao falsa",
+      "ok": true,
+      "detail": "status=200 version=1 situacao=draft ready=false"
+    },
+    {
+      "label": "detalhe expoe as abas Visao geral, Versao e Historico",
+      "ok": true,
+      "detail": "[\"Visão geral\",\"Versão\",\"Histórico\"]"
+    },
+    {
+      "label": "visao geral aponta a pendencia de roteiro ausente (R-16)",
+      "ok": true,
+      "detail": "A versão não possui etapas."
+    },
+    {
+      "label": "aba Versao abre o editor do rascunho",
+      "ok": true,
+      "detail": "ready=true"
+    },
+    {
+      "label": "botao Adicionar etapa disponivel no rascunho",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "etapa adicionada ao roteiro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "recurso exigido adicionado a etapa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "primeiro recurso marcado como principal automaticamente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "material consumido adicionado a etapa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "material de dimensao distinta da saida nao pede rendimento (R-05/DA-07)",
+      "ok": true,
+      "detail": "material=HML04B-ADESIVO square_meter(area) saida=unit(count) campos=0"
+    },
+    {
+      "label": "fator material/unidade nao e pedido quando a unidade coincide (DA-07)",
+      "ok": true,
+      "detail": "campos=0"
+    },
+    {
+      "label": "segundo material adicionado ao roteiro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "material de mesma dimensao e unidade diferente da saida exige rendimento (R-05/DA-07)",
+      "ok": true,
+      "detail": "material=HML04B-PAPEL sheet(count) saida=unit(count) campos=1"
+    },
+    {
+      "label": "variavel adicionada ao rascunho",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "variavel manual preenchida (origem, tipo e valor)",
+      "ok": true,
+      "detail": "origem=manual tipo=text"
+    },
+    {
+      "label": "antes de salvar a versao continua sem etapas (PUT substitui o documento)",
+      "ok": true,
+      "detail": "stages_count=0"
+    },
+    {
+      "label": "salvar rascunho retorna confirmacao na interface",
+      "ok": true,
+      "detail": "Versão atualizada com sucesso."
+    },
+    {
+      "label": "§5.6 PUT persiste etapa, recurso, materiais e variavel",
+      "ok": true,
+      "detail": "stages=1 recursos=1 materiais=2 variaveis=1"
+    },
+    {
+      "label": "rendimento declarado e gravado na escala da coluna e nao e inventado na dimensao distinta",
+      "ok": true,
+      "detail": "outra_dimensao=null mesma_dimensao=4.000000 declarado=4"
+    },
+    {
+      "label": "decimais gravados como declarados, na escala da coluna (§3.11)",
+      "ok": true,
+      "detail": "setup_cost=25.5000 material_qty=1.0500"
+    },
+    {
+      "label": "campos nao declarados permanecem nulos (nunca zero)",
+      "ok": true,
+      "detail": "material_unit_factor=null notes=null"
+    },
+    {
+      "label": "versao fica pronta para calculo apos declarar etapa completa",
+      "ok": true,
+      "detail": "blockers=[]"
+    },
+    {
+      "label": "editor exibe o selo Pronto para calculo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ativacao pede confirmacao explicita",
+      "ok": true,
+      "detail": "Ativar versão | "
+    },
+    {
+      "label": "§6.4 PATCH status ativa a versao e ela passa a ser a vigente",
+      "ok": true,
+      "detail": "status=active current=32"
+    },
+    {
+      "label": "versao ativada registra data de ativacao",
+      "ok": true,
+      "detail": "activated_at=2026-10-21T11:36:54-03:00"
+    },
+    {
+      "label": "versao ativa e apresentada em somente leitura",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "aba Historico lista as versoes da ficha",
+      "ok": true,
+      "detail": "contem v1=true"
+    },
+    {
+      "label": "historico exibe situacao, prontidao para calculo e data de ativacao",
+      "ok": true,
+      "detail": "tokens=[\"Ativa\",\"Sim\"]"
+    },
+    {
+      "label": "criacao de nova versao pede confirmacao",
+      "ok": true,
+      "detail": "Nova versão"
+    },
+    {
+      "label": "§6.2 POST /versions cria a versao 2 em rascunho preservando a ativa",
+      "ok": true,
+      "detail": "versoes=[\"2:draft\",\"1:active\"]"
+    },
+    {
+      "label": "nova versao herda etapa, materiais e variavel da versao de origem",
+      "ok": true,
+      "detail": "status=200 stages=1 materiais=2 variaveis=1"
+    },
+    {
+      "label": "versao clonada preserva o rendimento declarado e nao inventa o da dimensao distinta",
+      "ok": true,
+      "detail": "[[\"HML04B-ADESIVO\",null],[\"HML04B-PAPEL\",\"4.000000\"]]"
+    },
+    {
+      "label": "descarte do rascunho pede confirmacao",
+      "ok": true,
+      "detail": "clicked / Descartar rascunho"
+    },
+    {
+      "label": "§6.6 DELETE da versao rascunho remove apenas o rascunho",
+      "ok": true,
+      "detail": "versoes=[\"1:active\"]"
+    },
+    {
+      "label": "§5.3 POST /technical-sheets cria ficha descartavel para o teste de exclusao",
+      "ok": true,
+      "detail": "status=201 id=29"
+    },
+    {
+      "label": "acao Excluir respeita a habilidade delete do grupo (R-13)",
+      "ok": true,
+      "detail": "habilidade=false acao=no-action"
+    },
+    {
+      "label": "DELETE sem a habilidade responde 403 (permissao efetiva)",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "label": "acao Excluir disponivel na linha da ficha",
+      "ok": true,
+      "detail": "clicked"
+    },
+    {
+      "label": "exclusao pede confirmacao",
+      "ok": true,
+      "detail": "Excluir ficha técnica"
+    },
+    {
+      "label": "§5.5 DELETE remove a ficha nunca ativada",
+      "ok": true,
+      "detail": "GET apos exclusao=404"
+    },
+    {
+      "label": "ficha com versao ativada nao pode ser excluida (409)",
+      "ok": true,
+      "detail": "status=409 mensagem=Ficha com versão já ativada não pode ser excluída."
+    },
+    {
+      "label": "listagem compacta sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"scrollWidth\":390,\"innerWidth\":390,\"overflow\":false}"
+    },
+    {
+      "label": "detalhe compacto sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"scrollWidth\":390,\"innerWidth\":390,\"overflow\":false}"
+    },
+    {
+      "label": "quatro cenarios produtivos criados pelo contrato (§5.3)",
+      "ok": true,
+      "detail": "[[\"DIG\",201,30],[\"ACM\",201,31],[\"LUM\",201,32],[\"ADE\",201,33]]"
+    },
+    {
+      "label": "cenarios ficam prontos para calculo sem fator inventado (R-05/R-16)",
+      "ok": true,
+      "detail": "[[\"DIG\",true,[]],[\"ACM\",true,[]],[\"LUM\",true,[]],[\"ADE\",true,[]]]"
+    },
+    {
+      "label": "§6.4 cada cenario tem a versao ativada com sucesso",
+      "ok": true,
+      "detail": "[[\"DIG\",200,\"active\"],[\"ACM\",200,\"active\"],[\"LUM\",200,\"active\"],[\"ADE\",200,\"active\"]]"
+    },
+    {
+      "label": "cenario DIG abre no detalhe com a versao ativa",
+      "ok": true,
+      "detail": "log=HML04B-DIG-407447"
+    },
+    {
+      "label": "cenario ACM abre no detalhe com a versao ativa",
+      "ok": true,
+      "detail": "log=HML04B-ACM-407447"
+    },
+    {
+      "label": "cenario LUM abre no detalhe com a versao ativa",
+      "ok": true,
+      "detail": "log=HML04B-LUM-407447"
+    },
+    {
+      "label": "cenario ADE abre no detalhe com a versao ativa",
+      "ok": true,
+      "detail": "log=HML04B-ADE-407447"
+    },
+    {
+      "label": "detalhe do cenario em compacto sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"scrollWidth\":390,\"innerWidth\":390,\"overflow\":false}"
+    },
+    {
+      "label": "sem erros de runtime no console durante o roteiro",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

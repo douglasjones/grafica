@@ -1,0 +1,45 @@
+{
+  "clicked": "/catalogo",
+  "redirectMs": 793,
+  "elapsedMs": 2814,
+  "path": "/login",
+  "tokenAfter": 0,
+  "flashDialog": "Não foi possível continuar\n\nNão autenticado.\n\nOK\nAcesse sua conta\n\nInsira suas credenciais para continuar\n\nLogin\nSenha\nLembrar de mim\nEsqueci minha senha\n\nNão autenticado.\n\nEntrar\n\nPrecisa de ajuda? Fale com o suporte\n\nv1.0.0",
+  "api": [
+    {
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 401,
+      "ts": 1792595576319
+    },
+    {
+      "url": "/api/v1/auth/me",
+      "status": 401,
+      "ts": 1792595576351
+    },
+    {
+      "url": "/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10",
+      "status": 401,
+      "ts": 1792595576424
+    },
+    {
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 401,
+      "ts": 1792595576439
+    },
+    {
+      "url": "/api/v1/catalog/items/options",
+      "status": 401,
+      "ts": 1792595576454
+    },
+    {
+      "url": "/api/v1/health",
+      "status": 200,
+      "ts": 1792595577099
+    },
+    {
+      "url": "/api/v1/health",
+      "status": 200,
+      "ts": 1792595577129
+    }
+  ]
+}

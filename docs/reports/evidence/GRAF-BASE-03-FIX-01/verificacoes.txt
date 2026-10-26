@@ -1,0 +1,44 @@
+GRAF-BASE-03-FIX-01 — homologacao em navegador real (Chrome headless + CDP)
+Origem: http://127.0.0.1:8090
+Data: 2026-10-21T10:32:57.096Z
+
+PASS | tela de login renderizada | title="Gpros - SaaS"
+PASS | login real pela interface | rota=/meu-trabalho
+PASS | processo base disponivel para a homologacao | id=5 name=HML FIX-01 Processo base
+PASS | listagem de processos renderizada | url=/processos-produtivos
+PASS | modal de novo processo aberto
+PASS | FIX-04 processo: ordem sugerida = maior ordem + 1 | esperada=45 obtida=45
+PASS | FIX-01 processo: descricao e observacoes expostas no formulario | {"description":true,"notes":true,"counter500":true,"counter2000":true,"hintDescription":true,"hintNotes":true,"maxLengthDescription":"500","maxLengthNotes":"2000"}
+PASS | FIX-01 processo: contadores 500/2000 e limites dos campos | maxlength=500/2000
+PASS | layout do modal de processo: rodape alcancavel e corpo rolavel | {"viewportH":1000,"modalBottom":870,"footerBottom":870,"footerInside":true,"bodyScrolls":false,"bodyOverflow":"auto"}
+PASS | FIX-02 processo: duplicidade por caixa/espaco recusada na interface | Já existe um processo produtivo com este nome nesta empresa (HML FIX-01 Processo base). A 
+PASS | processo criado pela interface | id=10
+PASS | FIX-01 processo: descricao e observacoes persistidas | description="Descricao criada pela homologacao FIX-01." notes="Observacao interna criada pela homologacao FIX-01."
+PASS | FIX-04 processo: ordem sugerida foi a persistida | sugerida=45 persistida=45 esperada=45
+PASS | FIX-01 processo: descricao exibida na listagem
+PASS | listagem de operacoes renderizada | url=/operacoes-produtivas
+PASS | modal de nova operacao aberto
+PASS | FIX-04 operacao: ordem vazia antes de escolher o processo
+PASS | FIX-04 operacao: ordem sugerida para o processo selecionado | esperada=1 obtida=1
+PASS | FIX-01 operacao: descricao e observacoes expostas no formulario | {"description":true,"notes":true,"counter500":true,"counter2000":true,"hintSequence":true,"hintSetup":true,"hintBase":true}
+PASS | FIX-01 operacao: contadores 500/2000 no formulario
+PASS | FIX-03 operacao: textos de ajuda de preparacao/execucao e base BASE-04
+PASS | FIX-04 operacao: ajuda da ordem reflete o processo escolhido
+PASS | layout do modal de operacao: rodape alcancavel e corpo rolavel | {"viewportH":1000,"modalBottom":984,"footerBottom":984,"footerInside":true,"bodyScrolls":true,"bodyOverflow":"auto"}
+PASS | acoes do modal de operacao visiveis apos rolar o corpo | {"label":"Cadastrar","visible":true}
+PASS | operacao criada pela interface | id=8
+PASS | FIX-01 operacao: descricao e observacoes persistidas | description="Operacao descrita na homologacao FIX-01." notes="Observacao interna da operacao FIX-01."
+PASS | FIX-04 operacao: ordem sugerida foi a persistida | persistida=1 esperada=1
+PASS | FIX-04 operacao: sugestao avanca apos o cadastro | esperada=2 obtida=2
+PASS | FIX-04 operacao: trocar o processo recalcula a ordem | esperada=1 obtida=1
+PASS | FIX-04 operacao: voltar ao processo anterior recalcula a ordem | esperada=2 obtida=2
+PASS | FIX-02 operacao: duplicidade no mesmo processo recusada na interface | Já existe uma operação com este nome neste processo (HML FIX-01 Operacao criada 765662). A comparaçã
+PASS | FIX-01 operacao: descricao exibida na listagem
+PASS | modal de operacao em viewport compacto mantem as acoes visiveis | {"viewportH":700,"modalBottom":684,"footerBottom":684,"footerInside":true,"bodyScrolls":true,"bodyOverflow":"auto"}
+PASS | nenhum erro inesperado de console durante o roteiro
+
+34/34 verificacoes aprovadas
+Erros de console:
+Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+Failed to load resource: the server responded with a status of 422 (Unprocessable Content)

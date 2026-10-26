@@ -1,0 +1,313 @@
+{
+  "label": "antes",
+  "generatedAt": "2026-10-21T18:24:31.859Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "screens": {
+    "listagem": {
+      "totalRequests": 42,
+      "apiRequests": 10,
+      "uniqueApiCalls": [
+        "GET /api/v1/auth/me",
+        "GET /api/v1/me/modules",
+        "GET /api/v1/technical-sheets/permissions",
+        "GET /api/v1/technical-sheets/options",
+        "GET /api/v1/technical-sheets?sort=updated_at&direction=desc&page=1&per_page=10"
+      ],
+      "nonApiRequests": 32
+    },
+    "detalhe": {
+      "totalRequests": 46,
+      "apiRequests": 12,
+      "uniqueApiCalls": [
+        "GET /api/v1/auth/me",
+        "GET /api/v1/me/modules",
+        "GET /api/v1/technical-sheets/30",
+        "GET /api/v1/technical-sheets/permissions",
+        "GET /api/v1/technical-sheets/options?catalog_item_id=3",
+        "GET /api/v1/technical-sheets/30/versions/35"
+      ],
+      "nonApiRequests": 34
+    },
+    "operacoes": {
+      "totalRequests": 42,
+      "apiRequests": 10,
+      "uniqueApiCalls": [
+        "GET /api/v1/auth/me",
+        "GET /api/v1/me/modules",
+        "GET /api/v1/productive-operations/permissions",
+        "GET /api/v1/productive-operations/options",
+        "GET /api/v1/productive-operations?sort=sequence&direction=asc&page=1&per_page=10"
+      ],
+      "nonApiRequests": 32
+    }
+  },
+  "menu": null,
+  "listing": {
+    "headers": [
+      "Ficha",
+      "Produto",
+      "Situação",
+      "Versão",
+      "Etapas",
+      "Cálculo",
+      "Atualização",
+      "Ações"
+    ],
+    "firstRows": [
+      [
+        "Adesivacao veicular completa 407447HML04B-ADE-407447",
+        "Adesivacao veicular completa (04.B)HML04B-ADE",
+        "Ativa",
+        "v1 · Ativa",
+        "1 etapa",
+        "Pronto",
+        "21/10/2026",
+        ""
+      ],
+      [
+        "Impressao digital — cartao de visita 4/4 407447HML04B-DIG-407447",
+        "Cartao de visita 4/4 - impressao digital (04.B)HML04B-DIG",
+        "Ativa",
+        "v1 · Ativa",
+        "1 etapa",
+        "Pronto",
+        "21/10/2026",
+        ""
+      ],
+      [
+        "Comunicacao visual — placa ACM 3mm 407447HML04B-ACM-407447",
+        "Placa ACM 3mm sob medida (04.B)HML04B-ACM",
+        "Ativa",
+        "v1 · Ativa",
+        "1 etapa",
+        "Pronto",
+        "21/10/2026",
+        ""
+      ],
+      [
+        "Letreiro luminoso em LED 407447HML04B-LUM-407447",
+        "Letreiro luminoso em LED (04.B)HML04B-LUM",
+        "Ativa",
+        "v1 · Ativa",
+        "1 etapa",
+        "Pronto",
+        "21/10/2026",
+        ""
+      ]
+    ],
+    "rowCount": 5,
+    "footer": "Mostrando 1-5 de 5 registro(s)",
+    "badges": [
+      "Ativa",
+      "Pronto",
+      "Ativa",
+      "Pronto",
+      "Ativa",
+      "Pronto",
+      "Ativa",
+      "Pronto",
+      "Ativa",
+      "Pronto"
+    ],
+    "actionLabels": [
+      {
+        "label": "Abrir ficha técnica Adesivacao veicular completa 407447",
+        "disabled": false
+      },
+      {
+        "label": "Editar ficha técnica Adesivacao veicular completa 407447",
+        "disabled": false
+      },
+      {
+        "label": "Criar nova versão da ficha Adesivacao veicular completa 407447",
+        "disabled": false
+      },
+      {
+        "label": "Abrir ficha técnica Impressao digital — cartao de visita 4/4 407447",
+        "disabled": false
+      },
+      {
+        "label": "Editar ficha técnica Impressao digital — cartao de visita 4/4 407447",
+        "disabled": false
+      },
+      {
+        "label": "Criar nova versão da ficha Impressao digital — cartao de visita 4/4 407447",
+        "disabled": false
+      },
+      {
+        "label": "Abrir ficha técnica Comunicacao visual — placa ACM 3mm 407447",
+        "disabled": false
+      },
+      {
+        "label": "Editar ficha técnica Comunicacao visual — placa ACM 3mm 407447",
+        "disabled": false
+      },
+      {
+        "label": "Criar nova versão da ficha Comunicacao visual — placa ACM 3mm 407447",
+        "disabled": false
+      },
+      {
+        "label": "Abrir ficha técnica Letreiro luminoso em LED 407447",
+        "disabled": false
+      },
+      {
+        "label": "Editar ficha técnica Letreiro luminoso em LED 407447",
+        "disabled": false
+      },
+      {
+        "label": "Criar nova versão da ficha Letreiro luminoso em LED 407447",
+        "disabled": false
+      },
+      {
+        "label": "Abrir ficha técnica Ficha homologacao 04.B 407447",
+        "disabled": false
+      },
+      {
+        "label": "Editar ficha técnica Ficha homologacao 04.B 407447",
+        "disabled": false
+      },
+      {
+        "label": "Criar nova versão da ficha Ficha homologacao 04.B 407447",
+        "disabled": false
+      }
+    ],
+    "emptyMessage": null,
+    "headerText": "Fichas técnicas\n\nVariantes produtivas de um item do catálogo: cada ficha guarda o roteiro completo — etapas, recursos, materiais e variáveis — em versões que ficam imutáveis após a ativação.\n\nSuper Agente\nnesta tela\nEM BREVE\nNova ficha"
+  },
+  "d12": {
+    "toolbar": {
+      "x": 329,
+      "y": 238,
+      "width": 1230,
+      "height": 69,
+      "bottom": 307,
+      "top": 238
+    },
+    "thead": {
+      "x": 330,
+      "y": 308,
+      "width": 1228,
+      "height": 43,
+      "bottom": 351,
+      "top": 308
+    },
+    "filters": [
+      {
+        "label": "Filtrar por processo",
+        "rect": {
+          "x": 964,
+          "y": 252,
+          "width": 259,
+          "height": 40,
+          "bottom": 292,
+          "top": 252
+        },
+        "visible": true
+      },
+      {
+        "label": "Filtrar por status",
+        "rect": {
+          "x": 1229,
+          "y": 252,
+          "width": 259,
+          "height": 40,
+          "bottom": 292,
+          "top": 252
+        },
+        "visible": true
+      }
+    ],
+    "modalOpen": false,
+    "bodyScrollWidth": 1600,
+    "viewportWidth": 1600,
+    "modal": {
+      "opened": true,
+      "labels": [
+        "Processo",
+        "Ordem",
+        "Tempo de preparação",
+        "Tempo de execução",
+        "Status",
+        "Descrição"
+      ],
+      "modalRect": {
+        "x": 310,
+        "y": 181,
+        "width": 980,
+        "height": 638
+      },
+      "theadRect": {
+        "x": 330,
+        "y": 308,
+        "width": 1228,
+        "height": 43
+      },
+      "modalCoversHeader": true,
+      "modalZIndex": "auto",
+      "backdropZIndex": "1000"
+    },
+    "modalOpened": true
+  },
+  "screenshots": [
+    "01-listagem-antes.png",
+    "02-detalhe-versao-antes.png",
+    "03-operacoes-filtros-antes.png",
+    "04-operacoes-modal-detalhe-antes.png"
+  ],
+  "consoleErrors": [],
+  "apiErrors": [],
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "inputValues": {
+      "email": null,
+      "passwordLength": 0
+    },
+    "alertText": ""
+  },
+  "menuSections": [
+    {
+      "title": "Funcionalidades",
+      "items": [
+        {
+          "label": "Comercial",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "Recursos produtivos",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "title": "Administração",
+      "items": [
+        {
+          "label": "ADM SaaS",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "title": "Processos",
+      "items": [
+        {
+          "label": "ProcessosEm breve",
+          "href": null,
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "detail": {
+    "pathname": "/fichas-tecnicas/30?tab=versao",
+    "activeTab": "Versão",
+    "hasEditor": true,
+    "readOnlyMentions": 2
+  }
+}

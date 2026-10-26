@@ -1,0 +1,36 @@
+{
+  "phase": "depois",
+  "disposableLogin": "estab01.toast.1792597719817",
+  "createdId": 3219,
+  "createdStatus": 201,
+  "steps": {
+    "filled": {
+      "email": 24,
+      "password": 24
+    },
+    "login": 1884,
+    "skeleton": {
+      "visibleAfterMs": 742,
+      "label": "Carregando... Aguarde enquanto preparamos as informações."
+    },
+    "rowFound": true,
+    "dialog": {
+      "opened": true,
+      "confirmed": true
+    },
+    "toast": {
+      "visibleAfterMs": 215,
+      "text": "Usuário excluído com sucesso. x",
+      "a11y": {
+        "role": "status",
+        "ariaLive": "polite",
+        "hasClose": true
+      },
+      "stillThereAfter8s": true,
+      "stillThereAfter12s": true,
+      "closeClicked": true,
+      "goneAfterClose": true
+    },
+    "existsAfterCleanup": false
+  }
+}

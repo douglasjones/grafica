@@ -1,0 +1,380 @@
+{
+  "phase": "depois",
+  "origin": "http://127.0.0.1:8090",
+  "startedAt": "2026-10-21T15:47:50.050Z",
+  "steps": {
+    "loginForm": 67,
+    "hydrated": true,
+    "filled": {
+      "email": 24,
+      "password": 24
+    },
+    "login": {
+      "ms": 1748,
+      "path": "/meu-trabalho"
+    },
+    "loginWallMs": 1791,
+    "warmup": [
+      {
+        "from": "/meu-trabalho",
+        "href": "/clientes",
+        "firstPaintMs": 1668,
+        "skeletonMs": 1,
+        "contentMs": 1620,
+        "totalMs": 3292,
+        "documents": [],
+        "api": [
+          {
+            "url": "/api/v1/customers/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/customers/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/customers?sort=name&direction=asc&page=1&per_page=10",
+            "status": 200,
+            "type": "XHR"
+          }
+        ],
+        "h1": "Clientes"
+      },
+      {
+        "from": "/clientes",
+        "href": "/catalogo",
+        "firstPaintMs": 821,
+        "skeletonMs": 2,
+        "contentMs": 1510,
+        "totalMs": 2336,
+        "documents": [],
+        "api": [
+          {
+            "url": "/api/v1/catalog/items/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/catalog/items/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/catalog/items/options",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10",
+            "status": 200,
+            "type": "XHR"
+          }
+        ],
+        "h1": "Catálogo comercial"
+      },
+      {
+        "from": "/catalogo",
+        "href": "/recursos-produtivos",
+        "firstPaintMs": 792,
+        "skeletonMs": 0,
+        "contentMs": 711,
+        "totalMs": 1512,
+        "documents": [],
+        "api": [
+          {
+            "url": "/api/v1/productive-resources/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/productive-resources/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/productive-resources?sort=name&direction=asc&page=1&per_page=10",
+            "status": 200,
+            "type": "XHR"
+          }
+        ],
+        "h1": "Máquinas e equipamentos"
+      },
+      {
+        "from": "/recursos-produtivos",
+        "href": "/fichas-tecnicas",
+        "firstPaintMs": 420,
+        "skeletonMs": 1,
+        "contentMs": 907,
+        "totalMs": 1330,
+        "documents": [],
+        "api": [
+          {
+            "url": "/api/v1/technical-sheets/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/technical-sheets/permissions",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/technical-sheets/options",
+            "status": 200,
+            "type": "XHR"
+          },
+          {
+            "url": "/api/v1/technical-sheets?sort=updated_at&direction=desc&page=1&per_page=10",
+            "status": 200,
+            "type": "XHR"
+          }
+        ],
+        "h1": "Fichas técnicas"
+      }
+    ],
+    "sessionAfterNav": {
+      "path": "/clientes",
+      "tokenLen": 53,
+      "user": "admin@gpros-grafica.test"
+    }
+  },
+  "navigations": [
+    {
+      "from": "/fichas-tecnicas",
+      "href": "/clientes",
+      "firstPaintMs": 198,
+      "skeletonMs": 13,
+      "contentMs": 161,
+      "totalMs": 390,
+      "documents": [],
+      "api": [
+        {
+          "url": "/api/v1/customers/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/customers/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/customers?sort=name&direction=asc&page=1&per_page=10",
+          "status": 200,
+          "type": "XHR"
+        }
+      ],
+      "h1": "Clientes",
+      "round": 1
+    },
+    {
+      "from": "/clientes",
+      "href": "/catalogo",
+      "firstPaintMs": 19,
+      "skeletonMs": 1,
+      "contentMs": 327,
+      "totalMs": 352,
+      "documents": [],
+      "api": [
+        {
+          "url": "/api/v1/catalog/items/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/catalog/items/options",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/catalog/items/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10",
+          "status": 200,
+          "type": "XHR"
+        }
+      ],
+      "h1": "Catálogo comercial",
+      "round": 1
+    },
+    {
+      "from": "/catalogo",
+      "href": "/recursos-produtivos",
+      "firstPaintMs": 27,
+      "skeletonMs": 9,
+      "contentMs": 219,
+      "totalMs": 256,
+      "documents": [],
+      "api": [
+        {
+          "url": "/api/v1/productive-resources/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/productive-resources/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/productive-resources?sort=name&direction=asc&page=1&per_page=10",
+          "status": 200,
+          "type": "XHR"
+        }
+      ],
+      "h1": "Máquinas e equipamentos",
+      "round": 1
+    },
+    {
+      "from": "/recursos-produtivos",
+      "href": "/fichas-tecnicas",
+      "firstPaintMs": 53,
+      "skeletonMs": 1,
+      "contentMs": 263,
+      "totalMs": 319,
+      "documents": [],
+      "api": [
+        {
+          "url": "/api/v1/technical-sheets/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/technical-sheets/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/technical-sheets/options",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/technical-sheets?sort=updated_at&direction=desc&page=1&per_page=10",
+          "status": 200,
+          "type": "XHR"
+        }
+      ],
+      "h1": "Fichas técnicas",
+      "round": 1
+    },
+    {
+      "from": "/clientes",
+      "href": "/clientes",
+      "firstPaintMs": 4,
+      "skeletonMs": 1,
+      "contentMs": 0,
+      "totalMs": 8,
+      "documents": [],
+      "api": [],
+      "h1": "Clientes",
+      "round": 2
+    },
+    {
+      "from": "/clientes",
+      "href": "/catalogo",
+      "firstPaintMs": 20,
+      "skeletonMs": 2,
+      "contentMs": 216,
+      "totalMs": 244,
+      "documents": [],
+      "api": [
+        {
+          "url": "/api/v1/catalog/items/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/catalog/items/options",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/catalog/items/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10",
+          "status": 200,
+          "type": "XHR"
+        }
+      ],
+      "h1": "Catálogo comercial",
+      "round": 2
+    },
+    {
+      "from": "/catalogo",
+      "href": "/recursos-produtivos",
+      "firstPaintMs": 16,
+      "skeletonMs": 5,
+      "contentMs": 55,
+      "totalMs": 77,
+      "documents": [],
+      "api": [
+        {
+          "url": "/api/v1/productive-resources/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/productive-resources/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/productive-resources?sort=name&direction=asc&page=1&per_page=10",
+          "status": 200,
+          "type": "XHR"
+        }
+      ],
+      "h1": "Máquinas e equipamentos",
+      "round": 2
+    },
+    {
+      "from": "/recursos-produtivos",
+      "href": "/fichas-tecnicas",
+      "firstPaintMs": 10,
+      "skeletonMs": 1,
+      "contentMs": 215,
+      "totalMs": 227,
+      "documents": [],
+      "api": [
+        {
+          "url": "/api/v1/technical-sheets/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/technical-sheets/permissions",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/technical-sheets/options",
+          "status": 200,
+          "type": "XHR"
+        },
+        {
+          "url": "/api/v1/technical-sheets?sort=updated_at&direction=desc&page=1&per_page=10",
+          "status": 200,
+          "type": "XHR"
+        }
+      ],
+      "h1": "Fichas técnicas",
+      "round": 2
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "api": 51,
+    "unauthorized": 0,
+    "me": 0,
+    "modules": 1
+  }
+}

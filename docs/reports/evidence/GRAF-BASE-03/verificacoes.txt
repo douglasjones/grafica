@@ -1,0 +1,25 @@
+PASS | tela de login renderizada | title="Gpros - SaaS"
+PASS | login real pela interface | rota=/meu-trabalho usuario=admin@gpros-grafica.test empresa=GPROS Gráfica (Teste)
+PASS | permissoes do modulo liberadas para o perfil de homologacao | processes={"view":true,"create":true,"update":true,"delete":false} operations={"view":true,"create":true,"update":true,"delete":false}
+PASS | menu lateral exibe Processos de producao e Operacoes e acabamentos | itens productive.processes / productive.operations
+PASS | listagem de categorias de processo renderizada | url=/processos-produtivos/categorias
+PASS | categoria cadastrada pela interface
+PASS | categoria persistida e listada com contagem de processos | id=4 nome="HML BASE03 Acabamento D" processos=0
+PASS | aba interna navega de Categorias para Processos produtivos | url=/processos-produtivos
+PASS | processo produtivo cadastrado pela interface
+PASS | processo persistido com categoria e status ativo | id=4 categoria="HML BASE03 Acabamento D" ordem=30
+PASS | listagem de processos exibe categoria e contagem de operacoes | linha do processo HMLB03D
+PASS | operacoes abrem com o processo pre-filtrado pela URL | process_id=4 filtro=4
+PASS | formulario carrega o seletor de processo com opcoes | processos=4
+PASS | linhas de vinculo carregam recursos, materiais e unidades disponiveis | recursos=3 materiais=10 unidades=9
+PASS | formulario herda o processo do filtro corrente | select=4 processo=4
+PASS | operacao cadastrada pela interface com recurso e material
+PASS | operacao persistida com vinculos e tempos informados | id=4 recursos=1 materiais=1 preparo=15.00 execucao=0.5000
+PASS | vinculos preservam quantidade, recurso principal e unidade | recurso=HML-BASE02 principal=true material=HML-BASE01 qtd=2.5000 unidade=unit
+PASS | listagem exibe a operacao com contagem de vinculos | coluna Vinculos
+PASS | modal de detalhes exibe recurso, material e tempos | detalhe da operacao HMLB03D-OP1
+PASS | edicao pela interface atualiza apenas o tempo de preparacao | preparo=18.00 execucao=0.5000
+PASS | dialogo de confirmacao de inativacao exibido | AlertDialog com preservacao dos vinculos
+PASS | inativacao pela interface preserva vinculos e marca status inativo | status=inactive recursos=1 materiais=1
+PASS | reativacao pela interface devolve a operacao ao status ativo | status=active
+PASS | nenhum erro de console durante a homologacao | console limpo

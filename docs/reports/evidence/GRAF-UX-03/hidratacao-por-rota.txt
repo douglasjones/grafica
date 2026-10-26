@@ -1,0 +1,37 @@
+# GRAF-UX-03 — checagem de hidratação (Chrome headless + CDP, viewport 1600x1000)
+
+Driver: gpros-ux03-hidratacao-check.mjs (login real, uma rota por execucao via UX03_ROUTE).
+
+## 1. Sintoma observado na primeira rodada depois (16:05-16:10)
+Rotas com <section> dentro de <nav> no HTML do servidor (curl, sem sessao):
+  fichas-tecnicas          sections=0
+  materiais                sections=0
+  recursos-produtivos      sections=0
+  processos-produtivos     sections=0
+  operacoes-produtivas     sections=1
+  clientes                 sections=1
+
+Avisos de hidratacao por rota nessa rodada:
+  /operacoes-produtivas -> 1 aviso ("Did not expect server HTML to contain a <section> in <nav>")
+  /operacoes-produtivas (2a execucao) -> 1 aviso
+  /operacoes-produtivas (3a execucao) -> 1 aviso
+  /materiais -> 0 aviso
+  /processos-produtivos -> 0 aviso
+
+Diagnostico: a secao detectada era a heranca DP-04 ("Processos") e so aparecia em
+HTML gerado por chunk SSR em cache (.next/server/chunks/ssr), anterior a remocao do
+bloco no Sidebar.tsx — o fonte no container ja estava sem nav-processos.
+
+## 2. Depois do restart do dev frontend (fonte atual, cache SSR descartado)
+HTML do servidor por rota:
+  operacoes-produtivas     sections=0 nav-processos=False
+  clientes                 sections=0 nav-processos=False
+  materiais                sections=0 nav-processos=False
+  fichas-tecnicas          sections=0 nav-processos=False
+
+Avisos de hidratacao por rota:
+  /operacoes-produtivas    0 aviso(s)
+  /clientes                0 aviso(s)
+  /fichas-tecnicas         0 aviso(s)
+
+Roteiro completo depois (linha-de-base-depois.json, 16:14): consoleErrors=0, apiErrors=0.

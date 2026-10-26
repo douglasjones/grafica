@@ -1,0 +1,321 @@
+{
+  "generatedAt": "2026-10-26T13:14:32.297Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "target": {
+    "sheetActiveOnly": 33,
+    "sheetWithDraft": 30
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "totals": {
+    "checks": 6,
+    "checksPassed": 6,
+    "assertions": 39,
+    "assertionsPassed": 39,
+    "costRequests": 2,
+    "writes": 0
+  },
+  "checks": {
+    "c1": {
+      "title": "C1 — painel \"Custo estimado\" na Visão geral com a versão em foco",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel presente",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "título do bloco",
+          "ok": true,
+          "actual": "Custo estimado",
+          "expected": null
+        },
+        {
+          "label": "rótulo da versão em foco",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "quantidade inicial = lote base (1.0000 -> 1)",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "rótulo do campo cita a unidade base",
+          "ok": true,
+          "actual": "Quantidade a produzir (Unidade (un))",
+          "expected": null
+        },
+        {
+          "label": "estado inicial pede o cálculo",
+          "ok": true,
+          "actual": "Informe a quantidade e clique em Calcular custo para ver a estimativa.",
+          "expected": null
+        },
+        {
+          "label": "sem nota de fallback",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "sem totais antes de calcular",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        }
+      ]
+    },
+    "c2": {
+      "title": "C2 — pendências reais do motor (422) apresentadas no painel",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "lista de pendências exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "mensagem de bloqueio do backend",
+          "ok": true,
+          "actual": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+          "expected": null
+        },
+        {
+          "label": "pendência de custo zero do material",
+          "ok": true,
+          "actual": "Pendências que impedem a estimativa (1)Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.Ca",
+          "expected": null
+        },
+        {
+          "label": "reuso somente leitura (sem CTA \"Ir para o campo\")",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "nenhum total exibido com pendência",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "HTTP 422 registrado no /cost",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "c3": {
+      "title": "C3 — versão em foco não ativa: painel precifica a ativa e explica (D-5)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "rótulo declara a versão ativa",
+          "ok": true,
+          "actual": "v1 · versão ativa",
+          "expected": null
+        },
+        {
+          "label": "nota de fallback explica a troca",
+          "ok": true,
+          "actual": "A versão em foco não está ativa e somente versões ativas entram no cálculo. Os números abaixo são da versão ativa v1.Abr",
+          "expected": null
+        },
+        {
+          "label": "CTA \"Abrir versão ativa\" presente",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "CTA leva a tela para a versão ativa",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "após a troca, versão em foco é a ativa",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "nota de fallback desaparece",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "c4": {
+      "title": "C4 — painel apresenta os números do backend sem recalcular (contrato)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "quantidade digitada com vírgula",
+          "ok": true,
+          "actual": "1000,5",
+          "expected": null
+        },
+        {
+          "label": "vírgula convertida para ponto na API",
+          "ok": true,
+          "actual": "v1/technical-sheets/33/versions/38/cost?quantity=1000.5",
+          "expected": null
+        },
+        {
+          "label": "total formatado em pt-BR",
+          "ok": true,
+          "actual": "R$ 1.094,50",
+          "expected": null
+        },
+        {
+          "label": "custo unitário com 4 casas",
+          "ok": true,
+          "actual": "R$ 1,0945",
+          "expected": null
+        },
+        {
+          "label": "lotes de preparação do backend",
+          "ok": true,
+          "actual": "3",
+          "expected": null
+        },
+        {
+          "label": "quantidade calculada reapresentada com a unidade do backend",
+          "ok": true,
+          "actual": "1.000,5 Unidade (un)",
+          "expected": null
+        },
+        {
+          "label": "entrada digitada preservada após o cálculo",
+          "ok": true,
+          "actual": "1000,5",
+          "expected": null
+        },
+        {
+          "label": "unidade comercial (Milheiro) explicada",
+          "ok": true,
+          "actual": "Unidade comercial: 1 Milheiro = 1.000 Unidade (un) · quantidade equivalente: 1,0005.",
+          "expected": null
+        },
+        {
+          "label": "procedência do cálculo declarada",
+          "ok": true,
+          "actual": "Custo calculado sobre a versão v1 (Ativa) em 22/10/2026, 12:00. Estimativa derivada dos cadastros — não é preço de venda",
+          "expected": null
+        },
+        {
+          "label": "composição por etapa (2 etapas)",
+          "ok": true,
+          "actual": 2,
+          "expected": null
+        },
+        {
+          "label": "materiais consumidos (1 material)",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        },
+        {
+          "label": "recursos e tempo (2 recursos)",
+          "ok": true,
+          "actual": 2,
+          "expected": null
+        },
+        {
+          "label": "uma única chamada ao endpoint de custo",
+          "ok": true,
+          "actual": 1,
+          "expected": null
+        }
+      ]
+    },
+    "c5": {
+      "title": "C5 — quantidade inválida é barrada na tela sem chamar o backend",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "mensagem de validação exibida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "texto orienta o formato aceito",
+          "ok": true,
+          "actual": "Informe a quantidade a produzir na unidade base: número decimal maior que zero, com até 4 casas (ex.: 1000 ou 250,5).",
+          "expected": null
+        },
+        {
+          "label": "totais anteriores descartados",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "nenhuma requisição ao endpoint de custo",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        }
+      ]
+    },
+    "c6": {
+      "title": "C6 — cálculo é somente leitura (nenhuma escrita de negócio)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "zero POST/PUT/PATCH/DELETE após o login",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "login real validado",
+          "ok": true,
+          "actual": {
+            "loggedIn": true,
+            "hasToken": true
+          },
+          "expected": null
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-custo-painel-versao-em-foco.png",
+    "02-custo-bloqueio-422.png",
+    "03-custo-fallback-versao-ativa.png",
+    "04-custo-apos-abrir-versao-ativa.png",
+    "05-custo-apresentacao-contrato.png",
+    "06-custo-validacao-quantidade.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "c2-422",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    }
+  ],
+  "apiErrors": [
+    {
+      "step": "c2-422",
+      "status": 422,
+      "url": "http://localhost:8090/api/v1/technical-sheets/33/versions/38/cost?quantity=1",
+      "type": "XHR"
+    }
+  ],
+  "writes": []
+}
