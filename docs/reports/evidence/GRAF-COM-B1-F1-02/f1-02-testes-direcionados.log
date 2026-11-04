@@ -1,0 +1,16 @@
+### tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php
+Time: 00:00.884, Memory: 36.00 MB
+
+OK (12 tests, 115 assertions)
+### tests/Unit/TechnicalSheetCostCalculationTest.php
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Test file "tests/Unit/TechnicalSheetCostCalculationTest.php" not found
+### tests/Feature/TechnicalSheetCostCalculationTest.php
+Time: 00:02.239, Memory: 40.50 MB
+
+OK (19 tests, 278 assertions)
+### tests/Feature/TechnicalSheetsModuleTest.php
+Time: 00:01.325, Memory: 40.50 MB
+
+OK (13 tests, 200 assertions)

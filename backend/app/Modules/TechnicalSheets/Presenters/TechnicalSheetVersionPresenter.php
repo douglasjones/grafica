@@ -162,6 +162,10 @@ class TechnicalSheetVersionPresenter
             'operation_is_active' => $stage->operation?->isActive() ?? false,
             'setup_time_minutes' => $this->decimal($stage->setup_time_minutes, 2),
             'setup_cost' => $this->decimal($stage->setup_cost, 4),
+            // R13-F1 §2: a modalidade viaja sempre resolvida (nunca `null`), com
+            // rótulo pronto — o frontend não duplica dicionário (§5.8).
+            'setup_cost_mode' => $stage->setupCostMode(),
+            'setup_cost_mode_label' => TechnicalSheetStage::setupCostModeLabel($stage->setup_cost_mode),
             'run_time_minutes' => $this->decimal($stage->run_time_minutes, 4),
             'is_outsourced' => (bool) $stage->is_outsourced,
             'is_parallelizable' => (bool) $stage->is_parallelizable,
@@ -197,6 +201,10 @@ class TechnicalSheetVersionPresenter
             'resource_is_active' => $resource?->isActive() ?? false,
             'quantity' => $this->decimal($link->quantity, 4),
             'is_primary' => (bool) $link->is_primary,
+            // R13-F1 §2: o custo fixo de preparação do recurso é a parcela que a
+            // modalidade `resource`/`stage_plus_resource` cobra por lote; sem ele
+            // exposto a tela não consegue explicar a diferença entre modalidades.
+            'fixed_setup_cost' => $this->decimal($resource?->fixed_setup_cost, 4),
             'notes' => $link->notes,
         ];
     }

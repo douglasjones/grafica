@@ -40,6 +40,18 @@ class TechnicalSheetService
     private const SORTABLE = ['code', 'name', 'updated_at', 'created_at'];
 
     /**
+     * SPEC GRAF-BASE-04.R13-F1 §2 — modalidade de uma etapa **nova** criada sem
+     * `setup_cost_mode` explícito.
+     *
+     * É a modalidade **legada** (`stage`), a mesma do default da coluna: um
+     * cliente que ainda não conhece o campo continua produzindo exatamente o
+     * total de antes do R13-F1 (nenhuma cobrança nova aparece por omissão). A
+     * etapa **existente** atualizada sem o campo também preserva o que está
+     * gravado — ver `resolveSetupCostMode()`.
+     */
+    private const DEFAULT_SETUP_COST_MODE_FOR_NEW_STAGE = TechnicalSheetStage::SETUP_COST_MODE_LEGACY;
+
+    /**
      * Árvore completa necessária ao presenter e ao cálculo de aptidão.
      *
      * @var array<int, string>
@@ -120,7 +132,7 @@ class TechnicalSheetService
             ->forCompany($companyId)
             ->where('status', ProductiveResource::STATUS_ACTIVE)
             ->orderBy('name')
-            ->get(['id', 'code', 'name', 'type', 'capacity_unit']);
+            ->get(['id', 'code', 'name', 'type', 'capacity_unit', 'fixed_setup_cost']);
 
         $materials = Material::query()
             ->forCompany($companyId)
@@ -178,6 +190,11 @@ class TechnicalSheetService
                 'capacity_unit' => $resource->capacity_unit,
                 'capacity_unit_label' => ProductiveResource::CAPACITY_UNIT_LABELS[$resource->capacity_unit]
                     ?? $resource->capacity_unit,
+                // R13-F2: o editor da etapa precisa do custo fixo de preparação
+                // do recurso no momento em que ele é escolhido (antes de salvar),
+                // para explicar a modalidade `resource`/`stage_plus_resource` e
+                // avisar quando o vínculo não acrescenta custo ao lote.
+                'fixed_setup_cost' => $resource->fixed_setup_cost,
             ])->values()->all(),
             'materials' => $materials->map(fn (Material $material) => [
                 'id' => $material->id,
@@ -188,6 +205,15 @@ class TechnicalSheetService
             ])->values()->all(),
             'units' => UnitVocabulary::toOptions(),
             'attributes' => $attributes,
+            // R13-F1/F2: vocabulário da modalidade de preparação vem do modelo,
+            // para o seletor da etapa não duplicar os rótulos em outro idioma.
+            'setup_cost_modes' => collect(TechnicalSheetStage::SETUP_COST_MODES)
+                ->map(fn (string $mode) => [
+                    'value' => $mode,
+                    'label' => TechnicalSheetStage::SETUP_COST_MODE_LABELS[$mode],
+                ])
+                ->values()
+                ->all(),
         ];
     }
 
@@ -582,6 +608,9 @@ class TechnicalSheetService
                 'label' => $stage->label,
                 'setup_time_minutes' => $stage->setup_time_minutes,
                 'setup_cost' => $stage->setup_cost,
+                // R13-F1 §2: a nova versão nasce com a mesma modalidade da
+                // versão de origem — clonar não pode mudar a conta do lote.
+                'setup_cost_mode' => $stage->setupCostMode(),
                 'run_time_minutes' => $stage->run_time_minutes,
                 'is_parallelizable' => (bool) $stage->is_parallelizable,
                 'is_outsourced' => (bool) $stage->is_outsourced,
@@ -1097,6 +1126,7 @@ class TechnicalSheetService
             $outsourcedCost = $this->nullableDecimal($payload['outsourced_cost'] ?? null, 4);
             $outsourcedBasis = $this->nullableString($payload['outsourced_cost_basis'] ?? null);
             $outsourcedSupplier = $this->nullableString($payload['outsourced_supplier_name'] ?? null);
+            $setupCostMode = $this->resolveSetupCostMode($payload, $stage, $index);
 
             if ($isOutsourced) {
                 if ($outsourcedCost === null) {
@@ -1126,6 +1156,7 @@ class TechnicalSheetService
                 'label' => $this->nullableString($payload['label'] ?? null),
                 'setup_time_minutes' => $this->nullableDecimal($payload['setup_time_minutes'] ?? null, 2),
                 'setup_cost' => $this->nullableDecimal($payload['setup_cost'] ?? null, 4),
+                'setup_cost_mode' => $setupCostMode,
                 'run_time_minutes' => $this->nullableDecimal($payload['run_time_minutes'] ?? null, 4),
                 'is_parallelizable' => (bool) ($payload['is_parallelizable'] ?? false),
                 'is_outsourced' => $isOutsourced,
@@ -1156,6 +1187,48 @@ class TechnicalSheetService
                 ->whereIn('id', $removedIds)
                 ->delete();
         }
+    }
+
+    /**
+     * SPEC GRAF-BASE-04.R13-F1 §2 — modalidade de custo de preparação na escrita.
+     *
+     * Regra explícita, por caso:
+     *  1. payload traz `setup_cost_mode` válido → grava o informado;
+     *  2. payload traz valor fora do vocabulário → 422 (o `FormRequest` já barra;
+     *     esta guarda protege chamadas internas e payloads montados fora dele);
+     *  3. payload **omite** o campo e a etapa **já existe** → preserva a
+     *     modalidade gravada (atualização parcial nunca rebaixa a etapa para o
+     *     legado nem troca `resource` por `stage` silenciosamente);
+     *  4. payload **omite** o campo e a etapa é **nova** → modalidade legada
+     *     (`stage`), igual ao default da coluna: nenhuma cobrança nova aparece
+     *     por omissão e o cliente antigo mantém o total de antes.
+     *
+     * `$stage` é `null` exatamente quando a etapa é nova: o bloco de resolução
+     * por `id` só devolve instância existente ou lança 404/422.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    private function resolveSetupCostMode(array $payload, ?TechnicalSheetStage $stage, int $index): string
+    {
+        if (array_key_exists('setup_cost_mode', $payload)) {
+            $declared = $payload['setup_cost_mode'];
+
+            if ($declared !== null && $declared !== '') {
+                if (!is_string($declared) || !in_array($declared, TechnicalSheetStage::SETUP_COST_MODES, true)) {
+                    throw ValidationException::withMessages([
+                        "stages.$index.setup_cost_mode" => [
+                            'Informe uma modalidade de custo de preparação válida: custo da etapa, custo dos recursos ou etapa + recursos.',
+                        ],
+                    ]);
+                }
+
+                return $declared;
+            }
+        }
+
+        return $stage !== null
+            ? $stage->setupCostMode()
+            : self::DEFAULT_SETUP_COST_MODE_FOR_NEW_STAGE;
     }
 
     /**

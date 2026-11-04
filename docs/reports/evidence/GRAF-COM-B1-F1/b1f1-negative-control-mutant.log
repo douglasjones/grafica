@@ -1,0 +1,89 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+F..FFFF.F...                                                      12 / 12 (100%)
+
+Time: 00:01.397, Memory: 36.00 MB
+
+There were 6 failures:
+
+1) Tests\Unit\TechnicalSheetCostCompositionEquivalenceTest::test_te_eq_01_calculate_and_calculate_composition_return_the_same_envelope
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'188.1000'
++'171.0000'
+
+/var/www/html/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php:100
+
+2) Tests\Unit\TechnicalSheetCostCompositionEquivalenceTest::test_te_eq_04_inactive_version_keeps_the_same_verdict_in_both_paths
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'1238.1000'
++'1221.0000'
+
+/var/www/html/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php:249
+
+3) Tests\Unit\TechnicalSheetCostCompositionEquivalenceTest::test_te_eq_05_quantity_variations_keep_the_arithmetic_identical
+Total divergente do esperado externo para Q=1
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'51.1881'
++'51.1710'
+
+/var/www/html/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php:300
+
+4) Tests\Unit\TechnicalSheetCostCompositionEquivalenceTest::test_te_eq_06_setup_cost_modes_charge_the_same_amount_in_both_paths
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'1942.1500'
++'1916.5000'
+
+/var/www/html/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php:340
+
+5) Tests\Unit\TechnicalSheetCostCompositionEquivalenceTest::test_tp_01_projection_copies_the_declared_data_verbatim
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+                     'unit' => 'sheet',
+                     'material_unit_factor' => null,
+                     'base_unit_factor' => '1000.000000',
+-                    'waste_percent' => '10.00',
++                    'waste_percent' => '0',
+                     'consumption_mode' => 'per_unit',
+                     'origin_rule_code' => null,
+                 ],
+@@ @@
+                     'unit' => 'sheet',
+                     'material_unit_factor' => null,
+                     'base_unit_factor' => '1000.000000',
+-                    'waste_percent' => '10.00',
++                    'waste_percent' => '0',
+                     'consumption_mode' => 'per_unit',
+                     'origin_rule_code' => null,
+                 ],
+
+/var/www/html/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php:425
+
+6) Tests\Unit\TechnicalSheetCostCompositionEquivalenceTest::test_tp_03_resolver_never_resolves_insumos_of_another_company
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'1238.1000'
++'1221.0000'
+
+/var/www/html/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php:563
+
+FAILURES!
+Tests: 12, Assertions: 89, Failures: 6.

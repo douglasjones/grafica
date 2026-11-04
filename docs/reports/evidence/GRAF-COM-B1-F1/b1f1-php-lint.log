@@ -1,0 +1,10 @@
+No syntax errors detected in app/Modules/TechnicalSheets/Support/Cost/CompositionMaterialLink.php
+No syntax errors detected in app/Modules/TechnicalSheets/Support/Cost/CompositionResourceLink.php
+No syntax errors detected in app/Modules/TechnicalSheets/Support/Cost/CompositionStage.php
+No syntax errors detected in app/Modules/TechnicalSheets/Support/Cost/CostInsumoMap.php
+No syntax errors detected in app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostComposition.php
+No syntax errors detected in app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostCompositionProjector.php
+No syntax errors detected in app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostInsumoResolver.php
+No syntax errors detected in app/Modules/TechnicalSheets/Services/TechnicalSheetCostService.php
+No syntax errors detected in app/Modules/TechnicalSheets/Services/TechnicalSheetReadinessService.php
+No syntax errors detected in tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php

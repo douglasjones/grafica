@@ -296,6 +296,407 @@ class TechnicalSheetCostCalculationTest extends TestCase
             ->assertJsonPath('data.quantity', '250.5000');
     }
 
+    // ---------------------------------------------------------------------
+    // GRAF-BASE-04.R13-F1 — modalidade de custo de preparação por etapa.
+    // ---------------------------------------------------------------------
+
+    public function test_default_setup_cost_mode_keeps_legacy_stage_total_for_v15_am01(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+
+        // AM-01 (V15): duas etapas com preparação declarada de R$ 45 e R$ 30,
+        // lote base 1 e Q = 18,15 → ceil(18,15 / 1) = 19 lotes → (45 + 30) × 19.
+        // Nenhuma modalidade é enviada: o cliente antigo recebe o default legado.
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, null, 45),
+            $this->secondaryStage($fixture, null, 30),
+        ], true, 1);
+
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '18.15'))
+            ->assertOk()
+            ->assertJsonPath('data.setup_batches', 19)
+            ->assertJsonPath('data.totals.setup', '1425.0000')
+            ->assertJsonPath('data.totals.setup_stage', '1425.0000')
+            ->assertJsonPath('data.totals.setup_resource', '0.0000')
+            // R$ 50 × 19 do recurso ficam informativos, sem entrar no total.
+            ->assertJsonPath('data.stages.0.setup_cost', '855.0000')
+            ->assertJsonPath('data.stages.1.setup_cost', '570.0000')
+            ->assertJsonPath('data.stages.0.setup_cost_mode', TechnicalSheetStage::SETUP_COST_MODE_STAGE)
+            ->assertJsonPath('data.stages.0.setup_breakdown.resources.charged', false)
+            ->assertJsonPath('data.stages.0.setup_breakdown.not_charged_total', '950.0000');
+
+        $version = $this->versionPayload($fixture, $sheet);
+
+        $this->assertSame('stage', $version['stages'][0]['setup_cost_mode']);
+        $this->assertSame('Somente custo da etapa', $version['stages'][0]['setup_cost_mode_label']);
+        $this->assertSame('50.0000', $version['stages'][0]['resources'][0]['fixed_setup_cost']);
+    }
+
+    public function test_resource_mode_charges_setup_cost_of_every_linked_resource(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $secondary = $this->createSecondaryResource($fixture['company']);
+
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_RESOURCE, 20, [
+                [
+                    'productive_resource_id' => $fixture['resource']->id,
+                    'quantity' => 1,
+                    'is_primary' => true,
+                ],
+                [
+                    'productive_resource_id' => $secondary->id,
+                    'quantity' => 2,
+                    'is_primary' => false,
+                ],
+            ]),
+        ]);
+
+        // R$ 50 × 1 + R$ 12,50 × 2 = R$ 75 por lote; Q = 2.500 → 3 lotes.
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '2500'))
+            ->assertOk()
+            ->assertJsonPath('data.setup_batches', 3)
+            ->assertJsonPath('data.totals.setup', '225.0000')
+            ->assertJsonPath('data.totals.setup_stage', '0.0000')
+            ->assertJsonPath('data.totals.setup_resource', '225.0000')
+            ->assertJsonPath('data.stages.0.setup_cost_mode', 'resource')
+            ->assertJsonPath('data.stages.0.setup_cost_declared', '20.0000')
+            ->assertJsonPath('data.stages.0.setup_cost_stage', '0.0000')
+            ->assertJsonPath('data.stages.0.setup_cost_resource', '225.0000')
+            ->assertJsonPath('data.stages.0.resources.0.setup_per_batch', '50.0000')
+            ->assertJsonPath('data.stages.0.resources.1.setup_per_batch', '25.0000')
+            ->assertJsonPath('data.stages.0.resources.1.setup_cost', '75.0000')
+            ->assertJsonPath('data.stages.0.resources.0.setup_cost_charged', true)
+            ->assertJsonPath('data.stages.0.setup_breakdown.resources.count', 2)
+            ->assertJsonPath('data.stages.0.setup_breakdown.resources.per_batch', '75.0000')
+            ->assertJsonPath('data.stages.0.setup_breakdown.stage.charged', false)
+            ->assertJsonPath('data.stages.0.setup_breakdown.not_charged_total', '60.0000');
+    }
+
+    public function test_stage_mode_keeps_resource_setup_cost_informative(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE, 20),
+        ]);
+
+        // Q = 2.000 → 2 lotes: cobra 20 × 2 = 40. Os 50 × 2 = 100 do recurso
+        // aparecem como informativos e **não** entram no total (legado intacto).
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '2000'))
+            ->assertOk()
+            ->assertJsonPath('data.setup_batches', 2)
+            ->assertJsonPath('data.totals.setup', '40.0000')
+            ->assertJsonPath('data.totals.setup_resource', '0.0000')
+            ->assertJsonPath('data.stages.0.resources.0.setup_cost', '100.0000')
+            ->assertJsonPath('data.stages.0.resources.0.setup_cost_charged', false)
+            ->assertJsonPath('data.stages.0.setup_breakdown.resources.amount', '100.0000')
+            ->assertJsonPath('data.stages.0.setup_breakdown.charged_total', '40.0000')
+            ->assertJsonPath('data.stages.0.setup_breakdown.not_charged_total', '100.0000');
+    }
+
+    public function test_stage_plus_resource_mode_sums_both_parcels_once_per_batch(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE_PLUS_RESOURCE, 20),
+        ]);
+
+        // Q = 1.500 → 2 lotes: etapa 20 × 2 = 40 + recurso 50 × 2 = 100 → 140.
+        // Total = materiais 282,15 + tempo 1.560,00 + preparação 140,00.
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '1500'))
+            ->assertOk()
+            ->assertJsonPath('data.setup_batches', 2)
+            ->assertJsonPath('data.totals.setup', '140.0000')
+            ->assertJsonPath('data.totals.setup_stage', '40.0000')
+            ->assertJsonPath('data.totals.setup_resource', '100.0000')
+            ->assertJsonPath('data.totals.materials', '282.1500')
+            ->assertJsonPath('data.totals.time', '1560.0000')
+            ->assertJsonPath('data.totals.total', '1982.1500')
+            ->assertJsonPath('data.stages.0.resources.0.setup_cost_charged', true)
+            ->assertJsonPath('data.stages.0.setup_breakdown.charged_total', '140.0000')
+            ->assertJsonPath('data.stages.0.setup_breakdown.not_charged_total', '0.0000')
+            ->assertJsonPath('data.stages.0.setup_cost_mode_label', 'Etapa + recursos');
+    }
+
+    public function test_partial_update_preserves_mode_and_explicit_mode_switches_it(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_RESOURCE, 20),
+        ], false);
+
+        $stage = $this->versionPayload($fixture, $sheet)['stages'][0];
+
+        // Omitir `setup_cost_mode` mantém a modalidade gravada: atualização
+        // parcial não rebaixa a etapa para o legado em silêncio.
+        $this->asUser($fixture['token'])
+            ->putJson($this->versionUrl($sheet), $this->updateVersionPayload([
+                $this->stageFromPayload($stage),
+            ]))
+            ->assertOk()
+            ->assertJsonPath('data.stages.0.setup_cost_mode', 'resource')
+            ->assertJsonPath('message', 'Versão atualizada com sucesso.');
+
+        // Declarar `stage` troca a modalidade; o custo volta a ser o da etapa.
+        $this->asUser($fixture['token'])
+            ->putJson($this->versionUrl($sheet), $this->updateVersionPayload([
+                $this->stageFromPayload($stage, ['setup_cost_mode' => TechnicalSheetStage::SETUP_COST_MODE_STAGE]),
+            ]))
+            ->assertOk()
+            ->assertJsonPath('data.stages.0.setup_cost_mode', 'stage');
+
+        $this->asUser($fixture['token'])
+            ->patchJson($this->statusUrl($sheet), ['status' => 'active'])
+            ->assertOk();
+
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '1000'))
+            ->assertOk()
+            ->assertJsonPath('data.setup_batches', 1)
+            ->assertJsonPath('data.totals.setup', '20.0000')
+            ->assertJsonPath('data.totals.setup_stage', '20.0000')
+            ->assertJsonPath('data.totals.setup_resource', '0.0000');
+    }
+
+    public function test_new_stage_without_mode_falls_back_to_legacy_stage_default(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_RESOURCE, 20),
+        ], false);
+
+        $stage = $this->versionPayload($fixture, $sheet)['stages'][0];
+
+        // A etapa 1 é atualizada mantendo `resource` (omitido); a etapa 2 é nova
+        // e também omite a modalidade → default da coluna, o legado `stage`.
+        $this->asUser($fixture['token'])
+            ->putJson($this->versionUrl($sheet), $this->updateVersionPayload([
+                $this->stageFromPayload($stage),
+                $this->secondaryStage($fixture, null, 35),
+            ]))
+            ->assertOk()
+            ->assertJsonPath('data.stages.0.setup_cost_mode', 'resource')
+            ->assertJsonPath('data.stages.1.setup_cost_mode', 'stage')
+            ->assertJsonPath('data.stages.1.setup_cost_mode_label', 'Somente custo da etapa');
+    }
+
+    public function test_invalid_setup_cost_mode_is_rejected_on_store_and_update(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+
+        $invalidMessage = 'Informe uma modalidade de custo de preparação válida: '
+            . 'custo da etapa, custo dos recursos ou etapa + recursos.';
+
+        $store = $this->asUser($fixture['token'])
+            ->postJson('/api/v1/technical-sheets', [
+                'catalog_item_id' => $fixture['item']->id,
+                'code' => 'FT-MODO-INVALIDO',
+                'name' => 'Ficha com modalidade inválida',
+                'version' => [
+                    'base_quantity' => 1000,
+                    'base_unit' => 'thousand',
+                    'stages' => [$this->modeStage($fixture, 'etapa', 20)],
+                    'variables' => [],
+                ],
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['version.stages.0.setup_cost_mode']);
+
+        // A chave do erro contém pontos (`version.stages.0...`); `assertJsonPath`
+        // trata ponto como separador de caminho, então a mensagem é lida direto
+        // do array de erros para não virar `null`.
+        $this->assertSame(
+            $invalidMessage,
+            $store->json('errors')['version.stages.0.setup_cost_mode'][0]
+        );
+
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE, 20),
+        ], false);
+
+        $update = $this->asUser($fixture['token'])
+            ->putJson($this->versionUrl($sheet), $this->updateVersionPayload([
+                $this->modeStage($fixture, 'stage_e_resource', 20),
+            ]))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['stages.0.setup_cost_mode']);
+
+        $this->assertSame(
+            $invalidMessage,
+            $update->json('errors')['stages.0.setup_cost_mode'][0]
+        );
+
+        // Nada foi gravado: a etapa continua na modalidade legada resolvida.
+        $this->asUser($fixture['token'])
+            ->getJson($this->versionUrl($sheet))
+            ->assertOk()
+            ->assertJsonPath('data.stages.0.setup_cost_mode', TechnicalSheetStage::SETUP_COST_MODE_STAGE);
+    }
+
+    public function test_resource_mode_does_not_require_declared_setup_cost(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_RESOURCE, null),
+        ], false);
+
+        $version = $this->versionPayload($fixture, $sheet);
+
+        // Em `resource` a preparação vem do recurso: `setup_cost` ausente não
+        // bloqueia a aptidão e continua `null` (nada de valor inventado).
+        $this->assertTrue($version['calculation_ready']);
+        $this->assertSame([], $version['calculation_blockers']);
+        $this->assertNull($version['stages'][0]['setup_cost']);
+        $this->assertSame('resource', $version['stages'][0]['setup_cost_mode']);
+
+        $this->asUser($fixture['token'])
+            ->patchJson($this->statusUrl($sheet), ['status' => 'active'])
+            ->assertOk();
+
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '1000'))
+            ->assertOk()
+            ->assertJsonPath('data.setup_batches', 1)
+            ->assertJsonPath('data.totals.setup', '50.0000')
+            ->assertJsonPath('data.totals.setup_stage', '0.0000')
+            ->assertJsonPath('data.stages.0.setup_cost_declared', '0.0000')
+            ->assertJsonPath('data.stages.0.setup_breakdown.stage.declared', false);
+    }
+
+    public function test_declared_setup_cost_is_required_by_stage_and_stage_plus_resource_modes(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+
+        $legacySheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE, null),
+        ], false);
+
+        $legacy = $this->versionPayload($fixture, $legacySheet);
+
+        $this->assertFalse($legacy['calculation_ready']);
+        $this->assertSame('stage.setup_cost_missing', $legacy['calculation_blockers'][0]['code']);
+        $this->assertSame('stages.0.setup_cost', $legacy['calculation_blockers'][0]['path']);
+        $this->assertSame(
+            'Etapa 1: informe o custo fixo de preparação.',
+            $legacy['calculation_blockers'][0]['message']
+        );
+
+        // Ativação segue bloqueada com a pendência apontada (§6.4).
+        $this->asUser($fixture['token'])
+            ->patchJson($this->statusUrl($legacySheet), ['status' => 'active'])
+            ->assertStatus(422)
+            ->assertJsonPath('errors.calculation_blockers.0.code', 'stage.setup_cost_missing');
+
+        $bothSheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE_PLUS_RESOURCE, null),
+        ], false);
+
+        $both = $this->versionPayload($fixture, $bothSheet);
+
+        $this->assertFalse($both['calculation_ready']);
+        $this->assertSame('stage.setup_cost_missing', $both['calculation_blockers'][0]['code']);
+        $this->assertSame(
+            'Etapa 1: a modalidade etapa + recursos cobra o custo fixo de preparação da etapa; informe-o.',
+            $both['calculation_blockers'][0]['message']
+        );
+    }
+
+    public function test_new_version_clones_setup_cost_mode(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE_PLUS_RESOURCE, 20),
+        ]);
+
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '1000'))
+            ->assertOk()
+            ->assertJsonPath('data.totals.setup', '70.0000');
+
+        $cloned = $this->asUser($fixture['token'])
+            ->postJson('/api/v1/technical-sheets/' . $sheet['sheet_id'] . '/versions', [])
+            ->assertCreated()
+            ->assertJsonPath('data.status', 'draft');
+
+        $clonedSheet = [
+            'sheet_id' => $sheet['sheet_id'],
+            'version_id' => (int) $cloned->json('data.id'),
+        ];
+
+        $clonedStage = $this->versionPayload($fixture, $clonedSheet)['stages'][0];
+
+        $this->assertSame('stage_plus_resource', $clonedStage['setup_cost_mode']);
+        $this->assertSame('Etapa + recursos', $clonedStage['setup_cost_mode_label']);
+
+        $this->asUser($fixture['token'])
+            ->patchJson($this->statusUrl($clonedSheet), ['status' => 'active'])
+            ->assertOk();
+
+        // O clone custa igual: a modalidade viajou com a etapa, não com a versão.
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($clonedSheet, '1000'))
+            ->assertOk()
+            ->assertJsonPath('data.totals.setup', '70.0000')
+            ->assertJsonPath('data.stages.0.setup_cost_mode', 'stage_plus_resource');
+    }
+
+    public function test_setup_cost_mode_does_not_change_preparation_time(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+        $expectedSetup = [
+            TechnicalSheetStage::SETUP_COST_MODE_STAGE => '40.0000',
+            TechnicalSheetStage::SETUP_COST_MODE_RESOURCE => '100.0000',
+            TechnicalSheetStage::SETUP_COST_MODE_STAGE_PLUS_RESOURCE => '140.0000',
+        ];
+
+        foreach ($expectedSetup as $mode => $expectedSetupCost) {
+            $sheet = $this->createActiveSheet($fixture, [
+                $this->modeStage($fixture, $mode, 20),
+            ]);
+
+            // Q = 1.500 → 2 lotes; preparação de máquina é 15 min por lote em
+            // qualquer modalidade: a modalidade muda o dinheiro, não o tempo.
+            $this->asUser($fixture['token'])
+                ->getJson($this->costUrl($sheet, '1500'))
+                ->assertOk()
+                ->assertJsonPath('data.setup_batches', 2)
+                ->assertJsonPath('data.stages.0.setup_minutes', '30.0000')
+                ->assertJsonPath('data.stages.0.run_minutes', '750.0000')
+                ->assertJsonPath('data.stages.0.total_minutes', '780.0000')
+                ->assertJsonPath('data.stages.0.setup_cost_mode', $mode)
+                ->assertJsonPath('data.stages.0.setup_cost', $expectedSetupCost)
+                ->assertJsonPath('data.totals.setup', $expectedSetupCost);
+        }
+    }
+
+    public function test_setup_cost_mode_is_resolved_per_stage(): void
+    {
+        $fixture = $this->createCostFixture(['can_view' => true, 'can_create' => true, 'can_update' => true]);
+
+        // Etapa 1 em `stage` (20 × 2 = 40) e etapa 2 em `stage_plus_resource`
+        // ((30 + 12,50) × 2 = 85) na mesma versão: cada etapa resolve a sua.
+        $sheet = $this->createActiveSheet($fixture, [
+            $this->modeStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE, 20),
+            $this->secondaryStage($fixture, TechnicalSheetStage::SETUP_COST_MODE_STAGE_PLUS_RESOURCE, 30),
+        ]);
+
+        $this->asUser($fixture['token'])
+            ->getJson($this->costUrl($sheet, '1500'))
+            ->assertOk()
+            ->assertJsonPath('data.setup_batches', 2)
+            ->assertJsonPath('data.stages.0.setup_cost', '40.0000')
+            ->assertJsonPath('data.stages.1.setup_cost', '85.0000')
+            ->assertJsonPath('data.totals.setup', '125.0000')
+            ->assertJsonPath('data.totals.setup_stage', '100.0000')
+            ->assertJsonPath('data.totals.setup_resource', '25.0000')
+            ->assertJsonPath('data.stages.1.setup_breakdown.stage.charged', true)
+            ->assertJsonPath('data.stages.1.setup_breakdown.resources.charged', true);
+    }
+
     /**
      * Empresa, usuário, grupo e referências mínimas para calcular custo.
      *
@@ -493,6 +894,102 @@ class TechnicalSheetCostCalculationTest extends TestCase
     }
 
     /**
+     * Segundo recurso do cenário: preparação fixa de R$ 12,50 por lote.
+     *
+     * Existe para provar que a modalidade `resource` soma **todos** os recursos
+     * vinculados, e não só o principal (R13-F1 §3).
+     */
+    private function createSecondaryResource(Company $company): ProductiveResource
+    {
+        return ProductiveResource::query()->firstOrCreate(
+            ['company_id' => $company->id, 'code' => 'REC-CUSTO-2'],
+            [
+                'name' => 'Laminadora auxiliar',
+                'type' => ProductiveResource::TYPE_LARGE_FORMAT,
+                'capacity_per_hour' => 45,
+                'capacity_unit' => ProductiveResource::CAPACITY_UNIT_SQUARE_METERS,
+                'nominal_speed' => 45,
+                'speed_unit' => ProductiveResource::CAPACITY_UNIT_SQUARE_METERS,
+                'setup_time_minutes' => 10,
+                'hourly_cost' => 60,
+                'fixed_setup_cost' => 12.5,
+                'cost_updated_at' => '2026-10-01',
+                'status' => ProductiveResource::STATUS_ACTIVE,
+            ]
+        );
+    }
+
+    /**
+     * Segundo material do cenário, também exigido pelo `distinct` da versão.
+     */
+    private function createSecondaryMaterial(Company $company): Material
+    {
+        $category = MaterialCategory::query()->firstOrCreate(
+            ['company_id' => $company->id, 'name' => 'Categoria de custo'],
+            ['status' => MaterialCategory::STATUS_ACTIVE]
+        );
+
+        return Material::query()->firstOrCreate(
+            ['company_id' => $company->id, 'code' => 'MAT-CUSTO-2'],
+            [
+                'material_category_id' => $category->id,
+                'name' => 'Verniz UV',
+                'type' => Material::TYPE_PAPER,
+                'unit' => Material::UNIT_SHEET,
+                'reference_cost' => 42,
+                'cost_updated_at' => '2026-10-01',
+                'status' => Material::STATUS_ACTIVE,
+            ]
+        );
+    }
+
+    /**
+     * Etapa de impressão com a modalidade de preparação parametrizada.
+     *
+     * `$setupCost === null` envia `setup_cost` **nulo** de propósito (caso da
+     * modalidade `resource`); a modalidade só vai no payload quando informada,
+     * porque omitir é justamente o que precisa ser testado.
+     *
+     * @param  array<string, mixed>  $fixture
+     * @param  array<int, array<string, mixed>>  $resources  vazio → recurso principal do fixture
+     * @return array<string, mixed>
+     */
+    private function modeStage(
+        array $fixture,
+        ?string $mode,
+        mixed $setupCost = 20,
+        array $resources = []
+    ): array {
+        $stage = [
+            'sequence' => 1,
+            'productive_operation_id' => $fixture['operation']->id,
+            'label' => 'Impressão',
+            'setup_time_minutes' => 15,
+            'setup_cost' => $setupCost,
+            'run_time_minutes' => 0.5,
+            'resources' => $resources !== [] ? $resources : [[
+                'productive_resource_id' => $fixture['resource']->id,
+                'quantity' => 1,
+                'is_primary' => true,
+            ]],
+            'materials' => [[
+                'material_id' => $fixture['material']->id,
+                'consumption_mode' => 'per_unit',
+                'quantity' => 0.002,
+                'unit' => 'sheet',
+                'base_unit_factor' => 1000,
+                'waste_percent' => 10,
+            ]],
+        ];
+
+        if ($mode !== null) {
+            $stage['setup_cost_mode'] = $mode;
+        }
+
+        return $stage;
+    }
+
+    /**
      * Etapa de impressão: preparação 15 min + R$ 20 por lote, execução 0,5 min/un,
      * recurso principal a R$ 120/h e 0,002 folha/un com 10% de perda.
      *
@@ -581,22 +1078,64 @@ class TechnicalSheetCostCalculationTest extends TestCase
     }
 
     /**
+     * Etapa 2 do cenário: usa recurso e material **distintos** do fixture.
+     *
+     * A versão do 04.B recusa repetir o mesmo recurso ou material em etapas
+     * diferentes (`distinct` sobre `stages.*`), então o cenário multi-etapa
+     * precisa de vínculos próprios — o que também prova que a modalidade é
+     * resolvida por etapa e não por recurso.
+     *
+     * @param  array<string, mixed>  $fixture
+     * @return array<string, mixed>
+     */
+    private function secondaryStage(
+        array $fixture,
+        ?string $mode,
+        mixed $setupCost = 30,
+        int $sequence = 2
+    ): array {
+        return array_merge($this->modeStage($fixture, $mode, $setupCost), [
+            'sequence' => $sequence,
+            'label' => 'Laminação',
+            'setup_time_minutes' => 10,
+            'run_time_minutes' => 0.05,
+            'resources' => [[
+                'productive_resource_id' => $this->createSecondaryResource($fixture['company'])->id,
+                'quantity' => 1,
+                'is_primary' => true,
+            ]],
+            'materials' => [[
+                'material_id' => $this->createSecondaryMaterial($fixture['company'])->id,
+                'consumption_mode' => 'per_unit',
+                'quantity' => 0.002,
+                'unit' => 'sheet',
+                'base_unit_factor' => 1000,
+                'waste_percent' => 10,
+            ]],
+        ]);
+    }
+
+    /**
      * Cria a ficha pela API do 04.B e, por padrão, ativa a versão 1.
      *
      * @param  array<string, mixed>  $fixture
      * @param  array<int, array<string, mixed>>  $stages
      * @return array{sheet_id: int, version_id: int}
      */
-    private function createActiveSheet(array $fixture, array $stages, bool $activate = true): array
-    {
+    private function createActiveSheet(
+        array $fixture,
+        array $stages,
+        bool $activate = true,
+        float|int $baseQuantity = 1000
+    ): array {
         $response = $this->asUser($fixture['token'])
             ->postJson('/api/v1/technical-sheets', [
                 'catalog_item_id' => $fixture['item']->id,
                 'code' => 'FT-CUSTO-' . uniqid(),
-                'name' => 'Ficha técnica de custo',
+                'name' => 'Ficha técnica de custo ' . uniqid(),
                 'notes' => 'Cenário da suíte GRAF-BASE-04.C1.',
                 'version' => [
-                    'base_quantity' => 1000,
+                    'base_quantity' => $baseQuantity,
                     'base_unit' => 'thousand',
                     'effective_from' => '2026-10-22',
                     'notes' => 'Versão usada no cálculo de custo.',
@@ -618,6 +1157,87 @@ class TechnicalSheetCostCalculationTest extends TestCase
         }
 
         return $sheet;
+    }
+
+    /**
+     * @param  array{sheet_id: int, version_id: int}  $sheet
+     */
+    private function versionUrl(array $sheet): string
+    {
+        return '/api/v1/technical-sheets/' . $sheet['sheet_id']
+            . '/versions/' . $sheet['version_id'];
+    }
+
+    /**
+     * Payload da versão como a API o apresenta (`data` do `showVersion`).
+     *
+     * @param  array<string, mixed>  $fixture
+     * @param  array{sheet_id: int, version_id: int}  $sheet
+     * @return array<string, mixed>
+     */
+    private function versionPayload(array $fixture, array $sheet): array
+    {
+        return $this->asUser($fixture['token'])
+            ->getJson($this->versionUrl($sheet))
+            ->assertOk()
+            ->json('data');
+    }
+
+    /**
+     * Corpo mínimo aceito pelo `PUT /versions/{id}` (C-11: parcial por omissão).
+     *
+     * @param  array<int, array<string, mixed>>  $stages
+     * @return array<string, mixed>
+     */
+    private function updateVersionPayload(array $stages, float|int $baseQuantity = 1000): array
+    {
+        return [
+            'base_quantity' => $baseQuantity,
+            'base_unit' => 'thousand',
+            'effective_from' => '2026-10-22',
+            'stages' => $stages,
+            'variables' => [],
+        ];
+    }
+
+    /**
+     * Reenvia a etapa como ela veio da API, preservando os ids dos vínculos.
+     *
+     * Reenviar sem `id` recriaria etapa/recurso/material e mascararia o que o
+     * teste de atualização parcial precisa provar (a modalidade sobrevive).
+     *
+     * @param  array<string, mixed>  $stage
+     * @param  array<string, mixed>  $overrides
+     * @return array<string, mixed>
+     */
+    private function stageFromPayload(array $stage, array $overrides = []): array
+    {
+        $payload = [
+            'id' => $stage['id'],
+            'sequence' => $stage['sequence'],
+            'productive_operation_id' => $stage['productive_operation_id'],
+            'label' => $stage['label'],
+            'setup_time_minutes' => $stage['setup_time_minutes'],
+            'setup_cost' => $stage['setup_cost'],
+            'run_time_minutes' => $stage['run_time_minutes'],
+            'resources' => array_map(static fn (array $link): array => [
+                'id' => $link['id'],
+                'productive_resource_id' => $link['productive_resource_id'],
+                'quantity' => $link['quantity'],
+                'is_primary' => $link['is_primary'],
+            ], $stage['resources']),
+            'materials' => array_map(static fn (array $link): array => [
+                'id' => $link['id'],
+                'material_id' => $link['material_id'],
+                'consumption_mode' => $link['consumption_mode'],
+                'quantity' => $link['quantity'],
+                'unit' => $link['unit'],
+                'base_unit_factor' => $link['base_unit_factor'],
+                'waste_percent' => $link['waste_percent'],
+            ], $stage['materials']),
+        ];
+
+        return array_merge($payload, $overrides);
     }
 
     /**

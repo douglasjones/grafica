@@ -544,6 +544,217 @@ class TechnicalSheetsModuleTest extends TestCase
             );
     }
 
+    /**
+     * SPEC GRAF-BASE-04.R13-F4.2-B3-FIX — a unicidade de recurso e de material é
+     * **por etapa** (§3.5): repetir o mesmo item em etapas diferentes é legítimo,
+     * repetir dentro da mesma etapa continua inválido.
+     *
+     * A regra `distinct` do Laravel compara o caminho inteiro a partir da raiz
+     * explícita (`stages`), então tratava todas as etapas como um único conjunto.
+     */
+    public function test_same_stage_item_is_allowed_across_stages_and_rejected_within_a_stage(): void
+    {
+        $fixture = $this->createTechnicalSheetsUser([
+            'can_view' => true,
+            'can_create' => true,
+            'can_update' => true,
+        ]);
+
+        $stage = [
+            'productive_operation_id' => $fixture['operation']->id,
+            'setup_time_minutes' => 15,
+            'setup_cost' => 20,
+            'run_time_minutes' => 0.5,
+            'resources' => [[
+                'productive_resource_id' => $fixture['resource']->id,
+                'quantity' => 1,
+                'is_primary' => true,
+            ]],
+            'materials' => [[
+                'material_id' => $fixture['material']->id,
+                'consumption_mode' => 'per_unit',
+                'quantity' => 1,
+                'unit' => 'sheet',
+                'base_unit_factor' => 0.001,
+                'waste_percent' => 5,
+            ]],
+        ];
+
+        // O mesmo recurso e o mesmo material nas duas etapas: aceito.
+        $sheet = $this->asUser($fixture['token'])
+            ->postJson('/api/v1/technical-sheets', $this->sheetPayload($fixture, [
+                'version' => ['stages' => [
+                    array_merge($stage, ['sequence' => 1, 'label' => 'Impressão']),
+                    array_merge($stage, ['sequence' => 2, 'label' => 'Acabamento']),
+                ]],
+            ]))
+            ->assertCreated()
+            ->assertJsonPath('data.current_version.stages_count', 2)
+            ->assertJsonPath('data.current_version.resources_count', 2)
+            ->assertJsonPath('data.current_version.materials_count', 2);
+
+        $sheetId = (int) $sheet->json('data.id');
+        $versionId = (int) $sheet->json('data.current_version.id');
+
+        // Recurso duplicado dentro da mesma etapa continua recusado, com a mesma
+        // chave e a mesma mensagem do contrato anterior.
+        $this->asUser($fixture['token'])
+            ->postJson('/api/v1/technical-sheets', $this->sheetPayload($fixture, [
+                'code' => 'FT-ACM-002',
+                'version' => ['stages' => [array_merge($stage, [
+                    'sequence' => 1,
+                    'resources' => array_fill(0, 2, $stage['resources'][0]),
+                    'materials' => [],
+                ])]],
+            ]))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['version.stages.0.resources.1.productive_resource_id'])
+            ->assertJsonFragment([
+                'version.stages.0.resources.1.productive_resource_id' => [
+                    'O recurso está repetido na etapa.',
+                ],
+            ]);
+
+        // Material duplicado dentro da mesma etapa, pelo caminho de atualização do
+        // rascunho (§5.9), que não tem o envelope `version`.
+        $this->asUser($fixture['token'])
+            ->putJson("/api/v1/technical-sheets/{$sheetId}/versions/{$versionId}", [
+                'base_quantity' => 1000,
+                'base_unit' => 'thousand',
+                'stages' => [array_merge($stage, [
+                    'sequence' => 1,
+                    'resources' => [$stage['resources'][0]],
+                    'materials' => array_fill(0, 2, $stage['materials'][0]),
+                ])],
+                'variables' => [],
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['stages.0.materials.1.material_id'])
+            ->assertJsonFragment([
+                'stages.0.materials.1.material_id' => [
+                    'O material já está vinculado a esta etapa.',
+                ],
+            ]);
+
+        // Nada foi gravado pelas tentativas recusadas: a versão mantém as duas etapas
+        // com o mesmo item nas duas.
+        $this->asUser($fixture['token'])
+            ->getJson("/api/v1/technical-sheets/{$sheetId}/versions/{$versionId}")
+            ->assertOk()
+            ->assertJsonPath('data.stages_count', 2)
+            ->assertJsonPath('data.resources_count', 2)
+            ->assertJsonPath('data.materials_count', 2)
+            ->assertJsonPath('data.stages.0.resources.0.productive_resource_id', $fixture['resource']->id)
+            ->assertJsonPath('data.stages.1.resources.0.productive_resource_id', $fixture['resource']->id)
+            ->assertJsonPath('data.stages.0.materials.0.material_id', $fixture['material']->id)
+            ->assertJsonPath('data.stages.1.materials.0.material_id', $fixture['material']->id);
+    }
+
+    /**
+     * SPEC GRAF-BASE-04.R13-F4.2-B3-FIX — payload original da MO (Etapa A §4.3):
+     * uma ficha, uma versão com três etapas (as três modalidades de preparação) e
+     * o **mesmo** recurso e o **mesmo** material nas três.
+     *
+     * Reutiliza a estrutura de `r13f42b-b3-payload-mo.json`, com as referências e a
+     * conversão de material do fixture da suíte.
+     */
+    public function test_original_mo_payload_with_three_stages_is_accepted(): void
+    {
+        $fixture = $this->createTechnicalSheetsUser([
+            'can_view' => true,
+            'can_create' => true,
+            'can_update' => true,
+        ]);
+
+        $stage = static fn (
+            int $sequence,
+            string $label,
+            int $setupTime,
+            int $setupCost,
+            string $mode,
+            float $runTime,
+            float $quantity,
+            int $waste
+        ): array => [
+            'sequence' => $sequence,
+            'productive_operation_id' => $fixture['operation']->id,
+            'label' => $label,
+            'setup_time_minutes' => $setupTime,
+            'setup_cost' => $setupCost,
+            'setup_cost_mode' => $mode,
+            'run_time_minutes' => $runTime,
+            'is_parallelizable' => false,
+            'is_outsourced' => false,
+            'resources' => [[
+                'productive_resource_id' => $fixture['resource']->id,
+                'quantity' => 1,
+                'is_primary' => true,
+            ]],
+            'materials' => [[
+                'material_id' => $fixture['material']->id,
+                'consumption_mode' => 'per_unit',
+                'quantity' => $quantity,
+                'unit' => 'sheet',
+                'material_unit_factor' => null,
+                'base_unit_factor' => 0.001,
+                'waste_percent' => $waste,
+            ]],
+        ];
+
+        // A ficha nasce sem etapas, como na MO; o roteiro entra pela atualização da
+        // versão 1 (`PUT .../versions/{id}`).
+        $sheet = $this->asUser($fixture['token'])
+            ->postJson('/api/v1/technical-sheets', $this->sheetPayload($fixture, [
+                'version' => ['stages' => []],
+            ]))
+            ->assertCreated();
+
+        $sheetId = (int) $sheet->json('data.id');
+        $versionId = (int) $sheet->json('data.current_version.id');
+
+        $this->asUser($fixture['token'])
+            ->putJson("/api/v1/technical-sheets/{$sheetId}/versions/{$versionId}", [
+                'base_quantity' => 1,
+                'base_unit' => 'thousand',
+                'commercial_unit_factor' => null,
+                'effective_from' => '2026-10-27',
+                'notes' => 'HML-R13F42-MOD - tres modalidades de preparacao (sec 4.3 da Etapa A).',
+                'stages' => [
+                    $stage(1, 'Etapa 1 - custo da etapa', 15, 40, 'stage', 2.5, 1.05, 5),
+                    $stage(2, 'Etapa 2 - custo dos recursos', 30, 60, 'resource', 45, 1, 0),
+                    $stage(3, 'Etapa 3 - etapa + recursos', 25, 35, 'stage_plus_resource', 60, 2, 0),
+                ],
+                'variables' => [],
+            ])
+            ->assertOk()
+            ->assertJsonPath('message', 'Versão atualizada com sucesso.')
+            ->assertJsonPath('data.stages_count', 3)
+            ->assertJsonPath('data.resources_count', 3)
+            ->assertJsonPath('data.materials_count', 3)
+            ->assertJsonPath('data.stages.0.setup_cost_mode', 'stage')
+            ->assertJsonPath('data.stages.1.setup_cost_mode', 'resource')
+            ->assertJsonPath('data.stages.2.setup_cost_mode', 'stage_plus_resource')
+            ->assertJsonPath('data.stages.1.resources.0.productive_resource_id', $fixture['resource']->id)
+            ->assertJsonPath('data.stages.2.materials.0.material_id', $fixture['material']->id);
+
+        // Os três vínculos existem de fato, com o mesmo item em cada etapa.
+        $stageIds = DB::table('technical_sheet_stages')
+            ->where('company_id', $fixture['company']->id)
+            ->pluck('id');
+
+        $this->assertCount(3, $stageIds);
+
+        $this->assertSame(3, DB::table('technical_sheet_stage_resources')
+            ->whereIn('technical_sheet_stage_id', $stageIds)
+            ->where('productive_resource_id', $fixture['resource']->id)
+            ->count());
+
+        $this->assertSame(3, DB::table('technical_sheet_stage_materials')
+            ->whereIn('technical_sheet_stage_id', $stageIds)
+            ->where('material_id', $fixture['material']->id)
+            ->count());
+    }
+
     public function test_index_filters_permissions_options_and_company_isolation(): void
     {
         $fixture = $this->createTechnicalSheetsUser([
@@ -611,6 +822,19 @@ class TechnicalSheetsModuleTest extends TestCase
             ->assertJsonPath('data.materials.0.id', $fixture['material']->id)
             ->assertJsonPath('data.attributes.0.name', 'Dimensão')
             ->assertJsonPath('data.attributes.0.options.0.value', 'A3');
+
+        // R13-F2: o editor da etapa recebe o custo fixo do recurso já na escolha...
+        $options->assertJsonPath('data.resources.0.fixed_setup_cost', '50.0000');
+
+        // ...e o vocabulário da modalidade vem do modelo, não da tela.
+        $this->assertSame(
+            ['stage', 'resource', 'stage_plus_resource'],
+            array_column($options->json('data.setup_cost_modes'), 'value'),
+        );
+        $this->assertSame(
+            ['Somente custo da etapa', 'Somente custo dos recursos', 'Etapa + recursos'],
+            array_column($options->json('data.setup_cost_modes'), 'label'),
+        );
 
         $this->assertNotEmpty($options->json('data.units'));
 

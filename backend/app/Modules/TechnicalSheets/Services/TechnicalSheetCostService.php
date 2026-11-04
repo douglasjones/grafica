@@ -7,8 +7,15 @@ use App\Modules\TechnicalSheets\Models\TechnicalSheetStage;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetStageMaterial;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
 use App\Modules\TechnicalSheets\Support\BcMath;
+use App\Modules\TechnicalSheets\Support\Cost\CompositionMaterialLink;
+use App\Modules\TechnicalSheets\Support\Cost\CompositionStage;
+use App\Modules\TechnicalSheets\Support\Cost\CostInsumoMap;
+use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
+use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostCompositionProjector;
+use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostInsumoResolver;
 use App\Modules\TechnicalSheets\Support\UnitVocabulary;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 
 /**
  * SPEC GRAF-BASE-04.C1 — motor de custo da ficha técnica.
@@ -20,13 +27,24 @@ use Illuminate\Validation\ValidationException;
  * Contrato aplicado (GRAF-BASE-04.B0):
  * - C1  custo de material  = consumo na unidade do material × `reference_cost`
  * - C2  custo de tempo     = (minutos totais / 60) × `hourly_cost` × multiplicidade
- * - C3  preparação e custo fixo valem **uma vez por lote** (D-3, `ceil(Q / BQ)`)
+ * - C3  preparação e custo fixo valem **uma vez por lote** (D-3, `ceil(Q / BQ)`);
+ *       R13-F1 §3 acrescenta a modalidade por etapa: `stage` (padrão legado, só
+ *       o custo declarado da etapa), `resource` (Σ do custo fixo **de todos** os
+ *       recursos vinculados) e `stage_plus_resource` (as duas parcelas)
  * - C5  terceirizado é **adicional** e não soma preparação de recurso
  * - C6  `f_b` não entra na multiplicação (§3.11); só `f_m` converte consumo
  * - C7  nenhum `float`: toda a aritmética é BCMath e o arredondamento acontece
  *       **apenas na saída** (4 casas para dinheiro, 6 para quantidades)
  * - D-2  material ou recurso com custo zero **bloqueia** o cálculo (não é custo
  *       silenciosamente igual a zero)
+ *
+ * SPEC GRAF-COM-B1-F1 §3.2 (aditivo): a aritmética passou a viver no núcleo
+ * compartilhado, que recebe **composição** (`TechnicalSheetCostComposition`) e
+ * **insumos resolvidos** (`CostInsumoMap`) — nunca modelos Eloquent. `calculate()`
+ * continua com assinatura, portões e envelope idênticos: ela apenas projeta a
+ * versão (`TechnicalSheetCostCompositionProjector`), resolve os insumos com
+ * `company_id` (`TechnicalSheetCostInsumoResolver`) e delega a conta a
+ * `calculateFromComposition()`. Nenhuma fórmula, escala ou arredondamento mudou.
  */
 class TechnicalSheetCostService
 {
@@ -38,6 +56,9 @@ class TechnicalSheetCostService
 
     /** D-2: custo/hora do recurso não declarado (ou zero). */
     public const CODE_RESOURCE_ZERO_COST = 'stage.resource_zero_cost';
+
+    /** F1 §2.5: modalidade de preparação fora do vocabulário na composição. */
+    public const CODE_COMPOSITION_SETUP_COST_MODE_INVALID = 'composition.setup_cost_mode_invalid';
 
     private const MONEY_SCALE = 4;
 
@@ -53,7 +74,9 @@ class TechnicalSheetCostService
 
     public function __construct(
         private readonly TechnicalSheetService $sheetService,
-        private readonly TechnicalSheetReadinessService $readiness
+        private readonly TechnicalSheetReadinessService $readiness,
+        private readonly TechnicalSheetCostCompositionProjector $projector,
+        private readonly TechnicalSheetCostInsumoResolver $insumos
     ) {
     }
 
@@ -106,9 +129,22 @@ class TechnicalSheetCostService
         // conta combinaria nulos e devolveria um número enganoso.
         $blockers = $this->readiness->evaluate($version, $item)['blockers'];
 
-        if ($blockers === []) {
-            $blockers = $this->zeroCostBlockers($version);
+        if ($blockers !== []) {
+            return [
+                'ready' => false,
+                'status' => (string) $version->status,
+                'blockers' => array_values($blockers),
+                'result' => null,
+            ];
         }
+
+        // F1: a conta passou a ser feita sobre a composição. A versão é lida uma
+        // única vez (as relações já vêm carregadas de `findVersion`) e o motor
+        // deixa de conhecer Eloquent — projeção de dado, não de regra (§3.2).
+        $composition = $this->projector->project($version);
+        $insumos = $this->insumos->fromRelations($version);
+
+        $blockers = $this->zeroCostBlockers($composition, $insumos);
 
         if ($blockers !== []) {
             return [
@@ -123,42 +159,143 @@ class TechnicalSheetCostService
             'ready' => true,
             'status' => (string) $version->status,
             'blockers' => [],
-            'result' => $this->buildResult($version, $item, $amount),
+            'result' => $this->calculateFromComposition($composition, $item, $amount, $insumos),
+        ];
+    }
+
+    /**
+     * Núcleo compartilhado (L3) — calcula o custo de uma composição elegível.
+     *
+     * É a **única** implementação da aritmética a partir do F1: recebe DTOs e o
+     * mapa de insumos, portanto nenhum modelo e nenhuma consulta (§3.1), o que
+     * torna a conta verificável sem banco. As regras de estado ficam de fora de
+     * propósito — D-5/409 é da versão (`calculate()`) e R-16/D-2 são aplicados
+     * antes pelo chamador —, e a validação de quantidade é repetida aqui para que
+     * a porta continue segura quando usada isoladamente.
+     *
+     * @return array<string, mixed> resultado no formato congelado do contrato (§3.9)
+     */
+    public function calculateFromComposition(
+        TechnicalSheetCostComposition $composition,
+        CatalogItem $item,
+        mixed $quantity,
+        CostInsumoMap $insumos
+    ): array {
+        $this->assertSetupCostModesAreComputable($composition);
+
+        $amount = BcMath::of($quantity);
+
+        if (BcMath::compare($amount, '0') <= 0) {
+            throw ValidationException::withMessages([
+                'quantity' => ['A quantidade deve ser maior que zero.'],
+            ]);
+        }
+
+        return $this->buildResult($composition, $item, $amount, $insumos);
+    }
+
+    /**
+     * §2.5: modalidade desconhecida **não** é corrigida em silêncio.
+     *
+     * A etapa persistida sempre chega normalizada (a escrita valida o
+     * vocabulário), então este portão existe para a composição montada fora da
+     * versão: um valor estranho poderia cobrar a parcela errada da preparação.
+     * É erro de programação de quem chamou, não de dado do usuário — por isso
+     * `InvalidArgumentException`, e não um 422 do contrato congelado.
+     */
+    private function assertSetupCostModesAreComputable(TechnicalSheetCostComposition $composition): void
+    {
+        foreach ($composition->stages as $stage) {
+            if (!in_array($stage->setupCostMode, TechnicalSheetStage::SETUP_COST_MODES, true)) {
+                throw new InvalidArgumentException(sprintf(
+                    '%s: a etapa %d declara a modalidade de preparação "%s"; aceitas: %s.',
+                    self::CODE_COMPOSITION_SETUP_COST_MODE_INVALID,
+                    $stage->sequence,
+                    $stage->setupCostMode,
+                    implode(', ', TechnicalSheetStage::SETUP_COST_MODES)
+                ));
+            }
+        }
+    }
+
+    /**
+     * Porta de quem monta a composição fora da versão persistida (L2).
+     *
+     * Resolve os insumos **sempre** por `company_id` (§7 / D-B1-03): insumo de
+     * outra empresa não entra no mapa e o D-2 o acusa como custo não declarado.
+     * Aplica o D-2 e devolve o mesmo envelope de `calculate()`, sem o portão de
+     * versão ativa (que não existe para uma composição ainda não persistida).
+     *
+     * @return array{
+     *     ready: bool,
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     result: array<string, mixed>|null
+     * }
+     */
+    public function calculateComposition(
+        int $companyId,
+        TechnicalSheetCostComposition $composition,
+        CatalogItem $item,
+        mixed $quantity
+    ): array {
+        $insumos = $this->insumos->resolve($companyId, $composition);
+        $blockers = $this->zeroCostBlockers($composition, $insumos);
+        $status = (string) ($composition->versionStatus ?? '');
+
+        if ($blockers !== []) {
+            return [
+                'ready' => false,
+                'status' => $status,
+                'blockers' => array_values($blockers),
+                'result' => null,
+            ];
+        }
+
+        return [
+            'ready' => true,
+            'status' => $status,
+            'blockers' => [],
+            'result' => $this->calculateFromComposition($composition, $item, $quantity, $insumos),
         ];
     }
 
     /**
      * D-2: custo zero não é custo — bloqueia apontando o campo a corrigir.
      *
+     * Roda sobre a composição + mapa de insumos (F1): insumo ausente do mapa
+     * (`null`, caso de insumo de outra empresa visto por §7) cai no mesmo veredito
+     * de custo não declarado que o insumo com `0` — nos dois casos não há preço.
+     *
      * @return array<int, array{code: string, message: string, path: string}>
      */
-    private function zeroCostBlockers(TechnicalSheetVersion $version): array
+    private function zeroCostBlockers(TechnicalSheetCostComposition $composition, CostInsumoMap $insumos): array
     {
         $blockers = [];
 
-        foreach ($version->stages->values() as $stageIndex => $stage) {
-            foreach ($stage->materials->values() as $materialIndex => $link) {
-                if (BcMath::isZero($link->material?->reference_cost)) {
+        foreach ($composition->stages as $stageIndex => $stage) {
+            foreach ($stage->materials as $materialIndex => $link) {
+                if (BcMath::isZero($insumos->referenceCost($link->materialId))) {
                     $blockers[] = [
                         'code' => self::CODE_MATERIAL_ZERO_COST,
                         'message' => sprintf(
                             'Etapa %d: o material "%s" está com custo unitário zero. Atualize o custo do material para calcular.',
                             (int) $stage->sequence,
-                            (string) ($link->material?->name ?? $link->material_id)
+                            (string) ($insumos->material($link->materialId)['name'] ?? $link->materialId)
                         ),
                         'path' => "stages.{$stageIndex}.materials.{$materialIndex}.material_id",
                     ];
                 }
             }
 
-            foreach ($stage->resources->values() as $resourceIndex => $link) {
-                if (BcMath::isZero($link->resource?->hourly_cost)) {
+            foreach ($stage->resources as $resourceIndex => $link) {
+                if (BcMath::isZero($insumos->hourlyCost($link->productiveResourceId))) {
                     $blockers[] = [
                         'code' => self::CODE_RESOURCE_ZERO_COST,
                         'message' => sprintf(
                             'Etapa %d: o recurso "%s" está com custo/hora zero. Atualize o custo do recurso para calcular.',
                             (int) $stage->sequence,
-                            (string) ($link->resource?->name ?? $link->productive_resource_id)
+                            (string) ($insumos->resource($link->productiveResourceId)['name'] ?? $link->productiveResourceId)
                         ),
                         'path' => "stages.{$stageIndex}.resources.{$resourceIndex}.productive_resource_id",
                     ];
@@ -172,9 +309,13 @@ class TechnicalSheetCostService
     /**
      * @return array<string, mixed>
      */
-    private function buildResult(TechnicalSheetVersion $version, CatalogItem $item, string $quantity): array
-    {
-        $baseQuantity = BcMath::of($version->base_quantity);
+    private function buildResult(
+        TechnicalSheetCostComposition $composition,
+        CatalogItem $item,
+        string $quantity,
+        CostInsumoMap $insumos
+    ): array {
+        $baseQuantity = BcMath::of($composition->baseQuantity);
 
         // D-3 / C3: lotes inteiros de `BQ`; `Q < BQ` continua sendo 1 lote.
         $batches = BcMath::ceilDiv($quantity, $baseQuantity);
@@ -183,13 +324,18 @@ class TechnicalSheetCostService
             'materials' => '0',
             'time' => '0',
             'setup' => '0',
+            // R13-F1 §3: a decomposição acompanha os totais para que a soma seja
+            // auditável sem recontar as etapas (e para provar que não há
+            // cobrança dupla entre etapa e recursos).
+            'setup_stage' => '0',
+            'setup_resource' => '0',
             'outsourced' => '0',
         ];
 
         $stages = [];
 
-        foreach ($version->stages->values() as $stage) {
-            $computed = $this->computeStage($stage, $quantity, $baseQuantity, $batches);
+        foreach ($composition->stages as $stage) {
+            $computed = $this->computeStage($stage, $quantity, $baseQuantity, $batches, $insumos);
 
             foreach (array_keys($totals) as $key) {
                 $totals[$key] = BcMath::add($totals[$key], $computed[$key]);
@@ -203,19 +349,21 @@ class TechnicalSheetCostService
             BcMath::add($totals['setup'], $totals['outsourced'])
         );
 
-        $commercialFactor = $version->commercial_unit_factor !== null
-            ? BcMath::of($version->commercial_unit_factor)
+        $commercialFactor = $composition->commercialUnitFactor !== null
+            ? BcMath::of($composition->commercialUnitFactor)
             : null;
 
         return [
-            'technical_sheet_id' => (int) $version->technical_sheet_id,
-            'technical_sheet_version_id' => (int) $version->id,
-            'version' => (int) $version->version,
-            'status' => (string) $version->status,
-            'status_label' => (string) (TechnicalSheetVersion::STATUS_LABELS[$version->status] ?? $version->status),
+            'technical_sheet_id' => (int) $composition->sourceSheetId,
+            'technical_sheet_version_id' => (int) $composition->sourceVersionId,
+            'version' => (int) $composition->sourceVersionNumber,
+            'status' => (string) $composition->versionStatus,
+            'status_label' => (string) (
+                TechnicalSheetVersion::STATUS_LABELS[$composition->versionStatus ?? ''] ?? $composition->versionStatus
+            ),
             'base_quantity' => BcMath::round($baseQuantity, self::DECLARED_QUANTITY_SCALE),
-            'base_unit' => $version->base_unit,
-            'base_unit_label' => UnitVocabulary::labelOf($version->base_unit),
+            'base_unit' => $composition->baseUnit,
+            'base_unit_label' => UnitVocabulary::labelOf($composition->baseUnit),
             'quantity' => BcMath::round($quantity, self::DECLARED_QUANTITY_SCALE),
             'setup_batches' => (int) $batches,
             'commercial_unit' => $item->unit,
@@ -231,6 +379,8 @@ class TechnicalSheetCostService
                 'materials' => $this->money($totals['materials']),
                 'time' => $this->money($totals['time']),
                 'setup' => $this->money($totals['setup']),
+                'setup_stage' => $this->money($totals['setup_stage']),
+                'setup_resource' => $this->money($totals['setup_resource']),
                 'outsourced' => $this->money($totals['outsourced']),
                 'total' => $this->money($total),
                 'unit_cost' => BcMath::round(BcMath::div($total, $quantity), self::UNIT_COST_SCALE),
@@ -250,55 +400,100 @@ class TechnicalSheetCostService
      * }
      */
     private function computeStage(
-        TechnicalSheetStage $stage,
+        CompositionStage $stage,
         string $quantity,
         string $baseQuantity,
-        string $batches
+        string $batches,
+        CostInsumoMap $insumos
     ): array {
         // C2: execução escala com a quantidade produzida.
-        $runMinutes = BcMath::mul($stage->run_time_minutes, $quantity);
+        $runMinutes = BcMath::mul($stage->runTimeMinutes, $quantity);
 
         // C3/D-3: preparação de máquina vale por lote inteiro iniciado.
-        $setupMinutes = BcMath::mul($stage->setup_time_minutes, $batches);
+        $setupMinutes = BcMath::mul($stage->setupTimeMinutes, $batches);
         $totalMinutes = BcMath::add($runMinutes, $setupMinutes);
         $hours = BcMath::div($totalMinutes, '60');
 
         $materialsCost = '0';
         $materialRows = [];
 
-        foreach ($stage->materials->values() as $link) {
-            $material = $this->computeMaterial($link, $quantity, $baseQuantity);
+        foreach ($stage->materials as $link) {
+            $material = $this->computeMaterial($link, $quantity, $baseQuantity, $insumos);
 
             $materialsCost = BcMath::add($materialsCost, $material['cost']);
             $materialRows[] = $material['payload'];
         }
 
+        // R13-F1 §3: a modalidade é resolvida **uma vez** por etapa e só decide
+        // quais parcelas de preparação são cobradas; a matemática de cada parcela
+        // é sempre `valor_por_lote × S` (C3/D-3).
+        $setupMode = $stage->resolvedSetupCostMode();
+        $chargesStageSetup = $stage->chargesDeclaredSetupCost();
+        $chargesResourceSetup = $stage->chargesResourceSetupCost();
+        $declaredSetupCost = BcMath::of($stage->setupCost);
+
         // C2: o tempo da etapa é o mesmo para todos os recursos; a
         // multiplicidade do recurso secundário multiplica o custo/hora.
         $timeCost = '0';
         $resourceRows = [];
+        // Soma do custo fixo de preparação de **todos** os recursos vinculados,
+        // por lote: `Σ(fixed_setup_cost × quantity)`. Recursos não primários
+        // também preparam a máquina e por isso entram na soma (R13-F1 §3).
+        $resourceSetupPerBatch = '0';
 
-        foreach ($stage->resources->values() as $link) {
-            $hourlyCost = BcMath::of($link->resource?->hourly_cost);
-            $multiplicity = BcMath::of($link->quantity);
+        foreach ($stage->resources as $link) {
+            $hourlyCost = BcMath::of($insumos->hourlyCost($link->productiveResourceId));
+            $multiplicity = BcMath::of($link->multiplicity);
             $rowCost = BcMath::mul(BcMath::mul($hours, $hourlyCost), $multiplicity);
 
             $timeCost = BcMath::add($timeCost, $rowCost);
 
+            $fixedSetupCost = BcMath::of($insumos->fixedSetupCost($link->productiveResourceId));
+            $setupPerBatch = BcMath::mul($fixedSetupCost, $multiplicity);
+            $resourceSetupPerBatch = BcMath::add($resourceSetupPerBatch, $setupPerBatch);
+
+            $resourceRow = $insumos->resource($link->productiveResourceId);
+
             $resourceRows[] = [
-                'id' => (int) $link->id,
-                'productive_resource_id' => (int) $link->productive_resource_id,
-                'code' => $link->resource?->code,
-                'name' => $link->resource?->name,
-                'is_primary' => (bool) $link->is_primary,
+                'id' => (int) $link->sourceLinkId,
+                'productive_resource_id' => (int) $link->productiveResourceId,
+                'code' => $resourceRow['code'] ?? null,
+                'name' => $resourceRow['name'] ?? null,
+                'is_primary' => (bool) $link->isPrimary,
                 'quantity' => BcMath::round($multiplicity, self::DECLARED_QUANTITY_SCALE),
                 'hourly_cost' => $this->money($hourlyCost),
                 'minutes' => BcMath::round($totalMinutes, self::MINUTES_SCALE),
                 'cost' => $this->money($rowCost),
+                // Decomposição da preparação: o valor por lote e o valor do
+                // período são sempre expostos; `setup_cost_charged` diz se essa
+                // parcela entrou no total (evita leitura ambígua).
+                'fixed_setup_cost' => $this->money($fixedSetupCost),
+                'setup_per_batch' => $this->money($setupPerBatch),
+                'setup_cost' => $this->money(BcMath::mul($setupPerBatch, $batches)),
+                'setup_cost_charged' => $chargesResourceSetup,
             ];
         }
 
-        $setupCost = BcMath::mul($stage->setup_cost, $batches);
+        // C3/D-3 + R13-F1 §3: cada parcela de preparação vale uma vez por lote.
+        // `stage` = custo fixo declarado da etapa; `resource` = Σ do custo fixo
+        // dos recursos vinculados. A modalidade decide **quais** parcelas entram
+        // no total; a parcela não cobrada continua exposta como informativa e
+        // nunca é somada em silêncio (sem cobrança dupla).
+        $stageSetupCost = $chargesStageSetup
+            ? BcMath::mul($declaredSetupCost, $batches)
+            : '0';
+        $resourceSetupCost = $chargesResourceSetup
+            ? BcMath::mul($resourceSetupPerBatch, $batches)
+            : '0';
+        $setupCost = BcMath::add($stageSetupCost, $resourceSetupCost);
+
+        // Informativo = o que a modalidade **não** cobra (auditoria da troca de
+        // modalidade: o valor existe, mas não entra no total).
+        $informativeSetupCost = BcMath::add(
+            $chargesStageSetup ? '0' : BcMath::mul($declaredSetupCost, $batches),
+            $chargesResourceSetup ? '0' : BcMath::mul($resourceSetupPerBatch, $batches)
+        );
+
         $outsourcedCost = $this->computeOutsourced($stage, $quantity, $baseQuantity);
 
         $stageTotal = BcMath::add(
@@ -306,22 +501,28 @@ class TechnicalSheetCostService
             BcMath::add($setupCost, $outsourcedCost)
         );
 
+        // A operação é insumo do mapa (mesma tenancy do material e do recurso):
+        // código e nome continuam vindo do insumo resolvido, como antes.
+        $operation = $insumos->operation($stage->productiveOperationId);
+
         return [
             'materials' => $materialsCost,
             'time' => $timeCost,
             'setup' => $setupCost,
+            'setup_stage' => $stageSetupCost,
+            'setup_resource' => $resourceSetupCost,
             'outsourced' => $outsourcedCost,
             'payload' => [
-                'id' => (int) $stage->id,
+                'id' => (int) $stage->sourceStageId,
                 'sequence' => (int) $stage->sequence,
                 'label' => $this->stageLabel($stage),
-                'productive_operation_id' => (int) $stage->productive_operation_id,
-                'operation_code' => $stage->operation?->code,
-                'operation_name' => $stage->operation?->name,
-                'is_outsourced' => (bool) $stage->is_outsourced,
-                'outsourced_cost_basis' => $stage->is_outsourced ? $stage->outsourced_cost_basis : null,
-                'outsourced_cost_basis_label' => $stage->is_outsourced
-                    ? TechnicalSheetStage::outsourcedBasisLabel($stage->outsourced_cost_basis)
+                'productive_operation_id' => (int) $stage->productiveOperationId,
+                'operation_code' => $operation['code'] ?? null,
+                'operation_name' => $operation['name'] ?? null,
+                'is_outsourced' => (bool) $stage->isOutsourced,
+                'outsourced_cost_basis' => $stage->isOutsourced ? $stage->outsourcedCostBasis : null,
+                'outsourced_cost_basis_label' => $stage->isOutsourced
+                    ? TechnicalSheetStage::outsourcedBasisLabel($stage->outsourcedCostBasis)
                     : null,
                 'run_minutes' => BcMath::round($runMinutes, self::MINUTES_SCALE),
                 'setup_minutes' => BcMath::round($setupMinutes, self::MINUTES_SCALE),
@@ -330,7 +531,34 @@ class TechnicalSheetCostService
                 'resources' => $resourceRows,
                 'materials_cost' => $this->money($materialsCost),
                 'time_cost' => $this->money($timeCost),
+                // `setup_cost` continua sendo o valor **cobrado** na etapa (soma
+                // das parcelas da modalidade) — em `stage` o resultado é idêntico
+                // ao de antes do R13-F1.
                 'setup_cost' => $this->money($setupCost),
+                'setup_cost_declared' => $this->money($declaredSetupCost),
+                'setup_cost_stage' => $this->money($stageSetupCost),
+                'setup_cost_resource' => $this->money($resourceSetupCost),
+                'setup_cost_mode' => $setupMode,
+                'setup_cost_mode_label' => TechnicalSheetStage::setupCostModeLabel($setupMode),
+                'setup_breakdown' => [
+                    'mode' => $setupMode,
+                    'mode_label' => TechnicalSheetStage::setupCostModeLabel($setupMode),
+                    'batches' => (int) $batches,
+                    'stage' => [
+                        'declared' => $stage->setupCost !== null,
+                        'per_batch' => $this->money($declaredSetupCost),
+                        'amount' => $this->money(BcMath::mul($declaredSetupCost, $batches)),
+                        'charged' => $chargesStageSetup,
+                    ],
+                    'resources' => [
+                        'per_batch' => $this->money($resourceSetupPerBatch),
+                        'amount' => $this->money(BcMath::mul($resourceSetupPerBatch, $batches)),
+                        'charged' => $chargesResourceSetup,
+                        'count' => count($resourceRows),
+                    ],
+                    'charged_total' => $this->money($setupCost),
+                    'not_charged_total' => $this->money($informativeSetupCost),
+                ],
                 'outsourced_cost' => $this->money($outsourcedCost),
                 'total' => $this->money($stageTotal),
             ],
@@ -343,49 +571,50 @@ class TechnicalSheetCostService
      * @return array{cost: string, payload: array<string, mixed>}
      */
     private function computeMaterial(
-        TechnicalSheetStageMaterial $link,
+        CompositionMaterialLink $link,
         string $quantity,
-        string $baseQuantity
+        string $baseQuantity,
+        CostInsumoMap $insumos
     ): array {
-        $declared = BcMath::of($link->quantity);
+        $declared = BcMath::of($link->declaredQuantity);
 
         // §3.11: `per_unit` escala linearmente com Q; `per_batch` cresce na
         // proporção `Q / BQ` (proporcional, sem arredondar lote — D-3 só
         // arredonda lotes para preparação).
-        $consumedBase = $link->consumption_mode === TechnicalSheetStageMaterial::CONSUMPTION_MODE_PER_BATCH
+        $consumedBase = $link->consumptionMode === TechnicalSheetStageMaterial::CONSUMPTION_MODE_PER_BATCH
             ? BcMath::div(BcMath::mul($declared, $quantity), $baseQuantity)
             : BcMath::mul($declared, $quantity);
 
         // C6: `f_m` converte a unidade de consumo na unidade do material
         // (`u / f_m`); `f_b` **não** entra na multiplicação.
-        $materialUnitFactor = $link->material_unit_factor !== null
-            ? BcMath::of($link->material_unit_factor)
+        $materialUnitFactor = $link->materialUnitFactor !== null
+            ? BcMath::of($link->materialUnitFactor)
             : '1';
 
         $consumedMaterial = BcMath::div($consumedBase, $materialUnitFactor);
 
-        $wastePercent = BcMath::of($link->waste_percent);
+        $wastePercent = BcMath::of($link->wastePercent);
         $wasteFactor = BcMath::add('1', BcMath::div($wastePercent, '100'));
         $consumedWithWaste = BcMath::mul($consumedMaterial, $wasteFactor);
 
-        $material = $link->material;
-        $unitCost = BcMath::of($material?->reference_cost);
+        $material = $insumos->material($link->materialId);
+        $unitCost = BcMath::of($insumos->referenceCost($link->materialId));
         $cost = BcMath::mul($consumedWithWaste, $unitCost);
 
         return [
             'cost' => $cost,
             'payload' => [
-                'id' => (int) $link->id,
-                'material_id' => (int) $link->material_id,
-                'material_code' => $material?->code,
-                'material_name' => $material?->name,
-                'consumption_mode' => (string) $link->consumption_mode,
-                'consumption_mode_label' => TechnicalSheetStageMaterial::consumptionModeLabel($link->consumption_mode),
+                'id' => (int) $link->sourceLinkId,
+                'material_id' => (int) $link->materialId,
+                'material_code' => $material['code'] ?? null,
+                'material_name' => $material['name'] ?? null,
+                'consumption_mode' => (string) $link->consumptionMode,
+                'consumption_mode_label' => TechnicalSheetStageMaterial::consumptionModeLabel($link->consumptionMode),
                 'unit' => $link->unit,
                 'unit_label' => UnitVocabulary::labelOf($link->unit),
-                'material_unit' => $material?->unit,
-                'material_unit_label' => UnitVocabulary::labelOf($material?->unit),
-                'material_unit_factor' => $link->material_unit_factor !== null
+                'material_unit' => $material['unit'] ?? null,
+                'material_unit_label' => UnitVocabulary::labelOf($material['unit'] ?? null),
+                'material_unit_factor' => $link->materialUnitFactor !== null
                     ? BcMath::round($materialUnitFactor, self::UNIT_COST_SCALE)
                     : null,
                 'declared_quantity' => BcMath::round($declared, self::DECLARED_QUANTITY_SCALE),
@@ -403,25 +632,25 @@ class TechnicalSheetCostService
      * C5: terceirização é adicional e não sofre preparação de recurso.
      */
     private function computeOutsourced(
-        TechnicalSheetStage $stage,
+        CompositionStage $stage,
         string $quantity,
         string $baseQuantity
     ): string {
-        if (!$stage->is_outsourced || $stage->outsourced_cost === null) {
+        if (!$stage->isOutsourced || $stage->outsourcedCost === null) {
             return '0';
         }
 
-        $cost = BcMath::of($stage->outsourced_cost);
+        $cost = BcMath::of($stage->outsourcedCost);
 
         // Por lote também é proporcional (D-3 arredonda apenas a preparação).
-        if ($stage->outsourced_cost_basis === TechnicalSheetStage::OUTSOURCED_BASIS_PER_BATCH) {
+        if ($stage->outsourcedCostBasis === TechnicalSheetStage::OUTSOURCED_BASIS_PER_BATCH) {
             return BcMath::mul($cost, BcMath::div($quantity, $baseQuantity));
         }
 
         return BcMath::mul($cost, $quantity);
     }
 
-    private function stageLabel(TechnicalSheetStage $stage): string
+    private function stageLabel(CompositionStage $stage): string
     {
         $label = is_string($stage->label) ? trim($stage->label) : '';
 

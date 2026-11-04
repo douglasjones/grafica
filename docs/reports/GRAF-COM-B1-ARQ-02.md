@@ -1,0 +1,2321 @@
+# GRAF-COM-B1-ARQ-02 — CONTRATO DE INTEGRAÇÃO DO MOTOR DE CUSTOS COM OS ITENS COMERCIAIS
+
+**Produto:** GPROS Gráfica · **Módulo:** Comercial (B1) × Fichas Técnicas (motor L3)
+**SPEC de origem:** GRAF-COM-B1-ARQ-02 (contrato de integração L2 × L3), revisada por **GRAF-COM-B1-ARQ-03** (R1: escopo de precificação, consistência documental e governança) e por **GRAF-COM-B1-ARQ-04** (R2: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes)
+**Natureza desta entrega:** **especificação** — nenhum código, migration, dependência ou dado é alterado
+**Data:** 4 de novembro de 2026
+
+## 0. Controle do documento
+
+| Campo | Valor |
+| --- | --- |
+| Documento | `docs/reports/GRAF-COM-B1-ARQ-02.md` |
+| Revisão vigente | **R2** — correção documental final: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes (SPEC GRAF-COM-B1-ARQ-04) |
+| Revisões anteriores | **R1** — escopo de precificação do B1, consistência documental e governança (SPEC GRAF-COM-B1-ARQ-03, 4-nov-2026); **R0** — primeira emissão do contrato (3 de novembro de 2026) |
+| Entrada | SPEC **GRAF-COM-B1-ARQ-04** + R1 deste documento + SPEC GRAF-COM-B1-ARQ-03 + R0 deste documento + `docs/reports/GRAF-COM-B1-DIAG-01.md` + `docs/reports/GRAF-COM-01-B-ARQUITETURA.md` **R1** (inclui §9.3, §7.9 e o registro **DP-A…DP-M**) |
+| Saída | Contratos de composição, fluxo ponta a ponta, estruturas mínimas, validação/erros, compatibilidade, matriz de testes, impacto, riscos/pendências e sequência recomendada — com as decisões `D-B1-01`…`D-B1-09` incorporadas (§16), as inconsistências da R0 corrigidas (§17) e, na R2, o **gate único de implementação** (§10.3), as **dependências por fase** (§19) e a **fase única dos hashes** (§6.3.1) |
+| Executado nesta rodada | **[R2]** leitura direcionada deste documento, `grep`/`sed` de conferência e **redação** das correções C1–C6 (nenhuma leitura de código foi necessária). A rodada R1 registrou leitura de código (motor de custo, aptidão, módulo Comercial) e CodeGraph |
+| **NÃO executado nesta rodada** | Nenhum build, suíte, migration, seed, commit, push ou deploy |
+| Estado | **AGUARDANDO HOMOLOGAÇÃO DO GERENTE (R2)** — `D-B1-01`…`D-B1-09` **aprovadas** e já incorporadas; `D-B1-10`, `D-B1-11` e `D-B1-12` (§15.2) seguem **pendentes** e **não** bloqueiam F1–F4 (§10.3). **Nenhuma** fase (F1–F7) começa sem a homologação desta revisão **e** a autorização específica do Gerente para a fase (§10.3) |
+
+### 0.1 Descoberta de código (CodeGraph)
+
+Conforme `AGENTS.md`, a descoberta começou pelo índice de código:
+
+| Consulta | Objetivo |
+| --- | --- |
+| `TechnicalSheetCostService calculate zeroCostBlockers buildResult` | contrato público e núcleo aritmético do motor L3 |
+| `TechnicalSheetController versionCost TechnicalSheetCostRequest` | superfície HTTP e envelope de resposta do custo |
+| `TechnicalSheetReadinessService evaluate stageBlockers materialBlockers` | portão de aptidão R-16 (15 códigos) |
+| `TechnicalSheetVersion TechnicalSheetStage TechnicalSheetStageMaterial TechnicalSheetStageResource` | modelo de dados que o motor consome |
+| `CatalogItem CatalogItemService CatalogItemPresenter Commercial Routes` | superfície comercial existente (L2) |
+
+**[R1]** A revisão de 4 de novembro de 2026 refez a descoberta com as mesmas consultas, acrescentando `TechnicalSheetStage setupCostMode chargesDeclaredSetupCost chargesResourceSetupCost` e `UnitVocabulary DIMENSIONS LABELS` para conferir os itens de consistência de §17. Nenhuma consulta retornou índice desatualizado; `codegraph sync` não foi necessário.
+
+Complementos por leitura direta (apenas para linhas e trechos que o índice não detalha): `TechnicalSheetService::find/findVersion`, `TechnicalSheetCostCalculationTest`, `CoreModuleSeeder`, `BcMath`, `UnitVocabulary`, `AuditLogService`, `VerifiesCompanyIsolation`, `frontend/services/technicalSheetService.ts` e as migrations de `migrations-core`.
+
+O índice estava atualizado (nenhum arquivo de código foi alterado nesta rodada); `codegraph sync` não foi necessário.
+
+### 0.2 Escopo
+
+**Dentro do escopo desta especificação**
+
+1. Contratos propostos e responsabilidades entre L2 (Comercial) e L3 (motor de custo).
+2. Fluxo ponta a ponta do cálculo de custo de um item comercial configurado.
+3. Estruturas de dados mínimas necessárias (sem `migration` executada).
+4. Regras de validação e erros.
+5. Estratégia de compatibilidade com o motor e os contratos atuais.
+6. Matriz de testes necessária.
+7. Impacto nos módulos existentes.
+8. Riscos e pendências.
+9. Sequência recomendada de implementação (**não executada**).
+10. **[R1]** O **escopo funcional de precificação do B1** — mecanismo de formação de preço sobre o custo apurado, política configurável, estados/erros e snapshot (§4.12 e §7). A R0 tratava precificação como assunto exclusivo de B2/B3; a correção está registrada em §17 (item I-01).
+
+**Fora do escopo**
+
+- Implementar qualquer contrato, tabela, rota, service, tela ou teste.
+- **Escolher** parâmetros de precificação: valor de margem/markup, percentual de despesa (fixa, financeira, tributária), piso de venda, alçada de desconto, regra de arredondamento comercial, tabela de preço por cliente/segmento/volume e vigência (**DP-A…DP-F**, **DP-L**, **DP-M**). A **mecânica** é especificada; o **número** é decisão do Gerente (DA-03, `GRAF-COM-01-B` §7.9).
+- Emissão de orçamento/proposta (B2), aprovação comercial (B3) e agentes de IA executando venda.
+- Imposição, cálculo de aproveitamento de corte, nesting, sangria ou qualquer otimização de plano de corte.
+- Alterar `calculate()`, `TechnicalSheetCostRequest`, o envelope `ready/status/blockers/result`, as escalas decimais, as fórmulas do motor ou o significado de `waste_percent` (§4.3).
+
+### 0.3 Convenção de classificação das afirmações
+
+Todo parágrafo com carga técnica relevante é marcado:
+
+| Marca | Significado |
+| --- | --- |
+| **[FATO]** | Verificado no código ou nos documentos citados, com arquivo e linha quando aplicável |
+| **[INFERÊNCIA]** | Dedução a partir dos fatos, sem confirmação direta no código |
+| **[RECOMENDAÇÃO]** | Proposta desta especificação, sujeita a aprovação |
+| **[DECISÃO]** | Escolha de produto/engenharia que **exige** aprovação do Gerente antes de implementar (registrada em §15.2) |
+
+### 0.4 Base de evidência (o que esta especificação leu)
+
+| Fonte | Papel |
+| --- | --- |
+| `backend/app/Modules/TechnicalSheets/Services/TechnicalSheetCostService.php` | motor L3 — núcleo e portões |
+| `backend/app/Modules/TechnicalSheets/Services/TechnicalSheetReadinessService.php` | aptidão R-16 (15 códigos) |
+| `backend/app/Modules/TechnicalSheets/Controllers/TechnicalSheetController.php` | `versionCost` (:207-247) e mapeamento de erros |
+| `backend/app/Modules/TechnicalSheets/Requests/TechnicalSheetCostRequest.php` | validação de `quantity` |
+| `backend/app/Modules/TechnicalSheets/Models/*` | `TechnicalSheetVersion`, `Stage`, `StageMaterial`, `StageResource`, `Variable` |
+| `backend/app/Modules/TechnicalSheets/Routes/api.php` | rota de custo (:47-50) e gate de módulo |
+| `backend/app/Modules/Commercial/*` | `CatalogItem` + service/controller/presenter/rotas (superfície L2) |
+| `backend/database/seeders/CoreModuleSeeder.php` (:168-208) | slugs de funcionalidade existentes |
+| `backend/database/migrations-core/*` | estado do schema (96 migrations, incluindo `2026_10_26_120000_add_setup_cost_mode_to_technical_sheet_stages`) |
+| `backend/app/Modules/TechnicalSheets/Support/BcMath.php`, `backend/app/Modules/TechnicalSheets/Support/UnitVocabulary.php` | aritmética decimal e vocabulário de dimensões (ambos em L3, não em `App\Support`) |
+| `backend/tests/Feature/TechnicalSheetCostCalculationTest.php` | 19 testes que fixam o comportamento do motor |
+| `backend/tests/Support/VerifiesCompanyIsolation.php` | harness de isolamento multiempresa (B0.3) |
+| `docs/reports/GRAF-COM-B1-DIAG-01.md` | diagnóstico das lacunas (C-01…C-10, A-01…A-25) |
+| `docs/reports/GRAF-COM-01-B-ARQUITETURA.md` R1 | camadas, autonomia A/B/C, proibições e STOPs |
+
+### 0.5 Como esta especificação honra as decisões já aprovadas
+
+| # | Decisão aprovada | Onde é honrada |
+| --- | --- | --- |
+| 1 | Alternativa **A-2** (configuração comercial sobre ficha técnica versionada, sem novo motor) | §1.1, §2, §3 (motor único), §5.6 |
+| 2 | **P-01** habilitada: extensão **aditiva e controlada** do motor | §3.2-§3.4, §12.2 (refatoração interna sem mudar fórmula) |
+| 3 | Preservar `calculate()` e seus contratos públicos | §3.9, §12.1, §13.1 (teste de equivalência) |
+| 4 | Reutilizar a aritmética de L3; revalidar R-16 e D-2; manter D-5 | §3.5-§3.8 |
+| 5 | Persistir os valores usados no cálculo (snapshot) | §6 |
+| 6 | Isolamento multiempresa em todas as entradas | §2.4, §8, §13.6 |
+| 7 | Custos produtivos independentes da formação de preço (`DA-05`) | §4.10, §7 |
+| 8 | Autoridade única de escrita e restrições de agentes de IA | §8.5 |
+| 9 | Sem percentuais/políticas não aprovadas | §7.3 (sem `PricingPolicy` ⇒ `422`) |
+
+### 0.6 Histórico de revisões
+
+| Revisão | Data | Objeto | O que mudou | Situação |
+| --- | --- | --- | --- | --- |
+| **R0** | 3-nov-2026 | Contrato de integração L2 × L3 (SPEC GRAF-COM-B1-ARQ-02) | Emissão inicial: composição, núcleo compartilhado, configuração declarativa, snapshot, contrato HTTP, matriz de testes, riscos | Substituída pela R1 |
+| **R1** | 4-nov-2026 | Revisão de escopo, consistência e governança (SPEC GRAF-COM-B1-ARQ-03) | (a) precificação passa a integrar o escopo do B1 como **mecanismo** (§4.12, §7); (b) `D-B1-01`…`D-B1-09` incorporadas e rastreadas (§16); (c) 12 inconsistências da R0 corrigidas (§17); (d) três decisões **novas** abertas (§15.2: `D-B1-10`, `D-B1-11`, `D-B1-12`); (e) seções finais de entrega: matriz de decisões, inconsistências, pendências, sequência, aceite e declaração de ausência de implementação (§16-§21) | Substituída pela R2 |
+| **R2** | 4-nov-2026 | Correção documental final: gate de implementação, dependências por fase, sequência e hashes (SPEC GRAF-COM-B1-ARQ-04) | (a) **C1** — gate único de implementação em **§10.3**, referenciado por §0, §14.3, §15.2, §15.5, §15.6, §19 e §21, eliminando a afirmação de bloqueio integral (`D-B1-10…12` **não** bloqueiam F1–F4); (b) **C2** — dependências por fase revistas em §10, §15 e §19 (F5 ← `D-B1-10`; efeito `add_stage` ← `D-B1-11`; F6 ← `D-B1-12` + política; F7 ← fases anteriores + evidências); (c) **C3** — “seis fases” corrigido para **sete fases (F1–F7)** em §10; (d) **C4** — fase única dos hashes em **§6.3.1** (implementados em **F4**, persistidos em **F5**), com §10.1, §13.4, §13.10, §16.1 e §19 alinhados e a divergência da R1 registrada em `P-B1-13`; (e) **C5** — precificação **preservada** sem nenhum parâmetro acrescentado, F6 bloqueada por `D-B1-12` + política aprovada; (f) **C6** — rastreabilidade em §0.6, §16.1, §18, §19 e §20.1 | Vigente |
+
+**[R1] O que a R1 preserva da R0, sem reabrir:** a alternativa **A-2**, a extensão aditiva do motor (P-01), o motor único de custo, a projeção da versão para DTO, a configuração declarativa com vocabulário fechado de efeitos, o snapshot append-only com dois hashes, as cinco migrations, a matriz de testes e a sequência de fases. A R1 **não** reescreve o documento: corrige pontos localizados e acrescenta o que faltava, registrando cada correção em §17.
+
+**[R2] O que a R2 preserva da R1, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`, incluindo `D-B1-06` — dois hashes — e `D-B1-08`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11` e `D-B1-12` continuam **pendentes**), o escopo funcional de precificação do B1 como **mecanismo** (§4.12/§7, sem nenhum parâmetro presumido), as cinco migrations, o vocabulário fechado de efeitos, a matriz de testes (§13, 61 linhas) e a ordem técnica F1→F7. A R2 é uma correção **de sequência, dependência e governança**: nenhuma seção de contrato foi reescrita, nenhuma decisão aprovada foi reaberta e nenhuma decisão nova foi tomada — a única divergência que a documentação não resolvia por si foi registrada como pendência (`P-B1-13`, §18).
+
+---
+
+## 1. Contratos propostos e responsabilidades
+
+### 1.1 Princípios que governam o contrato
+
+**[RECOMENDAÇÃO]** Os princípios abaixo são a base de todas as decisões deste documento. P1–P8 vêm do diagnóstico `GRAF-COM-B1-DIAG-01`; P9–P12 são próprios desta especificação.
+
+| ID | Princípio | Consequência prática |
+| --- | --- | --- |
+| P1 | **Motor único de custo** | Nenhuma fórmula monetária nova. L2 descreve a composição; L3 calcula. |
+| P2 | **Composição, não preço** | L2 nunca envia custo unitário, total ou preço. Insumos monetários são resolvidos por L3 no banco. |
+| P3 | **Versionamento explícito** | A configuração comercial referencia uma versão **específica** da ficha; trocar de versão é ato explícito. |
+| P4 | **Sem confiança na entrada** | Toda referência (material, recurso, operação, item, versão, empresa) é revalidada por L3 no momento do cálculo. |
+| P5 | **Snapshot imutável** | O que foi calculado é gravado e nunca reescrito; recalcular cria novo snapshot. |
+| P6 | **Isolamento por empresa** | Toda consulta e toda referência carregam `company_id`; nada atravessa empresas. |
+| P7 | **Compatibilidade total** | `calculate()` e o envelope `ready/status/blockers/result` permanecem byte a byte iguais. |
+| P8 | **Sem política presumida** | Nenhum percentual, margem, piso ou vigência é inventado. |
+| P9 | **Núcleo aritmético único** | Um só caminho de cálculo serve a ficha e o item comercial; não há segunda implementação. |
+| P10 | **Composição imutável e determinística** | A composição é um objeto somente-leitura, com `hash` canônico; mesma entrada ⇒ mesma saída. |
+| P11 | **Fronteira explícita de camada** | L2 não calcula dinheiro; L3 não conhece orçamento, margem, markup ou preço. |
+| P12 | **Falha explícita e determinística** | Conflito, ambiguidade ou referência quebrada geram erro nomeado — nunca "o último vence". |
+
+
+
+### 1.2 Mapa de contratos
+
+**[RECOMENDAÇÃO]** Quinze contratos compõem a integração. Nenhum deles existe hoje no código; os nomes são propostas desta especificação.
+
+| ID | Contrato | Camada | Responsabilidade | Proibições |
+| --- | --- | --- | --- | --- |
+| CB1-01 | `TechnicalSheetCostComposition` (DTO `readonly`) | L3 | Representar **estruturalmente** o que será custeado: identificação da versão/ficha/item, `base_quantity`, `base_unit`, fator comercial, etapas, materiais e recursos declarados | Não contém dinheiro, preço, margem, total nem Eloquent |
+| CB1-02 | `CompositionStage` (DTO `readonly`) | L3 | Uma etapa: `sequence`, operação, tempos, custo de preparação e modalidade, terceirização, materiais e recursos | Não calcula nada |
+| CB1-03 | `CompositionMaterialLink` (DTO `readonly`) | L3 | Um vínculo material↔etapa: `material_id`, quantidade **declarada**, unidade, fator para unidade do material, fator para unidade base, `waste_percent`, `consumption_mode` | Não calcula consumo final, não multiplica por quantidade |
+| CB1-04 | `CompositionResourceLink` (DTO `readonly`) | L3 | Um vínculo recurso↔etapa: `productive_resource_id`, multiplicidade, `is_primary` | Não calcula custo de hora |
+| CB1-05 | `CostInsumoMap` | L3 | Mapa resolvido `id ⇒ {code, name, unit, status, reference_cost \| hourly_cost, fixed_setup_cost}` obtido **do banco** com `forCompany` | Não aceita valores vindos de L2 |
+| CB1-06 | `TechnicalSheetCostService::calculateFromComposition()` | L3 | Novo ponto de entrada público: valida, aplica R-16 e D-2 sobre a composição e devolve o **mesmo envelope** de `calculate()` | Não grava nada, não conhece orçamento, não altera `calculate()` |
+| CB1-07 | `TechnicalSheetCostCompositionProjector` | L3 | Projeta uma `TechnicalSheetVersion` persistida (com relações carregadas) no DTO CB1-01 — caminho que `calculate()` usa internamente | Não lê dados de outra empresa, não faz consultas extras |
+| CB1-08 | `QuoteItemConfiguration` (agregado L2) | L2 | Configuração comercial de um item: item do catálogo, versão da ficha **congelada**, medidas, estado, `config_hash` | Não guarda custo, preço nem margem |
+| CB1-09 | `QuoteItemConfigurationChoice` (L2) | L2 | Escolha de atributo do catálogo (`catalog_item_attribute_id` + valor tipado) | Não guarda rótulo/valor livre fora do vocabulário do atributo |
+| CB1-10 | `ItemCostEffectRule` (L2) | L2 | Regra **declarativa** de efeito de custo: condição sobre escolha/medida ⇒ efeito sobre a composição | Não executa código, não calcula dinheiro, não define preço |
+| CB1-11 | `ItemCostRuleMatcher` (L2) | L2 | Seleciona regras aplicáveis, ordena por precedência e **detecta conflito** | Não aplica efeito, não "resolve no último" |
+| CB1-12 | `ItemCostEffectApplier` (L2) | L2 | Aplica os efeitos ordenados gerando **nova** composição (imutável) | Não inventa valores, não calcula custo |
+| CB1-13 | `QuoteItemMeasureResolver` (L2) | L2 | Converte medidas informadas em **quantidade declarada por unidade** dos vínculos de material | Não calcula dinheiro, não faz imposição/aproveitamento, não altera `base_quantity` |
+| CB1-14 | `QuoteItemCostService` (L2) | L2 | Orquestra: resolve composição → chama L3 → grava snapshot → devolve resposta comercial | Não reimplementa portão nem fórmula de L3 |
+| CB1-15 | `QuoteItemCostSnapshot` (L2) | L2 | Registro append-only do cálculo: entrada resolvida, hashes e o `result` de L3 | Não é atualizado nem apagado |
+
+**[FATO]** O motor atual tem **um único método público** além do construtor: `calculate(int $companyId, int $sheetId, int $versionId, mixed $quantity): array` (`TechnicalSheetCostService.php:73`). Portanto **acrescentar** um método público (`calculateFromComposition`) é mudança aditiva; nenhuma assinatura pública existente muda.
+
+**[FATO]** O motor já importa `App\Modules\Commercial\Models\CatalogItem` (`TechnicalSheetCostService.php:5`) e o usa em `calculate()` (:85) e em `buildResult()` (:178-251) para ler `unit`/`id`. **[INFERÊNCIA]** Logo, o princípio "DTO de L3 não referencia L2" **já não vale** para `CatalogItem`, e não é objetivo desta especificação "corrigir" isso: o `CatalogItem` continua sendo o **modelo real e persistido** em ambos os caminhos (nunca um DTO), porque a unidade comercial e o estado do item precisam ser os vigentes (R-16 `item.inactive` e `version.base_unit_mismatch` dependem disso).
+
+### 1.3 Regras de dependência
+
+**[RECOMENDAÇÃO]** A direção das dependências é única e verificável:
+
+```
+HTTP/Controller (L2)  →  QuoteItemCostService (L2)  →  QuoteItemCostCompositionResolver (L2)
+                                                       ├─ ItemCostRuleMatcher   (L2)
+                                                       ├─ ItemCostEffectApplier (L2)
+                                                       └─ QuoteItemMeasureResolver (L2)
+                                                              ↓
+                                            TechnicalSheetCostComposition (DTO L3)
+                                                              ↓
+                                      TechnicalSheetCostService::calculateFromComposition (L3)
+                                                              ↓
+                                         envelope {ready, status, blockers, result}
+```
+
+| Regra | Enunciado | Como se verifica |
+| --- | --- | --- |
+| D-1 | L2 pode importar classes de L3 (`TechnicalSheetCostComposition`, `TechnicalSheetCostService`) | teste de arquitetura com reflexão sobre os namespaces |
+| D-2 | L3 **não** pode importar `QuoteItemConfiguration`, `ItemCostEffectRule`, `QuoteItemCostSnapshot` nem nada de `Modules/Commercial` além de `CatalogItem` | teste de arquitetura: varredura de `use` em `Modules/TechnicalSheets` |
+| D-3 | Nenhuma classe de L2 faz aritmética monetária (`bcmul`/`bcadd` sobre custo) fora de `QuoteItemMeasureResolver` (que só faz geometria) | teste de arquitetura + revisão |
+| D-4 | `QuoteItemConfiguration` e `QuoteItemCostSnapshot` nunca são lidos por L3 | [FATO] hoje verdadeiro: L3 só recebe id de ficha/versão |
+
+**[INFERÊNCIA]** D-1 e D-2 formam um ciclo proibido apenas em um sentido: L3 não conhece L2. Manter essa direção é o que permite continuar usando o motor em telas de ficha técnica (que não têm noção de orçamento) sem `if` de contexto comercial.
+
+### 1.4 Matriz de responsabilidades (quem faz o quê)
+
+| Atividade | L2 Comercial | L3 Motor | Observação |
+| --- | --- | --- | --- |
+| Guardar escolhas do vendedor | **Sim** | Não | Tabelas `quote_item_configurations*` |
+| Guardar regra declarativa de efeito | **Sim** | Não | `item_cost_effect_rules` (administrativa) |
+| Validar escolha contra o vocabulário do catálogo | **Sim** | Não | `catalog_item_attributes`/`_options` |
+| Detectar conflito de regras | **Sim** | Não | `ItemCostRuleMatcher` |
+| Converter medida em quantidade declarada | **Sim** (uma única fórmula geométrica) | Não | §5 |
+| Atribuir custo unitário a insumo | **Não** | **Sim** | `CostInsumoMap` (`reference_cost`, `hourly_cost`, `fixed_setup_cost`) |
+| Validar aptidão (R-16) | **Não** | **Sim** | 15 códigos; sem duplicação |
+| Bloquear insumo de custo zero (D-2) | **Não** | **Sim** | `zeroCostBlockers` |
+| Calcular consumo, tempos, preparação, terceirização, totais | **Não** | **Sim** | `computeStage`/`computeMaterial`/`computeOutsourced` |
+| Garantir versão ativa (D-5) | **Não** | **Sim** | `version.status` |
+| Isolamento multiempresa | **Sim** (pré-filtro) | **Sim** (revalidação) | defesa em profundidade |
+| Persistir snapshot | **Sim** | **Não** | L3 é stateless |
+| Formar preço (margem/markup/tabela) | **Sim** — `PricingService` do B1 (§4.12, §7), alimentado **pelo custo** de L3 | **Nunca** | L3 não conhece preço; o número depende de política aprovada |
+
+---
+
+## 2. Contrato de composição (`TechnicalSheetCostComposition`)
+
+### 2.1 Estrutura proposta
+
+**[RECOMENDAÇÃO]** Quatro DTOs `final readonly` em `backend/app/Modules/TechnicalSheets/Support/Cost/` (namespace novo dentro do módulo existente; sem `Model`, sem `Eloquent`, sem `Collection` do Laravel — ver §3.3, que fixa a pasta e justifica não haver `Dto/`). Todos os números são **strings decimais** — nunca `float` — para entrar em `BcMath` sem perda.
+
+```php
+final readonly class TechnicalSheetCostComposition
+{
+    /** @param list<CompositionStage> $stages */
+    public function __construct(
+        public ?int $sourceSheetId,
+        public ?int $sourceVersionId,
+        public ?int $sourceVersionNumber,
+        public string $baseQuantity,        // decimal, escala 4
+        public string $baseUnit,            // slug de UnitVocabulary
+        public ?string $commercialUnitFactor,
+        public array $stages,
+    ) {}
+}
+
+final readonly class CompositionStage
+{
+    /**
+     * @param list<CompositionMaterialLink> $materials
+     * @param list<CompositionResourceLink> $resources
+     */
+    public function __construct(
+        public ?int $sourceStageId,
+        public int $sequence,
+        public ?string $label,
+        public ?int $productiveOperationId,
+        public ?string $runTimeMinutes,
+        public ?string $setupTimeMinutes,
+        public ?string $setupCost,          // custo declarado da etapa (preparação)
+        public string $setupCostMode,       // stage | resource | stage_plus_resource
+        public bool $isOutsourced,
+        public ?string $outsourcedCost,
+        public ?string $outsourcedCostBasis,
+        public array $materials,
+        public array $resources,
+    ) {}
+}
+
+final readonly class CompositionMaterialLink
+{
+    public function __construct(
+        public ?int $sourceLinkId,
+        public ?int $materialId,
+        public string $declaredQuantity,     // consumo por unidade/lote, conforme $consumptionMode
+        public string $unit,
+        public ?string $materialUnitFactor,
+        public ?string $baseUnitFactor,
+        public string $wastePercent,
+        public string $consumptionMode,      // per_unit | per_batch
+        public ?string $originRuleCode,      // rastreabilidade da substituição (null = veio da ficha)
+    ) {}
+}
+
+final readonly class CompositionResourceLink
+{
+    public function __construct(
+        public ?int $sourceLinkId,
+        public ?int $productiveResourceId,
+        public string $multiplicity,         // "quantidade" de recursos iguais na etapa
+        public bool $isPrimary,
+        public ?string $originRuleCode,
+    ) {}
+}
+```
+
+**[FATO]** Os quatro DTOs espelham **exatamente** o que o núcleo aritmético consome hoje. Conferido campo a campo:
+
+| Campo do DTO | Consumido hoje em | Uso no núcleo |
+| --- | --- | --- |
+| `baseQuantity` | `buildResult` :180-183 (lotes por `ceilDiv`), :224 | `ceilDiv($quantity, $baseQuantity)` ⇒ lotes |
+| `baseUnit` | `buildResult` :178-251 (payload `base_unit`) | unidade base do resultado |
+| `commercialUnitFactor` | `buildResult` :214-233 | `commercial_unit = base_quantity × fator` |
+| `sequence`, `label`, `sourceStageId` | `buildResult` :370, :509 (`defaultStageLabel`) | payload `stages[]` |
+| `productiveOperationId` | `buildResult` :373 (`operation?->code`); R-16 `stage.operation_inactive` | payload + aptidão |
+| `runTimeMinutes` | `computeStage` :269 | minutos e custo de tempo |
+| `setupTimeMinutes` | `computeStage` :272 | minutos de preparação por lote |
+| `setupCost`, `setupCostMode` | `computeStage` :292, :387-401 + `TechnicalSheetStage::chargesDeclaredSetupCost/chargesResourceSetupCost` | custo de preparação por etapa/recurso |
+| `isOutsourced`, `outsourcedCost`, `outsourcedCostBasis` | `buildResult` :375-378, :415; `computeOutsourced` :491-498 | parcela terceirizada |
+| `declaredQuantity`, `unit`, `materialUnitFactor`, `baseUnitFactor`, `wastePercent`, `consumptionMode` | `computeMaterial` :431-476 | consumo, perda e custo do material |
+| `multiplicity` | `computeStage` :305 (`$link->quantity`) | fator de mão de obra e de preparação por recurso |
+| `isPrimary` | R-16 `stage.primary_resource_missing` | aptidão |
+| `materialId`, `productiveResourceId` | `CostInsumoMap`; hoje `:158`, `:304`, `:310` | resolução de custo unitário **no banco** |
+
+**[INFERÊNCIA]** Como todos os campos acima já existem no schema (`technical_sheet_versions`, `technical_sheet_stages`, `technical_sheet_stage_materials`, `technical_sheet_stage_resources`), a projeção "versão → DTO" não precisa de nenhuma coluna nova. **Nenhuma migration é necessária** para CB1-01…CB1-07.
+
+### 2.2 O que a composição **não** carrega (fronteira dura)
+
+**[RECOMENDAÇÃO]** A lista abaixo é proibitiva e verificável por teste de arquitetura/inspeção do construtor:
+
+| Proibido no DTO | Motivo | Onde o dado vive |
+| --- | --- | --- |
+| `reference_cost`, `hourly_cost`, `fixed_setup_cost` | preço de insumo é resolvido por L3 no banco (P2/P4) | `CostInsumoMap` (CB1-05) |
+| Qualquer total, subtotal, `unit_cost`, `total_cost` | resultado de cálculo, não entrada | envelope de saída |
+| Margem, markup, desconto, imposto, preço, tabela de preços | fora da fronteira de custo (§7) | componente comercial separado |
+| `company_id` de negócio | a empresa vem por parâmetro e é revalidada em toda consulta | `calculateFromComposition($companyId, …)` |
+| `status` da versão | D-5 é verificado no banco, não no DTO | `TechnicalSheetVersion.status` |
+| `unit`/`status` de material, recurso ou operação (como afirmação de verdade) | não se aceita auto-declaração de aptidão | `CostInsumoMap` (`is_active`, `unit`) |
+| Modelos Eloquent, coleções Eloquent, IDs de orçamento/proposta | acoplamento invertido (D-2) | — |
+| Percentuais de política (ex.: "margem padrão") | P8 / DA-03 | `PricingPolicy` (não aprovada) |
+
+**[INFERÊNCIA]** A consequência prática é que L2 **não consegue** forjar preço, nem "esconder" um material inativo, nem "promover" uma versão em rascunho: tudo o que é verificação vem do banco, por L3.
+
+### 2.3 Imutabilidade, construção e determinismo
+
+**[RECOMENDAÇÃO]**
+
+1. As quatro classes são `final readonly`: sem setters, sem alteração pós-construção.
+2. Toda transformação (`ItemCostEffectApplier`, `QuoteItemMeasureResolver`) devolve **nova** instância; nenhum `with…()` mutável.
+3. `stages` é reindexado com `array_values()` na construção, garantindo ordem estável.
+4. A composição expõe `canonicalJson(): string` (chaves ordenadas recursivamente, números como string decimal já normalizada por `BcMath::of`, sem espaços) e `hash(): string` = `hash('sha256', canonicalJson())`.
+5. **Determinismo exigido:** mesma composição + mesmo mapa de insumos + mesma quantidade ⇒ mesmo envelope **e** mesmo hash, independentemente da ordem de carregamento do banco. Nenhuma ordenação pode depender de ordem implícita do MySQL: etapas ordenam por `sequence`; vínculos por `sourceLinkId` e, quando nulo, pela ordem declarada.
+
+**[DECISÃO] D-B1-06 — estabilidade do hash.** O hash da composição cobre **apenas a estrutura**: um recálculo com o mesmo insumo e o mesmo custo gera o **mesmo** hash; a mudança do custo de um insumo **não** muda o hash da composição e, por isso, o snapshot precisa registrar também um `cost_hash` do envelope (§6.3). Fica pendente confirmar que essa separação é a desejada para a aprovação de proposta (B3), que precisa detectar "o custo mudou depois da aprovação".
+
+### 2.4 Resolução de insumos (`CostInsumoMap`) e validação de referências
+
+**[RECOMENDAÇÃO]** `CostInsumoMap` é produzido por um serviço **read-only de L3** (`TechnicalSheetCostInsumoResolver`) que, a partir da composição, executa no máximo **três consultas em lote** (materiais, recursos, operações), sempre com escopo de empresa explícito:
+
+```php
+$materials = Material::query()
+    ->forCompany($companyId)
+    ->whereIn('id', $materialIds)
+    ->get()
+    ->keyBy('id');
+```
+
+| Verificação | Quando falha | Resultado |
+| --- | --- | --- |
+| ID existe | insumo removido entre a configuração e o cálculo | `422 composition.reference_unresolved` |
+| ID pertence à empresa | tentativa de usar insumo de outra empresa | **mesma resposta** de "ID não existe": `422 composition.reference_unresolved`, com o mesmo corpo (§4.13) |
+| Insumo inativo | material/recurso/operação inativo | **bloqueio R-16**: `stage.material_inactive`, `stage.resource_inactive`, `stage.operation_inactive` |
+| Unidade do insumo disponível | necessária para validar fator e exibir rótulo | `422 composition.reference_unresolved` |
+
+**[R1 — uniformidade das respostas externas]** A R0 tinha dois códigos distintos para "não existe" e "é de outra empresa" (`composition.reference_unresolved` × `composition.reference_forbidden`), o que **revela a existência** de um registro de outra empresa a quem sonda a API. A partir da R1 existe **um único** código externo (`composition.reference_unresolved`) com **um único** formato de corpo, para os três casos: inexistente, de outra empresa e sem unidade resolvível. A distinção é feita **internamente**, sem aparecer na resposta:
+
+| Camada | O que vê | Onde |
+| --- | --- | --- |
+| Resposta HTTP (vendedor, agente, Super Agente) | código único + mensagem orientativa + `path` do campo na **própria** configuração | §8.4 |
+| Log de auditoria (`AuditLogService`) | motivo classificado (`not_found` \| `foreign_company` \| `unit_unavailable`), empresa solicitante, empresa do registro, `actor_id` | §4.13 |
+| Teste automatizado | prova que os três casos produzem **bytes idênticos** de resposta e **motivos distintos** na auditoria | §13.9 (T-SEC-02) |
+
+**[FATO]** O escopo `forCompany(...)` existe e é aplicado em 68 pontos do backend (relatório `GRAF-COM-B0`). **[RECOMENDAÇÃO]** reutilizar a mesma construção, sem SQL manual.
+
+**[DECISÃO — APROVADA] D-B1-01 — insumo inativo no caminho comercial.** No caminho da ficha técnica, insumo inativo é **bloqueio de aptidão** (serviço devolve `ready=false` + `blockers`; o HTTP responde `422 cost.blocked` com `errors.calculation_blockers`), não erro 4xx de *entrada* (`TechnicalSheetReadinessService` :144-155, :199-205; `TechnicalSheetController::versionCost` :232-241). **Decisão do Gerente (aprovada em 4-nov-2026):** manter o comportamento **idêntico** no caminho comercial — o vendedor precisa ver *o que* está inativo e *onde* — com três consequências obrigatórias:
+
+| # | Regra aprovada | Como o contrato a cumpre |
+| --- | --- | --- |
+| 1 | **Bloquear novos cálculos e recálculos** que dependam de insumo inativo | R-16 roda sobre a composição **antes** da aritmética (§3.5); sem exceção para o caminho comercial |
+| 2 | **Preservar a consulta de históricos sem recálculo** | snapshot é append-only e é lido **como está gravado**; nenhuma leitura de histórico chama o motor nem revalida insumo (§6.5) |
+| 3 | **Revalidar insumos ao reutilizar configuração** | "copiar configuração para outra versão/quantidade" não reaproveita o snapshot: executa o pipeline completo (§4.11) e, portanto, revalida material, recurso e operação |
+
+### 2.5 Unidades, dimensões e conversões
+
+**[FATO]** `UnitVocabulary` expõe as dimensões em `UnitVocabulary::DIMENSIONS` (:57) e as funções `dimensionOf()` (:100) e `sameDimension()` (:125). `BcMath` opera com `INTERNAL_SCALE = 12` (:22) e **nunca** com `float`.
+
+**[RECOMENDAÇÃO]** O DTO **transporta** os fatores; não os calcula:
+
+| Campo | Regra |
+| --- | --- |
+| `unit` (material) | precisa ser slug válido de `UnitVocabulary`; senão `422 composition.unit_unknown` |
+| `materialUnitFactor` | obrigatório **se e somente se** `unit !== material.unit`; ausência ⇒ bloqueio R-16 `material.material_unit_factor_missing` (regra existente, não nova) |
+| `baseUnitFactor` | obrigatório **se** `unit !== base_unit` **e** mesma dimensão; ausência ⇒ bloqueio R-16 `material.base_unit_factor_missing` |
+| dimensão distinta | fator **deve** ficar `null` (regra R-05 já implementada no editor): L3 não converte entre dimensões |
+| `setupCostMode` | vocabulário fechado `stage \| resource \| stage_plus_resource` (`TechnicalSheetStage::SETUP_COST_MODES`); valor fora ⇒ `422 composition.setup_cost_mode_invalid` |
+| `consumptionMode` | `per_unit \| per_batch` (`TechnicalSheetStageMaterial::CONSUMPTION_MODE_PER_BATCH`) |
+| `outsourcedCostBasis` | vocabulário de `TechnicalSheetStage::OUTSOURCED_BASIS_*` |
+
+**[INFERÊNCIA]** Como a composição apenas transporta fatores declarados e L3 já bloqueia fator faltante, **nenhuma regra de unidade nova é necessária** — vantagem direta de reutilizar o motor em vez de criar outro.
+
+#### 2.5.1 [R1] D-B1-08 — unidades, conversões e precisão (aprovada)
+
+**[DECISÃO — APROVADA] D-B1-08** passa a governar toda a conversão de unidade do B1, inclusive a das medidas informadas (§4.3):
+
+| # | Regra aprovada | Efeito no contrato |
+| --- | --- | --- |
+| 1 | **Metros para dimensões lineares** | medidas informadas e vínculos de comprimento usam `linear_meter`; não há `cm`/`mm` no vocabulário |
+| 2 | **m² para áreas** | área calculada sai em `square_meter`; nenhuma unidade de área intermediária é criada |
+| 3 | **Preservar as unidades comerciais e de consumo existentes** | `base_unit`, unidade comercial do item (`CatalogItem::unit`) e `unit` do vínculo **não** são reinterpretadas; `UnitVocabulary` (`:37-69`) é a fonte única |
+| 4 | **Conversões explícitas e declaradas** | `material_unit_factor` e `base_unit_factor` são **declarados** (nunca inferidos); fator só dentro da mesma dimensão (`sameDimension`) |
+| 5 | **Precisão controlada** | entrada `DECLARED_QUANTITY_SCALE = 4`, intermediária `QUANTITY_SCALE = 6`, dinheiro `MONEY_SCALE = 4`, tudo em `BcMath` (`INTERNAL_SCALE = 12`), **sem `float`** |
+| 6 | **Não ampliar `UnitVocabulary` sem justificativa** | qualquer unidade nova exige decisão própria (revisão de R-05, `DIMENSIONS` e rótulos) e **não** faz parte do B1 |
+
+**[FATO]** `UnitVocabulary` tem **uma** unidade de comprimento (`linear_meter`), **uma** de área (`square_meter`), **quatro** de contagem (`unit`, `thousand`, `sheet`, `ream`), duas de massa (`kilogram`, `gram`), duas de volume (`liter`, `milliliter`) e `service` (`:37-69`). **[INFERÊNCIA]** Portanto "lote" **não é unidade**: é conceito de quantidade base da versão (`base_quantity`) e de arredondamento de preparação (`D-3`, `ceilDiv`). Nenhum efeito do B1 pode declarar `unit = "lote"` — ver proibição 3 de §4.9.
+
+**[R1] Precisão de dimensões pequenas (limitação declarada, não resolvida por invenção).** Uma peça de 30 × 50 mm = 0,0015 m²; com 4 casas o valor exato é representável, mas 30 × 51 mm = 0,00153 m² perde 0,000003 m² (~0,2%) e uma peça de 13 × 13 mm = 0,000169 m² arredonda para 0,0002 m² (~18%). Mitigações permitidas, **todas sem tocar no motor**: (a) declarar o consumo em unidade de contagem com `material_unit_factor` (consumo por milheiro, por resma); (b) declarar fator comercial na versão; (c) aceitar a perda e registrá-la. Mitigação **proibida**: mudar `DECLARED_QUANTITY_SCALE` (quebraria §3.9 e o envelope congelado). A escolha de mitigação é decisão de cadastro do usuário, não do sistema — o contrato apenas garante que **o que é gravado é o que é exibido**.
+
+### 2.6 Validações estruturais (antes de qualquer cálculo)
+
+**[RECOMENDAÇÃO]** Aplicadas na ordem abaixo; as de ordem 4-6 exigem a versão persistida e por isso rodam dentro de `calculateFromComposition`, não no construtor do DTO:
+
+| Ordem | Verificação | Código |
+| --- | --- | --- |
+| 1 | `stages` não vazio | bloqueio `version.no_stages` (não 4xx, para manter paridade) |
+| 2 | `sequence` inteiro > 0, único e estritamente crescente na ordem declarada | `422 composition.stage_sequence_invalid` |
+| 3 | `baseQuantity > 0` | `422 composition.base_quantity_invalid` |
+| 4 | `baseQuantity` idêntica à da versão persistida | `409 composition.base_quantity_mismatch` |
+| 5 | `baseUnit` idêntica à da versão persistida | `409 composition.base_unit_mismatch` |
+| 6 | `commercialUnitFactor` idêntico ao da versão persistida | `409 composition.commercial_unit_factor_mismatch` |
+| 7 | no máximo **um** recurso com `isPrimary = true` por etapa | `422 composition.primary_resource_duplicated` |
+| 8 | `declaredQuantity >= 0`, `wastePercent` em `[0, 100]`, `multiplicity > 0` | `422 composition.quantity_invalid` |
+| 9 | `sourceVersionId` (quando informado) igual ao `versionId` recebido | `422 composition.version_mismatch` |
+| 10 | cada `materialId` aparece no máximo uma vez por etapa | `422 composition.material_duplicated` |
+
+**[INFERÊNCIA]** Os itens 4-6 são a defesa central contra "reescrever a ficha pelo orçamento": sem eles, um item comercial poderia declarar `base_quantity` ou `base_unit` diferentes e produzir custo unitário incomparável com a ficha (R-01 do diagnóstico). O custo é baixo: `calculateFromComposition` já precisa carregar a versão persistida para D-5 e para o `CatalogItem`.
+
+**[FATO]** Nenhuma dessas validações existe hoje no motor porque a entrada atual é `(companyId, sheetId, versionId, quantity)` — a estrutura vem sempre do banco. Elas são **exclusivas do novo caminho** e não alteram `calculate()`.
+
+---
+
+## 3. `calculateFromComposition()` e o núcleo aritmético compartilhado
+
+### 3.1 Assinatura proposta
+
+**[RECOMENDAÇÃO]**
+
+```php
+/**
+ * Custo de uma composição comercial. Não grava nada e devolve o mesmo
+ * envelope de `calculate()`.
+ *
+ * @return array{
+ *     ready: bool,
+ *     status: string,
+ *     blockers: array<int, array{code: string, message: string, path: string}>,
+ *     result: array<string, mixed>|null
+ * }
+ */
+public function calculateFromComposition(
+    int $companyId,
+    int $sheetId,
+    int $versionId,
+    TechnicalSheetCostComposition $composition,
+    mixed $quantity
+): array
+```
+
+| Decisão de assinatura | Motivo |
+| --- | --- |
+| Recebe `sheetId` e `versionId` **além** da composição | permite repetir D-5, resolver o `CatalogItem` real e detectar composição "de outra versão" (`composition.version_mismatch`) |
+| `quantity` como `mixed`, igual a `calculate()` | preserva a conversão feita por `BcMath::of()` (:83) e a mensagem de validação idêntica |
+| Devolve `array` com o mesmo envelope | zero mudança de contrato para o consumidor (frontend/testes) |
+| **Não** recebe `CatalogItem` | evita que L2 escolha o item: ele é derivado da ficha (`$sheet->item`, :101), como hoje |
+| **Não** recebe snapshot nem callback | L3 é stateless e não grava (§1.4) |
+
+**[FATO]** O envelope tem hoje exatamente quatro chaves — `ready`, `status`, `blockers`, `result` — documentadas no docblock de `calculate()` (:63-72) e replicadas em três `return` (:94-102, :117-123, :126-131). Nada é acrescentado.
+
+### 3.2 Como compartilhar a aritmética sem duplicar fórmula
+
+**[RECOMENDAÇÃO]** Foram avaliados três mecanismos. O veredito é **M-1**.
+
+| Mecanismo | Como funciona | Veredito |
+| --- | --- | --- |
+| **M-1 — extração do núcleo para operar sobre o DTO** | Os métodos privados passam a receber `CompositionStage`/`CompositionMaterialLink` + `CostInsumoMap`; `calculate()` projeta a versão (CB1-07) e chama o **mesmo** núcleo | **Recomendado** |
+| M-2 — hidratar modelos Eloquent em memória e reusar `buildResult()` intocado | L2/L3 monta `TechnicalSheetVersion`/`Stage`/`Link` não persistidos com `setRelation(...)` | **Rejeitado** (§3.2.1) |
+| M-3 — segunda implementação das fórmulas dentro de L2 | L2 replica `computeStage`/`computeMaterial` para o caminho comercial | **Proibido** (P1, P9) |
+
+**[INFERÊNCIA]** Por que M-1 e não M-2: com M-2, uma relação não hidratada (`setRelation` esquecido) **não falha** — o Eloquent consulta o `material_id` no banco e devolve o material **persistido**, ignorando semanticamente a substituição. O erro não apareceria em teste feliz, e a mesma armadilha existe para `$stage->id` (nulo ⇒ `0` no payload). Com M-1, os insumos chegam por um mapa explícito: o que não foi resolvido **vira erro**, não vira consulta silenciosa.
+
+**[RECOMENDAÇÃO]** M-1 exige apenas mover corpos de métodos privados e trocar a origem dos valores. A prova de preservação está em §3.2.2.
+
+#### 3.2.1 Extrato do mecanismo rejeitado (M-2), para registro
+
+| Risco | Consequência |
+| --- | --- |
+| `setRelation` ausente | consulta ao banco por `material_id` ⇒ usa o material persistido, não o substituído (**resultado silenciosamente errado**) |
+| `$stage->id`/`$link->id` nulos | `stages[].id` e `resources[].id` do payload viram `0` |
+| Modelos "fantasma" | `isActive()` responde sobre estado inventado, não sobre o banco (quebra P4) |
+| Semântica de `->values()`/`->count()` | depende de `Collection`, acoplando o DTO a Eloquent (quebra §2.1) |
+
+#### 3.2.2 Prova de que a fórmula não muda
+
+**[FATO]** Nos trechos abaixo, o que muda é **somente a origem do valor** (accessor Eloquent → campo do DTO/mapa). A expressão, a ordem das operações, as escalas e as chamadas a `BcMath` são idênticas.
+
+**Tempo de etapa** (`computeStage` :269-274, hoje):
+
+```php
+$runMinutes   = BcMath::mul($stage->run_time_minutes, $quantity);
+$setupMinutes = BcMath::mul($stage->setup_time_minutes, $batches);
+$totalMinutes = BcMath::add($runMinutes, $setupMinutes);
+$hours        = BcMath::div($totalMinutes, '60');
+```
+
+**Tempo de etapa** (núcleo M-1, depois):
+
+```php
+$runMinutes   = BcMath::mul($stage->runTimeMinutes, $quantity);
+$setupMinutes = BcMath::mul($stage->setupTimeMinutes, $batches);
+$totalMinutes = BcMath::add($runMinutes, $setupMinutes);
+$hours        = BcMath::div($totalMinutes, '60');
+```
+
+**Recurso** (`computeStage` :304-310, hoje → depois):
+
+| Hoje | Depois |
+| --- | --- |
+| `BcMath::of($link->resource?->hourly_cost)` | `$insumos->hourlyCost($link->productiveResourceId)` |
+| `BcMath::of($link->quantity)` | `BcMath::of($link->multiplicity)` |
+| `BcMath::of($link->resource?->fixed_setup_cost)` | `$insumos->fixedSetupCost($link->productiveResourceId)` |
+
+**Material** (`computeMaterial` :431-448, hoje → depois):
+
+| Hoje | Depois |
+| --- | --- |
+| `BcMath::of($link->quantity)` | `BcMath::of($link->declaredQuantity)` |
+| `$link->consumption_mode === TechnicalSheetStageMaterial::CONSUMPTION_MODE_PER_BATCH` | `$link->consumptionMode === TechnicalSheetStageMaterial::CONSUMPTION_MODE_PER_BATCH` |
+| `BcMath::of($link->material_unit_factor)` | `BcMath::of($link->materialUnitFactor)` |
+| `BcMath::of($link->waste_percent)` | `BcMath::of($link->wastePercent)` |
+| custo unitário: `$link->material?->reference_cost` | `$insumos->referenceCost($link->materialId)` |
+
+**Totais/identificação** (`buildResult` :178-251, hoje → depois):
+
+| Hoje | Depois |
+| --- | --- |
+| `$version->base_quantity` (:180) | `$composition->baseQuantity` |
+| `$version->commercial_unit_factor` (:214) | `$composition->commercialUnitFactor` |
+| `$version->stages->values()` (:199) | `$composition->stages` (já `list`) |
+| `$stage->sequence` (:370) | `$stage->sequence` (mesmo nome) |
+| `$stage->operation?->code` / `->name` (:373) | `$insumos->operation($stage->productiveOperationId)['code']` / `['name']` |
+| `$this->stageLabel($stage)` (:505) | `$this->stageLabel($stage)` sobre `CompositionStage` |
+
+**[RECOMENDAÇÃO]** `money()` (:512) e as constantes de escala (:37-55) permanecem **intocadas**. Nenhum `round`/`ceil`/`add` novo é introduzido; nenhuma escala muda.
+
+### 3.3 Inventário da extração (escopo exato da mudança em L3)
+
+| Método hoje | Linha | Núcleo novo | Chama o núcleo |
+| --- | --- | --- | --- |
+| `zeroCostBlockers(TechnicalSheetVersion)` | :138 | `zeroCostBlockersFrom(TechnicalSheetCostComposition, CostInsumoMap)` | `calculate()` e `calculateFromComposition()` |
+| `buildResult(TechnicalSheetVersion, CatalogItem, string)` | :178 | `buildResultFrom(TechnicalSheetCostComposition, CostInsumoMap, CatalogItem, string)` | idem |
+| `computeStage(TechnicalSheetStage, string, string, string)` | :262 | `computeStageFrom(CompositionStage, CostInsumoMap, string, string, string)` | `buildResultFrom` |
+| `computeMaterial(TechnicalSheetStageMaterial, string, string)` | :426 | `computeMaterialFrom(CompositionMaterialLink, CostInsumoMap, string, string)` | `computeStageFrom` |
+| `computeOutsourced(TechnicalSheetStage, …)` | :486 | `computeOutsourcedFrom(CompositionStage, …)` | `computeStageFrom` |
+| `stageLabel(TechnicalSheetStage)` | :505 | `stageLabelFrom(CompositionStage)` | `buildResultFrom` |
+| `money(mixed)` | :512 | **sem mudança** | todos |
+| `calculate(int,int,int,mixed)` | :73 | **sem mudança de assinatura/comportamento**; corpo passa a projetar + chamar o núcleo | controller |
+
+**[RECOMENDAÇÃO]** Cinco arquivos novos + dois alterados em L3:
+
+| Arquivo | Ação |
+| --- | --- |
+| `TechnicalSheets/Support/Cost/TechnicalSheetCostComposition.php` | novo |
+| `TechnicalSheets/Support/Cost/CompositionStage.php` | novo |
+| `TechnicalSheets/Support/Cost/CompositionMaterialLink.php` | novo |
+| `TechnicalSheets/Support/Cost/CompositionResourceLink.php` | novo |
+| `TechnicalSheets/Support/Cost/TechnicalSheetCostCompositionProjector.php` | novo |
+| `TechnicalSheets/Support/Cost/TechnicalSheetCostInsumoResolver.php` | novo (produz `CostInsumoMap`) |
+| `TechnicalSheets/Services/TechnicalSheetCostService.php` | alterado (extração + método público aditivo) |
+| `TechnicalSheets/Services/TechnicalSheetReadinessService.php` | alterado (extração + `evaluateComposition()` aditivo — §3.5) |
+
+**[FATO]** Não existe (nem se propõe) pasta `Dto/` no projeto: as pastas reais do módulo são `Models`, `Presenters`, `Requests`, `Support`, `Controllers`, `Routes` e `Services` (`backend/app/Modules/TechnicalSheets/`), e os utilitários sem estado já vivem em `Support/` (`BcMath.php`, `UnitVocabulary.php`). Os DTOs vão em `Support/Cost/` para não misturar com esses utilitários.
+
+**[DECISÃO — APROVADA] D-B1-02 — superfície de mudança em L3.** Esta especificação **toca dois** serviços de L3 (custo e aptidão), ainda que de forma aditiva e sem mudar fórmula nem contrato público. Alternativa restrita: limitar a extração ao serviço de custo e **duplicar** as 15 regras de aptidão no caminho comercial — o que violaria P1/P9 e o item "sem duplicar as regras de negócio" da SPEC. **Decisão do Gerente (aprovada em 4-nov-2026):** extensão **aditiva e controlada**, condicionada a **duas provas obrigatórias**, ambas bloqueantes da fase F1:
+
+| # | Prova exigida por D-B1-02 | Onde | Critério de aceite |
+| --- | --- | --- | --- |
+| 1 | **Teste de equivalência** entre `calculate()` e `calculateFromComposition()` sobre a projeção da mesma versão | §3.8 e §13.1 (T-EQ-01) | igualdade profunda do envelope, `calculated_at` normalizado, **incluindo** versões com bloqueio R-16, bloqueio D-2 e `waste_percent > 0` |
+| 2 | **Teste de regressão** da suíte existente do módulo | §13.7 | `TechnicalSheetCostCalculationTest` (19 testes) e `TechnicalSheetsModuleTest` (13 testes) verdes **sem alteração de asserção** |
+
+**[INFERÊNCIA]** D-B1-02 é o que autoriza a refatoração de duas classes que **não têm cobertura direta** de `TechnicalSheetCostService::calculate()` isolado: hoje a garantia é a suíte de feature, que exercita o caminho HTTP. Por isso a prova 1 não substitui a 2 — as duas são exigidas.
+
+### 3.4 Cadeia de portões do novo ponto de entrada
+
+**[RECOMENDAÇÃO]** A ordem replica `calculate()` (:73-131) e acrescenta apenas os portões que a composição precisa:
+
+| # | Portão | Implementação | Saída |
+| --- | --- | --- | --- |
+| 1 | Ficha da empresa | `sheetService->find($companyId, $sheetId)` ⇒ 404 ✓ (existente) | `404` |
+| 2 | Versão da empresa **e** da ficha | `sheetService->findVersion(...)` ⇒ 404 ✓ | `404` |
+| 3 | Quantidade > 0 | `BcMath::compare(BcMath::of($quantity), '0') <= 0` ⇒ `ValidationException('quantity')` ✓ | `422` |
+| 4 | Versão ativa (D-5) | `$version->status !== STATUS_ACTIVE` ⇒ envelope com `version.not_active` ✓ (o **controller** de L3 converte em `409`, :220-230) | `409` no HTTP; envelope no serviço |
+| 5 | Item da ficha existe | `$sheet->item === null` ⇒ `abort(404)` ✓ | `404` |
+| 6 | Coerência composição↔versão | §2.6 itens 4-6 e 9 | `409` / `422` |
+| 7 | Estrutura da composição | §2.6 itens 2, 3, 7, 8, 10 | `422` |
+| 8 | Resolução de insumos | §2.4 (`CostInsumoMap`) | `422` |
+| 9 | Aptidão (R-16) sobre a composição | `evaluateComposition(...)` (§3.5) | `200` com bloqueios |
+| 10 | Custo zero (D-2) sobre a composição | `zeroCostBlockersFrom(...)` (§3.6) | `200` com bloqueios |
+| 11 | Aritmética | `buildResultFrom(...)` | `200` com `result` |
+
+**[FATO]** Os portões 1-5 são literalmente os de hoje (:78-105) e continuam sendo executados **na mesma ordem**; nenhum deles foi movido ou removido.
+
+**[FATO]** A coluna "Saída" dos portões 4, 9 e 10 descreve o retorno do **serviço** (envelope com `blockers`). A conversão para HTTP é do controller e **não muda**: `version.not_active` ⇒ `409` (:220-230); demais bloqueios ⇒ `422 cost.blocked` com `errors.calculation_blockers` (:232-241); sucesso ⇒ `200` com `data`/`message` (:243-246).
+
+**[DECISÃO — APROVADA] D-B1-03 — R-16 e D-2 são alternativos ou cumulativos?** Em `calculate()` eles são **alternativos**: se a aptidão acusa algo, D-2 não é avaliado (:110-114). **Decisão do Gerente (aprovada em 4-nov-2026):** **manter a alternância** no caminho comercial, exatamente como hoje, para que "mesma composição ⇒ mesmo envelope" valha inclusive nos casos de bloqueio (é o teste de equivalência de §3.8). A alternativa — cumular os dois conjuntos de bloqueios no caminho comercial — foi **rejeitada** porque criaria dois comportamentos de bloqueio diferentes para a mesma composição e porque o caminho comercial **não pode contornar** nenhum bloqueio aplicável (o portão D-2 só deixa de ser avaliado quando R-16 já bloqueou, nunca por escolha do caminho).
+
+| Regra derivada de D-B1-03 | Como se prova |
+| --- | --- |
+| O caminho comercial **não** relaxa nem substitui R-16 | teste com composição que viola R-16 devolve os mesmos `blockers`, na mesma ordem, que `calculate()` |
+| O caminho comercial **não** pula D-2 | teste com composição apta e material/recurso de custo zero devolve `material.zero_cost` / `stage.resource_zero_cost` idênticos |
+| Bloqueio nunca é "resolvido" por default, conversão ou zero silencioso | teste negativo: nenhum campo numérico da composição é preenchido por L2 para escapar de um bloqueio |
+| Diagnóstico incompleto continua sendo achado conhecido (H01-F02) | registrado em §18 (P-B1-03); **não** é motivo para divergir os caminhos |
+
+### 3.5 Aptidão (R-16) sobre a composição
+
+**[RECOMENDAÇÃO]** Método **aditivo** em `TechnicalSheetReadinessService`:
+
+```php
+public function evaluateComposition(
+    TechnicalSheetCostComposition $composition,
+    TechnicalSheetVersion $version,   // persistida: base_unit, base_quantity, status
+    CatalogItem $item,                // persistido: unit, status
+    CostInsumoMap $insumos
+): array;   // mesma forma de evaluate(): ['ready' => bool, 'blockers' => [...]]
+```
+
+E `evaluate(TechnicalSheetVersion $version, CatalogItem $item): array` (:26) passa a ser um adaptador fino:
+
+```php
+return $this->evaluateComposition(
+    $this->projector->project($version),
+    $version,
+    $item,
+    $this->insumos->fromRelations($version)   // sem consulta nova: usa as relações já carregadas
+);
+```
+
+**[FATO]** Os 15 códigos de aptidão e suas entradas:
+
+| # | Código | Entrada necessária | Disponível na composição? |
+| --- | --- | --- | --- |
+| 1 | `version.no_stages` | `stages` vazio | sim |
+| 2 | `version.base_unit_mismatch` | `base_unit` × `item.unit` × dimensão | sim (versão persistida + item) |
+| 3 | `version.commercial_unit_factor_missing` | `commercial_unit_factor` | sim (validado em §2.6 item 6) |
+| 4 | `item.inactive` | `item.status` | sim (item real) |
+| 5 | `stage.operation_inactive` | operação + `isActive()` | mapa |
+| 6 | `stage.setup_time_missing` | `setup_time_minutes` | sim |
+| 7 | `stage.setup_cost_missing` | `setup_cost` quando a modalidade cobra | sim |
+| 8 | `stage.run_time_missing` | `run_time_minutes` | sim |
+| 9 | `stage.primary_resource_missing` | `resources[].isPrimary` (e `is_outsourced`) (:135) | sim |
+| 10 | `stage.resource_inactive` | recurso + `isActive()` (:144) | mapa |
+| 11 | `stage.material_inactive` | material + `status` (:199) | mapa |
+| 12 | `material.material_unit_factor_missing` | `unit` × `material.unit` × fator (:207-211) | composição + mapa |
+| 13 | `material.base_unit_factor_missing` | `unit` × `base_unit` × `sameDimension` × fator (:225-229) | composição + versão |
+| 14 | `outsourced.cost_missing` | `outsourced_cost` (:164) | sim |
+| 15 | `outsourced.basis_missing` | `outsourced_cost_basis` (:172) | sim |
+
+**[INFERÊNCIA]** Nenhuma regra nova é criada e nenhuma é relaxada: a extração consiste em trocar `$stage->x` por `$stage->x` do DTO e `$materialModel->y` por `$insumos->material($id)['y']`; `blocker()` (:248) e a ordem de emissão dos bloqueios (:26-80) são preservadas, o que mantém o **mesmo array na mesma ordem** para a mesma entrada.
+
+#### 3.5.1 [R1] `add_stage` contém informação suficiente para a aptidão?
+
+A pergunta é obrigatória porque uma etapa criada por regra **não existe no banco**: ela nasce na composição, sem `technical_sheet_stages.id` e sem nenhum dos defaults de coluna. Conferência regra a regra, contra o payload de §4.4:
+
+| # | Código de aptidão | Informação exigida | `add_stage` fornece? | Observação |
+| --- | --- | --- | --- | --- |
+| 1 | `version.no_stages` | `stages` não vazio | **n/a** | o efeito **cria** etapa |
+| 2 | `version.base_unit_mismatch` | versão + item | **n/a** | vem da versão persistida (§2.6 itens 4-6) |
+| 3 | `version.commercial_unit_factor_missing` | versão | **n/a** | idem |
+| 4 | `item.inactive` | item | **n/a** | idem |
+| 5 | `stage.operation_inactive` | operação + `isActive()` | **sim** | `operation_id` é validado ativo no cadastro **e** revalidado no cálculo |
+| 6 | `stage.setup_time_missing` | `setup_time_minutes` | **sim** | `setup_time_minutes` obrigatório no payload |
+| 7 | `stage.setup_cost_missing` | `setup_cost` **quando a modalidade cobra** (`TechnicalSheetStage::chargesDeclaredSetupCost`, :114) | **NÃO** | ver abaixo — é a única lacuna real |
+| 8 | `stage.run_time_missing` | `run_time_minutes` | **sim** | `run_time_minutes` obrigatório no payload |
+| 9 | `stage.primary_resource_missing` | `!is_outsourced` + recurso com `isPrimary` (:135) | **sim** | etapa criada por regra não é terceirizada e o payload exige ≥ 1 recurso, com no máximo um `is_primary` |
+| 10 | `stage.resource_inactive` | recurso + `isActive()` | **sim** | `CostInsumoMap` (`forCompany`) |
+| 11 | `stage.material_inactive` | material + `status` | **sim** | idem |
+| 12 | `material.material_unit_factor_missing` | `unit` × unidade do material | **sim** | `material_unit_factor` no payload |
+| 13 | `material.base_unit_factor_missing` | `unit` × `base_unit` × dimensão | **sim** | `base_unit_factor` no payload |
+| 14 | `outsourced.cost_missing` | `is_outsourced = true` | **n/a** | etapa criada por regra **nunca** é terceirizada (não há campo e não haverá default) |
+| 15 | `outsourced.basis_missing` | idem | **n/a** | idem |
+
+**[FATO] A lacuna é a #7.** No modelo, modalidade ausente é lida como `stage` (`TechnicalSheetStage::SETUP_COST_MODE_LEGACY = 'stage'`, :36). Nessa modalidade `chargesDeclaredSetupCost()` é verdadeiro e `setup_cost` **nulo** produz `stage.setup_cost_missing` (`TechnicalSheetReadinessService` :114-125). Como o payload de `add_stage` **não pode carregar dinheiro** (P2/§2.2/§4.4), uma etapa criada por regra nasceria **sempre** com esse bloqueio — e um efeito que sempre bloqueia não serve para nada.
+
+**[INFERÊNCIA]** O problema **não** é do motor: é da composição, que hoje não expressa "esta etapa cobra preparação a partir dos recursos". A modalidade `resource` já existe no schema (`2026_10_26_120000_add_setup_cost_mode_to_technical_sheet_stages`) e é exatamente a que dispensa valor declarado na etapa (o custo vem de `fixed_setup_cost` dos recursos vinculados).
+
+**[DECISÃO NOVA — D-B1-11, PENDENTE DO GERENTE]** Como resolver a lacuna #7. Alternativas completas, com impacto, em §18 (P-B1-01) e §15.2. Resumo: **(a)** payload passa a exigir `setup_cost_mode` restrito a `resource` (recomendada — nenhum dinheiro na regra, nenhum default inventado, nenhum bloqueio inevitável); **(b)** aceitar `stage` + `setup_cost` no payload (proibida por P2/DA-03); **(c)** remover `add_stage` do vocabulário do B1 (reduz escopo funcional); **(d)** manter `stage` implícito e aceitar o bloqueio permanente (torna o efeito inútil). Até a decisão, **F1-F4 podem ser implementadas sem `add_stage`**; o efeito fica **desabilitado por configuração** (`commercial.cost_rules.effects.add_stage = false`) e o cadastro de regra que tente usá-lo recebe `422 configuration.rule_effect_disabled`.
+
+**[RECOMENDAÇÃO]** A ordem de emissão deve ser estável e testada: os bloqueios de versão, depois por etapa em ordem de `sequence`, e dentro da etapa operação → preparação → execução → recursos → materiais → terceirização, exatamente como hoje.
+
+### 3.6 Custo zero (D-2) sobre a composição
+
+**[FATO]** `zeroCostBlockers()` (:138-173) bloqueia quando `reference_cost` do material (:147-157) ou `hourly_cost` do recurso (:158-171) são zero, produzindo bloqueios com `sequence`, nome do insumo e `path` apontando ao campo.
+
+**[RECOMENDAÇÃO]** `zeroCostBlockersFrom(TechnicalSheetCostComposition $composition, CostInsumoMap $insumos)`:
+
+- mesmos códigos (`material.zero_cost`, `stage.resource_zero_cost`), mesmas mensagens, mesma ordem (etapa por etapa, materiais antes de recursos);
+- nome do insumo vem do `CostInsumoMap` (não do DTO);
+- `path` continua `stages.{i}.materials.{j}.material_id` / `stages.{i}.resources.{j}.productive_resource_id`, onde `i`/`j` são os índices da composição — o link com a tela é o mesmo.
+
+**[INFERÊNCIA]** No caminho comercial, o D-2 ganha um papel extra: uma substituição de material só é aceitável se o material substituto **tem custo**. Como o substituto é resolvido do banco, um material cadastrado com custo zero cai no mesmo bloqueio — sem necessidade de regra nova.
+
+### 3.7 D-5, quantidade e isolamento no novo caminho
+
+| Regra | Comportamento | Garantia |
+| --- | --- | --- |
+| D-5 (versão ativa) | idêntico: `calculate()` devolve `status` da versão + bloqueio `version.not_active`; o HTTP de L3 converte em **`409`** (`TechnicalSheetController::versionCost` :220-230) | portão 4, antes de qualquer resolução |
+| Bloqueio de cálculo | idêntico: `calculate()` devolve `ready=false` + `blockers`; o HTTP de L3 converte em **`422 cost.blocked`** com `errors.calculation_blockers` (:232-241) | mesmo envelope do serviço |
+| Quantidade | idêntico: `ValidationException('quantity')` ⇒ `422` | mesmo `BcMath::of`/`compare` |
+| Ficha/versão de outra empresa | `404` em `find`/`findVersion` | `forCompany` + vínculo `technical_sheet_id` |
+| Insumos de outra empresa | **mesma resposta** de insumo inexistente: `422 composition.reference_unresolved` (§2.4 [R1]) | `CostInsumoResolver` com `forCompany`; motivo real só na auditoria |
+| Configuração de outra empresa | `404` no controller (L2), antes de chamar L3 | `forCompany` em `QuoteItemConfiguration` |
+| Empresa da configuração ≠ empresa da ficha | `422 composition.company_mismatch` | comparação explícita no controller/service L2 |
+
+**[DECISÃO — APROVADA] D-B1-09 — configuração presa a uma versão.** A configuração guarda `technical_sheet_version_id`. Se a versão deixar de ser ativa (nova versão publicada), o cálculo devolve `409 version.not_active` (paridade D-5), e o vendedor precisa decidir explicitamente: **criar nova configuração** para a versão nova (novo snapshot) ou manter a antiga como registro histórico. **Decisão do Gerente (aprovada em 4-nov-2026):** (1) vinculação a uma **versão específica**; (2) **preservação dos históricos**; (3) **proibição de migração automática**; (4) **cópia autorizada** para nova versão, seguida de **revalidação de materiais, recursos, regras e custos**. Consequências no contrato:
+
+| # | Regra aprovada por D-B1-09 | Onde está especificada |
+| --- | --- | --- |
+| 1 | Vínculo a versão específica, imutável após o primeiro snapshot | §9.2 (`technical_sheet_version_id` + `snapshot_*`), §5.5 |
+| 2 | Histórico preservado e legível mesmo com a versão inativa | §6.5 (leitura do snapshot não recalcula) |
+| 3 | Nenhuma migração automática (nem por job, nem por "usar a versão ativa atual") | §5.5, §8.2 |
+| 4 | Cópia autorizada (`POST /configurations/{id}/copy`) com revalidação completa de insumos, regras e custo | §4.11 (pipeline inteiro), §5.2 (CB1-17) |
+
+### 3.8 Invariante de equivalência (a prova central de compatibilidade)
+
+**[RECOMENDAÇÃO]** Enunciado formal, que vira teste automatizado:
+
+> Seja `P(v)` a projeção da versão `v` (CB1-07). Para toda versão `v` e toda quantidade `q > 0`:
+> `calculate(c, s, v, q)` **deve ser idêntico** a `calculateFromComposition(c, s, v, P(v), q)`,
+> exceto pelo campo volátil `result.calculated_at`.
+
+| Aspecto | Regra |
+| --- | --- |
+| Igualdade | comparação profunda (`assertSame`) do array inteiro, com `calculated_at` normalizado |
+| Escopo do teste | todas as versões das fixtures (ativas e não ativas), incluindo bloqueios de R-16, bloqueios de D-2 **e pelo menos uma versão com `waste_percent > 0`** (§4.3 [R1]) |
+| `calculated_at` | **[FATO]** `buildResult` grava `calculated_at` com `now()` (:249) — é o único campo não determinístico |
+| Se falhar | a extração introduziu divergência: **STOP** antes de qualquer código de L2 |
+
+**[INFERÊNCIA]** Este invariante é mais forte do que "os 19 testes continuam verdes", porque compara o caminho novo com o antigo **na mesma execução**, versão por versão, cobrindo também os casos de bloqueio.
+
+### 3.9 O que permanece intocado
+
+| Item | Estado |
+| --- | --- |
+| Assinatura e comportamento de `calculate()` | intocados (só o corpo passa a projetar + chamar o núcleo) |
+| `TechnicalSheetController::versionCost` (:207-247) | intocado |
+| `TechnicalSheetCostRequest` (validação de `quantity`) | intocado |
+| Rota `GET /api/v1/technical-sheets/{id}/versions/{versionId}/cost` (:47-50) | intocada |
+| Envelope `ready/status/blockers/result` | intocado |
+| Escalas (`DECLARED_QUANTITY_SCALE`, `QUANTITY_SCALE`, `PERCENT_SCALE`, `UNIT_COST_SCALE`, `MONEY_SCALE`, :37-55) | intocadas |
+| Fórmulas (C1…C6, D-3, R-13 F1/F2/F3) | intocadas |
+| Frontend `technicalSheetService.cost` | intocado |
+| `TechnicalSheetVariable` (descritiva, DA-05) | intocado |
+
+**[RECOMENDAÇÃO]** Se, durante a implementação, qualquer alteração exigir **mudar** um item da tabela acima, a implementação para e volta ao Gerente (condição de STOP, §15.4).
+
+
+
+
+
+
+
+
+
+---
+
+## 4. Configuração comercial do item (L2) — regras declarativas
+
+### 4.1 Fronteira do agregado
+
+**[RECOMENDAÇÃO]** Três tabelas em L2, todas `forCompany`, nenhuma em L3:
+
+| Agregado | Papel | Dono |
+| --- | --- | --- |
+| `quote_item_configurations` | cabeçalho: item do catálogo, versão da ficha **pinada**, medidas, estado | L2 (Comercial) |
+| `quote_item_configuration_choices` | valor escolhido por atributo do catálogo | L2 |
+| `item_cost_effect_rules` | regra declarativa: **condição → efeito** sobre a composição | L2 (consumida pelo resolvedor) |
+
+**[FATO]** Não existe hoje nenhuma dessas tabelas: o módulo Comercial tem apenas `catalog_categories`, `catalog_items`, `catalog_item_attributes` (`name`, `is_required`, `value_type`, `position` — `value_type` ∈ `text|number|single_select|boolean`) e `catalog_attribute_options` (`value`, `position`). **[FATO]** Portanto **todo** o B1 depende de migrations novas em L2; L3 não recebe migration nenhuma (§3.9).
+
+**[DECISÃO — APROVADA] D-B1-04 — referência ao alvo do efeito: id persistido ou sequência?** **Decisão do Gerente (aprovada em 4-nov-2026):** **id persistido como identificador principal**, com `stage_key` como complementar para etapas criadas por regra, **validação do vínculo com a versão** e **bloqueio de referências removidas ou substituídas**. A regra referencia `target_stage_id` (`technical_sheet_stages.id`) e `target_material_link_id` (`technical_sheet_stage_materials.id`) — e não `sequence`/índice. Razões: (a) a sequência é reordenável na edição da ficha, e a regra passaria a apontar para outra etapa sem qualquer erro visível; (b) o id permite validar **propriedade** (a etapa pertence à versão pinada; o vínculo pertence à etapa) e devolver `422` em vez de efeito silencioso; (c) o id é o que o DTO de composição já carrega (`CompositionStage::$sourceStageId`, §2.1 — a R0 citava `CompositionStage::$id`, que não existe; §17, item I-03).
+
+| Regra derivada de D-B1-04 | Comportamento |
+| --- | --- |
+| Identificador principal | `target_stage_id` / `target_material_link_id` (inteiro, persistido) |
+| Identificador complementar | `stage_key` (slug declarado na regra) **somente** para etapas criadas por `add_stage`, que não têm id |
+| Validação do vínculo com a versão | o alvo precisa pertencer à `technical_sheet_version_id` da configuração; etapa de outra versão ⇒ `422 configuration.rule_target_foreign_version` |
+| Referência **removida** | alvo não existe mais ⇒ `422 configuration.rule_target_missing` (nunca "ignora a regra") |
+| Referência **substituída** | a ficha foi versionada e o alvo mudou de id ⇒ a configuração antiga continua presa à versão antiga (D-B1-09); ao copiar para a versão nova, a regra **não** é remapeada automaticamente: exige revisão explícita e devolve `422 configuration.rule_target_requires_review` até ser confirmada |
+| Dois alvos no mesmo efeito | `target_stage_id` **ou** `stage_key`, nunca ambos ⇒ `422 configuration.rule_target_ambiguous` |
+
+### 4.2 Escolhas do cliente (atributos do catálogo)
+
+| Regra | Comportamento |
+| --- | --- |
+| Um valor por atributo | único `(configuration_id, catalog_item_attribute_id)` |
+| Atributo obrigatório | `is_required = true` sem escolha ⇒ `422 configuration.required_choice_missing` |
+| Tipo do valor | `text` → `value_text`; `number` → `value_number`; `single_select` → `option_id`; `boolean` → `value_boolean`; exatamente uma coluna preenchida, conforme `value_type` |
+| `single_select` | `option_id` deve pertencer ao atributo (`catalog_item_attribute_id` + `company_id`) |
+| Atributo de outro item | `422 configuration.choice_foreign_attribute` |
+| Atributo inativo/removido | não existe coluna de status em `catalog_item_attributes` ⇒ escolha órfã não ocorre (cascade) |
+
+**[INFERÊNCIA]** `single_select` é o único tipo que serve de condição **estável** para regra de custo: `text` e `number` são livres e mudariam o custo por texto digitado. Por isso as condições de §4.4 usam `option_id` para seleção e valores numéricos apenas para faixas (com limite declarado).
+
+### 4.3 Medidas informadas e consumo por geometria
+
+**[FATO]** `UnitVocabulary` tem **uma** unidade de área (`square_meter`) e **uma** de comprimento (`linear_meter`) — não há `cm`, `mm`, `cm²` nem `mm²` (:37-69). **[FATO]** `technical_sheet_stage_materials.quantity` é `decimal(12,4)` (escala 4).
+
+**[RECOMENDAÇÃO]** Guardar medidas **em metros** (`decimal(10,4)`, resolução 0,1 mm) para que a área saia em `square_meter` **sem nenhum fator inventado**:
+
+```
+area_m2 = width_m × height_m            (BcMath, sem float)
+declaredQuantity = round(area_m2, 4)    (paridade com decimal(12,4))
+```
+
+| Regra | Comportamento |
+| --- | --- |
+| Unidade da medida | fixa em metros; não é escolha do usuário (evita conversão de área fora do vocabulário) |
+| Medida ausente | `422 configuration.measure_missing` quando alguma regra aplicável usa geometria |
+| Dimensão do vínculo | link em `square_meter` ou com `material_unit_factor` declarado para a unidade do material |
+| Quantidade de peças | **não** é da configuração: é a quantidade do item de orçamento (B2), que vira `quantity` do motor |
+| Normalização | o resolvedor já entrega a quantidade com 4 casas, para que "o que é usado" = "o que é exibido" (`DECLARED_QUANTITY_SCALE = 4`) |
+
+**[RISCO]** Áreas muito pequenas perdem precisão na escala 4 (peça de 30 × 50 mm = 0,0015 m²; 0,00154 m² vira 0,0015 m², ~2,5%). Mitigação sem tocar no motor: declarar o consumo em unidade menor via `material_unit_factor` da ficha (p. ex. consumo por milheiro) ou aceitar o arredondamento. **[RECOMENDAÇÃO]** registrar como limitação conhecida do B1; mudar a escala do motor é proibido por §3.9.
+
+**[DECISÃO — APROVADA] D-B1-08 — unidade das medidas informadas: metros (fixo) ou escolhida pelo usuário?** **Decisão do Gerente (aprovada em 4-nov-2026): metros, fixo e não configurável.** O vocabulário (`UnitVocabulary` :37-69) tem **uma única** unidade de área (`square_meter`) e **uma** de comprimento (`linear_meter`): não existe `cm²`/`mm²`. Guardar em metros faz a área sair em `square_meter` **sem fator**, e qualquer outra escolha exigiria inventar conversões fora do vocabulário (proibido por DA-07). A tela pode exibir mm/cm em **rótulo**, mas o payload e o banco ficam em metros. Alternativa rejeitada: ampliar o vocabulário com `square_centimeter` (mudaria vocabulário global de L3 e obrigaria a rever R-05). As seis regras derivadas (metros, m², preservação das unidades existentes, conversões explícitas, precisão controlada e proibição de ampliar o vocabulário sem justificativa) estão consolidadas em **§2.5.1**.
+
+#### 4.3.1 [R1] Quantidade comercial, peças, quantidade base e lotes
+
+**[FATO]** O motor recebe **uma** quantidade (`quantity`) e a converte em lotes por `ceilDiv(Q, base_quantity)` (`buildResult` :182-183). O item de orçamento (B2) informa a quantidade; a configuração **não** guarda quantidade. **[R1]** Os quatro conceitos precisam ficar explicitados para não serem confundidos no contrato:
+
+| Conceito | Onde vive | Fórmula / regra | Quem informa |
+| --- | --- | --- | --- |
+| **Quantidade comercial** (`Q`) | requisição de `preview` (B1) e item de orçamento (B2) | número decimal > 0, na unidade de `quantity_unit` | vendedor (B1/B2) |
+| **Peças** | não é campo do B1 | quando o produto é unitário, `Q` **é** o número de peças; quando `Q` está em milheiro/resma, peças = `Q × fator` (informativo, não entra na conta) | — |
+| **Quantidade base** (`base_quantity`) | versão da ficha (persistida) | define o "lote base": consumo `per_batch` e preparação são calculados sobre ela | ficha (L3) |
+| **Lotes** (`setup_batches`) | resultado do motor | `ceilDiv(Q, base_quantity)` — **arredonda para cima** e vale uma vez por lote | motor (L3) |
+| **Quantidade comercial convertida** | resultado do motor | `Q ÷ commercial_unit_factor` (`:235-237`), só para exibição | motor (L3) |
+
+**[INFERÊNCIA]** Três confusões são proibidas por este contrato: (a) tratar "peça" como unidade de `UnitVocabulary` (não existe — a contagem é `unit`); (b) tratar "lote" como unidade (`base_quantity` é quantidade, não unidade); (c) recriar em L2 o arredondamento de lotes (§1.4: L2 não faz aritmética monetária nem de lote). O B1 **transporta** `Q` e **exibe** `setup_batches`; quem arredonda é o motor.
+
+**[FATO — correção da R0] `waste_percent` TEM efeito aritmético hoje.** O comentário da migration `2026_10_21_100400` registra "`waste_percent` é armazenado e NÃO aplicado nesta fase (04.C)", e a R0 repetiu esse comentário aqui e na proibição 6 de §4.9. **O código diz o contrário:** `TechnicalSheetCostService::computeMaterial` aplica a perda em três passos —
+
+```php
+$wasteFactor       = 1 + ($waste_percent / 100);          // :448-449
+$consumedWithWaste = $consumedMaterial * $wasteFactor;    // :450
+$cost              = $consumedWithWaste * $unitCost;      // :454
+```
+
+— e devolve `consumed_with_waste_quantity` (:475) e `waste_percent` (:476) no payload do material. Portanto **a perda entra no custo** e o comentário da migration está desatualizado (§17, item I-04; pendência P-B1-05 para corrigi-lo quando a migration for tocada por outro motivo).
+
+| Consequência da correção | Efeito no B1 |
+| --- | --- |
+| `wastePercent` é **entrada com efeito**, não metadado | a composição o transporta (§2.1) e valida `[0, 100]` (§2.6 item 8); o teste de equivalência **precisa** de uma versão com `waste_percent > 0` (§3.8) |
+| Um efeito que alterasse a perda teria efeito **observável** | o vocabulário de §4.4 **continua** sem esse efeito: mudar a perda por regra criaria comportamento comercial novo, que exige aprovação própria (pendência P-B1-02) |
+| A proibição 6 de §4.9 muda de justificativa | não é "perda não tem efeito"; é "o B1 não cria efeito de perda" |
+
+
+### 4.4 Vocabulário de efeitos (fechado)
+
+**[RECOMENDAÇÃO]** Nove efeitos, nenhum deles monetário. `effect_type` é validado contra a lista; tipo desconhecido ⇒ `422 configuration.rule_effect_unsupported` (nunca "ignora").
+
+| # | `effect_type` | Alvo | Valor | Campos usados |
+| --- | --- | --- | --- | --- |
+| 1 | `replace_material` | `target_material_link_id` | `value_material_id` (+ `factor_material_unit`, `factor_base_unit` opcionais) | vínculo + material substituto |
+| 2 | `set_material_consumption` | `target_material_link_id` | `consumption_source` = `fixed` \| `area`; `value_quantity` (fixed) ou medidas (area) | quantidade/unidade do vínculo |
+| 3 | `set_material_unit` | `target_material_link_id` | `value_unit` (+ fatores) | unidade de consumo |
+| 4 | `set_run_time` | `target_stage_id` | `value_minutes` | `run_time_minutes` |
+| 5 | `set_setup_time` | `target_stage_id` | `value_minutes` | `setup_time_minutes` |
+| 6 | `add_stage` | `stage_key` | `effect_payload` (JSON validado) | nova etapa na composição |
+| 7 | `remove_stage` | `target_stage_id` ou `stage_key` | — | remove etapa |
+| 8 | `add_resource` | `target_stage_id` | `value_resource_id` + `quantity` + `is_primary` | recurso adicional |
+| 9 | `remove_resource` | `target_stage_id` + `value_resource_id` | — | remove vínculo de recurso |
+
+**[RECOMENDAÇÃO] `add_stage.payload`** — schema fechado, validado por `ItemCostEffectRuleRequest` **e** por um validador de domínio reaplicado no cálculo:
+
+```json
+{
+  "operation_id": 12,
+  "label": "Iluminação",
+  "run_time_minutes": "2.5000",
+  "setup_time_minutes": "5.0000",
+  "materials": [
+    {"material_id": 21, "quantity": "0.0200", "unit": "square_meter",
+     "material_unit_factor": null, "base_unit_factor": null}
+  ],
+  "resources": [
+    {"productive_resource_id": 7, "quantity": "1.0000", "is_primary": true}
+  ]
+}
+```
+
+| Regra do payload | Motivo |
+| --- | --- |
+| **Sem** `setup_cost`, `reference_cost`, `hourly_cost`, `fixed_setup_cost`, preço ou margem | P2 — a regra não carrega dinheiro (§2.2) |
+| `operation_id` ativo | `stage.operation_inactive` de R-16 já bloqueia; validado antes para erro claro |
+| `materials[].material_id` e `resources[].productive_resource_id` da empresa | `CostInsumoResolver` (`forCompany`) |
+| `resources[]` com **no máximo um** `is_primary` | `stage.primary_resource_missing` de R-16 |
+| `stage_key` único por `(rule set, versão)` | dois `add_stage` com o mesmo `stage_key` ⇒ conflito (§4.6) |
+| Fatores só dentro da mesma dimensão | R-05/DA-07 preservados (`sameDimension`) |
+| **Sem** `waste_percent` no payload | a perda **tem** efeito no custo (§4.3.1); deixá-la ser alterada por regra criaria comportamento comercial novo, sem aprovação (D-B1-10 não cobre isso; pendência P-B1-02) |
+| `setup_cost_mode` — **pendente (D-B1-11)** | sem ele a etapa criada por regra nasce na modalidade legada `stage` e cai **sempre** em `stage.setup_cost_missing` (§3.5.1); o payload **não** carrega `setup_cost` |
+
+**[DECISÃO NOVA — D-B1-11, PENDENTE DO GERENTE] `add_stage` fica desabilitado no B1 até a decisão.** Enquanto D-B1-11 não for aprovada, `commercial.cost_rules.effects.add_stage = false`: cadastrar regra com esse efeito responde `422 configuration.rule_effect_disabled` e o efeito não aparece no vocabulário aceito. Nada mais do vocabulário depende dessa decisão — os oito efeitos restantes não criam etapa e não tocam a modalidade de preparação.
+
+### 4.5 Condições (quando a regra se aplica)
+
+| `condition_type` | Campos | Semântica |
+| --- | --- | --- |
+| `always` | — | sempre aplicável |
+| `attribute_option_is` | `catalog_item_attribute_id` + `compare_option_id` | escolha = opção |
+| `attribute_option_in` | tabela de apoio `item_cost_effect_rule_options` | escolha ∈ conjunto |
+| `attribute_number_between` | `compare_number_min` / `compare_number_max` | valor numérico no intervalo fechado |
+| `attribute_boolean_is` | `compare_boolean` | booleano |
+| `measure_between` | `compare_number_min` / `compare_number_max` + `measure_field` (`width_m` \| `height_m` \| `area_m2`) | faixa de medida |
+| `has_customer_material` | — | item exige material do cliente (atributo `boolean` marcado no item) |
+
+| Regra | Comportamento |
+| --- | --- |
+| Condição sobre atributo inexistente no item | `422 configuration.rule_condition_invalid` (validação no cadastro da regra) |
+| Condição não satisfeita | regra não se aplica; **não** é erro |
+| `compare_number_min > max` | `422` no cadastro |
+| Faixas sobrepostas com efeitos iguais | resolvido por §4.6 |
+
+**[INFERÊNCIA]** Condições são avaliadas **só** sobre escolhas e medidas — nunca sobre custo, preço, margem ou resultado. Isso mantém a regra independente do motor (P4: nenhuma realimentação `resultado → regra`).
+
+
+### 4.6 Aplicação determinística: ordem, precedência e conflito
+
+**[DECISÃO — APROVADA] D-B1-05 — ordem e resolução de conflito entre regras.** **Decisão do Gerente (aprovada em 4-nov-2026): conflito explícito (`409`), nunca "último vence".** As regras aplicáveis são executadas em ordem **total e estável**:
+
+```
+ORDER BY precedence ASC, effect_type, id ASC
+```
+
+e o resultado é **verificado** ao final:
+
+| Situação | Resultado |
+| --- | --- |
+| Dois efeitos com **mesmo `effect_type` + mesmo alvo** e **mesmos valores** | idempotente: aplica uma vez, **sem erro** |
+| Dois efeitos com **mesmo `effect_type` + mesmo alvo** e **valores diferentes** | `409 configuration.rule_conflict` (não há "último vence") |
+| Efeitos sobre **alvos diferentes** | aplicam-se todos (independentes) |
+| `remove_stage` + efeito sobre a mesma etapa | `409 configuration.rule_conflict` |
+| `remove_stage` de etapa que contém `add_resource` da mesma configuração | `409 configuration.rule_conflict` |
+| `add_stage` + `remove_stage` com o mesmo `stage_key` | `409 configuration.rule_conflict` |
+
+**[INFERÊNCIA]** Um "último vence" por precedência funcionaria hoje e falharia silenciosamente no futuro (bastaria alguém acrescentar uma regra nova para mudar custos já orçados). O conflito explícito troca conveniência por **determinismo auditável** (P5/P8) — e `precedence` continua útil para ordenar efeitos **independentes** e para a leitura humana na tela.
+
+**[RECOMENDAÇÃO]** `precedence` é `unsignedSmallInteger` com `unique (company_id, catalog_item_id, technical_sheet_version_id, precedence)` — a numeração explícita evita empate e é o que a tela mostra ("regra 10 antes da regra 20").
+
+### 4.7 Substituição de material
+
+| Regra | Comportamento |
+| --- | --- |
+| Substituição | troca `material_id` **do vínculo**, preservando etapa, quantidade, unidade, fatores e `waste_percent` |
+| Mesma unidade | nada mais a fazer |
+| Unidade de dimensão diferente | exige `factor_material_unit`/`factor_base_unit` na regra **ou** cai em `material.material_unit_factor_missing` / `material.base_unit_factor_missing` (R-16) |
+| Dimensão distinta sem fator | R-16 bloqueia; **nunca** converte "adivinhando" (DA-07) |
+| Material inativo | `stage.material_inactive` (R-16) |
+| Material de outra empresa | **mesma resposta** de material inexistente: `422 composition.reference_unresolved` (§4.13) |
+| Custo zero do substituto | `material.zero_cost` (D-2) |
+| Substituição não pode mudar a **quantidade** | para isso existe `set_material_consumption`; dois efeitos no mesmo alvo com valores diferentes ⇒ `409` (§4.6) |
+
+**[INFERÊNCIA]** Como o material substituto é resolvido **do banco** (nunca do payload), a substituição não abre caminho para injetar `reference_cost`: o custo continua sendo o cadastrado, e o snapshot (§6) guarda o valor usado para auditoria.
+
+
+### 4.8 Inclusão e remoção de etapas e recursos
+
+| Caso de uso | Efeito | Observação |
+| --- | --- | --- |
+| Iluminação/laminação eventual | `add_stage` | etapa nova entra **depois** das existentes, com `sequence` calculada na composição (não persistida) |
+| Cliente fornece material | `replace_material` + `set_material_consumption` | o material do cliente continua sendo **cadastro** da empresa (nunca preço do cliente) |
+| Recurso alternativo (máquina menor) | `add_resource` + `remove_resource` | `is_primary` explícito; sem primário ⇒ R-16 bloqueia |
+| Etapa que não se aplica | `remove_stage` | se a remoção deixar a versão sem etapas ⇒ `version.no_stages` (R-16) |
+
+| Proibição | Motivo |
+| --- | --- |
+| `add_stage` sem `operation_id` | `stage.operation_inactive`/`primary_resource_missing` já bloqueariam; erro claro antes |
+| `add_stage` com custo declarado de preparação | dinheiro na regra (P2) |
+| `add_resource` com `productive_resource_id` de outra empresa | isolamento (§3.7) |
+| `remove_stage` da etapa que originou a quantidade base | não é proibido tecnicamente, mas altera o custo de forma ampla; **[RECOMENDAÇÃO]** exigir `effect_payload.confirm_destructive = true` |
+
+**[R1] `add_stage` está desabilitado no B1 até a decisão D-B1-11** (§3.5.1): sem `setup_cost_mode` explícito, a etapa criada por regra nasce na modalidade legada `stage` e cai **sempre** em `stage.setup_cost_missing`. Enquanto a decisão não existir, `commercial.cost_rules.effects.add_stage = false` e o cadastro responde `422 configuration.rule_effect_disabled`. Os demais efeitos (§4.4 #1-#5, #7-#9) não dependem dessa decisão.
+
+**[RECOMENDAÇÃO]** `remove_stage` e `remove_resource` são os únicos efeitos "destrutivos"; ambos entram no registro de decisão do orçamento (§7.6) para que a exclusão seja rastreável.
+
+### 4.9 Proibições do agregado (lista fechada)
+
+Uma configuração, uma escolha e uma regra **nunca**:
+
+| # | Proibição | Defesa |
+| --- | --- | --- |
+| 1 | alteram `reference_cost`, `hourly_cost`, `fixed_setup_cost` | não há coluna de custo em L2; insumo vem do banco |
+| 2 | alteram `setup_cost` declarado da etapa ou `outsourced_cost` | efeito inexistente no vocabulário (§4.4) |
+| 3 | criam material, recurso, operação ou unidade | só referenciam ids existentes (`forCompany`) |
+| 4 | escrevem em `technical_sheet_*` | L2 só **lê**; `TechnicalSheetCostService` é puro |
+| 5 | definem preço, margem, desconto, imposto ou arredondamento comercial **diretamente** | preço só existe via `PricingPolicy` aprovada (§4.12, §7.3) — **nenhum** desses campos existe em tabela de configuração/regra |
+| 6 | alteram `waste_percent` esperando criar efeito novo no custo | a perda **já** entra na aritmética (§4.3.1); mudá-la por regra exigiria decisão própria (pendência P-B1-02) |
+| 7 | alteram `base_unit`, `base_quantity` ou `commercial_unit_factor` da versão | §2.6 itens 4-6 |
+| 8 | ignoram bloqueio de R-16 ou D-2 | motor roda integralmente (§3.4/§3.8) |
+| 9 | criam, ativam, descartam ou versionam ficha | rotas de ficha exigem permissão de ficha (§8.5) |
+| 10 | dependem de `TechnicalSheetVariable` para geometria | DA-05 preservada (§4.10) |
+
+### 4.10 DA-05 preservada: variáveis continuam descritivas
+
+**[FATO]** `TechnicalSheetVariable` é descritiva e **não** participa do cálculo (`TechnicalSheetCostService` não a consome).
+
+**[RECOMENDAÇÃO]** Nenhum efeito, condição ou medida do B1 lê ou escreve `technical_sheet_variables`. Geometria vive em `quote_item_configurations` (L2), nunca em variável da ficha. Assim DA-05 continua verdadeira depois do B1 e não há duas fontes para a mesma medida.
+
+### 4.11 Pipeline de montagem da composição efetiva
+
+**[RECOMENDAÇÃO]** Ordem fixa, cada passo determinístico e testável isoladamente. O pipeline inteiro (passos 1-9) é implementado por **uma** classe de L2, `App\Modules\Commercial\Services\CompositionAssembler` (§10.1), que **não** calcula custo: entrega a composição efetiva ao motor (passo 10).
+
+| # | Passo | Entrada | Saída |
+| --- | --- | --- | --- |
+| 1 | Projeção | versão persistida (CB1-07) | `TechnicalSheetCostComposition` base |
+| 2 | Seleção de regras | configuração + item + versão | regras aplicáveis ordenadas (§4.6) |
+| 3 | Conflito | regras aplicáveis | `409` se houver conflito |
+| 4 | Medidas | medidas + regras `consumption_source = area` | quantidades normalizadas (4 casas) |
+| 5 | Substituições | `replace_material` | composição com material trocado |
+| 6 | Quantidade/unidade/tempo | efeitos 2, 3, 4, 5 | composição ajustada |
+| 7 | Estrutura | `add_stage`/`remove_stage`/`add_resource`/`remove_resource` | composição final |
+| 8 | Validação estrutural | §2.6 | `422` se inválida |
+| 9 | Resolução de insumos | `CostInsumoMap` (`forCompany`) | insumos com custo **do banco** |
+| 10 | Cálculo | `calculateFromComposition(...)` | envelope de §3.4 |
+| 11 | Snapshot | §6 | registro do que foi usado |
+
+**[INFERÊNCIA]** Os passos 1-9 são **puros** (sem escrita, sem auditoria). A única escrita do fluxo comercial é o snapshot/registro de decisão (passo 11), em L2 e sob permissão comercial — o motor continua sem escrever nada.
+
+### 4.12 [R1] Mecanismo de precificação (escopo do B1)
+
+**[FATO — correção da R0]** A R0 tratava preço como assunto **exclusivo** de B2/B3 (§7.1 dizia "o B1 não pode calcular preço de venda"). A revisão **R1** de `GRAF-COM-01-B-ARQUITETURA` (§7.9 e §9.3, Anexo D) coloca o **mecanismo** de precificação no B1: o que o B1 entrega é o **contrato, os estados, os erros e o snapshot**; os **números** continuam sendo decisão do Gerente (DA-03). A separação precisa ser dita com precisão, porque é ela que evita repetir o defeito que DA-03 corrigiu:
+
+| É **mecanismo** (o B1 especifica e implementa) | É **regra** (decisão do Gerente, DA-03 — `DP-A`…`DP-F`, `DP-L`, `DP-M`) |
+| --- | --- |
+| contrato de `PricingService` (entrada/saída, escalas, determinismo) | qual margem, markup ou tabela usar |
+| exigência de política **versionada** e explícita | piso de preço / preço mínimo |
+| estados de erro (`pricing.policy_missing`, `pricing.policy_incomplete`, `pricing.policy_version_invalid`) | percentual de despesa, imposto e comissão |
+| snapshot de preço (`policy_version_id` + `policy_hash`) | modo e escala de arredondamento comercial |
+| auditoria e categoria de autonomia (**B** para editar política) | vigência e reajuste |
+| proibição de valor literal no código | qualquer valor "provisório" |
+
+**[RECOMENDAÇÃO] Contrato mínimo** (assinatura ilustrativa — a implementação é da fase **F6**, §10):
+
+```php
+interface PricingService
+{
+    public function quote(
+        QuoteItemCostSnapshot $snapshot,  // custo congelado, já apurado por L3
+        PricingPolicy $policy,            // versão EXPLÍCITA, nunca "a vigente"
+        string $quantity                  // decimal string (MONEY/QUANTITY por BcMath)
+    ): PriceResult;
+}
+```
+
+| Regra do contrato | Consequência | Defesa |
+| --- | --- | --- |
+| **Toda** constante vem da política | o serviço não contém `0.3`, `1.3`, `0.15`, `2` nem qualquer número de negócio | teste de arquitetura (T-PZ-04) |
+| Política ausente | `422 pricing.policy_missing` (§7.3) | nunca heurística, nunca `× 1,3` |
+| Política incompleta | `422 pricing.policy_incomplete` com a **lista de campos** faltantes | nada de default silencioso |
+| Política de versão inexistente/inativa | `422 pricing.policy_version_invalid` | versão explícita na entrada |
+| Aritmética | `BcMath` com `MONEY_SCALE = 4`; arredondamento **uma única vez**, no ponto final, no modo e escala que a política declarar | §2.5.1 (precisão controlada) |
+| Determinismo | mesmo `(snapshot_id, policy_version_id, quantity)` ⇒ mesmo `price_hash` | teste T-PZ-03 |
+| Sem realimentação | preço **não** entra em condição de regra de custo, e custo **não** é recalculado a partir do preço (P4, §7.9 do `GRAF-COM-01-B`) | proibição 5 de §4.9 |
+| Imutabilidade | editar política = **nova versão**; o snapshot de preço guarda `policy_version_id` + `policy_hash` | auditoria de B3 |
+| Autonomia | **calcular** preço = A (leitura/registro); **criar/editar política** = **B** (aprovação humana com `payload_fingerprint`) | DA-07/DA-08 (§7.4) |
+| Permissão | funcionalidade nova `commercial.pricing_policies` — **só gestor** | §8.5 |
+
+**[FATO] Hoje não existe `PricingPolicy`, nem tabela, nem coluna de preço.** Por isso o B1 entrega o mecanismo **sem números**: `PricingService` nasce com o contrato acima e responde `422 pricing.policy_missing` em qualquer chamada real até que a política exista e seja aprovada. Criar a tabela de política é a fase **F6** e está **bloqueada por D-B1-12** (§15.2), que fixa o **schema mínimo** e a proibição explícita de defaults.
+
+**[INFERÊNCIA]** Essa é a única forma de "precificar no B1" sem violar DA-03: o mecanismo é testável **agora** (contrato, estados, determinismo, hash, auditoria) com uma política **de teste** criada em fixture — nunca em produção e nunca com valor apresentado ao usuário como se fosse regra aprovada.
+
+### 4.13 [R1] Uniformidade das respostas externas e contrato de conflito
+
+#### 4.13.1 Uma única resposta para "não resolvido"
+
+**[FATO]** A R0 (§2.4 e §8.3) usava **dois** códigos: `composition.reference_unresolved` (não existe) e `composition.reference_forbidden` (é de outra empresa). A R1 unifica: **um** código (`composition.reference_unresolved`), **um** formato de corpo, para os três casos — inexistente, de outra empresa e sem unidade resolvível. A motivação é de segurança: dois códigos distintos transformam o `422` em oráculo de existência de registros alheios (basta sondar ids e ler o código).
+
+| Caso | Resposta externa | Registro interno |
+| --- | --- | --- |
+| insumo/registro inexistente | `422 composition.reference_unresolved` | `reason = missing` |
+| registro de outra empresa | **idêntica** (mesmo corpo, mesma mensagem, mesmo `code`) | `reason = foreign_company` + `subject_company_id` na auditoria |
+| unidade do insumo não resolvível | **idêntica** | `reason = unit_unavailable` |
+| referência de regra a alvo de outra empresa | `404` do recurso de L2 (não chega ao motor) | `reason = foreign_company` na auditoria |
+
+| Regra de implementação | Detalhe |
+| --- | --- |
+| Corpo idêntico | mesma string de `message`, mesmo `code`, mesma estrutura de `errors` — nada que permita diferenciar |
+| Nada do registro alheio | nem nome, nem código, nem id do outro tenant |
+| Auditoria | `AuditLogService::log(...)` com `origin` (B0.1) grava `reason` + ids sondados; é a **única** distinção |
+| `configuration.rule_target_foreign` | continua existindo, mas **só** para alvo da **mesma** empresa em versão errada (é erro de cadastro do dono da regra, não revelação) |
+| Auditoria acessível só ao gestor | a tela de configuração não exibe o motivo interno da sondagem |
+
+#### 4.13.2 Contrato de conflito (`409`) e mensagem ao usuário
+
+**[FATO]** Conflito de regras é `409` **internamente** (§4.6, D-B1-05). **[R1]** O corpo exposto ao usuário **não** pode conter código HTTP, id interno, nome de tabela/coluna, stack trace nem texto técnico — o `409` é do transporte, não da conversa.
+
+| Elemento | Permitido na mensagem | Proibido |
+| --- | --- | --- |
+| Identificação da regra | `code` legível da regra (ex.: `"Acabamento premium"`) | `item_cost_effect_rules.id = 41`, `SQLSTATE`, nome de classe |
+| Natureza do conflito | "duas regras mudam a mesma quantidade de forma diferente" | `rule_conflict`, `409`, `unique constraint` |
+| Ação esperada | "ajuste a precedência ou inative uma das regras" | "contate o administrador do banco" |
+| Caminho técnico | apenas em campo separado (`code`) para a tela | nunca dentro de `message` |
+
+| Regra | Detalhe |
+| --- | --- |
+| `message` | pt-BR, orientada à ação, sem código HTTP e sem identificador interno |
+| `code` | `configuration.rule_conflict` (contrato de máquina, não texto de tela) |
+| `errors` | por regra (`rules.{code}`), com o `code` legível — nunca o id numérico |
+| Logs/auditoria | podem (e devem) conter id, tabela e fingerprint; é o oposto do corpo HTTP |
+| Ajuda | a tela mostra o vínculo "regra → etapa → campo" usando o `path` de §8.4 |
+
+#### 4.13.3 Super Agente não tem privilégio irrestrito
+
+**[FATO]** DA-07/DA-08 valem para **toda** ferramenta: A executa com gate + categoria, B exige aprovação humana vinculada a ação + sujeito + `payload_fingerprint`, C é proibida, e **sem classificação ⇒ `deny`**.
+
+| Regra | Consequência no B1 |
+| --- | --- |
+| Nenhum "modo administrador" para agente | o agente não recebe bypass de permissão, de categoria nem de isolamento de empresa |
+| Mesmas permissões do usuário | `module.permission` (`commercial.configurations`, `commercial.cost_rules`, `commercial.pricing_policies`) vale igual para humano e agente |
+| Mesma empresa | `forCompany` é aplicado no backend, independentemente de quem chama |
+| Decisão de autonomia no backend | `AutonomyPolicy` + `ToolExecutor` revalidam a categoria; o agente **não** concede permissão a si mesmo |
+| Escrita em L3 proibida | o agente não cria/ativa/descarta ficha nem altera custo de insumo (proibição 9 de §4.9) |
+| Auditoria com origem | toda escrita registra `origin` = `agent` (B0.1) e o `payload_fingerprint` aprovado |
+
+**[INFERÊNCIA]** Sem essas três uniformidades o B1 teria três canais de vazamento/inconsistência: a sondagem de ids (§4.13.1), o texto técnico vazando para o vendedor (§4.13.2) e o agente como atalho de permissão (§4.13.3). Nenhum deles é hipotético — os três já apareceram em fases anteriores do produto (`GRAF-COM-01-B` R1, §5.6/§5.11).
+
+
+---
+
+## 5. Contrato HTTP do B1 (L2)
+
+### 5.1 Convenções herdadas (verificadas no código)
+
+**[FATO]** Todas as rotas comerciais usam exatamente esta pilha (`Commercial/Routes/api.php`):
+
+```php
+->middleware(['token.expiration', 'auth:sanctum', 'company.context', 'password.changed'])
+// por rota: ->middleware('module.permission:{slug},{view|create|update}')
+```
+
+| Convenção | Regra |
+| --- | --- |
+| Prefixo | `api/v1/commercial/...` (novo grupo; não colide com `customers`, `catalog/items`, `catalog/categories`) |
+| `/permissions` e `/options` | declarados **antes** de `/{id}` (senão viram id) |
+| Sem `DELETE` | encerramento é `PATCH .../status` ou `discard` |
+| `{id}` numérico | `->whereNumber('id')` |
+| Multiempresa | `company.context` + `forCompany` em toda consulta |
+| Presenter | `*Presenter` com campos explícitos (nunca `Model::toArray()`) |
+| Request | `*Request` com `authorize()`/`rules()`; nenhuma validação inline no controller |
+
+### 5.2 Endpoints novos
+
+| # | Método | Rota | Permissão | Função |
+| --- | --- | --- | --- | --- |
+| CB1-08 | `GET` | `/api/v1/commercial/configurations/permissions` | `commercial.configurations,view` | capacidades do usuário |
+| CB1-08 | `GET` | `/api/v1/commercial/configurations/options` | `commercial.configurations,view` | itens com ficha ativa + atributos/opções |
+| CB1-09 | `POST` | `/api/v1/commercial/configurations` | `commercial.configurations,create` | cria configuração (rascunho) |
+| CB1-10 | `GET` | `/api/v1/commercial/configurations/{id}` | `commercial.configurations,view` | detalhe + escolhas + medidas |
+| CB1-11 | `PUT` | `/api/v1/commercial/configurations/{id}` | `commercial.configurations,update` | atualiza rascunho |
+| CB1-12 | `POST` | `/api/v1/commercial/configurations/{id}/preview` | `commercial.configurations,update` | **executa o motor** e devolve envelope + prévia |
+| CB1-13 | `GET` | `/api/v1/commercial/cost-rules` | `commercial.cost_rules,view` | lista regras do item/versão |
+| CB1-14 | `POST`/`PUT` | `/api/v1/commercial/cost-rules[/{id}]` | `commercial.cost_rules` (`create`/`update`) | cadastro de regra (gestor) |
+| CB1-15 | `PATCH` | `/api/v1/commercial/cost-rules/{id}/status` | `commercial.cost_rules,update` | ativa/inativa regra |
+
+**[DECISÃO] D-B1-07 — slugs de permissão.** **[RECOMENDAÇÃO]** duas funcionalidades novas no `CoreModuleSeeder` (no bloco `'commercial' =>` de :182-186, junto de `commercial.customers`/`catalog`/`categories`): `commercial.configurations` ("Configurações de item") e `commercial.cost_rules` ("Regras de custo"), ambas sob o módulo `commercial`. Vendedor recebe `configurations`; só o gestor recebe `cost_rules` — porque uma regra muda o custo de **todos** os orçamentos futuros daquele item. Alternativa rejeitada: reutilizar `commercial.catalog` (daria a quem edita catálogo o poder de mudar custo por regra sem nova decisão gerencial). Aprovação necessária (é o item 7 do registro de §15.2).
+
+### 5.3 `POST /configurations` — payload e resposta
+
+**Request** (`StoreQuoteItemConfigurationRequest`):
+
+```json
+{
+  "catalog_item_id": 14,
+  "width_m": "0.9000",
+  "height_m": "0.5000",
+  "choices": [
+    {"catalog_item_attribute_id": 5, "option_id": 12},
+    {"catalog_item_attribute_id": 6, "value_number": "3.0000"}
+  ]
+}
+```
+
+| Campo | Regra |
+| --- | --- |
+| `catalog_item_id` | existe, ativo, `forCompany`; precisa ter **versão ativa** (`422 configuration.item_without_active_version`) |
+| `technical_sheet_version_id` | **derivado** no servidor (versão ativa do item no momento da criação); nunca vem do cliente |
+| `width_m` / `height_m` | `decimal`, `> 0`, até 4 casas, `required` se alguma regra aplicável usar geometria (validado no serviço, não no Request) |
+| `choices[].*` | §4.2 (um por atributo, tipo coerente, opção do atributo) |
+| `status` | sempre `draft` na criação (nunca aceito do cliente) |
+
+**Response `201`** (`QuoteItemConfigurationPresenter`):
+
+```json
+{
+  "data": {
+    "id": 31,
+    "catalog_item": {"id": 14, "code": "CART-01", "name": "Cartão de visita", "unit": "thousand"},
+    "technical_sheet": {"id": 28, "version_id": 32, "version_status": "active", "version_label": "v3", "base_unit": "thousand"},
+    "measures": {"width_m": "0.9000", "height_m": "0.5000", "area_m2": "0.4500"},
+    "choices": [{"attribute": "Acabamento", "attribute_id": 5, "value": "Laminação fosca", "option_id": 12}],
+    "status": "draft",
+    "linked_to_quote_item": false,
+    "created_at": "2026-11-03T12:00:00-03:00"
+  }
+}
+```
+
+| Campo derivado | Origem |
+| --- | --- |
+| `area_m2` | `round(width_m × height_m, 4)` (§4.3) — exibição, não persistido |
+| `technical_sheet.version_id` | versão ativa **no momento da criação**, persistida na configuração (D-B1-09) |
+| `linked_to_quote_item` | `false` nesta fase (vínculo com orçamento é B2) |
+
+
+### 5.4 `POST /configurations/{id}/preview` — o ponto de contato com o motor
+
+**Request**: `{"quantity": "1000.0000"}` — idêntico em semântica ao `TechnicalSheetCostRequest` (quantidade da peça no item de orçamento).
+
+**Response `200`** — **[RECOMENDAÇÃO]** envelope L3 **integralmente preservado** + bloco de contexto L2, sem renomear nem recalcular nada:
+
+```json
+{
+  "data": {
+    "composition": {
+      "configuration_id": 31,
+      "catalog_item_id": 14,
+      "technical_sheet_id": 28,
+      "technical_sheet_version_id": 32,
+      "applied_rules": [{"code": "R-LAM", "name": "Laminação quando fosca", "precedence": 10}],
+      "substitutions": [{"stage_sequence": 2, "from_material_id": 21, "to_material_id": 25, "rule_code": "R-LAM"}],
+      "measures": {"width_m": "0.9000", "height_m": "0.5000", "area_m2": "0.4500", "consumption_source": "area"}
+    },
+    "ready": true,
+    "status": "active",
+    "blockers": [],
+    "result": {
+      "technical_sheet_id": 28,
+      "technical_sheet_version_id": 32,
+      "version": 3,
+      "status": "active",
+      "status_label": "Ativa",
+      "base_quantity": "1000.0000",
+      "base_unit": "thousand",
+      "base_unit_label": "Milheiro",
+      "quantity": "1000.0000",
+      "setup_batches": 1,
+      "commercial_unit": "thousand",
+      "commercial_unit_label": "Milheiro",
+      "commercial_unit_factor": "1.000000",
+      "commercial_quantity": "1000.000000",
+      "totals": {
+        "materials": "0.0000", "time": "0.0000", "setup": "0.0000",
+        "setup_stage": "0.0000", "setup_resource": "0.0000",
+        "outsourced": "0.0000", "total": "0.0000", "unit_cost": "0.000000"
+      },
+      "stages": [],
+      "calculated_at": "2026-11-03T12:00:00-03:00"
+    }
+  }
+}
+```
+
+| Regra | Detalhe |
+| --- | --- |
+| `ready`/`status`/`blockers`/`result` | **byte a byte** o que `calculateFromComposition()` devolve (§3.8) |
+| Campos monetários | só os que o motor já calcula; L2 **acrescenta zero** ao resultado |
+| `composition` | bloco **novo**, apenas descritivo (auditoria/UX): regras aplicadas, substituições, medidas |
+| `blockers[]` | mesma forma de hoje (`code`, `message`, `stage_sequence`/`path`); o `path` continua apontando o campo da ficha |
+| Sem preço | não há `price`, `margin`, `discount`, `total_with_tax` — §7.3 |
+| Escrita | **nenhuma**: o preview não persiste, não audita e não altera a configuração |
+| Escalas | preservadas: `quantity`/`base_quantity` com 4 casas, `commercial_quantity` com 6, dinheiro com 4, `unit_cost` com 6 (`DECLARED_QUANTITY_SCALE`, `QUANTITY_SCALE`, `MONEY_SCALE`, `UNIT_COST_SCALE`, :45-55) |
+| `status` do envelope × `status` do resultado | o envelope traz o `status` da **versão** e o resultado repete `status`/`status_label` — ambos vêm do motor, nenhum é recalculado |
+
+**[INFERÊNCIA]** Chamar `preview` é o único caminho pelo qual o Comercial toca o motor, e ele é **read-only por construção**: reusa `TechnicalSheetService::find`/`findVersion` (leitura) e um método puro. Não existe endpoint comercial que grave em `technical_sheet_*`.
+
+**[RECOMENDAÇÃO]** `preview` reproduz **exatamente** a conversão HTTP de L3, para que a tela use o mesmo componente de pendências e nenhum consumidor veja duas semânticas para o mesmo estado:
+
+| Resultado do motor | HTTP do `preview` | Corpo |
+| --- | --- | --- |
+| `ready=true` | `200` | `{data: {composition, …envelope}, message}` (§5.4) |
+| `blockers` de R-16/D-2 | `422` | `code: cost.blocked` + `errors.calculation_blockers[]` (códigos de §11.2 intactos) |
+| `version.not_active` | `409` | `code: version.not_active` + `errors.status` |
+| entrada inválida de L2 | `404`/`422`/`409` | códigos de §11.1 |
+
+**[INFERÊNCIA]** Escolher `200` com bloqueios no `preview` seria uma segunda convenção para o mesmo estado e obrigaria a tela comercial a tratar pendência de forma diferente da tela da ficha — o oposto do que `GRAF-BASE-04.C1` decidiu.
+
+### 5.5 `GET /configurations/{id}` e `PUT /configurations/{id}`
+
+| Aspecto | Regra |
+| --- | --- |
+| `GET` | detalhe + escolhas + medidas + `technical_sheet` pinada + **estado da versão** (`version_status`) |
+| `PUT` | só em `status = draft`; configuração já usada por orçamento ⇒ `409 configuration.locked` (`linked_to_quote_item = true`) |
+| `PUT` não recalcula | o custo é sempre derivado; não há coluna de custo em L2 |
+| `PUT` não troca `technical_sheet_version_id` | versão é pinada na criação (D-B1-09); trocar é criar outra configuração |
+| `PATCH /status` | `draft` → `ready` (validado) → `archived`; nunca reabre para `draft` |
+
+**[RECOMENDAÇÃO]** `quote_item_configurations` guarda `company_id`, `catalog_item_id`, `technical_sheet_version_id`, `status`, medidas, `created_by`/`updated_by` (`TracksUserAudit`) e `archived_at`; **nenhum** campo monetário.
+
+### 5.6 CRUD de regras (gestor)
+
+| Aspecto | Regra |
+| --- | --- |
+| Escopo | regra é `(company_id, catalog_item_id, technical_sheet_version_id)` — muda com a versão (D-B1-04/D-B1-09) |
+| `POST` | valida vocabulário (§4.4/§4.5), alvo pertencente à versão, `precedence` livre |
+| `PUT` | permitido; regra **não** versionada nesta fase (histórico fica no `AuditLogService`) |
+| `PATCH /status` | `is_active = false` desliga a regra sem apagar (auditoria preservada) |
+| Duplicar ao publicar versão nova | **[RECOMENDAÇÃO]** endpoint `POST /cost-rules/copy` (`from_version_id` → `to_version_id`), explícito, sem cópia automática |
+| Sem `DELETE` | coerente com o resto do módulo (inativação) |
+
+
+---
+
+## 6. Snapshot de custo do item
+
+### 6.1 Por que existe
+
+**[FATO]** O motor é derivado a cada leitura ("a conta é derivada a cada leitura a partir do que está declarado na versão", docblock :16-18) e `reference_cost`/`hourly_cost` mudam com histórico append-only. **[INFERÊNCIA]** Logo, o custo de um item **já orçado** mudaria retroativamente se nada fosse congelado. O snapshot é o que impede um orçamento aprovado de "mudar de valor" porque alguém reajustou um material.
+
+| Regra | Detalhe |
+| --- | --- |
+| Quem grava | L2 (`QuoteItemCostSnapshotService`), **nunca** L3 |
+| Quando | no vínculo configuração → item de orçamento (B2); em B1 o serviço é entregue e testado por unidade |
+| O que congela | composição efetiva + insumos usados (com custo) + envelope do motor |
+| Depois de gravado | é a **verdade do orçamento**; o motor nunca é reconsultado para "atualizar" o valor |
+
+### 6.2 Estrutura do snapshot
+
+**[RECOMENDAÇÃO]** tabela append-only `quote_item_cost_snapshots`:
+
+| Coluna | Tipo | Conteúdo |
+| --- | --- | --- |
+| `id` | bigint | — |
+| `company_id` | FK | isolamento |
+| `quote_item_configuration_id` | FK | origem |
+| `catalog_item_id` / `technical_sheet_id` / `technical_sheet_version_id` | FK | rastreabilidade |
+| `quantity` | `decimal(12,4)` | quantidade calculada |
+| `composition_hash` | `char(64)` | hash da **estrutura** (§6.3) |
+| `cost_hash` | `char(64)` | hash dos **custos + resultado** (§6.3) |
+| `applied_rules` | JSON | `[{id, code, name, precedence}]` |
+| `substitutions` | JSON | `[{stage_sequence, from_material_id, to_material_id, rule_id}]` |
+| `measures` | JSON | `{width_m, height_m, area_m2, consumption_source}` |
+| `insumos` | JSON | `[{type: material\|resource, id, code, name, unit, unit_cost}]` — **custo congelado** |
+| `blockers` | JSON | bloqueios do momento (vazio quando `ready`) |
+| `result` | JSON | envelope de `result` do motor (§5.4) |
+| `calculated_at` | timestamp | do motor |
+| `created_by` | FK | `TracksUserAudit` |
+| `supersedes_id` | FK nullable | correção explícita (§6.5) |
+
+**[RECOMENDAÇÃO]** índices: `(company_id, quote_item_configuration_id)`, `(company_id, catalog_item_id)`, `(company_id, composition_hash)`.
+
+### 6.3 Dois hashes (D-B1-06)
+
+**[FATO]** O hash de composição **não pode** incluir custos, senão todo reajuste de material invalidaria a decisão aprovada — e a aprovação de B3 é vinculada a `payload_fingerprint` (DA-07/DA-08 de `GRAF-COM-01-B`).
+
+**[RECOMENDAÇÃO]** dois hashes independentes, ambos `sha256` de JSON canônico (chaves ordenadas, sem espaços, decimais como **string** fixa na escala do domínio, sem `calculated_at`):
+
+| Hash | Inclui | Usado por |
+| --- | --- | --- |
+| `composition_hash` | itens/etapas/vínculos, quantidades, unidades, fatores, medidas, regras aplicadas, substituições | prova de "mesma estrutura"; detecção de drift estrutural |
+| `cost_hash` | `insumos[].unit_cost` + `result.totals` + `quantity` | prova de "mesmo dinheiro"; revalidação antes de aprovar (B3) |
+
+| Regra | Detalhe |
+| --- | --- |
+| Canonicalização | `ksort` recursivo; decimais serializados como string (nunca `float`); `null` explícito |
+| Estabilidade entre ambientes | proibido incluir `calculated_at`, `now()`, ordem de `IN` não determinística, ou nomes de arquivo |
+| Teste obrigatório | "mesma composição, custos diferentes ⇒ `composition_hash` igual e `cost_hash` diferente" (§13.4) |
+
+**[INFERÊNCIA]** Sem essa separação, um simples reajuste de `reference_cost` faria a aprovação de B3 parecer "adulterada" — falso positivo que destruiria a confiança no gate.
+
+#### 6.3.1 [R2] Em que fase cada hash é implementado (C4)
+
+**[FATO — divergência da R1]** A R1 dizia **duas** coisas incompatíveis sobre a fase dos hashes: §10 registrava `+ hashes` na entrega de **F5** (`preview` + `QuoteItemCostSnapshotService`), enquanto §13.4 (“**F4** — regras e hashes”), §13.10 (contagem `F4 (T-RL + T-HS) = 11`) e §19 (gate de saída de **F4**: “T-RL + T-HS”) colocavam `T-HS-01…03` em **F4**. A R2 fixa uma única resposta, sem tocar em `D-B1-06`:
+
+| Objeto | Onde é **implementado** | Onde é **consumido/persistido** | Prova |
+| --- | --- | --- | --- |
+| `composition_hash` | **F4** — canonicalização + hash sobre `TechnicalSheetCostComposition` (DTO criado em F1) | **F5** — gravado na coluna `composition_hash` do snapshot (§6.2) e comparado no `drift` (§6.4) | `T-HS-01…03` (§13.4) |
+| `cost_hash` | **F4** — hash sobre `insumos[].unit_cost` + `result.totals` + `quantity`, calculado a partir do envelope devolvido por `calculateFromComposition()` (disponível desde **F1**) | **F5** — gravado na coluna `cost_hash` do snapshot e comparado no `drift` | `T-HS-01…03` (§13.4) |
+| `policy_hash` / `price_hash` | **F6** — pertencem à política de precificação (§4.12), **não** a este núcleo | snapshot de preço (F6) | `T-PZ-03` (§13.9) |
+
+**Critério usado para escolher F4 (explicitado, não implícito):**
+
+1. **Dependência técnica real:** o snapshot de F5 grava `composition_hash` e `cost_hash` (§6.2) — logo os hashes **precisam existir antes** de F5 poder persistir. O contrário (implementar em F5) faria a entrega de F5 conter o próprio pré-requisito, sem fase anterior que o provasse.
+2. **Independência de `preview`:** o hash é função pura de (composição, resultado do motor). Ambos existem desde **F1** (`TechnicalSheetCostComposition` + `calculateFromComposition()`), portanto F4 pode implementar e provar `T-HS-01…03` **sem** `preview`, **sem** `CompositionAssembler` (criado em F5, §10.1) e **sem** escrita em banco.
+3. **Coerência com a matriz já aprovada na R1:** §13.4, §13.10 e §19 já contavam `T-HS` em F4; corrigir §10 (que era o único ponto divergente) mantém a contagem de aceite de §13.10 em **61** linhas sem alterar nenhum teste.
+
+**Responsabilidade por camada (preservada de `D-B1-06`):** o hash é **L2** — calculado e persistido no Comercial (`QuoteItemCostSnapshotService`, §6.1 “Quem grava: L2, **nunca** L3”; §1.4 “Persistir snapshot: L2”). **L3 não conhece hash**: a composição não carrega hash (§2.2) e o motor continua sem saber que existe snapshot. Os dois hashes continuam sendo **dois** (`composition_hash` = estrutura; `cost_hash` = dinheiro), com a separação exigida por `D-B1-06` e o teste `T-HS-01`.
+
+**[PENDÊNCIA]** A R2 escolheu F4 com o critério acima, mas **não** decide contra o Gerente: se ele preferir F5, o único ponto a mudar é esta subseção + a linha de F4/F5 de §10 e §10.1 (a matriz §13 e a contagem não mudam). Registro: `P-B1-13` (§18).
+
+
+
+**[RECOMENDAÇÃO]** `GET /configurations/{id}/snapshots/{snapshotId}/drift` (ou bloco em `preview`):
+
+```json
+{"data": {"composition_changed": false, "cost_changed": true,
+          "composition_hash": "...", "current_composition_hash": "...",
+          "cost_hash": "...", "current_cost_hash": "...",
+          "delta_total": "12.3400"}}
+```
+
+| Situação | Efeito |
+| --- | --- |
+| `composition_changed = true` | a ficha/regras mudaram: exige **novo snapshot** e nova decisão (não é erro, é aviso obrigatório) |
+| só `cost_changed = true` | aviso; a aprovação (B3) decide se revalida |
+| ambos `false` | nada a fazer |
+| Nunca | sobrescrever o snapshot existente |
+
+### 6.5 Imutabilidade
+
+| Regra | Detalhe |
+| --- | --- |
+| append-only | sem `PUT`/`DELETE`; model sem `update` exposto |
+| correção | novo snapshot com `supersedes_id` apontando o anterior; o anterior permanece |
+| quem lê | orçamento (B2) e aprovação (B3) leem **o snapshot**, não o motor |
+| auditoria | criação registrada no `AuditLogService` com `origin` (B0.1 disponível para uso) |
+
+
+---
+
+## 7. Fronteira comercial: custo vem do motor, preço só com política
+
+### 7.1 Regra de ouro
+
+**[FATO]** O motor entrega **custo** (`totals.total`, `totals.unit_cost`); não conhece cliente, margem, imposto, desconto ou comissão. **[R1]** Preço de venda existe no B1 **apenas** como saída do mecanismo de §4.12 sobre uma `PricingPolicy` aprovada — nunca como conta feita dentro do motor nem como constante no código.
+
+| O B1 pode (**R1**) | O B1 **continua** sem poder |
+| --- | --- |
+| ler o custo da versão ativa | inventar margem, markup, piso, alíquota, arredondamento ou vigência |
+| congelar o custo em snapshot | calcular preço **sem** `PricingPolicy` aprovada |
+| listar bloqueios ao vendedor | decidir se pode vender |
+| registrar a decisão de configuração | emitir/enviar proposta (B2/B3) |
+| calcular preço **pelo mecanismo** da política aprovada (§4.12) | alterar política sem aprovação humana (categoria **B**) |
+| devolver `422 pricing.policy_missing` | apresentar valor "provisório" como se fosse regra |
+
+**[INFERÊNCIA — R1]** A R0 dizia "o B1 não pode calcular preço de venda" e tratava preço como assunto exclusivo de B2/B3. A R1 corrige o **escopo** sem afrouxar a fronteira: o B1 especifica o **mecanismo** (§4.12) — contrato, estados, erros, snapshot, auditoria — e **não** os **números**, que continuam dependendo de decisão gerencial ainda não tomada (DA-03). A matemática comercial (margem, imposto, arredondamento de preço, vigência) nunca é presumida: ela é **dado da política**, e sem política o B1 responde `422`, não um número.
+
+### 7.2 DA-03 — nenhum parâmetro de precificação presumido
+
+**[FATO]** A decisão DA-03 de `GRAF-COM-01-B` R1 determina: nenhuma fórmula, margem, piso, percentual de despesa, arredondamento ou vigência pode ser presumido; a **mecânica** é especificável, a **regra** é decisão do Gerente.
+
+| Consequência no B1 | Detalhe |
+| --- | --- |
+| Nenhuma coluna de margem | `quote_item_configurations` e `quote_item_cost_snapshots` não têm `margin`, `markup`, `price` |
+| Nenhum default | se um parâmetro não foi aprovado, ele não existe — não há "provisório" |
+| `unit_cost` é custo | nunca é chamado de "preço unitário" em payload, rótulo ou tela |
+| Percentuais são **resultado** | nenhum efeito de §4.4 aceita percentual de despesa |
+
+### 7.3 Sem `PricingPolicy` aprovada ⇒ `422 pricing.policy_missing`
+
+**[RECOMENDAÇÃO]** Qualquer endpoint que **precise** de preço (fora do escopo do B1, previsto para B2/B3) responde:
+
+```json
+{"message": "Política de precificação não configurada.", "code": "pricing.policy_missing"}
+```
+
+com `422` — nunca um preço calculado por heurística, nunca `total × 1,3` como "padrão". O B1 **não** cria a política, não sugere valores e não bloqueia o cálculo de **custo** por causa dela.
+
+### 7.4 Autonomia A/B/C (DA-07/DA-08)
+
+**[FATO]** A classificação por categoria vale para **toda** ferramenta de escrita: A executa com gate e categoria; B exige aprovação humana vinculada a ação + sujeito + `payload_fingerprint`; C é proibida; sem categoria ⇒ `deny`.
+
+| Ação do B1 | Categoria | Motivo |
+| --- | --- | --- |
+| criar/editar **configuração** (rascunho) | **A** | não gera compromisso; reversível; custo derivado |
+| `preview` de custo | **A** | leitura pura |
+| criar/editar **regra de custo** | **B** | muda o custo de **todos** os orçamentos futuros do item — precisa de aprovação de gestor com `payload_fingerprint` da regra |
+| criar **snapshot** | **A** (automático no vínculo) | registro, não compromisso |
+| qualquer envio de proposta | **B** | fora do B1 (B2/B3) |
+
+**[INFERÊNCIA]** A regra de custo é o ponto mais sensível do B1: ela é dado de cadastro com efeito financeiro amplo. Classificá-la como B (e não A) é a leitura correta de DA-07 — e é o que justifica a permissão separada `commercial.cost_rules` (D-B1-07).
+
+### 7.5 Registro × compromisso (B-13/B-14 de `GRAF-COM-01-B`)
+
+| Conceito | Exemplo no B1 | Efeito |
+| --- | --- | --- |
+| **Registro** | configuração salva, snapshot, log de auditoria | não cria obrigação com cliente |
+| **Compromisso** | proposta enviada, preço prometido, prazo aceito | exige categoria B e aprovação |
+
+**[RECOMENDAÇÃO]** O B1 só produz **registro**. Nada no B1 envia, publica ou promete nada a ninguém — por isso o vendedor pode trabalhar inteiramente em categoria A, sem gate de aprovação, e o custo congelado continua auditável.
+
+### 7.6 O que o B1 entrega para B2 e B3
+
+| Artefato | Consumidor | Contrato |
+| --- | --- | --- |
+| `preview` (envelope + composição) | B2 (montagem do orçamento) | §5.4 |
+| `QuoteItemCostSnapshotService::snapshot($configuration, $quantity)` | B2 | grava §6.2; devolve o snapshot |
+| `composition_hash` / `cost_hash` | B3 (aprovação) | §6.3 |
+| `drift` | B3 (revalidação) | §6.4 |
+| Códigos de erro | B2/B3 | §11 |
+| Ausência de preço | B2/B3 | `422 pricing.policy_missing` (§7.3) |
+
+**[RECOMENDAÇÃO]** O B2 não deve reimplementar nada disso: se precisar de custo, chama `preview` e congela com `snapshot`. Duas implementações da mesma conta é o defeito que P1 (§1) proíbe.
+
+
+---
+
+## 8. Validação, erros e permissões
+
+### 8.1 Três camadas, sem sobreposição
+
+| Camada | Onde | Valida o quê |
+| --- | --- | --- |
+| 1. Transporte | `*Request` (L2) | tipos, presença, faixas numéricas, existência de ids por `Rule::exists` **com escopo de empresa** |
+| 2. Domínio L2 | `ItemConfigurationService` / `CostRuleValidator` | coerência entre campos (tipo do atributo × coluna preenchida, alvo pertence à versão, geometria necessária, conflito de regras) |
+| 3. Motor L3 | §2.6 + R-16 + D-2 | estrutura da composição, aptidão, custo zero |
+
+**[INFERÊNCIA]** As camadas 1-2 recusam **antes** de tocar o motor; a camada 3 nunca é "pré-validada" em L2 (duplicaria regra e criaria divergência). O motor devolve `ready=false` + `blockers`; a conversão HTTP de L3 (`409`/`422 cost.blocked`) é **reaproveitada** pelo B1 sem alteração (§5.4).
+
+### 8.2 Validações de L2 (códigos em §11)
+
+| # | Situação | HTTP | Código |
+| --- | --- | --- | --- |
+| 1 | item inexistente / de outra empresa | 404 | `configuration.item_not_found` |
+| 2 | item sem versão ativa de ficha | 422 | `configuration.item_without_active_version` |
+| 3 | atributo obrigatório sem escolha | 422 | `configuration.required_choice_missing` |
+| 4 | valor incompatível com `value_type` | 422 | `configuration.choice_type_mismatch` |
+| 5 | opção não pertence ao atributo | 422 | `configuration.choice_foreign_option` |
+| 6 | atributo não pertence ao item | 422 | `configuration.choice_foreign_attribute` |
+| 7 | geometria necessária e medida ausente/zero | 422 | `configuration.measure_missing` |
+| 8 | configuração de outra empresa | 404 | `configuration.not_found` |
+| 9 | configuração já vinculada a orçamento | 409 | `configuration.locked` |
+| 10 | regra com `effect_type` fora do vocabulário | 422 | `configuration.rule_effect_unsupported` |
+| 11 | alvo da regra fora da versão pinada | 422 | `configuration.rule_target_foreign` |
+| 12 | condição inválida (faixa invertida, atributo inexistente) | 422 | `configuration.rule_condition_invalid` |
+| 13 | duas regras com mesmo alvo e valores diferentes | 409 | `configuration.rule_conflict` |
+| 14 | regra com campo monetário no payload | 422 | `configuration.rule_money_forbidden` |
+| 15 | `precedence` duplicada no escopo | 422 | `configuration.rule_precedence_duplicated` |
+
+### 8.3 Validações de composição (motor, `422`)
+
+| Situação | Código |
+| --- | --- |
+| quantidade ≤ 0 | `quantity` (validação existente, sem código novo) |
+| empresa da configuração ≠ empresa da ficha | `composition.company_mismatch` |
+| `base_quantity`/`base_unit`/`commercial_unit_factor` divergentes da versão | `composition.version_mismatch` |
+| referência a insumo de outra empresa / inexistente / sem unidade resolvível | `composition.reference_unresolved` (código único — §4.13; a R0 tinha um segundo código, ver I-02) |
+| etapa/vínculo sem id ou repetido | `composition.structure_invalid` |
+| unidade fora do vocabulário | `composition.unit_unknown` |
+| quantidade negativa em vínculo | `composition.quantity_invalid` |
+
+**[RECOMENDAÇÃO]** Cada `422` de composição traz `errors` no formato Laravel (`campo → [mensagens]`) **e** `code`, para que a tela destaque o campo sem depender do texto da mensagem.
+
+### 8.4 Mensagens
+
+| Regra | Detalhe |
+| --- | --- |
+| Idioma | pt-BR, igual ao resto do produto |
+| Não vazar | mensagem de outro tenant nunca cita código/nome do registro alheio (isolamento ⇒ 404 genérico) |
+| Bloqueio do motor | mantém a mensagem existente (ex.: `"Material sem custo unitário declarado."`), não é reescrita em L2 |
+| `blockers[].path` | caminho da **ficha** (ex.: `stages.1.materials.0.material_id`) para o CTA "Corrigir na ficha" continuar funcionando |
+| Semântica de `422` | erro de **entrada**; bloqueio de cálculo é `422 cost.blocked` com `errors.calculation_blockers` (códigos de §11.2 intactos) — a distinção não muda no B1 |
+
+### 8.5 Permissões e autorização
+
+| Ação | Permissão | Categoria (DA-07) |
+| --- | --- | --- |
+| ver configurações | `commercial.configurations,view` | leitura |
+| criar/editar configuração | `commercial.configurations` (`create`/`update`) | **A** |
+| `preview` de custo | `commercial.configurations,update` | **A** |
+| ver regras de custo | `commercial.cost_rules,view` | leitura |
+| criar/editar/inativar regra | `commercial.cost_rules` (`create`/`update`) | **B** (aprovação de gestor com `payload_fingerprint`) |
+| ver política de precificação | `commercial.pricing_policies,view` | leitura |
+| criar/editar/versionar política de precificação | `commercial.pricing_policies` (`create`/`update`) | **B** (muda preço de **todos** os orçamentos futuros — §4.12) |
+| calcular preço de item (diagnóstico) | `commercial.pricing_policies,view` | **A** (leitura pura, sem escrita) |
+| ver/editar ficha técnica | `technical.sheets` (existente) | inalterado |
+
+| Regra | Detalhe |
+| --- | --- |
+| Sem permissão | `403` do `module.permission` (comportamento existente) |
+| `permissions()` | `GET .../permissions` devolve as capacidades do usuário, como nos outros grupos |
+| Regra de custo × ficha | quem só tem `commercial.cost_rules` **não** ganha escrita em ficha, e vice-versa |
+| Sem escalada | nenhum endpoint do B1 altera permissões, papéis ou `GroupModulePermission` |
+
+### 8.6 Isolamento multiempresa (prova exigida)
+
+| Regra | Detalhe |
+| --- | --- |
+| Toda consulta | `forCompany($companyId)` (convenção §2.7 do `GRAF-COM-B0`) |
+| `company_id` do cliente | **ignorado**; vem do `company.context` |
+| Insumo de outra empresa | `422 composition.reference_unresolved` — **mesma** resposta de insumo inexistente (§4.13); nada na resposta distingue os dois casos |
+| Configuração/regra de outra empresa | `404` |
+| Prova | `VerifiesCompanyIsolation` (`tests/Support/VerifiesCompanyIsolation.php`, B0.3) aplicado a `/commercial/configurations` e `/commercial/cost-rules` — §13.6 |
+
+
+---
+
+## 9. Estruturas de dados (só L2) e migrations
+
+### 9.1 Cinco migrations novas, todas em `migrations-core`
+
+**[FATO]** O caminho operacional é `backend/database/migrations-core` (`php artisan make:migration` já grava lá); `backend/database/migrations` está congelado (`CoreMigrationPaths`). **Nenhuma** migration toca tabela existente de ficha, material, recurso ou catálogo — todas são `Schema::create`.
+
+| # | Migration | Tabela | Observação |
+| --- | --- | --- | --- |
+| M1 | `create_quote_item_configurations_table` | `quote_item_configurations` | cabeçalho + medidas + versão pinada |
+| M2 | `create_quote_item_configuration_choices_table` | `quote_item_configuration_choices` | um valor por atributo |
+| M3 | `create_item_cost_effect_rules_table` | `item_cost_effect_rules` | condição → efeito |
+| M4 | `create_item_cost_effect_rule_options_table` | `item_cost_effect_rule_options` | apoio de `attribute_option_in` |
+| M5 | `create_quote_item_cost_snapshots_table` | `quote_item_cost_snapshots` | append-only (§6.2) |
+
+### 9.2 `quote_item_configurations`
+
+```
+id, company_id → companies, catalog_item_id → catalog_items,
+technical_sheet_version_id → technical_sheet_versions,
+status (varchar 20, default 'draft')          -- draft | ready | archived
+width_m decimal(10,4) null, height_m decimal(10,4) null,
+linked_to_quote_item boolean default false,
+created_by → users, updated_by → users, archived_at nullable, timestamps
+unique (company_id, id)                        -- apoio a FKs compostas não usado; só index
+index (company_id, catalog_item_id), index (company_id, status)
+```
+
+| Regra | Detalhe |
+| --- | --- |
+| Sem dinheiro | nenhuma coluna de custo/preço (§4.9 proibição 1) |
+| Versão obrigatória | `technical_sheet_version_id` sempre preenchido (pinada na criação) |
+| Medidas opcionais no schema | obrigatoriedade é regra de domínio (§8.2 item 7), porque depende das regras do item |
+| `status` | nunca aceito do cliente na criação |
+
+### 9.3 `quote_item_configuration_choices`
+
+```
+id, company_id, quote_item_configuration_id → quote_item_configurations (cascade),
+catalog_item_attribute_id → catalog_item_attributes,
+catalog_attribute_option_id → catalog_attribute_options null,
+value_text varchar(255) null, value_number decimal(15,4) null, value_boolean bool null,
+timestamps
+unique (quote_item_configuration_id, catalog_item_attribute_id)
+index (company_id, catalog_item_attribute_id)
+```
+
+**[RECOMENDAÇÃO]** exatamente uma das quatro colunas de valor preenchida, conforme `value_type` — invariante garantido pelo serviço e coberto por teste (não há `CHECK` no padrão do projeto).
+
+### 9.4 `item_cost_effect_rules`
+
+```
+id, company_id, catalog_item_id → catalog_items,
+technical_sheet_version_id → technical_sheet_versions,
+code varchar(40), name varchar(120), is_active boolean default true,
+precedence unsignedSmallInteger,
+condition_type varchar(40),
+catalog_item_attribute_id nullable, compare_option_id nullable,
+compare_number_min decimal(15,4) null, compare_number_max decimal(15,4) null,
+compare_boolean bool null, measure_field varchar(20) null,
+effect_type varchar(40),
+target_stage_id → technical_sheet_stages null, target_material_link_id → technical_sheet_stage_materials null,
+stage_key varchar(40) null,
+value_material_id nullable, value_resource_id nullable,
+consumption_source varchar(10) null, value_quantity decimal(12,4) null,
+value_unit varchar(20) null, factor_material_unit decimal(16,6) null, factor_base_unit decimal(16,6) null,
+value_minutes decimal(10,4) null, quantity decimal(10,4) null, is_primary bool null,
+effect_payload json null, notes varchar(255) null,
+created_by, updated_by, timestamps
+unique (company_id, catalog_item_id, technical_sheet_version_id, code)
+unique (company_id, catalog_item_id, technical_sheet_version_id, precedence)
+index (company_id, catalog_item_id, technical_sheet_version_id, is_active)
+```
+
+| Regra | Detalhe |
+| --- | --- |
+| Sem coluna monetária | não existe `value_cost`, `value_price`, `margin` (§4.9) |
+| `effect_payload` só para `add_stage` | `422 configuration.rule_effect_unsupported` se usado com outro efeito |
+| Alvo duplo não permitido | `target_stage_id` **ou** `stage_key`, nunca os dois |
+| `is_active` | desligar não apaga (auditoria) |
+
+### 9.5 `quote_item_cost_snapshots`
+
+Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não há `PUT`), com `supersedes_id`.
+
+### 9.6 Seeder e navegação
+
+| Item | Ação |
+| --- | --- |
+| `CoreModuleSeeder` | duas linhas novas após :183-185 — `Configurações de item` (`commercial.configurations`) e `Regras de custo` (`commercial.cost_rules`) |
+| Menu lateral | **[RECOMENDAÇÃO]** **nenhum** item novo: a configuração é aberta a partir do item de catálogo (evita migrar `modules.order` e evita decisão de IA/menu como a DP-01 do `GRAF-UX-03`) |
+| Migration de navegação | desnecessária, pelas razões acima |
+| `php artisan gpros:provision-core` | idempotente; roda o seeder atualizado em dev |
+
+
+---
+
+## 10. Sequência de implementação (fases do B1)
+
+**[RECOMENDAÇÃO]** **sete fases (F1–F7)** — a R1 dizia “seis fases” por erro de contagem (C3) —, cada uma com entrega verificável e **sem** big bang. A ordem existe por um motivo técnico: F1 é a única que toca L3 e precisa ficar verde **antes** de existir qualquer código comercial, senão um defeito de extração e um defeito de L2 chegam juntos e não se distinguem. As **condições para iniciar** cada fase estão em **§10.3** (gate único) e repetidas, como dependência, em §19.
+
+| Fase | Entrega | Toca L3? | Migration | Critério de aceite |
+| --- | --- | --- | --- | --- |
+| **F1** | Extração do núcleo: `TechnicalSheetCostComposition` + 3 DTOs de etapa, `…Projector`, `CostInsumoResolver`, `CostInsumoMap`, `calculateFromComposition()`, `evaluateComposition()` | **sim** (só aditivo) | nenhuma | §3.8 verde + 19 testes de `TechnicalSheetCostCalculationTest` intactos |
+| **F2** | Migrations M1-M5, models, presenters, factories | não | **5** | `php artisan migrate` + suíte existente verde |
+| **F3** | Configuração: service, `Store/UpdateQuoteItemConfigurationRequest`, controller, rotas, `/options`, `/permissions` | não | — | §8.2 itens 1-9 cobertos por feature test |
+| **F4** | Regras de custo: `CostRuleValidator`, controller, rotas, `copy` + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) | não | — | §8.2 itens 10-15 + conflito §4.6 + `T-HS-01…03` |
+| **F5** | `preview` (wiring motor) + `QuoteItemCostSnapshotService` + **persistência dos hashes (§6.3.1)** + `drift` | não | — | §5.4, §6.3, §6.4 |
+| **F6** | Precificação (mecanismo): `PricingService` + `PricingPolicy` (model/migration **após** D-B1-12) + `PriceResult` + **hashes de preço** (`policy_hash`/`price_hash`) + erros `pricing.*` + permissão `commercial.pricing_policies` | não | **1** (bloqueada por D-B1-12) | T-PZ-01…09 (§13.9) verdes **com política de fixture**; sem política real ⇒ `422 pricing.policy_missing` |
+| **F7** | Homologação: feature tests completos, isolamento (§13.6), roteiro de navegador, relatório | não | — | matriz §13 toda verde + evidências |
+
+### 10.1 Arquivos previstos
+
+| Fase | Criados | Alterados |
+| --- | --- | --- |
+| F1 | `TechnicalSheets/Support/Cost/TechnicalSheetCostComposition.php`, `CompositionStage.php`, `CompositionMaterialLink.php`, `CompositionResourceLink.php`, `TechnicalSheetCostCompositionProjector.php`, `TechnicalSheetCostInsumoResolver.php`, `CostInsumoMap.php` | `TechnicalSheetCostService.php`, `TechnicalSheetReadinessService.php` |
+| F2 | 5 migrations, `Models/QuoteItemConfiguration.php`, `QuoteItemConfigurationChoice.php`, `ItemCostEffectRule.php`, `QuoteItemCostSnapshot.php` + presenters/factories | `CoreModuleSeeder.php` |
+| F3 | `Services/ItemConfigurationService.php`, `Requests/StoreQuoteItemConfigurationRequest.php`, `Requests/UpdateQuoteItemConfigurationRequest.php`, `Controllers/ItemConfigurationController.php`, `Routes/api.php` (grupo novo) | — |
+| F4 | `Services/CostRuleValidator.php`, `Support/Cost/CompositionHasher.php` (canonicalização §6.3: `composition_hash` + `cost_hash`), `Controllers/ItemCostRuleController.php`, `Requests/*RuleRequest.php` | `Routes/api.php` |
+| F5 | `Services/QuoteItemCostSnapshotService.php` (grava os dois hashes, §6.3.1), `Services/CompositionAssembler.php` (pipeline §4.11) | `Controllers/ItemConfigurationController.php` |
+| F6 | `Services/PricingService.php`, `Support/Pricing/PriceResult.php`, `Models/PricingPolicy.php`, `Requests/*PricingPolicyRequest.php`, `Controllers/PricingPolicyController.php`, migration `create_pricing_policies_table` | `Routes/api.php`, `CoreModuleSeeder.php` |
+| F7 | `tests/Feature/CommercialItemConfigurationTest.php`, `ItemCostRuleTest.php`, `ItemCostPreviewTest.php`, `ItemCostSnapshotTest.php`, `PricingPolicyTest.php`, `tests/Unit/TechnicalSheetCostCompositionProjectorTest.php` | — |
+
+**[FATO]** Todos os arquivos criados ficam em `app/Modules/Commercial/**` (L2), exceto os de F1, que ficam em `app/Modules/TechnicalSheets/**` (L3).
+
+### 10.2 Regra de corte
+
+| Se durante a fase… | Então |
+| --- | --- |
+| F1 exigir mudar contrato público ou fórmula | **STOP** (é a condição de §3.9) |
+| F1 não fechar §3.8 | **STOP**: não iniciar F2 |
+| F3 descobrir necessidade de campo de preço | **STOP**: é decisão de `PricingPolicy` (§7.3) |
+| F4 precisar de efeito monetário | **STOP**: §4.9 proibição 1 |
+| F5 precisar de versão nova da ficha automaticamente | **STOP**: D-B1-09 |
+| F6 exigir **qualquer** parâmetro de precificação (alíquota, margem, piso, arredondamento, vigência) | **STOP**: DA-03 — o parâmetro é decisão do Gerente (D-B1-12/§18), nunca default de código |
+| F6 exigir política "provisória" para os testes | **STOP**: usa-se política de **fixture**; política provisória em produção é proibida (§4.12) |
+| qualquer fase (F1–F7) for iniciada sem **homologação desta revisão** e **autorização específica** do Gerente | **STOP**: §10.3 |
+
+### 10.3 [R2] Gate de implementação (regra única)
+
+**Esta subseção é a fonte única** das condições para iniciar qualquer fase. §0, §14.3, §15.2, §15.5, §15.6, §19 e §21 apenas a referenciam — se algum desses pontos divergir dela, **vale esta tabela** e o ponto divergente é defeito documental.
+
+| Etapa | Dependência para **iniciar** |
+| --- | --- |
+| **F1–F4** | **Homologação desta arquitetura** (R2) **e autorização específica do Gerente para a fase**. `D-B1-10`, `D-B1-11` e `D-B1-12` **não** impedem F1–F4, desde que não alterem seus contratos |
+| **F5** | F4 verde **+ `D-B1-10` aprovada** (o snapshot precisa registrar o conjunto de regras aplicado) + autorização específica |
+| **Efeito `add_stage`** (dentro de F4) | **`D-B1-11` aprovada**. Sem ela o efeito permanece **desabilitado por configuração** (§3.5.1/§4.8) e F4 segue com os demais efeitos |
+| **F6** | **`D-B1-12` aprovada + política comercial aplicável aprovada** + autorização específica. Sem política, `PricingService` responde `422 pricing.policy_missing` (§7.3) e **nenhum** parâmetro é presumido (DA-03) |
+| **F7** | **Fases anteriores concluídas**, **evidências** produzidas (§13) **e homologação** do Gerente + autorização específica |
+
+**[FATO] Regras que valem para todas as fases:**
+
+1. **Nenhuma** fase começa sem **autorização específica** do Gerente — a homologação da arquitetura autoriza a *sequência*, não a execução de cada fase.
+2. **Nenhuma** fase começa sem a fase anterior **verde** por seu gate de saída (§19): F1 é a prova que autoriza as demais.
+3. `D-B1-10`, `D-B1-11` e `D-B1-12` **não bloqueiam** F1–F4; bloqueiam, respectivamente, **F5**, o **efeito `add_stage`** e **F6**. Aqui não há bloqueio integral da implementação: o que existe é dependência por contrato.
+4. Se uma das decisões pendentes for aprovada de forma que **mude contrato** de uma fase já iniciada, vale §15.4 (STOP 1) — não se adapta a fase em curso por conta própria.
+
+
+---
+
+## 11. Catálogo de códigos de erro
+
+### 11.1 Códigos novos (L2)
+
+**[RECOMENDAÇÃO]** constantes em `App\Modules\Commercial\Support\ItemCostCodes` (uma classe, sem strings soltas), no padrão de `TechnicalSheetCostService::CODE_*`:
+
+| Código | HTTP | Camada | Mensagem (pt-BR) |
+| --- | --- | --- | --- |
+| `configuration.item_not_found` | 404 | L2 | Item de catálogo não encontrado. |
+| `configuration.item_without_active_version` | 422 | L2 | O item não possui ficha técnica com versão ativa. |
+| `configuration.required_choice_missing` | 422 | L2 | Escolha obrigatória não informada: {atributo}. |
+| `configuration.choice_type_mismatch` | 422 | L2 | Valor incompatível com o tipo do atributo {atributo}. |
+| `configuration.choice_foreign_option` | 422 | L2 | A opção não pertence ao atributo {atributo}. |
+| `configuration.choice_foreign_attribute` | 422 | L2 | O atributo não pertence ao item. |
+| `configuration.measure_missing` | 422 | L2 | Informe largura e altura: a regra {regra} consome por área. |
+| `configuration.not_found` | 404 | L2 | Configuração não encontrada. |
+| `configuration.locked` | 409 | L2 | Configuração já usada por um orçamento e não pode ser alterada. |
+| `configuration.rule_effect_unsupported` | 422 | L2 | Efeito de custo não suportado: {effect_type}. |
+| `configuration.rule_target_foreign` | 422 | L2 | O alvo da regra não pertence à versão da ficha. |
+| `configuration.rule_condition_invalid` | 422 | L2 | Condição da regra inválida. |
+| `configuration.rule_conflict` | 409 | L2 | Duas regras alteram o mesmo alvo com valores diferentes. |
+| `configuration.rule_money_forbidden` | 422 | L2 | Regra de custo não pode declarar valor monetário. |
+| `configuration.rule_precedence_duplicated` | 422 | L2 | Já existe regra com a precedência {n}. |
+| `composition.company_mismatch` | 422 | L3 | A configuração e a ficha pertencem a empresas diferentes. |
+| `composition.version_mismatch` | 422 | L3 | A composição não corresponde à versão informada. |
+| `composition.reference_unresolved` | 422 | L3 | Insumo ou referência de composição não resolvida. |
+| `composition.structure_invalid` | 422 | L3 | Estrutura da composição inválida. |
+| `composition.unit_unknown` | 422 | L3 | Unidade desconhecida: {unidade}. |
+| `composition.quantity_invalid` | 422 | L3 | Quantidade inválida na composição. |
+| `pricing.policy_missing` | 422 | L2 (F6) | Política de precificação não configurada. |
+| `pricing.policy_incomplete` | 422 | L2 (F6) | Política de precificação incompleta: informe {campos}. |
+| `pricing.policy_version_invalid` | 422 | L2 (F6) | Versão de política inexistente ou inativa. |
+
+### 11.2 Códigos herdados (não renomeados)
+
+| Código | Origem | Onde continua | HTTP |
+| --- | --- | --- | --- |
+| `version.not_active` | `TechnicalSheetCostService::CODE_VERSION_NOT_ACTIVE` (:37) | `blockers[]` do serviço | `409` (:220-230) |
+| `material.zero_cost` | `CODE_MATERIAL_ZERO_COST` (:40) | `blockers[]` do serviço | `422 cost.blocked` |
+| `stage.resource_zero_cost` | `CODE_RESOURCE_ZERO_COST` (:43) | `blockers[]` do serviço | `422 cost.blocked` |
+| 15 códigos de R-16 | `TechnicalSheetReadinessService` (§3.5) | `blockers[]` do serviço | `422 cost.blocked` |
+| `cost.blocked` | `TechnicalSheetController::versionCost` (:238) | envelope de erro | `422` |
+
+| Regra | Detalhe |
+| --- | --- |
+| Proibido renomear | qualquer código de §11.2 mantém string exata |
+| Proibido mudar a conversão | o B1 reusa `409` para `version.not_active` e `422 cost.blocked` para os demais bloqueios; nenhum código de bloqueio vira código de validação de L2 |
+| Novos códigos de bloqueio | só se o motor ganhar regra nova — fora do B1 |
+
+### 11.3 Formato da resposta de erro
+
+**[RECOMENDAÇÃO]** igual ao padrão do produto:
+
+```json
+{
+  "message": "Duas regras alteram o mesmo alvo com valores diferentes.",
+  "code": "configuration.rule_conflict",
+  "errors": {"rules": ["Duas regras alteram o mesmo alvo com valores diferentes."]}
+}
+```
+
+`code` é aditivo (não substitui `message`/`errors`), para não quebrar o tratamento atual do frontend.
+
+---
+
+### 11.4 [R1] Correspondência com os códigos **sugeridos** no `GRAF-COM-B1-DIAG-01`
+
+O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contrato **vinculante**. A correspondência abaixo evita que a implementação invente um terceiro nome:
+
+| Situação (`DIAG-01` §6.6) | Código sugerido no diagnóstico | Código **adotado** aqui |
+| --- | --- | --- |
+| configuração obrigatória incompleta | `item.configuration_incomplete` | `configuration.required_choice_missing` / `configuration.measure_missing` (separados por natureza) |
+| escolha fora do vocabulário | `item.configuration_invalid_choice` | `configuration.choice_type_mismatch` / `configuration.choice_foreign_option` / `configuration.choice_foreign_attribute` |
+| composição derivada inapta | `cost.blocked` + `calculation_blockers` | **igual** (herdado, §11.2) |
+| insumo com custo zero | `material.zero_cost` / `stage.resource_zero_cost` | **igual** (herdado, §11.2) |
+| versão não ativa | `version.not_active` (409) | **igual** (herdado, §11.2) |
+| registro de outra empresa | 404 | 404 na L2; `composition.reference_unresolved` (422, corpo uniforme) no motor — §4.13.1 |
+| quantidade inválida | `quantity` (422) | **igual** (request existente) |
+
+**[INFERÊNCIA]** A única divergência de nome é intencional e está justificada: os dois códigos "genéricos" do diagnóstico escondiam naturezas diferentes de erro (falta de escolha × falta de medida; tipo × opção × atributo) e um deles (`item.configuration_invalid_choice`) misturava erro de entrada com erro de vínculo. Separar melhora a mensagem ao vendedor sem ampliar o número de conceitos.
+
+## 12. Compatibilidade — o que não pode quebrar
+
+### 12.1 Contratos preservados (verificação obrigatória)
+
+| Contrato | Origem | Risco no B1 | Defesa |
+| --- | --- | --- | --- |
+| `GET /api/v1/technical-sheets/{id}/versions/{versionId}/cost` | `GRAF-BASE-04.C1` | alteração de envelope | §3.9 + `TechnicalSheetCostCalculationTest` |
+| 15 códigos de aptidão | `GRAF-BASE-04.B` R-16 | relaxamento acidental | §3.5 (extração, não reescrita) |
+| D-2 (`material.zero_cost`, `stage.resource_zero_cost`) | `GRAF-BASE-04.C1` | remoção ao refatorar | §3.6 |
+| D-5 (`version.not_active`) | `GRAF-BASE-04.B` | mudança de portão | §3.4 portão 4 |
+| DA-05 (variável descritiva) | `GRAF-BASE-04.B` | geometria em variável | §4.10 |
+| DA-07/R-05 (dimensão) | `GRAF-BASE-04.B` | conversão inventada | §4.3/§4.7 |
+| D-3 (`ceil(Q/BQ)`) | `GRAF-BASE-04.C1` | recálculo em L2 | §2.1 (L2 não recalcula) |
+| R-13 F1/F2/F3 (modalidade de preparação) | `GRAF-BASE-04.R13` | efeito de preparação | §4.4 (#5 só tempo; dinheiro proibido) |
+| Módulos Comercial existentes | `GRAF-COM-02` | colisão de rotas/permissões | §5.1 prefixo novo, §5.2 slugs novos |
+| Isolamento multiempresa | `GRAF-COM-B0` | vazamento | §8.6 + §13.6 |
+
+### 12.2 Compatibilidade do envelope (contrato congelado)
+
+| Situação | Antes do B1 | Depois do B1 |
+| --- | --- | --- |
+| Ficha com ficha ativa e custos | `200` + `data` (envelope com `result`) | idêntico |
+| Ficha com pendência (R-16/D-2) | `422 cost.blocked` + `errors.calculation_blockers` | idêntico |
+| Versão não ativa | `409 version.not_active` + `errors.status` | idêntico |
+| Item inexistente | `404` | idêntico |
+| Quantidade inválida | `422` (`quantity`) | idêntico |
+| Caminho comercial | não existia | mesma conversão HTTP + bloco `composition` no `200` |
+
+**[INFERÊNCIA]** O bloco `composition` é **aditivo e exclusivo do caminho comercial**: a resposta do endpoint de ficha não ganha campo novo, então nenhum consumidor existente (tela da ficha, testes, `technicalSheetService.ts`) percebe o B1.
+
+### 12.3 Versionamento de ficha durante o B1
+
+| Cenário | Comportamento |
+| --- | --- |
+| Nova versão publicada após criar configuração | configuração continua na versão antiga; `preview` devolve `409 version.not_active` (§3.7) |
+| Regras da versão antiga | continuam válidas para a versão antiga; `copy` é explícito (§5.6) |
+| Ficha sem versão ativa | `422 configuration.item_without_active_version` na criação |
+
+
+---
+
+## 13. Matriz de testes
+
+### 13.1 F1 — equivalência (o teste que autoriza o resto)
+
+| ID | Teste | Arquivo | Asserção central |
+| --- | --- | --- | --- |
+| T-EQ-01 | `calculate()` ≡ `calculateFromComposition()` para **todas** as versões das fixtures | `tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php` | array idêntico, `calculated_at` normalizado |
+| T-EQ-02 | mesma equivalência com `blockers` de R-16 (versão com pendência) | idem | bloqueios na mesma ordem |
+| T-EQ-03 | mesma equivalência com bloqueios de D-2 (material/recurso custo zero) | idem | `code` e `path` idênticos |
+| T-EQ-04 | versão não ativa ⇒ `version.not_active` nos dois caminhos | idem | `status` igual |
+| T-EQ-05 | `q` em `["0.0001","1","1000","1000.5"]` | idem | aritmética idêntica (BCMath) |
+
+**[RECOMENDAÇÃO]** T-EQ-01 deve rodar contra **todas** as versões retornadas por `TechnicalSheetVersion::query()` da empresa de teste, e não contra fixtures escolhidas a dedo — assim uma versão nova no banco de dev nunca passa despercebida.
+
+### 13.2 F1 — projeção e resolução de insumos
+
+| ID | Teste | Asserção |
+| --- | --- | --- |
+| T-PR-01 | `project($version)` preserva ids, sequências, tempos, quantidades, unidades e fatores | igualdade campo a campo |
+| T-PR-02 | modo de preparação (`stage`/`resource`/`stage_plus_resource`) projetado corretamente | 3 casos |
+| T-PR-03 | `CostInsumoResolver` busca **só** da empresa | insumo de outra empresa ⇒ ausente |
+| T-PR-04 | segunda resolução não gera consulta nova (mapa em memória) | contador de queries |
+| T-PR-05 | projeção não dispara lazy load (relações já carregadas) | `preventLazyLoading` no teste |
+
+### 13.3 F3 — configuração
+
+| ID | Teste | Asserção |
+| --- | --- | --- |
+| T-CF-01 | criar configuração fixa a versão ativa | `technical_sheet_version_id` correto |
+| T-CF-02 | item sem versão ativa ⇒ `422` | código exato |
+| T-CF-03 | atributo obrigatório ausente ⇒ `422` | código + atributo na mensagem |
+| T-CF-04 | valor incompatível com `value_type` ⇒ `422` | 4 tipos |
+| T-CF-05 | `PUT` em configuração vinculada ⇒ `409` | `configuration.locked` |
+| T-CF-06 | `PUT` não troca versão | campo imutável |
+| T-CF-07 | `/options` lista só itens com versão ativa | contagem |
+| T-CF-08 | `company_id` do payload é ignorado | cria na empresa do token |
+| T-CF-09 | geometria exigida sem medida ⇒ `422` | `configuration.measure_missing` |
+
+### 13.4 F4 — regras e hashes (`composition_hash`/`cost_hash`, §6.3.1)
+
+| ID | Teste | Asserção |
+| --- | --- | --- |
+| T-RL-01 | `effect_type` desconhecido ⇒ `422` | `rule_effect_unsupported` |
+| T-RL-02 | alvo de outra versão ⇒ `422` | `rule_target_foreign` |
+| T-RL-03 | alvo de outra empresa ⇒ `422`/`404` | isolamento |
+| T-RL-04 | duas regras, mesmo alvo, **valores iguais** ⇒ aplica uma vez | sem erro |
+| T-RL-05 | duas regras, mesmo alvo, **valores diferentes** ⇒ `409` | `rule_conflict` |
+| T-RL-06 | `precedence` duplicada ⇒ `422` | `rule_precedence_duplicated` |
+| T-RL-07 | payload com campo monetário ⇒ `422` | `rule_money_forbidden` |
+| T-RL-08 | regra inativa não altera a composição | resultado igual ao sem-regra |
+| T-HS-01 | mesma composição + custos diferentes ⇒ `composition_hash` igual, `cost_hash` diferente | §6.3 |
+| T-HS-02 | hashes estáveis entre duas execuções | determinismo |
+| T-HS-03 | hash não inclui `calculated_at` | mudança de relógio não muda hash |
+
+
+### 13.5 F5 — preview e snapshot
+
+| ID | Teste | Asserção |
+| --- | --- | --- |
+| T-PV-01 | `preview` devolve envelope do motor + bloco `composition` | campos presentes |
+| T-PV-02 | `preview` não escreve nada | snapshot de tabelas antes/depois |
+| T-PV-03 | substituição de material altera o custo do material e nada mais | totais por etapa |
+| T-PV-04 | `add_stage` acrescenta etapa ao total e mantém as demais | soma |
+| T-PV-05 | `remove_stage` remove a etapa do total | soma |
+| T-PV-06 | configuração com regra de área usa `area_m2` na quantidade | valor exato (4 casas) |
+| T-SN-01 | snapshot grava composição + insumos + resultado | campos completos |
+| T-SN-02 | snapshot é imutável (sem `PUT`) | rota inexistente + model |
+| T-SN-03 | `supersedes_id` encadeia correção | 2 snapshots |
+| T-SN-04 | `drift` detecta mudança de custo sem mudança de composição | flags |
+| T-SN-05 | snapshot não pede preço | sem campo monetário além de custo |
+
+### 13.6 Isolamento (harness B0.3)
+
+| ID | Teste | Trait |
+| --- | --- | --- |
+| T-IS-01 | `GET /commercial/configurations/{id}` de outra empresa ⇒ `404` | `assertForeignRecordIsNotAccessible` |
+| T-IS-02 | `GET /commercial/configurations` só traz as da empresa | `assertIndexIsScopedToOwnCompany` |
+| T-IS-03 | `POST /commercial/configurations` ignora `company_id` do cliente | `assertStoreIgnoresClientCompanyId` |
+| T-IS-04 | item de outra empresa ⇒ `404` | `assertClientCompanyIdIsNotAuthoritative` |
+| T-IS-05 | regra com alvo de outra empresa ⇒ recusa | `assertForeignRecordIsNotAccessible` |
+| T-IS-06 | insumo de outra empresa no preview ⇒ `422` **idêntico** ao de insumo inexistente | `composition.reference_unresolved` (corpo comparado byte a byte com o do caso "inexistente") |
+
+### 13.7 Regressão do que não pode mudar
+
+| ID | Teste | Asserção |
+| --- | --- | --- |
+| T-RG-01 | `TechnicalSheetCostCalculationTest` (19 testes) | inalterado e verde |
+| T-RG-02 | `TechnicalSheetsModuleTest` (13 testes) | inalterado e verde |
+| T-RG-03 | `GET .../cost` não ganha campo novo | shape do JSON |
+| T-RG-04 | `tsc --noEmit` | exit 0 |
+| T-RG-05 | `next build` | exit 0 |
+
+### 13.8 Homologação em navegador
+
+| ID | Cenário | Evidência |
+| --- | --- | --- |
+| T-HM-01 | abrir item do catálogo → criar configuração → `preview` com dados reais | captura + JSON do roteiro |
+| T-HM-02 | regra de área altera consumo (expectativa derivada da API, não escrita à mão) | JSON comparado |
+| T-HM-03 | bloqueio real do motor (D-2) exibido no caminho comercial | captura do `blockers` |
+| T-HM-04 | zero escrita: contagem de métodos não seguros = só `POST` de login | `unexpectedWrites = 0` |
+| T-HM-05 | `consoleErrors = 0` / `unexpectedApiErrors = 0` | log do roteiro |
+
+**[FATO]** O runner oficial é `infrastructure/tests/run-suites.sh suites` (ambiente MySQL 8.0 exclusivo em Docker, rede `internal`, execução serial por lock). **[RECOMENDAÇÃO]** as evidências de T-HM seguem o padrão das fases anteriores (Chrome headless + CDP, 1600 × 1000, login real, saída em `docs/reports/evidence/GRAF-COM-B1/`).
+
+### 13.9 [R1] F6 — precificação (mecanismo)
+
+| ID | Teste | Asserção |
+| --- | --- | --- |
+| T-PZ-01 | política ausente ⇒ `422 pricing.policy_missing` | **nenhum** valor numérico na resposta; nada de heurística |
+| T-PZ-02 | política incompleta ⇒ `422 pricing.policy_incomplete` | lista dos campos faltantes, sem default silencioso |
+| T-PZ-03 | determinismo | mesmo `(snapshot_id, policy_version_id, quantity)` ⇒ mesmo `price_hash` em duas execuções |
+| T-PZ-04 | nenhum literal de negócio no serviço | teste de arquitetura: `PricingService` não contém constante monetária/percentual (grep do fonte) |
+| T-PZ-05 | política versionada e imutável | editar gera **nova** versão; o snapshot de preço continua apontando a antiga |
+| T-PZ-06 | arredondamento declarado pela política | 4 modos × 4 casas, aplicado **uma vez** no fim (sem duplo arredondamento) |
+| T-PZ-07 | política de outra empresa ⇒ `404` | `assertForeignRecordIsNotAccessible` (harness B0.3) |
+| T-PZ-08 | sem realimentação | preço **não** é lido por condição de regra de custo e não altera `cost_hash` |
+| T-PZ-09 | categoria B | criar/editar política sem aprovação ⇒ `deny` (DA-07/DA-08), com `payload_fingerprint` na aprovação |
+
+**[INFERÊNCIA]** T-PZ-01 e T-PZ-02 são os testes que provam DA-03 na prática: se algum deles passar a devolver número, a especificação foi violada — nenhum outro teste precisa falhar para o defeito ser detectado.
+
+### 13.10 Contagem de aceite
+
+| Grupo | Testes previstos |
+| --- | --- |
+| F1 (T-EQ + T-PR) | 10 |
+| F3 (T-CF) | 9 |
+| F4 (T-RL + T-HS — hashes em F4, §6.3.1) | 11 |
+| F5 (T-PV + T-SN) | 11 |
+| F6 (T-PZ) | 9 |
+| Isolamento (T-IS) | 6 |
+| Regressão (T-RG) | 5 (execução, não código novo) |
+| **Total de linhas da matriz** | **61** — sendo **56 testes novos** + **5 regressões reexecutadas**, mais **5 verificações de navegador** (T-HM) |
+
+**[INFERÊNCIA]** 56 é o piso de testes **novos**: cada linha da matriz é uma asserção obrigatória, mas um teste pode cobrir várias. Se a implementação chegar ao fim com menos casos, algum item da matriz foi pulado.
+
+
+---
+
+## 14. Impacto e riscos
+
+### 14.1 Mapa de impacto
+
+| Área | Impacto | Natureza |
+| --- | --- | --- |
+| `TechnicalSheetCostService` | +2 métodos (`calculateFromComposition`, núcleo); `calculate()` vira adaptador | **aditivo**, fórmula intacta |
+| `TechnicalSheetReadinessService` | +1 método (`evaluateComposition`); `evaluate()` vira adaptador | **aditivo**, 15 regras intactas |
+| Novas classes de domínio em L3 | 7 arquivos (`Support/Cost/*`) | aditivo |
+| `Modules/Commercial` | tabelas, models, services, controllers, rotas, requests | novo |
+| `CoreModuleSeeder` | 2 linhas | aditivo |
+| Frontend | telas de configuração (B2 consumirá) | fora do B1 |
+| Migrations | 5 (`create` apenas) | aditivo em `migrations-core` |
+| `technical_sheets`, `materials`, `productive_resources` | **nenhuma alteração** | zero |
+
+### 14.2 Riscos
+
+| # | Risco | Prob. | Impacto | Mitigação |
+| --- | --- | --- | --- | --- |
+| R1 | Extração muda aritmética sutil (escala/ordem) | média | alto | T-EQ-01…05 comparando os dois caminhos na mesma execução |
+| R2 | `calculate()` ganha N+1 por resolver insumos novamente | média | médio | T-PR-04/T-PR-05 (contador de queries + `preventLazyLoading`) |
+| R3 | Regra de custo vira porta de entrada para "preço" | baixa | alto | §4.9 proibição 1 + `rule_money_forbidden` + revisão de §7 |
+| R4 | Geometria por área perde precisão em peças pequenas | alta | baixo | §4.3 risco registrado + mitigação por fator |
+| R5 | Configuração fica "presa" a versão antiga após nova versão | média | médio | D-B1-09 (decisão explícita) + aviso na tela |
+| R6 | Duas regras em conflito mudando custo silenciosamente | média | alto | §4.6 `409` + T-RL-04/T-RL-05 |
+| R7 | Snapshot sem hash de custo deixa B3 cego | média | alto | D-B1-06 (`composition_hash` + `cost_hash`) |
+| R8 | Vazamento entre empresas nas rotas novas | baixa | crítico | §8.6 + T-IS-01…06 (harness B0.3) |
+| R9 | Permissão de regra replicada a quem não deveria | média | alto | D-B1-07 (slug próprio, sem reuso de `commercial.catalog`) |
+| R10 | Escopo cresce para "precificação" durante o B1 | média | alto | §7.1/§7.3 + §10.2 (regra de corte) |
+| R11 | Precificação virar precificação "de fato" com números inventados | média | **alto** | §4.12 + T-PZ-01/02/04 (DA-03) |
+| R12 | `add_stage` implementado antes de D-B1-11 e gerar etapa permanentemente bloqueada | média | médio | efeito **desabilitado** por configuração (§3.5.1/§4.8) |
+
+### 14.3 Dependências externas ao B1
+
+| Dependência | Situação | Efeito no B1 |
+| --- | --- | --- |
+| `PricingPolicy` aprovada (DA-03) | **não existe** | não bloqueia custo; bloqueia preço (`422`, §7.3) |
+| Aprovação de `D-B1-10…12` | **pendente** | dependência **por fase** (§10.3): `D-B1-10` bloqueia **F5**, `D-B1-11` bloqueia o **efeito `add_stage`**, `D-B1-12` bloqueia **F6**; **não** bloqueiam F1–F4 |
+| B0 (`VerifiesCompanyIsolation`, `origin`) | **disponível** | usado em §13.6 |
+| Frontend de configuração | fora do B1 | B2 |
+| Homologação numérica (E-01 de `GRAF-BASE-04.C1.H01`) | pendente no dev (D-2: materiais com custo zero) | T-HM-03 usa bloqueio real; homologação numérica exige material custeado |
+
+
+---
+
+## 15. Registro de decisões e encerramento
+
+### 15.1 O que esta especificação **não** decidiu
+
+| Assunto | Onde está | Por que não aqui |
+| --- | --- | --- |
+| **Valores** de preço (margem, markup, imposto, piso, percentual de despesa, arredondamento comercial, vigência) | §4.12/§7.3 + §18 | DA-03: decisão do Gerente (`DP-A`…`DP-F`, `DP-L`, `DP-M` do `GRAF-COM-01-B` R1) — o B1 entrega só o **mecanismo** |
+| Telas de configuração | — | B2 |
+| Aprovação de proposta e autonomia B na prática | §7.4 | B3 |
+| Migração automática de configurações para nova versão | D-B1-09 (aprovada: não migrar) | decisão já tomada |
+| Ampliação do vocabulário de unidades | D-B1-08 (aprovada: não ampliar) | decisão já tomada |
+| Mecanismo de versionamento do **conjunto de regras** aplicadas | **D-B1-10** (§18) | decisão nova, pendente |
+| Viabilidade de `add_stage` (modalidade de preparação da etapa criada por regra) | **D-B1-11** (§3.5.1/§18) | decisão nova, pendente |
+| Schema mínimo e proibição de defaults da `PricingPolicy` | **D-B1-12** (§18) | decisão nova, pendente |
+
+### 15.2 Decisões de `GRAF-COM-B1-ARQ-02`
+
+**Aprovadas e incorporadas (4-nov-2026)** — detalhe completo com consequências em §16:
+
+| ID | Decisão aprovada | Incorporada em |
+| --- | --- | --- |
+| **D-B1-01** | insumo inativo no caminho comercial = bloqueio de aptidão (`422 cost.blocked`), não erro de entrada; resposta **uniforme** para referência não resolvida | §2.4, §4.13 |
+| **D-B1-02** | tocar **dois** serviços de L3 (custo + aptidão), aditivo, com **duas provas** obrigatórias | §3.3, §3.8, §13.1/§13.7 |
+| **D-B1-03** | R-16 e D-2 continuam **alternativos** | §3.4 |
+| **D-B1-04** | alvo da regra por **id persistido** + `stage_key` complementar; vínculo com a versão validado; referência removida/substituída bloqueada | §4.1 |
+| **D-B1-05** | conflito de regras ⇒ `409` (nunca "último vence") | §4.6, §4.13.2 |
+| **D-B1-06** | `composition_hash` (estrutura) + `cost_hash` (dinheiro) | §6.3/§6.3.1 |
+| **D-B1-07** | permissões novas `commercial.configurations` e `commercial.cost_rules` | §5.2, §8.5 |
+| **D-B1-08** | medidas em **metros**, fixas e não configuráveis | §2.5.1, §4.3 |
+| **D-B1-09** | configuração presa à versão; históricos preservados; sem migração automática; `copy` explícito com revalidação | §3.7, §5.5 |
+
+**Pendentes (bloqueiam F5, o efeito `add_stage` e F6; não bloqueiam F1–F4 — §10.3):**
+
+| ID | Decisão pendente | Alternativas | Bloqueia |
+| --- | --- | --- | --- |
+| **D-B1-10** | como versionar/registrar o **conjunto de regras** aplicado no snapshot (pendência `P-B1-09`, ex-`B1-P05`) | (a) hash do conjunto + cópia das regras aplicadas no snapshot (recomendada); (b) tabela de versão de conjunto de regras; (c) só auditoria | F5 (auditoria de B3) |
+| **D-B1-11** | `add_stage` + modalidade de preparação da etapa criada por regra | (a) payload exige `setup_cost_mode = resource` (recomendada); (b) aceitar `setup_cost` no payload (proibida por P2); (c) remover o efeito do B1; (d) manter bloqueio permanente | efeito `add_stage` (§3.5.1) |
+| **D-B1-12** | schema mínimo da `PricingPolicy`: **quais** campos são obrigatórios e o que acontece sem eles | (a) obrigatórios, sem default, `422 pricing.policy_incomplete` (recomendada); (b) defaults de sistema (rejeitada por DA-03); (c) política única global (rejeitada: cada empresa decide) | F6 (§4.12) |
+
+### 15.3 Pendências registradas
+
+As pendências técnicas foram consolidadas no registro único de **§18** (IDs `P-B1-01`…`P-B1-13`, sendo `P-B1-13` a divergência de fase dos hashes aberta pela R2), com o mapeamento dos IDs da R0 (`B1-P01`…`B1-P06`) para rastreabilidade. Nenhuma delas bloqueia a aprovação das decisões de §15.2 — são observações, riscos residuais e dívidas herdadas; e nenhuma bloqueia **F1–F4** (§10.3).
+
+### 15.4 Condições de STOP (parar e voltar ao Gerente)
+
+| # | Condição |
+| --- | --- |
+| 1 | surgir decisão arquitetural **nova** não coberta por §15.2/§16 (as `D-B1-01…09` já estão aprovadas; `D-B1-10…12` são as abertas) |
+| 2 | F1 exigir mudar fórmula, escala, contrato público ou código de bloqueio (§3.9) |
+| 3 | T-EQ-01…05 não fecharem sem alterar §3.8 |
+| 4 | surgir necessidade de **valor** de preço/margem no B1 (§4.12/§7.3) |
+| 5 | surgir necessidade de efeito monetário em regra (§4.9) |
+| 6 | reordenar etapas na ficha virar requisito (quebraria D-B1-04) |
+| 7 | ampliar o vocabulário de unidades (quebraria D-B1-08) |
+| 8 | F6 exigir parâmetro de precificação presumido (DA-03) — inclusive para "fazer o teste passar" |
+| 9 | qualquer implementação de `add_stage` antes da decisão D-B1-11 |
+| 10 | T-PZ-01/02 (política ausente/incompleta) passarem a devolver número |
+| 11 | **[R2]** qualquer fase (F1–F7) iniciada sem **homologação desta revisão** e **autorização específica** do Gerente (§10.3) |
+| 12 | **[R2]** tratar `D-B1-10…12` como bloqueio de F1–F4, ou tratar F5/o efeito `add_stage`/F6 como liberados sem as decisões correspondentes (§10.3) |
+| 13 | **[R2]** mudar a fase de implementação dos hashes sem decisão do Gerente sobre `P-B1-13` (§6.3.1) |
+
+### 15.5 Estado do repositório nesta entrega
+
+| Verificação | Resultado |
+| --- | --- |
+| Arquivos de produto alterados | **nenhum** |
+| Migrations criadas | **nenhuma** |
+| Dependências novas | **nenhuma** |
+| Suítes executadas | **nenhuma** (entrega documental) |
+| Commit / push / deploy | **nenhum** |
+| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R2) |
+
+**[FATO]** Esta entrega é **exclusivamente documental**: nenhum arquivo de `backend/` ou `frontend/` foi tocado, logo não há build, suíte ou migration a executar. A implementação do B1 **não foi iniciada**. `D-B1-01…09` estão **aprovadas** e incorporadas; **F1** depende da **homologação desta revisão (R2)** e da **autorização específica** do Gerente — e `D-B1-10`, `D-B1-11` e `D-B1-12` **não** bloqueiam F1–F4 (§10.3). O que essas decisões bloqueiam é: **F5** (`D-B1-10`), o **efeito `add_stage`** (`D-B1-11`) e **F6** (`D-B1-12`).
+
+### 15.6 Próximo passo
+
+1. Gerente **homologa esta R2** (§10.3). A homologação fixa a **sequência** e as **dependências por fase**; ela **não** autoriza, sozinha, a execução de nenhuma fase.
+2. Autorizada **F1**, executa-se a extração do núcleo em L3 com `T-EQ-01…05` verdes e **zero** código comercial.
+3. F1 verde → **F2** (migrations), **F3** (configuração) e **F4** (regras + `T-HS-01…03`), sempre com autorização específica por fase. O **efeito `add_stage`** só entra depois de `D-B1-11`.
+4. **F5** (preview + snapshot + persistência dos hashes + `drift`) só começa após `D-B1-10` aprovada.
+5. **F6** (precificação) só começa após `D-B1-12` **e** a política comercial aplicável aprovadas; **F7** fecha a matriz §13 inteira, com evidências e homologação.
+6. Relatório de entrega em `docs/reports/GRAF-COM-B1-relatorio.md`, com evidências em `docs/reports/evidence/GRAF-COM-B1/`.
+
+---
+
+## 16. Matriz de decisões (`D-B1-01`…`D-B1-12`)
+
+### 16.1 Visão consolidada
+
+| ID | Decisão (uma linha) | Status | Onde está especificada | Prova exigida |
+| --- | --- | --- | --- | --- |
+| `D-B1-01` | insumo inativo = bloqueio de aptidão no caminho comercial; resposta **uniforme** para referência não resolvida | **APROVADA** (4-nov-2026) | §2.4, §4.13.1 | T-EQ-02, T-IS-06 |
+| `D-B1-02` | extensão **aditiva** a dois serviços de L3 | **APROVADA** | §3.3, §3.8 | T-EQ-01…05 + T-RG-01/02 |
+| `D-B1-03` | R-16 e D-2 **alternativos** (nunca cumulativos) | **APROVADA** | §3.4 | T-EQ-02, T-EQ-03 |
+| `D-B1-04` | alvo do efeito por **id persistido** (+ `stage_key` complementar) | **APROVADA** | §4.1 | T-RL-02, T-RL-03 |
+| `D-B1-05` | conflito ⇒ `409` explícito, nunca "último vence" | **APROVADA** | §4.6, §4.13.2 | T-RL-04, T-RL-05 |
+| `D-B1-06` | dois hashes (`composition_hash` + `cost_hash`) | **APROVADA** | §6.3 + §6.3.1 (implementados em **F4**, persistidos em **F5**) | T-HS-01…03 |
+| `D-B1-07` | permissões `commercial.configurations` / `commercial.cost_rules` | **APROVADA** | §5.2, §8.5, §9.6 | T-CF-08 + testes de permissão |
+| `D-B1-08` | medidas em **metros**, fixas; conversões explícitas | **APROVADA** | §2.5.1, §4.3 | T-PV-06 |
+| `D-B1-09` | configuração presa à versão; sem migração automática; `copy` com revalidação | **APROVADA** | §3.7, §5.5 | T-CF-05, T-CF-06 |
+| `D-B1-10` | versionamento/registro do **conjunto de regras** aplicado | **PENDENTE** | §15.2, §18 (`P-B1-09`) | — (bloqueia **F5** — §10.3) |
+| `D-B1-11` | `add_stage` + modalidade de preparação da etapa criada por regra | **PENDENTE** | §3.5.1, §4.4, §4.8 | — (efeito `add_stage` **desabilitado**; bloqueia só o efeito — §10.3) |
+| `D-B1-12` | schema mínimo da `PricingPolicy` (sem defaults) | **PENDENTE** | §4.12, §18 (`P-B1-11`/`P-B1-12`) | — (bloqueia **F6** — §10.3) |
+
+**[R2] Fase de implementação por decisão:** a matriz acima diz **o que** cada decisão obriga; **quando** cada uma passa a valer é §10.3 — `D-B1-10` → F5; `D-B1-11` → efeito `add_stage` (dentro de F4); `D-B1-12` → F6. Nenhuma das três bloqueia F1–F4, e nenhuma delas foi reaberta ou respondida nesta revisão: as três continuam **PENDENTES**.
+
+### 16.2 O que cada aprovação obriga
+
+| Decisão | Obrigação criada (não é recomendação: é requisito) |
+| --- | --- |
+| `D-B1-01` | código **único** `composition.reference_unresolved`; auditoria guarda o motivo real; nenhum teste pode exigir dois códigos |
+| `D-B1-02` | as **duas** provas (equivalência + regressão sem alterar asserção) são bloqueantes de F1 |
+| `D-B1-03` | o caminho comercial não relaxa R-16 nem pula D-2; nenhum default para escapar de bloqueio |
+| `D-B1-04` | `target_stage_id`/`target_material_link_id` validados contra a versão; referência removida/substituída nunca é ignorada |
+| `D-B1-05` | `409` + mensagem sem texto técnico (§4.13.2) |
+| `D-B1-06` | os dois hashes entram no snapshot; `cost_hash` cobre dinheiro; implementados em **F4** e gravados em **F5** (§6.3.1) |
+| `D-B1-07` | duas funcionalidades novas no `CoreModuleSeeder`, sem reuso de `commercial.catalog` |
+| `D-B1-08` | nenhuma conversão fora de `UnitVocabulary`; nenhuma ampliação de vocabulário no B1 |
+| `D-B1-09` | `PUT` não troca versão; `copy` revalida insumos, regras e custo; nada de migração automática |
+
+## 17. Inconsistências da R0 corrigidas nesta revisão
+
+| ID | Inconsistência (R0) | Correção (R1) | Onde |
+| --- | --- | --- | --- |
+| `I-01` | precificação tratada como assunto **exclusivo** de B2/B3 (§0 "fora do escopo", §1.4, §7.1), contra `GRAF-COM-01-B` R1 §7.9/§9.3 | precificação entra no escopo do B1 como **mecanismo** (`PricingService`, política versionada, erros, snapshot); os **números** seguem com o Gerente (DA-03) | §0 item 10, §1.4, §4.12, §7.1 |
+| `I-02` | **dois** códigos para referência não resolvida (`reference_unresolved` × `reference_forbidden`) — oráculo de existência de registro de outra empresa | código **único** + corpo idêntico nos três casos; motivo só na auditoria | §2.4, §4.7, §4.13.1, §8.3, §8.6, §11.1, §13.6 |
+| `I-03` | §4.1 citava `CompositionStage::$id` — propriedade **inexistente** no DTO | `CompositionStage::$sourceStageId` (§2.1) | §4.1 |
+| `I-04` | `waste_percent` descrito como "armazenado e **não** aplicado" (comentário da migration `2026_10_21_100400`); o motor **aplica** a perda (`:448-450`) | fato corrigido, com trecho de código como evidência; comentário da migration fica como pendência `P-B1-05` | §4.3.1, §4.9 (proibição 6) |
+| `I-05` | caminho do DTO oscilava entre `Dto/` e `TechnicalSheets/Support/Cost/`, enquanto o desenho aprovado e o `DIAG-01` usam o segundo (e não existe pasta `Dto/` no módulo) | caminho único em todo o documento | §2, §10.1 |
+| `I-06` | `add_stage` sem `setup_cost_mode`: a etapa criada por regra cairia **sempre** em `stage.setup_cost_missing` | lacuna explicitada regra a regra; efeito **desabilitado** até `D-B1-11` | §3.5.1, §4.4, §4.8 |
+| `I-07` | matriz de testes (§13) sem nenhum caso de precificação, apesar de o mecanismo passar a integrar o escopo | `T-PZ-01…09` + contagem de aceite revista (52 → **61**; novos 47 → **56**) | §13.9, §13.10 |
+| `I-08` | `D-B1-01…09` ainda apresentadas como **pendentes** (§15.2, §14.3) depois da aprovação | status atualizado: **aprovadas e incorporadas**; pendentes são `D-B1-10…12` | §14.3, §15.2, §16 |
+| `I-09` | IDs de pendência da R0 (`B1-P01…P06`) e a numeração usada nas seções novas (`P-B1-xx`) podiam colidir | registro único em §18 (`P-B1-01…12`) com coluna de mapeamento para os IDs da R0 | §15.3, §18 |
+| `I-10` | quantidade comercial, peças, `base_quantity` e **lotes** sem definição explícita — risco de L2 arredondar lote por conta própria | quatro conceitos separados em tabela, com quem informa e quem calcula | §4.3.1 |
+| `I-11` | tabelas de autonomia (§7.4) e de permissões (§8.5) sem a ação de **política de precificação**, que passou a existir com `I-01` | política = categoria **B**, permissão `commercial.pricing_policies`; cálculo = **A** | §7.4, §8.5, §4.12 |
+| `I-12` | nenhuma regra para o **texto** do `409` de conflito (risco de mensagem com código HTTP/id interno) | contrato de mensagem: `message` sem código/id/termo técnico; `code` e `errors` separados | §4.13.2 |
+
+**[INFERÊNCIA]** `I-02`, `I-04` e `I-06` são as três correções que mudam **comportamento esperado**, não apenas redação: a primeira evita vazamento entre empresas, a segunda evita uma decisão errada sobre perda de material, a terceira evita um efeito inútil por construção. As demais são consistência documental e rastreabilidade.
+
+## 18. Pendências (`P-B1-01`…`P-B1-13`)
+
+Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar colisão com a numeração usada nas seções novas (`I-09`). Pendências **não bloqueiam** a aprovação das decisões de §16 — o que bloqueia está marcado na coluna "Impacto".
+
+| ID | Origem (R0) | Pendência | Impacto | Encaminhamento |
+| --- | --- | --- | --- | --- |
+| `P-B1-01` | novo | `add_stage` cria etapa cuja modalidade de preparação não está definida ⇒ `stage.setup_cost_missing` permanente | **bloqueia o efeito** | decisão **D-B1-11**; efeito desabilitado até lá |
+| `P-B1-02` | `B1-P01` | a regra comercial **não** pode sobrescrever `waste_percent` (P2/§4.9) — a perda que vale é a do vínculo material↔etapa | não bloqueia | manter P2; reavaliar só se o Gerente pedir perda por item |
+| `P-B1-03` | novo | `422 cost.blocked` traz `message` genérico; a causa só aparece em `calculation_blockers` (achado `H01-F02`) | não bloqueia | o B1 **preserva** o formato atual; melhoria de mensagem seria mudança de L3 (fora do escopo) |
+| `P-B1-04` | novo | D-2 cobre material com custo zero, **não** recurso com `fixed_setup_cost = 0.0000` — preparação pode custar zero sem bloqueio | não bloqueia | registrar; decisão de produto futura (não alterar R-16 no B1) |
+| `P-B1-05` | novo | comentário da migration `2026_10_21_100400_*` afirma que `waste_percent` não entra na aritmética — **falso** (`I-04`) | não bloqueia | corrigir em revisão futura de comentário; **nada funcional** muda |
+| `P-B1-06` | `B1-P02` | área em escala 4 pode perder precisão em peças pequenas (mm²) | não bloqueia | manter escala 4 (D-B1-08); se aparecer erro sistemático, nova decisão |
+| `P-B1-07` | `B1-P03` | homologação **numérica** no dev depende de material custeado (`E-01`/D-2) | **bloqueia F7** | pedir `E-01` ao Gerente antes de F7 |
+| `P-B1-08` | `B1-P04` | `TechnicalSheetCostService` continua **sem** endpoint comercial de escrita (por desenho) | não bloqueia | o B1 escreve só em tabelas próprias (`commercial_*`) |
+| `P-B1-09` | `B1-P05` | o **conjunto de regras** aplicado não é versionado; histórico fica só no `AuditLogService` | **bloqueia F5** (§10.3) | decisão **D-B1-10** |
+| `P-B1-10` | `B1-P06` | `BelongsToCompany` segue sem uso (herdado de `B0-P03`) — L2 usará `forCompany` explícito | não bloqueia | manter `forCompany`; não "consertar" o trait no B1 |
+| `P-B1-11` | novo | **nenhum** parâmetro de precificação existe aprovado (DA-03: `DP-A`…`DP-F`, `DP-L`, `DP-M` do `GRAF-COM-01-B` R1) | **bloqueia F6** | decisão **D-B1-12**; F6 não começa sem política |
+| `P-B1-12` | novo | `PricingPolicy` **não existe** no schema: sem migration, sem model, sem seeder | **bloqueia F6** | migration nova em `migrations-core` só em F6, após D-B1-12 |
+| `P-B1-13` | **[R2]** | a R1 indicava **duas** fases para os hashes: §10 dizia **F5** (`preview` + snapshot `+ hashes`) e §13.4/§13.10/§19 contavam `T-HS-01…03` em **F4** | não bloqueia | a R2 fixou **F4** para implementar e **F5** para persistir, com critério em §6.3.1; **ratificação do Gerente** na homologação — se preferir F5, mudam apenas §6.3.1, §10 e §10.1 |
+
+**[INFERÊNCIA]** **Cinco** pendências bloqueiam fase ou homologação — `P-B1-01` (efeito `add_stage`), `P-B1-09` (**F5**), `P-B1-11`/`P-B1-12` (**F6**) e `P-B1-07` (**F7**) — e as **oito** restantes são observações que devem sobreviver à implementação sem virar bloqueio silencioso. **[R2]** Nenhuma delas bloqueia **F1–F4** (§10.3): o bloqueio é por contrato de fase, não integral.
+
+## 19. Sequência de implementação
+
+**[R2]** A coluna “Pré-requisito” abaixo é a forma resumida do **gate único de §10.3**; se houver divergência, **vale §10.3**.
+
+| Fase | Entrega | Pré-requisito | Gate de saída |
+| --- | --- | --- | --- |
+| **F1** | núcleo aritmético compartilhado em L3 + `TechnicalSheetCostComposition` | **homologação desta R2** + **autorização específica** do Gerente (§10.3) | T-EQ-01…05 **verdes** + regressão T-RG sem asserção alterada; **zero** código comercial |
+| **F2** | migrations de L2 (`commercial_*`) em `migrations-core` | F1 verde + **autorização específica** | `php artisan migrate` limpo + `down()` testado |
+| **F3** | configuração do item (serviços, requests, rotas, permissões) | F2 verde + **autorização específica** | T-CF + testes de permissão; `D-B1-07` no `CoreModuleSeeder` |
+| **F4** | regras declarativas + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) | F3 verde + **autorização específica**; `D-B1-11` **apenas** para o efeito `add_stage` | T-RL + T-HS; `409` de conflito (§4.13.2) |
+| **F5** | preview e snapshot de custo (**persistência dos hashes** + `drift`) | F4 verde + **autorização específica** + **`D-B1-10` aprovada** | T-PV + T-SN; `copy` com revalidação |
+| **F6** | **mecanismo** de precificação | **`D-B1-12` aprovada + política comercial aplicável aprovada** + **autorização específica** | T-PZ-01…09; nenhum literal monetário no serviço |
+| **F7** | homologação em navegador | **fases anteriores concluídas + evidências + homologação** + `P-B1-07` (`E-01`) + **autorização específica** | T-HM (5 verificações) + suíte completa verde |
+
+**[FATO]** Nenhuma fase pode inverter a ordem: F1 é a prova que autoriza as demais (se a equivalência falhar, todo o resto herda o erro). **[R2]** F1–F4 não dependem de nenhuma decisão pendente; **F5** depende de `D-B1-10`, o **efeito `add_stage`** depende de `D-B1-11` e **F6** depende de `D-B1-12` + política aprovada — logo F5, F6 e F7 podem ficar pendentes sem travar F1–F4 (§10.3).
+
+## 20. Critérios de aceite
+
+### 20.1 Aceite **desta revisão** (documento)
+
+| # | Critério | Como é verificado |
+| --- | --- | --- |
+| 1 | `D-B1-01…12` aparecem com **status** explícito (9 aprovadas, 3 pendentes) | §16.1 + contagem por `grep` |
+| 2 | precificação está no escopo como **mecanismo**, sem nenhum parâmetro presumido | §4.12 + §7.1 + `T-PZ-01/02` |
+| 3 | existe **um único** código externo para referência não resolvida | 0 ocorrências como código **ativo**; as **3** menções restantes são registro histórico da correção (§2.4, §4.13.1, §17 `I-02`) |
+| 4 | `reference_unresolved` aparece em catálogo, seção de uniformidade, matriz e testes | §4.13.1, §11.1, §13.6 |
+| 5 | `waste_percent` descrito como **aplicado**, com evidência de código | §4.3.1 (citação `:448-450`) |
+| 6 | `add_stage` tem efeito **desabilitado** declarado e lacuna registrada | §3.5.1, §4.8, §18 (`P-B1-01`) |
+| 7 | matriz de testes fecha em **61** linhas (56 novos + 5 regressões) | soma de §13.10 |
+| 8 | pendências em **registro único**, com mapeamento dos IDs da R0 | §18 |
+| 9 | sequência F1→F7 com gate de saída e pré-requisito por fase | §19 |
+| 10 | consistência com `GRAF-COM-B1-DIAG-01` (arquivos, DTOs, contagens de teste, códigos) | conferência item a item |
+| 11 | nenhuma decisão nova inventada; nenhuma decisão aprovada reaberta | §16.2 × §15.2 |
+| 12 | declaração explícita de ausência de implementação | §21 |
+| **13** | **[R2]** gate de implementação **uniforme**: §0, §10 (`§10.3`), §14.3, §15.2, §15.5, §15.6, §19 e §21 dizem a mesma coisa — nenhuma afirmação vigente de bloqueio integral da implementação | conferência `grep`/`sed` dos 8 pontos × §10.3; as únicas menções que restam a bloqueio integral são **negações explícitas** (§10.3 regra 3, §20.1 e §21) |
+| **14** | **[R2]** sequência com **sete** fases (F1–F7) em todas as menções, sem nenhuma referência vigente a “seis fases” | §10 e §19 com 7 fases cada; `grep` por “seis fases” = **3** menções, todas **histórico** da correção (§0.6, §10 e esta linha) |
+| **15** | **[R2]** `composition_hash` e `cost_hash` com **fase única** declarada (implementação **F4**; persistência **F5**) e coerente entre §6.3.1, §10, §10.1, §13.4, §13.10, §16.1 e §19; divergência da R1 registrada | §6.3.1 + `P-B1-13` (§18) |
+| **16** | **[R2]** `D-B1-10`, `D-B1-11` e `D-B1-12` permanecem **pendentes**, sem nenhum parâmetro de precificação acrescentado | §15.2, §16.1, §18; §4.12/§7.3 sem valor novo |
+
+### 20.2 Aceite da **implementação** (quando as fases rodarem)
+
+O aceite da implementação **não** é uma opinião: é a matriz de §13 executada — **61 linhas**, sendo 56 testes novos e 5 regressões reexecutadas **sem alterar asserção** (`D-B1-02`), mais 5 verificações de navegador (`T-HM`). Se uma linha for removida para "ficar verde", o aceite falha por definição (§15.4 STOP 2/3).
+
+## 21. Declaração de ausência de implementação
+
+| Item | Estado |
+| --- | --- |
+| Arquivos de produto alterados (`backend/`, `frontend/`) | **nenhum** |
+| Migrations criadas | **nenhuma** |
+| Dependências novas | **nenhuma** |
+| Seeder, rota, permissão ou model criado | **nenhum** |
+| Build, suíte ou roteiro executado | **nenhum** (entrega documental) |
+| Commit, push ou deploy | **nenhum** |
+| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R2) |
+
+**[FATO]** Esta revisão é **exclusivamente documental**: altera um único arquivo Markdown. Nada de `backend/` ou `frontend/` foi tocado, portanto não existe build, suíte, migration ou homologação a executar — e nada do que já estava verde pode ter regredido por causa dela. A implementação do **B1 não foi iniciada**; **F1** só começa após a homologação desta R2 **e** a autorização específica do Gerente, e as dependências de **F5** (`D-B1-10`), do efeito `add_stage` (`D-B1-11`) e de **F6** (`D-B1-12` + política aprovada) estão em §10.3 — **não** há bloqueio integral da implementação.
+
+## Anexo A — Rastreabilidade de decisões anteriores
+
+| Fonte | O que esta especificação respeita |
+| --- | --- |
+| `GRAF-BASE-04.B` (§5.3, R-05, R-16, D-5, DA-05, DA-07) | 15 códigos de aptidão, dimensão de unidades, versão ativa, variável descritiva |
+| `GRAF-BASE-04.C1` (D-2, D-3, D-5) | custo zero bloqueia, `ceil(Q/BQ)`, 409 de versão não ativa |
+| `GRAF-BASE-04.R13` (F1/F2/F3) | decomposição de preparação, `setup_cost_mode` |
+| `GRAF-BASE-04.C1.H01` (H01-F02, E-01) | mensagem genérica do 422, homologação numérica pendente |
+| `GRAF-COM-01-B` R1 (DA-03, DA-07, DA-08, B-13/B-14) | sem precificação presumida; autonomia A/B/C; registro × compromisso |
+| `GRAF-COM-B0` (B0.1, B0.2, B0.3) | `origin` na auditoria, convenções de módulo, harness de isolamento |
+| `GRAF-COM-02` | padrão de rotas, permissões, presenters e requests do Comercial |
+| `GRAF-UX-03` (DP-01) | não acrescentar item de menu sem decisão |
+
+## Anexo B — Índice de seções
+
+| § | Título |
+| --- | --- |
+| 1 | Princípios e escopo do contrato |
+| 2 | DTO de composição e fronteira com L3 |
+| 3 | Extração do núcleo de cálculo (F1) |
+| 4 | Configuração comercial e regras declarativas |
+| 5 | Contrato HTTP do B1 |
+| 6 | Snapshot de custo do item |
+| 7 | Fronteira comercial (custo vem do motor, preço só com política) |
+| 8 | Validação, erros e permissões |
+| 9 | Estruturas de dados e migrations |
+| 10 | Sequência de implementação |
+| 11 | Catálogo de códigos de erro |
+| 12 | Compatibilidade |
+| 13 | Matriz de testes |
+| 14 | Impacto e riscos |
+| 15 | Registro de decisões e encerramento |
+| 16 | Matriz de decisões (`D-B1-01`…`D-B1-12`) |
+| 17 | Inconsistências da R0 corrigidas (`I-01`…`I-12`) |
+| 18 | Pendências (`P-B1-01`…`P-B1-12`) |
+| 19 | Sequência de implementação (F1…F7) |
+| 20 | Critérios de aceite (revisão × implementação) |
+| 21 | Declaração de ausência de implementação |
+
+### Anexo B.1 — Subseções [R1]/[R2] acrescentadas ou reescritas
+
+| Subseção | Natureza |
+| --- | --- |
+| §2.5.1 | unidades e precisão (`D-B1-08`) |
+| §3.5.1 | suficiência de `add_stage` (15 códigos × modalidade de preparação) |
+| §4.3.1 | quantidade comercial × peças × quantidade base × lotes + efeito real de `waste_percent` |
+| §4.12 | mecanismo de precificação (contrato `PricingService`) |
+| §4.13.1 | `composition.reference_unresolved` único |
+| §4.13.2 | contrato de conflito `409` e do texto da mensagem |
+| §4.13.3 | Super Agente sem privilégio irrestrito |
+| §11.4 | correspondência com os códigos sugeridos no `DIAG-01` |
+| §13.9 | F6 — testes de precificação (`T-PZ-01…09`) |
+| §20.1/§20.2 | aceite da revisão × aceite da implementação |
+| **§6.3.1** | **[R2]** fase de implementação dos hashes (`composition_hash`/`cost_hash` em F4, persistidos em F5) |
+| **§10.3** | **[R2]** gate único de implementação e dependências por fase |
+

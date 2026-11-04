@@ -62,18 +62,17 @@ class StoreTechnicalSheetRequest extends FormRequest
             'version.stages.*.label.max' => 'O rótulo da etapa deve ter no máximo 120 caracteres.',
             'version.stages.*.setup_time_minutes.min' => 'O tempo de preparação não pode ser negativo.',
             'version.stages.*.setup_cost.min' => 'O custo de preparação não pode ser negativo.',
+            'version.stages.*.setup_cost_mode.in' => 'Informe uma modalidade de custo de preparação válida: custo da etapa, custo dos recursos ou etapa + recursos.',
             'version.stages.*.run_time_minutes.min' => 'O tempo de execução não pode ser negativo.',
             'version.stages.*.outsourced_supplier_name.max' => 'O fornecedor deve ter no máximo 160 caracteres.',
             'version.stages.*.outsourced_cost.gt' => 'Informe o custo do serviço terceirizado.',
             'version.stages.*.outsourced_cost_basis.in' => 'Informe a base de cobrança do serviço terceirizado.',
             'version.stages.*.resources.max' => 'Informe no máximo 50 recursos por etapa.',
             'version.stages.*.resources.*.productive_resource_id.required' => 'Informe o recurso produtivo.',
-            'version.stages.*.resources.*.productive_resource_id.distinct' => 'O recurso está repetido na etapa.',
             'version.stages.*.resources.*.quantity.gt' => 'A quantidade do recurso deve ser maior que zero.',
             'version.stages.*.resources.*.notes.max' => 'As observações do recurso devem ter no máximo 2.000 caracteres.',
             'version.stages.*.materials.max' => 'Informe no máximo 100 materiais por etapa.',
             'version.stages.*.materials.*.material_id.required' => 'Informe o material.',
-            'version.stages.*.materials.*.material_id.distinct' => 'O material já está vinculado a esta etapa.',
             'version.stages.*.materials.*.consumption_mode.required' => 'Informe a base de consumo do material.',
             'version.stages.*.materials.*.consumption_mode.in' => 'Informe a base de consumo do material.',
             'version.stages.*.materials.*.quantity.required' => 'A quantidade consumida deve ser maior que zero.',
@@ -144,5 +143,14 @@ class StoreTechnicalSheetRequest extends FormRequest
         }
 
         return $rules;
+    }
+
+    /**
+     * R13-F4.2-B3-FIX: na criação da ficha o bloco da versão vem dentro de
+     * `version`, então a unicidade por etapa é checada nesse caminho.
+     */
+    protected function stageUniquenessPath(): string
+    {
+        return 'version.stages';
     }
 }
