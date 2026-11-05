@@ -1,22 +1,22 @@
 # GRAF-COM-B1-ARQ-02 — CONTRATO DE INTEGRAÇÃO DO MOTOR DE CUSTOS COM OS ITENS COMERCIAIS
 
 **Produto:** GPROS Gráfica · **Módulo:** Comercial (B1) × Fichas Técnicas (motor L3)
-**SPEC de origem:** GRAF-COM-B1-ARQ-02 (contrato de integração L2 × L3), revisada por **GRAF-COM-B1-ARQ-03** (R1: escopo de precificação, consistência documental e governança) e por **GRAF-COM-B1-ARQ-04** (R2: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes)
+**SPEC de origem:** GRAF-COM-B1-ARQ-02 (contrato de integração L2 × L3), revisada por **GRAF-COM-B1-ARQ-03** (R1: escopo de precificação, consistência documental e governança), por **GRAF-COM-B1-ARQ-04** (R2: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes), por **GRAF-COM-B1-F3-03** (R3: mecanismo **R-1** de criação dos escopos de permissão — migration, não seeder) e por **GRAF-COM-B1-F3-CF-02A** (R4: contrato de erro para item com mais de uma ficha técnica com versão ativa)
 **Natureza desta entrega:** **especificação** — nenhum código, migration, dependência ou dado é alterado
-**Data:** 4 de novembro de 2026
+**Data:** 5 de novembro de 2026
 
 ## 0. Controle do documento
 
 | Campo | Valor |
 | --- | --- |
 | Documento | `docs/reports/GRAF-COM-B1-ARQ-02.md` |
-| Revisão vigente | **R2** — correção documental final: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes (SPEC GRAF-COM-B1-ARQ-04) |
-| Revisões anteriores | **R1** — escopo de precificação do B1, consistência documental e governança (SPEC GRAF-COM-B1-ARQ-03, 4-nov-2026); **R0** — primeira emissão do contrato (3 de novembro de 2026) |
+| Revisão vigente | **R4** — contrato de erro da ambiguidade de versão ativa (SPEC GRAF-COM-B1-F3-CF-02A): código aditivo `configuration.item_multiple_active_versions` (**422**, L2) em §8.2 e §11.1, **sem** seleção automática da versão técnica e **preservando** o mecanismo **R-1** da R3 |
+| Revisões anteriores | **R3** — alinhamento ao mecanismo **R-1**: os escopos de permissão do B1 nascem por **migration de provisionamento** em `migrations-core`, não por `CoreModuleSeeder` (SPEC GRAF-COM-B1-F3-03); **R2** — gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes (SPEC GRAF-COM-B1-ARQ-04); **R1** — escopo de precificação do B1, consistência documental e governança (SPEC GRAF-COM-B1-ARQ-03, 4-nov-2026); **R0** — primeira emissão do contrato (3 de novembro de 2026) |
 | Entrada | SPEC **GRAF-COM-B1-ARQ-04** + R1 deste documento + SPEC GRAF-COM-B1-ARQ-03 + R0 deste documento + `docs/reports/GRAF-COM-B1-DIAG-01.md` + `docs/reports/GRAF-COM-01-B-ARQUITETURA.md` **R1** (inclui §9.3, §7.9 e o registro **DP-A…DP-M**) |
 | Saída | Contratos de composição, fluxo ponta a ponta, estruturas mínimas, validação/erros, compatibilidade, matriz de testes, impacto, riscos/pendências e sequência recomendada — com as decisões `D-B1-01`…`D-B1-09` incorporadas (§16), as inconsistências da R0 corrigidas (§17) e, na R2, o **gate único de implementação** (§10.3), as **dependências por fase** (§19) e a **fase única dos hashes** (§6.3.1) |
-| Executado nesta rodada | **[R2]** leitura direcionada deste documento, `grep`/`sed` de conferência e **redação** das correções C1–C6 (nenhuma leitura de código foi necessária). A rodada R1 registrou leitura de código (motor de custo, aptidão, módulo Comercial) e CodeGraph |
+| Executado nesta rodada | **[R4]** redação das correções `I-18`…`I-20` (§17.2) e conferência da condição no schema (`technical_sheets`, `technical_sheet_versions`) — nenhuma alteração de código. A **R3** redigiu `I-13`…`I-17` sem leitura de código; a **R2** executou as correções C1–C6; a **R1** leu código (motor de custo, aptidão, módulo Comercial) via CodeGraph |
 | **NÃO executado nesta rodada** | Nenhum build, suíte, migration, seed, commit, push ou deploy |
-| Estado | **AGUARDANDO HOMOLOGAÇÃO DO GERENTE (R2)** — `D-B1-01`…`D-B1-09` **aprovadas** e já incorporadas; `D-B1-10`, `D-B1-11` e `D-B1-12` (§15.2) seguem **pendentes** e **não** bloqueiam F1–F4 (§10.3). **Nenhuma** fase (F1–F7) começa sem a homologação desta revisão **e** a autorização específica do Gerente para a fase (§10.3) |
+| Estado | **AGUARDANDO HOMOLOGAÇÃO DO GERENTE (R4)** — `D-B1-01`…`D-B1-09` **aprovadas** e já incorporadas; `D-B1-10`, `D-B1-11` e `D-B1-12` (§15.2) seguem **pendentes** e **não** bloqueiam F1–F4 (§10.3). **Nenhuma** fase (F1–F7) começa sem a homologação desta revisão **e** a autorização específica do Gerente para a fase (§10.3) |
 
 ### 0.1 Descoberta de código (CodeGraph)
 
@@ -109,11 +109,17 @@ Todo parágrafo com carga técnica relevante é marcado:
 | --- | --- | --- | --- | --- |
 | **R0** | 3-nov-2026 | Contrato de integração L2 × L3 (SPEC GRAF-COM-B1-ARQ-02) | Emissão inicial: composição, núcleo compartilhado, configuração declarativa, snapshot, contrato HTTP, matriz de testes, riscos | Substituída pela R1 |
 | **R1** | 4-nov-2026 | Revisão de escopo, consistência e governança (SPEC GRAF-COM-B1-ARQ-03) | (a) precificação passa a integrar o escopo do B1 como **mecanismo** (§4.12, §7); (b) `D-B1-01`…`D-B1-09` incorporadas e rastreadas (§16); (c) 12 inconsistências da R0 corrigidas (§17); (d) três decisões **novas** abertas (§15.2: `D-B1-10`, `D-B1-11`, `D-B1-12`); (e) seções finais de entrega: matriz de decisões, inconsistências, pendências, sequência, aceite e declaração de ausência de implementação (§16-§21) | Substituída pela R2 |
-| **R2** | 4-nov-2026 | Correção documental final: gate de implementação, dependências por fase, sequência e hashes (SPEC GRAF-COM-B1-ARQ-04) | (a) **C1** — gate único de implementação em **§10.3**, referenciado por §0, §14.3, §15.2, §15.5, §15.6, §19 e §21, eliminando a afirmação de bloqueio integral (`D-B1-10…12` **não** bloqueiam F1–F4); (b) **C2** — dependências por fase revistas em §10, §15 e §19 (F5 ← `D-B1-10`; efeito `add_stage` ← `D-B1-11`; F6 ← `D-B1-12` + política; F7 ← fases anteriores + evidências); (c) **C3** — “seis fases” corrigido para **sete fases (F1–F7)** em §10; (d) **C4** — fase única dos hashes em **§6.3.1** (implementados em **F4**, persistidos em **F5**), com §10.1, §13.4, §13.10, §16.1 e §19 alinhados e a divergência da R1 registrada em `P-B1-13`; (e) **C5** — precificação **preservada** sem nenhum parâmetro acrescentado, F6 bloqueada por `D-B1-12` + política aprovada; (f) **C6** — rastreabilidade em §0.6, §16.1, §18, §19 e §20.1 | Vigente |
+| **R2** | 4-nov-2026 | Correção documental final: gate de implementação, dependências por fase, sequência e hashes (SPEC GRAF-COM-B1-ARQ-04) | (a) **C1** — gate único de implementação em **§10.3**, referenciado por §0, §14.3, §15.2, §15.5, §15.6, §19 e §21, eliminando a afirmação de bloqueio integral (`D-B1-10…12` **não** bloqueiam F1–F4); (b) **C2** — dependências por fase revistas em §10, §15 e §19 (F5 ← `D-B1-10`; efeito `add_stage` ← `D-B1-11`; F6 ← `D-B1-12` + política; F7 ← fases anteriores + evidências); (c) **C3** — “seis fases” corrigido para **sete fases (F1–F7)** em §10; (d) **C4** — fase única dos hashes em **§6.3.1** (implementados em **F4**, persistidos em **F5**), com §10.1, §13.4, §13.10, §16.1 e §19 alinhados e a divergência da R1 registrada em `P-B1-13`; (e) **C5** — precificação **preservada** sem nenhum parâmetro acrescentado, F6 bloqueada por `D-B1-12` + política aprovada; (f) **C6** — rastreabilidade em §0.6, §16.1, §18, §19 e §20.1 | Substituída pela R3 |
+| **R3** | 5-nov-2026 | Alinhamento ao **mecanismo R-1** de criação dos escopos de permissão do B1 (SPEC GRAF-COM-B1-F3-03) | (a) **`I-13`** — `D-B1-07` passa a prescrever criação por **migration de provisionamento** em `migrations-core` (**M-A**/**M-B**), com `commercial.pricing_policies` criado por migration própria na **F6**; (b) **`I-14`** — §9.6 sem `CoreModuleSeeder` e com M-A nascendo com `route = NULL` (não publica menu); (c) **`I-15`** — §10.1 deixa de listar `CoreModuleSeeder.php` como arquivo alterado em F2/F6; (d) **`I-16`** — mapa de impacto §14.1 troca a linha do seeder por "escopos + concessões por migration"; (e) **`I-17`** — gate de F3 (§19) exige `D-B1-07` **por migration**; (f) **§17.1** novo com a tabela de correções e o porquê técnico (`gpros:provision-core` bloqueado fora de local/development/testing e `updateOrCreate(..., ['is_active' => true])` reativando módulo desativado) | Substituída pela R4 |
+| **R4** | 5-nov-2026 | Contrato de erro para **item com mais de uma ficha técnica com versão ativa** (SPEC GRAF-COM-B1-F3-CF-02A), desbloqueio de `F3-CF-02` (`F3-CF-02-P02`) | (a) **`I-18`** — linha **16** em **§8.2** (`422 configuration.item_multiple_active_versions`, erro ancorado em `errors.catalog_item_id`) e linha correspondente em **§11.1**, com a **mesma string**, o mesmo HTTP e a mesma camada; (b) **`I-19`** — registro de que **não existe seleção automática** da versão técnica (0 fichas com versão ativa ⇒ `item_without_active_version`; 1 ⇒ derivada no servidor; 2+ ⇒ erro nomeado), por **P12**/`P3`; (c) **`I-20`** — **múltiplas fichas por item** permanecem estruturalmente possíveis (índice **não único** `technical_sheets_company_item_index`), sem migration, unicidade ou regra nova; (d) **§17.2** novo com a rastreabilidade `I-18`…`I-20`. Nenhum código anterior renomeado, nenhuma decisão reaberta, nenhuma regra de cálculo, persistência ou segurança tocada | **Vigente** |
 
 **[R1] O que a R1 preserva da R0, sem reabrir:** a alternativa **A-2**, a extensão aditiva do motor (P-01), o motor único de custo, a projeção da versão para DTO, a configuração declarativa com vocabulário fechado de efeitos, o snapshot append-only com dois hashes, as cinco migrations, a matriz de testes e a sequência de fases. A R1 **não** reescreve o documento: corrige pontos localizados e acrescenta o que faltava, registrando cada correção em §17.
 
 **[R2] O que a R2 preserva da R1, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`, incluindo `D-B1-06` — dois hashes — e `D-B1-08`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11` e `D-B1-12` continuam **pendentes**), o escopo funcional de precificação do B1 como **mecanismo** (§4.12/§7, sem nenhum parâmetro presumido), as cinco migrations, o vocabulário fechado de efeitos, a matriz de testes (§13, 61 linhas) e a ordem técnica F1→F7. A R2 é uma correção **de sequência, dependência e governança**: nenhuma seção de contrato foi reescrita, nenhuma decisão aprovada foi reaberta e nenhuma decisão nova foi tomada — a única divergência que a documentação não resolvia por si foi registrada como pendência (`P-B1-13`, §18).
+
+**[R3] O que a R3 preserva da R2, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o escopo de precificação como **mecanismo** (§4.12/§7, sem parâmetro presumido), o vocabulário fechado de efeitos, o snapshot com dois hashes e a matriz de testes (§13). A R3 corrige **um único ponto factual** — o **mecanismo** de criação dos escopos (seeder → migration) — e suas cinco consequências de rastreabilidade (`I-13`…`I-17`, §17.1); nenhuma outra seção foi reescrita e nenhuma decisão nova foi tomada.
+
+**[R4] O que a R4 preserva da R3, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o mecanismo **R-1** da R3 (§9.6, `D-B1-07`), o escopo de precificação como **mecanismo** (§4.12/§7, sem parâmetro presumido), o vocabulário fechado de efeitos, o snapshot com dois hashes e a matriz de testes (§13, **61** linhas — a R4 **não** acrescenta caso de teste). A R4 mexe **apenas no contrato de erros**: **um** código aditivo, presente em §8.2 e §11.1 com a mesma string, os parágrafos de leitura obrigatória que o acompanham e a rastreabilidade em §17.2. Nenhum código anterior mudou de string, HTTP ou camada; nenhuma fórmula, escala, portão, migration, permissão, seeder ou regra de cálculo foi tocada.
 
 ---
 
@@ -1159,7 +1165,16 @@ interface PricingService
 | CB1-14 | `POST`/`PUT` | `/api/v1/commercial/cost-rules[/{id}]` | `commercial.cost_rules` (`create`/`update`) | cadastro de regra (gestor) |
 | CB1-15 | `PATCH` | `/api/v1/commercial/cost-rules/{id}/status` | `commercial.cost_rules,update` | ativa/inativa regra |
 
-**[DECISÃO] D-B1-07 — slugs de permissão.** **[RECOMENDAÇÃO]** duas funcionalidades novas no `CoreModuleSeeder` (no bloco `'commercial' =>` de :182-186, junto de `commercial.customers`/`catalog`/`categories`): `commercial.configurations` ("Configurações de item") e `commercial.cost_rules` ("Regras de custo"), ambas sob o módulo `commercial`. Vendedor recebe `configurations`; só o gestor recebe `cost_rules` — porque uma regra muda o custo de **todos** os orçamentos futuros daquele item. Alternativa rejeitada: reutilizar `commercial.catalog` (daria a quem edita catálogo o poder de mudar custo por regra sem nova decisão gerencial). Aprovação necessária (é o item 7 do registro de §15.2).
+**[DECISÃO] D-B1-07 — slugs de permissão.** **[RECOMENDAÇÃO — atualizada em R3 pelo mecanismo R-1]** duas funcionalidades novas **sob o módulo `commercial`**: `commercial.configurations` ("Configurações de item") e `commercial.cost_rules` ("Regras de custo"). Vendedor recebe `configurations`; só o gestor recebe `cost_rules` — porque uma regra muda o custo de **todos** os orçamentos futuros daquele item. Alternativa rejeitada: reutilizar `commercial.catalog` (daria a quem edita catálogo o poder de mudar custo por regra sem nova decisão gerencial).
+
+**[FATO — R3]** A **criação** desses escopos **não** é feita pelo `CoreModuleSeeder`: é feita por **migration de provisionamento** em `migrations-core` (**mecanismo R-1**, aprovado em `GRAF-COM-B1-F3-02` e **entregue** em F3-SC):
+
+| Migration | Papel |
+| --- | --- |
+| `2026_11_04_120000_provision_commercial_cost_scopes_navigation.php` (**M-A**) | cria/atualiza os dois escopos **level 3** sob `commercial` (`order` 4 e 5, **`route = NULL`** — sem item de menu), com *early return* em base sem catálogo e **sem reativar** `is_active = 0` |
+| `2026_11_04_120100_provision_commercial_cost_rules_permissions.php` (**M-B**) | camada 2 (`group_template_permissions` do template `admin`, *insert-if-absent*) e camada 3 (**G-4R**: nome protegido **e** template `admin` ou nulo), com contadores em `Log::` |
+
+Motivo da troca: o seeder é **ferramenta de provisionamento de desenvolvimento** (`gpros:provision-core` aborta fora de `local`/`development`/`testing`) e um `updateOrCreate(..., ['is_active' => true])` **reativaria** um módulo desativado em produção; a migration roda no deploy, é idempotente e não reativa. O terceiro escopo (`commercial.pricing_policies`, **F6**) segue **o mesmo mecanismo**, com migration própria autorizada na SPEC do F6.
 
 ### 5.3 `POST /configurations` — payload e resposta
 
@@ -1522,6 +1537,32 @@ com `422` — nunca um preço calculado por heurística, nunca `total × 1,3` co
 | 13 | duas regras com mesmo alvo e valores diferentes | 409 | `configuration.rule_conflict` |
 | 14 | regra com campo monetário no payload | 422 | `configuration.rule_money_forbidden` |
 | 15 | `precedence` duplicada no escopo | 422 | `configuration.rule_precedence_duplicated` |
+| 16 | **[R4]** item possui mais de uma ficha técnica com versão ativa | 422 | `configuration.item_multiple_active_versions` |
+
+**[R4] Item com mais de uma ficha técnica com versão ativa — o erro é do item, não da versão.** A linha 16 fecha a lacuna que o `GRAF-COM-B1-F3-CF-02` registrou como **bloqueante** (`F3-CF-02-P02`): sem ela, a única saída para o caso seria reutilizar `configuration.item_without_active_version`, cuja mensagem é **falsa** nessa situação ("o item não possui ficha técnica com versão ativa", quando possui duas) e cuja ação corretiva sugerida — criar mais uma ficha — **pioraria** o estado.
+
+A condição **existe** no schema e não é caso de borda:
+
+| # | Fato | Evidência |
+| --- | --- | --- |
+| 1 | `technical_sheets.catalog_item_id` é **índice**, não unicidade — nada impede **N** fichas para o mesmo item de catálogo | `2026_10_21_100000_create_technical_sheets_table.php:32-45` (`technical_sheets_company_item_index`; a única unicidade é `company_id` + `code`) |
+| 2 | Cada **ficha** admite **uma única** versão ativa | `2026_10_21_100100_create_technical_sheet_versions_table.php:59-62` (`technical_sheet_versions_sheet_active_unique` sobre `technical_sheet_id` + `active_guard`) |
+| 3 | Logo, "mais de uma versão ativa para o item" só pode vir de **fichas diferentes** do mesmo item — exatamente o caso de um item com duas variantes produtivas ativas | **[INFERÊNCIA]** de 1 + 2 |
+
+| Contagem de fichas com versão ativa para o `catalog_item_id` | Resposta |
+| --- | --- |
+| **0** | linha 2 — `422 configuration.item_without_active_version` |
+| **1** | `201`, com `technical_sheet_version_id` **derivada no servidor** (§5.3, D-B1-09) |
+| **2 ou mais** | linha 16 — `422 configuration.item_multiple_active_versions` |
+
+| Regra | Detalhe |
+| --- | --- |
+| **Não existe seleção automática da versão técnica** | o B1 **não** escolhe "a mais recente", "a principal", "a de maior `version`" nem a primeira encontrada, e o cliente **não** envia `technical_sheet_version_id` (§5.3). Quem resolve a ambiguidade é o usuário, regularizando as versões; decidir por conta própria violaria **P12** (§1.1) e o versionamento explícito (**P3**), e uma escolha errada muda o custo de **todos** os orçamentos daquele item |
+| **Campo do erro** | `errors.catalog_item_id` — o sujeito do erro é o **item** (o mesmo campo que ancora a validação da linha 2); o `code` vai em `code` (§11.3), então a tela destaca o seletor do item sem depender do texto da mensagem |
+| **Multiplicidade de fichas por item preservada** | a estrutura continua permitindo **N** fichas para um item (fato 1 acima); esta revisão **não** cria restrição, unicidade, migration nem regra de "uma ficha por item". O que a R4 acrescenta é só a **recusa em adivinhar** qual versão vale quando há mais de uma ativa |
+| **Onde vale** | na **criação** (`POST /configurations`, §5.3). `PUT` não troca a versão pinada (§5.5, D-B1-09) e `preview` já recebe a versão fixada (§5.4), logo a condição não reabre em edição nem em cálculo |
+| **Não reutiliza código herdado** | nenhum código de §11.2 (`version.not_active`, `cost.blocked`, R-16, D-2) é reaproveitado: são erros do **motor** sobre uma versão já escolhida, não erros de L2 sobre a **escolha** da versão |
+| **Numeração** | a linha entra como **16**, no fim da tabela, e **não** ao lado da linha 2 para não renumerar as linhas `10-15`, citadas por número em §10 (F3/F4) e cobertas por `T-CF`/`T-RL`; por consequência, a coluna de aceite de **F3** em §10 passa de “itens 1-9” para “itens 1-9 **e 16**” |
 
 ### 8.3 Validações de composição (motor, `422`)
 
@@ -1667,12 +1708,15 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 
 ### 9.6 Seeder e navegação
 
+**[R3 — mecanismo R-1]** Os dois escopos **não** são criados pelo `CoreModuleSeeder`; nascem das migrations **M-A**/**M-B** (§5.2, `D-B1-07`), que rodam no deploy e são idempotentes.
+
 | Item | Ação |
 | --- | --- |
-| `CoreModuleSeeder` | duas linhas novas após :183-185 — `Configurações de item` (`commercial.configurations`) e `Regras de custo` (`commercial.cost_rules`) |
-| Menu lateral | **[RECOMENDAÇÃO]** **nenhum** item novo: a configuração é aberta a partir do item de catálogo (evita migrar `modules.order` e evita decisão de IA/menu como a DP-01 do `GRAF-UX-03`) |
-| Migration de navegação | desnecessária, pelas razões acima |
-| `php artisan gpros:provision-core` | idempotente; roda o seeder atualizado em dev |
+| Migrations de provisionamento | **M-A** (`…_120000_provision_commercial_cost_scopes_navigation.php`) — escopos `commercial.configurations` e `commercial.cost_rules`, `level 3` sob `commercial`, `route = NULL`; **M-B** (`…_120100_provision_commercial_cost_rules_permissions.php`) — camada 2 do template `admin` + camada 3 (G-4R para o gestor). **Entregues em F3-SC** |
+| `CoreModuleSeeder` | **não** é alterado: seeder é provisioning de desenvolvimento e reativaria `is_active` (regra **R6**); em F3 o seeder ficou intocado (relatório F3 §3.4) e o catálogo de slugs de teste foi ajustado para 24 |
+| Menu lateral | **[RECOMENDAÇÃO]** **nenhum** item novo: a configuração é aberta a partir do item de catálogo (evita migrar `modules.order` e evita decisão de IA/menu como a DP-01 do `GRAF-UX-03`) — por isso `route = NULL` |
+| Migration de navegação | **M-A** é a única migration de navegação e nasce **sem rota**: ajustar `modules.order`/menu só em F3-CF, se houver decisão de produto |
+| `php artisan gpros:provision-core` | idempotente, roda o seeder de dev; **não** cria os escopos de custo (papel da migration) |
 
 
 ---
@@ -1685,7 +1729,7 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 | --- | --- | --- | --- | --- |
 | **F1** | Extração do núcleo: `TechnicalSheetCostComposition` + 3 DTOs de etapa, `…Projector`, `CostInsumoResolver`, `CostInsumoMap`, `calculateFromComposition()`, `evaluateComposition()` | **sim** (só aditivo) | nenhuma | §3.8 verde + 19 testes de `TechnicalSheetCostCalculationTest` intactos |
 | **F2** | Migrations M1-M5, models, presenters, factories | não | **5** | `php artisan migrate` + suíte existente verde |
-| **F3** | Configuração: service, `Store/UpdateQuoteItemConfigurationRequest`, controller, rotas, `/options`, `/permissions` | não | — | §8.2 itens 1-9 cobertos por feature test |
+| **F3** | Configuração: service, `Store/UpdateQuoteItemConfigurationRequest`, controller, rotas, `/options`, `/permissions` | não | — | §8.2 itens 1-9 **e 16** (R4) cobertos por feature test |
 | **F4** | Regras de custo: `CostRuleValidator`, controller, rotas, `copy` + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) | não | — | §8.2 itens 10-15 + conflito §4.6 + `T-HS-01…03` |
 | **F5** | `preview` (wiring motor) + `QuoteItemCostSnapshotService` + **persistência dos hashes (§6.3.1)** + `drift` | não | — | §5.4, §6.3, §6.4 |
 | **F6** | Precificação (mecanismo): `PricingService` + `PricingPolicy` (model/migration **após** D-B1-12) + `PriceResult` + **hashes de preço** (`policy_hash`/`price_hash`) + erros `pricing.*` + permissão `commercial.pricing_policies` | não | **1** (bloqueada por D-B1-12) | T-PZ-01…09 (§13.9) verdes **com política de fixture**; sem política real ⇒ `422 pricing.policy_missing` |
@@ -1696,11 +1740,11 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 | Fase | Criados | Alterados |
 | --- | --- | --- |
 | F1 | `TechnicalSheets/Support/Cost/TechnicalSheetCostComposition.php`, `CompositionStage.php`, `CompositionMaterialLink.php`, `CompositionResourceLink.php`, `TechnicalSheetCostCompositionProjector.php`, `TechnicalSheetCostInsumoResolver.php`, `CostInsumoMap.php` | `TechnicalSheetCostService.php`, `TechnicalSheetReadinessService.php` |
-| F2 | 5 migrations, `Models/QuoteItemConfiguration.php`, `QuoteItemConfigurationChoice.php`, `ItemCostEffectRule.php`, `QuoteItemCostSnapshot.php` + presenters/factories | `CoreModuleSeeder.php` |
+| F2 | 5 migrations, `Models/QuoteItemConfiguration.php`, `QuoteItemConfigurationChoice.php`, `ItemCostEffectRule.php`, `QuoteItemCostSnapshot.php` + presenters/factories | — (**sem** `CoreModuleSeeder`: escopos por migration, §9.6) |
 | F3 | `Services/ItemConfigurationService.php`, `Requests/StoreQuoteItemConfigurationRequest.php`, `Requests/UpdateQuoteItemConfigurationRequest.php`, `Controllers/ItemConfigurationController.php`, `Routes/api.php` (grupo novo) | — |
 | F4 | `Services/CostRuleValidator.php`, `Support/Cost/CompositionHasher.php` (canonicalização §6.3: `composition_hash` + `cost_hash`), `Controllers/ItemCostRuleController.php`, `Requests/*RuleRequest.php` | `Routes/api.php` |
 | F5 | `Services/QuoteItemCostSnapshotService.php` (grava os dois hashes, §6.3.1), `Services/CompositionAssembler.php` (pipeline §4.11) | `Controllers/ItemConfigurationController.php` |
-| F6 | `Services/PricingService.php`, `Support/Pricing/PriceResult.php`, `Models/PricingPolicy.php`, `Requests/*PricingPolicyRequest.php`, `Controllers/PricingPolicyController.php`, migration `create_pricing_policies_table` | `Routes/api.php`, `CoreModuleSeeder.php` |
+| F6 | `Services/PricingService.php`, `Support/Pricing/PriceResult.php`, `Models/PricingPolicy.php`, `Requests/*PricingPolicyRequest.php`, `Controllers/PricingPolicyController.php`, migration `create_pricing_policies_table`, migration de provisionamento do escopo `commercial.pricing_policies` (**mecanismo R-1**, §9.6) | `Routes/api.php` (**sem** `CoreModuleSeeder`) |
 | F7 | `tests/Feature/CommercialItemConfigurationTest.php`, `ItemCostRuleTest.php`, `ItemCostPreviewTest.php`, `ItemCostSnapshotTest.php`, `PricingPolicyTest.php`, `tests/Unit/TechnicalSheetCostCompositionProjectorTest.php` | — |
 
 **[FATO]** Todos os arquivos criados ficam em `app/Modules/Commercial/**` (L2), exceto os de F1, que ficam em `app/Modules/TechnicalSheets/**` (L3).
@@ -1724,7 +1768,7 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 
 | Etapa | Dependência para **iniciar** |
 | --- | --- |
-| **F1–F4** | **Homologação desta arquitetura** (R2) **e autorização específica do Gerente para a fase**. `D-B1-10`, `D-B1-11` e `D-B1-12` **não** impedem F1–F4, desde que não alterem seus contratos |
+| **F1–F4** | **Homologação desta arquitetura** (R4) **e autorização específica do Gerente para a fase**. `D-B1-10`, `D-B1-11` e `D-B1-12` **não** impedem F1–F4, desde que não alterem seus contratos |
 | **F5** | F4 verde **+ `D-B1-10` aprovada** (o snapshot precisa registrar o conjunto de regras aplicado) + autorização específica |
 | **Efeito `add_stage`** (dentro de F4) | **`D-B1-11` aprovada**. Sem ela o efeito permanece **desabilitado por configuração** (§3.5.1/§4.8) e F4 segue com os demais efeitos |
 | **F6** | **`D-B1-12` aprovada + política comercial aplicável aprovada** + autorização específica. Sem política, `PricingService` responde `422 pricing.policy_missing` (§7.3) e **nenhum** parâmetro é presumido (DA-03) |
@@ -1750,6 +1794,7 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 | --- | --- | --- | --- |
 | `configuration.item_not_found` | 404 | L2 | Item de catálogo não encontrado. |
 | `configuration.item_without_active_version` | 422 | L2 | O item não possui ficha técnica com versão ativa. |
+| `configuration.item_multiple_active_versions` | 422 | L2 | O item possui mais de uma ficha técnica com versão ativa. Inative as versões excedentes antes de configurá-lo. |
 | `configuration.required_choice_missing` | 422 | L2 | Escolha obrigatória não informada: {atributo}. |
 | `configuration.choice_type_mismatch` | 422 | L2 | Valor incompatível com o tipo do atributo {atributo}. |
 | `configuration.choice_foreign_option` | 422 | L2 | A opção não pertence ao atributo {atributo}. |
@@ -2010,7 +2055,7 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | `TechnicalSheetReadinessService` | +1 método (`evaluateComposition`); `evaluate()` vira adaptador | **aditivo**, 15 regras intactas |
 | Novas classes de domínio em L3 | 7 arquivos (`Support/Cost/*`) | aditivo |
 | `Modules/Commercial` | tabelas, models, services, controllers, rotas, requests | novo |
-| `CoreModuleSeeder` | 2 linhas | aditivo |
+| Escopos de permissão do B1 | 2 escopos + 2 concessões de template por migration (**M-A**/**M-B**, mecanismo **R-1**) | aditivo em `migrations-core` |
 | Frontend | telas de configuração (B2 consumirá) | fora do B1 |
 | Migrations | 5 (`create` apenas) | aditivo em `migrations-core` |
 | `technical_sheets`, `materials`, `productive_resources` | **nenhuma alteração** | zero |
@@ -2115,13 +2160,13 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 | Dependências novas | **nenhuma** |
 | Suítes executadas | **nenhuma** (entrega documental) |
 | Commit / push / deploy | **nenhum** |
-| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R2) |
+| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R4) |
 
-**[FATO]** Esta entrega é **exclusivamente documental**: nenhum arquivo de `backend/` ou `frontend/` foi tocado, logo não há build, suíte ou migration a executar. A implementação do B1 **não foi iniciada**. `D-B1-01…09` estão **aprovadas** e incorporadas; **F1** depende da **homologação desta revisão (R2)** e da **autorização específica** do Gerente — e `D-B1-10`, `D-B1-11` e `D-B1-12` **não** bloqueiam F1–F4 (§10.3). O que essas decisões bloqueiam é: **F5** (`D-B1-10`), o **efeito `add_stage`** (`D-B1-11`) e **F6** (`D-B1-12`).
+**[FATO]** Esta entrega é **exclusivamente documental**: nenhum arquivo de `backend/` ou `frontend/` foi tocado, logo não há build, suíte ou migration a executar. A implementação do B1 **não foi iniciada**. `D-B1-01…09` estão **aprovadas** e incorporadas; **F1** depende da **homologação desta revisão (R4)** e da **autorização específica** do Gerente — e `D-B1-10`, `D-B1-11` e `D-B1-12` **não** bloqueiam F1–F4 (§10.3). O que essas decisões bloqueiam é: **F5** (`D-B1-10`), o **efeito `add_stage`** (`D-B1-11`) e **F6** (`D-B1-12`).
 
 ### 15.6 Próximo passo
 
-1. Gerente **homologa esta R2** (§10.3). A homologação fixa a **sequência** e as **dependências por fase**; ela **não** autoriza, sozinha, a execução de nenhuma fase.
+1. Gerente **homologa esta R4** (§10.3). A homologação fixa a **sequência** e as **dependências por fase**; ela **não** autoriza, sozinha, a execução de nenhuma fase.
 2. Autorizada **F1**, executa-se a extração do núcleo em L3 com `T-EQ-01…05` verdes e **zero** código comercial.
 3. F1 verde → **F2** (migrations), **F3** (configuração) e **F4** (regras + `T-HS-01…03`), sempre com autorização específica por fase. O **efeito `add_stage`** só entra depois de `D-B1-11`.
 4. **F5** (preview + snapshot + persistência dos hashes + `drift`) só começa após `D-B1-10` aprovada.
@@ -2161,7 +2206,7 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 | `D-B1-04` | `target_stage_id`/`target_material_link_id` validados contra a versão; referência removida/substituída nunca é ignorada |
 | `D-B1-05` | `409` + mensagem sem texto técnico (§4.13.2) |
 | `D-B1-06` | os dois hashes entram no snapshot; `cost_hash` cobre dinheiro; implementados em **F4** e gravados em **F5** (§6.3.1) |
-| `D-B1-07` | duas funcionalidades novas no `CoreModuleSeeder`, sem reuso de `commercial.catalog` |
+| `D-B1-07` | os dois escopos (`commercial.configurations`, `commercial.cost_rules`) são criados por **migration de provisionamento** em `migrations-core` (**mecanismo R-1**), sem reuso de `commercial.catalog` e **sem** `CoreModuleSeeder` |
 | `D-B1-08` | nenhuma conversão fora de `UnitVocabulary`; nenhuma ampliação de vocabulário no B1 |
 | `D-B1-09` | `PUT` não troca versão; `copy` revalida insumos, regras e custo; nada de migração automática |
 
@@ -2183,6 +2228,43 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 | `I-12` | nenhuma regra para o **texto** do `409` de conflito (risco de mensagem com código HTTP/id interno) | contrato de mensagem: `message` sem código/id/termo técnico; `code` e `errors` separados | §4.13.2 |
 
 **[INFERÊNCIA]** `I-02`, `I-04` e `I-06` são as três correções que mudam **comportamento esperado**, não apenas redação: a primeira evita vazamento entre empresas, a segunda evita uma decisão errada sobre perda de material, a terceira evita um efeito inútil por construção. As demais são consistência documental e rastreabilidade.
+
+### 17.1 Alinhamento da R3 — mecanismo **R-1** na criação dos escopos
+
+**[FATO — R3]** A R2 atribuía a criação dos escopos ao `CoreModuleSeeder`. Isso foi **substituído** pelo mecanismo **R-1** (migration de provisionamento), aprovado em `GRAF-COM-B1-F3-02` e entregue em F3-SC. Pontos corrigidos nesta revisão:
+
+| ID | O que a R2 dizia | Correção (R3) | Onde |
+| --- | --- | --- | --- |
+| `I-13` | `D-B1-07` → "duas funcionalidades novas no `CoreModuleSeeder`" | criação por **M-A**/**M-B** em `migrations-core`; seeder **intocado** | §5.2, §9.6, §16 |
+| `I-14` | §9.6 listava `CoreModuleSeeder` + "migration de navegação desnecessária" | M-A é a migration (sem `route`, logo sem menu) e o seeder sai da lista | §9.6 |
+| `I-15` | F2 e F6 tinham `CoreModuleSeeder.php` como arquivo **alterado** | F2 não altera seeder; F6 cria o escopo `commercial.pricing_policies` por migration própria | §10.1 |
+| `I-16` | mapa de impacto (§14.1) contava "`CoreModuleSeeder` \| 2 linhas" | linha trocada por "escopos + concessões por migration" | §14.1 |
+| `I-17` | gate de F3 exigia "`D-B1-07` no `CoreModuleSeeder`" | gate exige `D-B1-07` **por migration** | §19 |
+
+**Razão técnica (não estilística):** o seeder é exclusivo de desenvolvimento (`gpros:provision-core` aborta fora de `local`/`development`/`testing`) e o padrão `updateOrCreate(..., ['is_active' => true])` do produto **reativaria** módulo desativado; a migration roda no deploy, é idempotente e respeita `is_active` (regra **R6** do F2-08). O que **não** mudou: slugs, nível (`level 3` sob `commercial`), quem recebe (`configurations` = vendedor; `cost_rules` = gestor) e a alternativa rejeitada (reutilizar `commercial.catalog`).
+
+### 17.2 [R4] Contrato de erro da ambiguidade de versão ativa
+
+**[FATO — R4]** A SPEC `GRAF-COM-B1-F3-CF-02A` fecha a lacuna registrada em `GRAF-COM-B1-F3-CF-02` como **`F3-CF-02-P02`**: o catálogo de §11.1 **não** tinha código para *item com mais de uma ficha técnica com versão ativa*, e reutilizar `configuration.item_without_active_version` produziria mensagem **falsa** para esse caso (§8.2). Correções desta revisão:
+
+| ID | O que faltava | Correção (R4) | Onde |
+| --- | --- | --- | --- |
+| `I-18` | §8.2 cobria **0** versões ativas (linha 2) e **1** (derivação silenciosa em §5.3), mas não **2+** | linha **16**: `422 configuration.item_multiple_active_versions`, com o erro ancorado em `errors.catalog_item_id` | §8.2, §11.1 |
+| `I-19` | nenhuma linha proibia explicitamente escolher uma das versões ativas ("a mais recente") | registro explícito de que **não há seleção automática**: 0 ⇒ linha 2, 1 ⇒ derivada, 2+ ⇒ linha 16; a escolha é ato do usuário (**P12**/`P3`) | §8.2 |
+| `I-20` | risco de "um item, uma ficha" virar restrição estrutural por leitura do novo erro | **preservação explícita** da multiplicidade de fichas por item: `technical_sheets.catalog_item_id` é índice **não único** (`2026_10_21_100000:32-45`) e cada ficha mantém **uma** versão ativa (`2026_10_21_100100:59-62`); nenhuma migration, unicidade ou regra nova | §8.2 |
+
+**O que a R4 deliberadamente não fez** (para não ampliar o escopo desta rodada):
+
+| # | Não feito | Motivo |
+| --- | --- | --- |
+| 1 | criar `ItemCostCodes` | é artefato de código e continua apenas **especificado** em §11.1 (classe `ItemCostCodes`, sem arquivo — `F3-CF-02-P06`) |
+| 2 | alterar §5.3 (linha do campo `catalog_item_id`) | a linha continua correta para o caso de **0** versões ativas; o código novo entra pelo **§8.2**, e o §5.3 não perde validade — a especificação desta rodada limita a mudança a §8.2 + §11.1 |
+| 3 | acrescentar caso em §13.3 | a R4 é mudança de **contrato**, não de matriz: `T-CF-01…09` e a contagem de §13.10 (**61** linhas) permanecem. O caso *item com 2+ versões ativas* (o nº 3 da tabela de testes do `F3-CF-02`) **não** tem linha `T-CF` própria e deve ser acrescentado na revisão que abrir a matriz — registrar como pendência de F3-CF, não desta revisão |
+| 4 | tocar §12.3, §13.10, §19 ou §20 | nenhuma contagem ou gate é afetado por um código **aditivo** de validação de L2 |
+| 5 | acrescentar o cenário irmão em §12.3 (versionamento de ficha) | a tabela de §12.3 já registra “ficha sem versão ativa ⇒ `422` na criação”; o caso 2+ versões ativas entra por §8.2 e §11.1, e replicá-lo em §12.3 ficaria fora do par de seções autorizado nesta rodada |
+| 6 | reescrever as citações absolutas `:NNNN` existentes | a R4 **não** criou nenhuma citação absoluta nova (a que existia no rascunho foi trocada por referência de seção), mas as inserções desta revisão deslocam as citações posteriores — **+3** a partir de §0.6 e **+29** a partir de §8.2. Corrigi-las exigiria tocar dezenas de linhas fora do contrato de erro; fica registrado como defeito conhecido (§7 da entrega R4) para a revisão que abrir o documento por inteiro |
+
+**[INFERÊNCIA]** `I-18` é a única correção da R4 que muda **comportamento esperado** — de "escolher uma versão por conta própria" (proibido por `P3`/`P12`) para "recusar com erro nomeado". `I-19` e `I-20` apenas tornam explícito o que já era implícito no contrato: não se adivinha versão e não se restringe a quantidade de fichas por item.
 
 ## 18. Pendências (`P-B1-01`…`P-B1-13`)
 
@@ -2212,9 +2294,9 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 
 | Fase | Entrega | Pré-requisito | Gate de saída |
 | --- | --- | --- | --- |
-| **F1** | núcleo aritmético compartilhado em L3 + `TechnicalSheetCostComposition` | **homologação desta R2** + **autorização específica** do Gerente (§10.3) | T-EQ-01…05 **verdes** + regressão T-RG sem asserção alterada; **zero** código comercial |
+| **F1** | núcleo aritmético compartilhado em L3 + `TechnicalSheetCostComposition` | **homologação desta R4** + **autorização específica** do Gerente (§10.3) | T-EQ-01…05 **verdes** + regressão T-RG sem asserção alterada; **zero** código comercial |
 | **F2** | migrations de L2 (`commercial_*`) em `migrations-core` | F1 verde + **autorização específica** | `php artisan migrate` limpo + `down()` testado |
-| **F3** | configuração do item (serviços, requests, rotas, permissões) | F2 verde + **autorização específica** | T-CF + testes de permissão; `D-B1-07` no `CoreModuleSeeder` |
+| **F3** | configuração do item (serviços, requests, rotas, permissões) | F2 verde + **autorização específica** | T-CF + testes de permissão; `D-B1-07` por **migration de provisionamento** (mecanismo **R-1**), **não** por `CoreModuleSeeder` |
 | **F4** | regras declarativas + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) | F3 verde + **autorização específica**; `D-B1-11` **apenas** para o efeito `add_stage` | T-RL + T-HS; `409` de conflito (§4.13.2) |
 | **F5** | preview e snapshot de custo (**persistência dos hashes** + `drift`) | F4 verde + **autorização específica** + **`D-B1-10` aprovada** | T-PV + T-SN; `copy` com revalidação |
 | **F6** | **mecanismo** de precificação | **`D-B1-12` aprovada + política comercial aplicável aprovada** + **autorização específica** | T-PZ-01…09; nenhum literal monetário no serviço |
@@ -2259,9 +2341,13 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | Seeder, rota, permissão ou model criado | **nenhum** |
 | Build, suíte ou roteiro executado | **nenhum** (entrega documental) |
 | Commit, push ou deploy | **nenhum** |
-| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R2) |
+| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R4) |
 
-**[FATO]** Esta revisão é **exclusivamente documental**: altera um único arquivo Markdown. Nada de `backend/` ou `frontend/` foi tocado, portanto não existe build, suíte, migration ou homologação a executar — e nada do que já estava verde pode ter regredido por causa dela. A implementação do **B1 não foi iniciada**; **F1** só começa após a homologação desta R2 **e** a autorização específica do Gerente, e as dependências de **F5** (`D-B1-10`), do efeito `add_stage` (`D-B1-11`) e de **F6** (`D-B1-12` + política aprovada) estão em §10.3 — **não** há bloqueio integral da implementação.
+**[FATO]** Esta revisão é **exclusivamente documental**: altera um único arquivo Markdown. Nada de `backend/` ou `frontend/` foi tocado, portanto não existe build, suíte, migration ou homologação a executar — e nada do que já estava verde pode ter regredido por causa dela. A implementação do **B1 não foi iniciada**; **F1** só começa após a homologação desta R4 **e** a autorização específica do Gerente, e as dependências de **F5** (`D-B1-10`), do efeito `add_stage` (`D-B1-11`) e de **F6** (`D-B1-12` + política aprovada) estão em §10.3 — **não** há bloqueio integral da implementação.
+
+**[FATO — R3]** A R3 registra que as migrations **M-A**/**M-B** e o runbook operacional existem **fora** deste documento (entregues em `GRAF-COM-B1-F3` e `GRAF-COM-B1-F3-SC`); citá-los aqui **não** transfere implementação para esta especificação: o único arquivo desta revisão continua sendo este `.md`.
+
+**[FATO — R4]** A R4 acrescenta **um** código ao catálogo (§11.1) e **uma** linha à matriz de validação de L2 (§8.2), com a **mesma string**, o mesmo HTTP (`422`) e a mesma camada (L2); a mensagem pt-BR é a aprovada pela SPEC `GRAF-COM-B1-F3-CF-02A`. Nenhum código de §11.1/§11.2 foi renomeado ou removido, nenhuma conversão HTTP de L3 mudou e nenhuma decisão de §15.2/§16 foi reaberta. O que **fica** para a fase `F3-CF`, sem bloquear esta revisão: (a) criar `ItemCostCodes` com a constante do código novo (`F3-CF-02-P06`); (b) acrescentar o caso de teste *item com 2+ versões ativas* em §13.3 quando a matriz for aberta (§17.2, item 3); (c) decidir o critério de `/options` para item ambíguo (`F3-CF-02-P03`), que **não** é alterado por esta revisão.
 
 ## Anexo A — Rastreabilidade de decisões anteriores
 
