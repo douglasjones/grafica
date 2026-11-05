@@ -1,0 +1,35 @@
+# Conformidade com as verificacoes V-01 a V-04 da F2-05 (indices e isolamento estrutural)
+# fonte: information_schema (gpros_grafica_tests) — data: 2026-11-05 09:38:58 -03
+
+## V-01 — nenhum indice com colunas exatamente (company_id, id) em qualquer das 5 tabelas
++-------------+-----------+
+| verificacao | resultado |
++-------------+-----------+
+| V-01        | PASS      |
++-------------+-----------+
+## V-02 — cada tabela mantem ao menos um indice iniciado por company_id
++----------------------------------+-------------------------------+
+| tabela                           | indices_iniciados_por_company |
++----------------------------------+-------------------------------+
+| item_cost_effect_rule_options    |                             1 |
+| item_cost_effect_rules           |                             3 |
+| quote_item_configuration_choices |                             1 |
+| quote_item_configurations        |                             2 |
+| quote_item_cost_snapshots        |                             3 |
++----------------------------------+-------------------------------+
+## V-03 — todas as FKs sao simples (1 coluna)
++-----------+-------------+---------------+
+| fks_total | fks_simples | fks_compostas |
++-----------+-------------+---------------+
+|        30 |          30 |             0 |
++-----------+-------------+---------------+
+## V-04 — company_id obrigatorio (NOT NULL) nas 5 tabelas
++----------------------------------+------------+------+-----------------+
+| tabela                           | coluna     | nula | tipo            |
++----------------------------------+------------+------+-----------------+
+| item_cost_effect_rule_options    | company_id | NO   | bigint unsigned |
+| item_cost_effect_rules           | company_id | NO   | bigint unsigned |
+| quote_item_configuration_choices | company_id | NO   | bigint unsigned |
+| quote_item_configurations        | company_id | NO   | bigint unsigned |
+| quote_item_cost_snapshots        | company_id | NO   | bigint unsigned |
++----------------------------------+------------+------+-----------------+

@@ -1,0 +1,28 @@
+# Rollback (down) + reaplicacao (up) das 5 migrations do F2-09
+# banco: gpros_grafica_tests (isolado) — data: 2026-11-05 09:37:03 -03
+
+## php artisan migrate:rollback --step=5 --force
+
+   INFO  Rolling back migrations.  
+
+  2026_11_05_120400_create_quote_item_cost_snapshots_table ...... 66.51ms DONE
+  2026_11_05_120300_create_item_cost_effect_rule_options_table .. 20.23ms DONE
+  2026_11_05_120200_create_item_cost_effect_rules_table ......... 76.89ms DONE
+  2026_11_05_120100_create_quote_item_configuration_choices_table  17.09ms DONE
+  2026_11_05_120000_create_quote_item_configurations_table ...... 21.18ms DONE
+
+
+## tabelas remanescentes e registros em migrations apos o rollback
+tabelas_restantes=0
+migrations_11_05=0
+
+## php artisan migrate --force
+
+   INFO  Running migrations.  
+
+  2026_11_05_120000_create_quote_item_configurations_table ..... 340.90ms DONE
+  2026_11_05_120100_create_quote_item_configuration_choices_table  281.03ms DONE
+  2026_11_05_120200_create_item_cost_effect_rules_table ........ 824.41ms DONE
+  2026_11_05_120300_create_item_cost_effect_rule_options_table . 165.62ms DONE
+  2026_11_05_120400_create_quote_item_cost_snapshots_table ..... 455.05ms DONE
+

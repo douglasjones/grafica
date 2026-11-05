@@ -1,0 +1,12 @@
+# Lint PHP (php -l) — 9 arquivos do F2-09
+# data: 2026-11-05 09:36:53 -03
+
+No syntax errors detected in backend/database/migrations-core/2026_11_05_120000_create_quote_item_configurations_table.php
+No syntax errors detected in backend/database/migrations-core/2026_11_05_120100_create_quote_item_configuration_choices_table.php
+No syntax errors detected in backend/database/migrations-core/2026_11_05_120200_create_item_cost_effect_rules_table.php
+No syntax errors detected in backend/database/migrations-core/2026_11_05_120300_create_item_cost_effect_rule_options_table.php
+No syntax errors detected in backend/database/migrations-core/2026_11_05_120400_create_quote_item_cost_snapshots_table.php
+No syntax errors detected in backend/app/Modules/Commercial/Models/QuoteItemConfiguration.php
+No syntax errors detected in backend/app/Modules/Commercial/Models/QuoteItemConfigurationChoice.php
+No syntax errors detected in backend/app/Modules/Commercial/Models/ItemCostEffectRule.php
+No syntax errors detected in backend/app/Modules/Commercial/Models/QuoteItemCostSnapshot.php

@@ -1,0 +1,45 @@
+# Chaves estrangeiras das 5 tabelas do F2-09 (regra ON DELETE / ON UPDATE)
+# fonte: information_schema.referential_constraints + key_column_usage — data: 2026-11-05 09:37:29 -03
+
++----------------------------------+-----------------------------+------------------------------------+-----------+-----------+----------+----------------------------------------------------------------+
+| tabela                           | coluna                      | referencia                         | on_delete | on_update | tam_nome | nome_fk                                                        |
++----------------------------------+-----------------------------+------------------------------------+-----------+-----------+----------+----------------------------------------------------------------+
+| item_cost_effect_rule_options    | catalog_attribute_option_id | catalog_attribute_options.id       | RESTRICT  | NO ACTION |       44 | item_cost_effect_rule_options_option_foreign                   |
+| item_cost_effect_rule_options    | item_cost_effect_rule_id    | item_cost_effect_rules.id          | CASCADE   | NO ACTION |       62 | item_cost_effect_rule_options_item_cost_effect_rule_id_foreign |
+| item_cost_effect_rule_options    | company_id                  | companies.id                       | CASCADE   | NO ACTION |       48 | item_cost_effect_rule_options_company_id_foreign               |
+| item_cost_effect_rules           | catalog_item_id             | catalog_items.id                   | RESTRICT  | NO ACTION |       46 | item_cost_effect_rules_catalog_item_id_foreign                 |
+| item_cost_effect_rules           | catalog_item_attribute_id   | catalog_item_attributes.id         | RESTRICT  | NO ACTION |       56 | item_cost_effect_rules_catalog_item_attribute_id_foreign       |
+| item_cost_effect_rules           | value_resource_id           | productive_resources.id            | RESTRICT  | NO ACTION |       48 | item_cost_effect_rules_value_resource_id_foreign               |
+| item_cost_effect_rules           | value_material_id           | materials.id                       | RESTRICT  | NO ACTION |       48 | item_cost_effect_rules_value_material_id_foreign               |
+| item_cost_effect_rules           | updated_by                  | users.id                           | SET NULL  | NO ACTION |       41 | item_cost_effect_rules_updated_by_foreign                      |
+| item_cost_effect_rules           | technical_sheet_version_id  | technical_sheet_versions.id        | CASCADE   | NO ACTION |       57 | item_cost_effect_rules_technical_sheet_version_id_foreign      |
+| item_cost_effect_rules           | target_stage_id             | technical_sheet_stages.id          | RESTRICT  | NO ACTION |       46 | item_cost_effect_rules_target_stage_id_foreign                 |
+| item_cost_effect_rules           | target_material_link_id     | technical_sheet_stage_materials.id | RESTRICT  | NO ACTION |       54 | item_cost_effect_rules_target_material_link_id_foreign         |
+| item_cost_effect_rules           | created_by                  | users.id                           | SET NULL  | NO ACTION |       41 | item_cost_effect_rules_created_by_foreign                      |
+| item_cost_effect_rules           | compare_option_id           | catalog_attribute_options.id       | RESTRICT  | NO ACTION |       48 | item_cost_effect_rules_compare_option_id_foreign               |
+| item_cost_effect_rules           | company_id                  | companies.id                       | CASCADE   | NO ACTION |       41 | item_cost_effect_rules_company_id_foreign                      |
+| quote_item_configuration_choices | catalog_attribute_option_id | catalog_attribute_options.id       | RESTRICT  | NO ACTION |       47 | quote_item_configuration_choices_option_foreign                |
+| quote_item_configuration_choices | quote_item_configuration_id | quote_item_configurations.id       | CASCADE   | NO ACTION |       54 | quote_item_configuration_choices_configuration_foreign         |
+| quote_item_configuration_choices | company_id                  | companies.id                       | CASCADE   | NO ACTION |       51 | quote_item_configuration_choices_company_id_foreign            |
+| quote_item_configuration_choices | catalog_item_attribute_id   | catalog_item_attributes.id         | RESTRICT  | NO ACTION |       50 | quote_item_configuration_choices_attribute_foreign             |
+| quote_item_configurations        | company_id                  | companies.id                       | CASCADE   | NO ACTION |       44 | quote_item_configurations_company_id_foreign                   |
+| quote_item_configurations        | updated_by                  | users.id                           | SET NULL  | NO ACTION |       44 | quote_item_configurations_updated_by_foreign                   |
+| quote_item_configurations        | technical_sheet_version_id  | technical_sheet_versions.id        | RESTRICT  | NO ACTION |       60 | quote_item_configurations_technical_sheet_version_id_foreign   |
+| quote_item_configurations        | created_by                  | users.id                           | SET NULL  | NO ACTION |       44 | quote_item_configurations_created_by_foreign                   |
+| quote_item_configurations        | catalog_item_id             | catalog_items.id                   | RESTRICT  | NO ACTION |       49 | quote_item_configurations_catalog_item_id_foreign              |
+| quote_item_cost_snapshots        | catalog_item_id             | catalog_items.id                   | RESTRICT  | NO ACTION |       49 | quote_item_cost_snapshots_catalog_item_id_foreign              |
+| quote_item_cost_snapshots        | company_id                  | companies.id                       | CASCADE   | NO ACTION |       44 | quote_item_cost_snapshots_company_id_foreign                   |
+| quote_item_cost_snapshots        | created_by                  | users.id                           | SET NULL  | NO ACTION |       44 | quote_item_cost_snapshots_created_by_foreign                   |
+| quote_item_cost_snapshots        | quote_item_configuration_id | quote_item_configurations.id       | RESTRICT  | NO ACTION |       61 | quote_item_cost_snapshots_quote_item_configuration_id_foreign  |
+| quote_item_cost_snapshots        | supersedes_id               | quote_item_cost_snapshots.id       | SET NULL  | NO ACTION |       47 | quote_item_cost_snapshots_supersedes_id_foreign                |
+| quote_item_cost_snapshots        | technical_sheet_id          | technical_sheets.id                | RESTRICT  | NO ACTION |       52 | quote_item_cost_snapshots_technical_sheet_id_foreign           |
+| quote_item_cost_snapshots        | technical_sheet_version_id  | technical_sheet_versions.id        | RESTRICT  | NO ACTION |       60 | quote_item_cost_snapshots_technical_sheet_version_id_foreign   |
++----------------------------------+-----------------------------+------------------------------------+-----------+-----------+----------+----------------------------------------------------------------+
+# agregado por regra ON DELETE
++-----------+-----+
+| on_delete | fks |
++-----------+-----+
+| RESTRICT  |  16 |
+| CASCADE   |   8 |
+| SET NULL  |   6 |
++-----------+-----+

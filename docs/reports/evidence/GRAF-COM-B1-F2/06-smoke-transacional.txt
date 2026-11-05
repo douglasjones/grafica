@@ -1,0 +1,43 @@
+# Smoke transacional F2-09 (M1–M5, casts, uniques, ON DELETE, supersedes, auditoria)
+# execucao: php artisan tinker --execute "require '/tmp/smoke.php';" no container runtime (APP_ENV=testing); script montado somente leitura; ROLLBACK garantido no finally
+# data: 2026-11-05 09:37:38 -03
+
+--- cadeia de apoio criada ---
+[OK] M1 status default draft (memoria) => "draft"
+[OK] M1 status default draft (banco) => "draft"
+[OK] M1 linked_to_quote_item default false (memoria e banco) => [false,false]
+[OK] M1 cast width_m decimal:4 => "0.3200"
+[OK] M1 created_at gravado => true
+[OK] M1 updated_at gravado => true
+[OK] M1 created_by honrado do payload => 1
+[OK] M2 usesOption true na opcao => true
+[OK] M2 usesOption false no numero => false
+[OK] M2 cast value_number decimal:4 => "120.5000"
+[OK] M2 value_text persistido => "texto livre"
+[OK] M2 unique (config, atributo) barra duplicata => true
+[OK] M2 relacao choices carrega => 3
+[OK] M3 is_active default true (memoria e banco) => [true,true]
+[OK] M3 cast value_quantity decimal:4 => "12.0000"
+[OK] M3 cast factor_material_unit decimal:6 => "1.000000"
+[OK] M3 cast effect_payload array => {"note":"smoke"}
+[OK] M3 relacao targetMaterialLink => 2192
+[OK] M3 unique precedence por item/versao => true
+[OK] M4 opcao criada => true
+[OK] M4 unique (regra, opcao) barra duplicata => true
+[OK] M5 created_at gravado => true
+[OK] M5 sem coluna updated_at no model => null
+[OK] M5 cast applied_rules array => [{"code":"R-F2SMK9.7162"}]
+[OK] M5 hasResult true => true
+[OK] M5 quantity persistida => "1000.0000"
+[OK] M5 snapshot bloqueado grava sem result/cost_hash/calculated_at => [null,null,null]
+[OK] M5 supersedes carrega anterior => 1
+[OK] M5 created_by nulo aceito (nullable) => null
+[OK] M5 hasResult false no bloqueado => false
+[OK] RESTRICT: apagar configuracao com snapshot falha => true
+[OK] CASCADE: apagar regra remove rule_options => 0
+[OK] CASCADE: apagar configuracao remove choices => 0
+[OK] RESTRICT: versao da ficha preservada => 1
+--- checagens concluidas ---
+RESIDUO_F2=0 RESIDUO_APOIO=0
+RESUMO 34/34 checagens OK
+JSON {"total":34,"ok":34,"checks":[{"check":"M1 status default draft (memoria)","ok":true,"expected":"draft","actual":"draft"},{"check":"M1 status default draft (banco)","ok":true,"expected":"draft","actual":"draft"},{"check":"M1 linked_to_quote_item default false (memoria e banco)","ok":true,"expected":[false,false],"actual":[false,false]},{"check":"M1 cast width_m decimal:4","ok":true,"expected":"0.3200","actual":"0.3200"},{"check":"M1 created_at gravado","ok":true,"expected":true,"actual":true},{"check":"M1 updated_at gravado","ok":true,"expected":true,"actual":true},{"check":"M1 created_by honrado do payload","ok":true,"expected":1,"actual":1},{"check":"M2 usesOption true na opcao","ok":true,"expected":true,"actual":true},{"check":"M2 usesOption false no numero","ok":true,"expected":false,"actual":false},{"check":"M2 cast value_number decimal:4","ok":true,"expected":"120.5000","actual":"120.5000"},{"check":"M2 value_text persistido","ok":true,"expected":"texto livre","actual":"texto livre"},{"check":"M2 unique (config, atributo) barra duplicata","ok":true,"expected":true,"actual":true},{"check":"M2 relacao choices carrega","ok":true,"expected":3,"actual":3},{"check":"M3 is_active default true (memoria e banco)","ok":true,"expected":[true,true],"actual":[true,true]},{"check":"M3 cast value_quantity decimal:4","ok":true,"expected":"12.0000","actual":"12.0000"},{"check":"M3 cast factor_material_unit decimal:6","ok":true,"expected":"1.000000","actual":"1.000000"},{"check":"M3 cast effect_payload array","ok":true,"expected":{"note":"smoke"},"actual":{"note":"smoke"}},{"check":"M3 relacao targetMaterialLink","ok":true,"expected":2192,"actual":2192},{"check":"M3 unique precedence por item\/versao","ok":true,"expected":true,"actual":true},{"check":"M4 opcao criada","ok":true,"expected":true,"actual":true},{"check":"M4 unique (regra, opcao) barra duplicata","ok":true,"expected":true,"actual":true},{"check":"M5 created_at gravado","ok":true,"expected":true,"actual":true},{"check":"M5 sem coluna updated_at no model","ok":true,"expected":null,"actual":null},{"check":"M5 cast applied_rules array","ok":true,"expected":[{"code":"R-F2SMK9.7162"}],"actual":[{"code":"R-F2SMK9.7162"}]},{"check":"M5 hasResult true","ok":true,"expected":true,"actual":true},{"check":"M5 quantity persistida","ok":true,"expected":"1000.0000","actual":"1000.0000"},{"check":"M5 snapshot bloqueado grava sem result\/cost_hash\/calculated_at","ok":true,"expected":[null,null,null],"actual":[null,null,null]},{"check":"M5 supersedes carrega anterior","ok":true,"expected":1,"actual":1},{"check":"M5 created_by nulo aceito (nullable)","ok":true,"expected":null,"actual":null},{"check":"M5 hasResult false no bloqueado","ok":true,"expected":false,"actual":false},{"check":"RESTRICT: apagar configuracao com snapshot falha","ok":true,"expected":true,"actual":true},{"check":"CASCADE: apagar regra remove rule_options","ok":true,"expected":0,"actual":0},{"check":"CASCADE: apagar configuracao remove choices","ok":true,"expected":0,"actual":0},{"check":"RESTRICT: versao da ficha preservada","ok":true,"expected":1,"actual":1}]}

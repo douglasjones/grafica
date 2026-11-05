@@ -1,0 +1,101 @@
+# Schema efetivo das 5 tabelas do F2-09 — colunas, nulabilidade e defaults
+# fonte: information_schema.columns (gpros_grafica_tests) — data: 2026-11-05 09:37:15 -03
+
++----------------------------------+---------+----------+-------+
+| tabela                           | colunas | not_null | nulas |
++----------------------------------+---------+----------+-------+
+| item_cost_effect_rule_options    |       6 |        6 |     0 |
+| item_cost_effect_rules           |      35 |       12 |    23 |
+| quote_item_configuration_choices |      10 |        6 |     4 |
+| quote_item_configurations        |      13 |        8 |     5 |
+| quote_item_cost_snapshots        |      19 |       14 |     5 |
+| NULL                             |      83 |       46 |    37 |
++----------------------------------+---------+----------+-------+
+# detalhe por coluna
++----------------------------------+-----+-----------------------------+-------------------+------+--------+
+| tabela                           | pos | coluna                      | tipo              | nula | padrao |
++----------------------------------+-----+-----------------------------+-------------------+------+--------+
+| item_cost_effect_rule_options    |   1 | id                          | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rule_options    |   2 | company_id                  | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rule_options    |   3 | item_cost_effect_rule_id    | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rule_options    |   4 | catalog_attribute_option_id | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rule_options    |   5 | created_at                  | timestamp         | NO   | NULL   |
+| item_cost_effect_rule_options    |   6 | updated_at                  | timestamp         | NO   | NULL   |
+| item_cost_effect_rules           |   1 | id                          | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rules           |   2 | company_id                  | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rules           |   3 | catalog_item_id             | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rules           |   4 | technical_sheet_version_id  | bigint unsigned   | NO   | NULL   |
+| item_cost_effect_rules           |   5 | code                        | varchar(40)       | NO   | NULL   |
+| item_cost_effect_rules           |   6 | name                        | varchar(120)      | NO   | NULL   |
+| item_cost_effect_rules           |   7 | is_active                   | tinyint(1)        | NO   | 1      |
+| item_cost_effect_rules           |   8 | precedence                  | smallint unsigned | NO   | NULL   |
+| item_cost_effect_rules           |   9 | condition_type              | varchar(40)       | NO   | NULL   |
+| item_cost_effect_rules           |  10 | catalog_item_attribute_id   | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  11 | compare_option_id           | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  12 | compare_number_min          | decimal(15,4)     | YES  | NULL   |
+| item_cost_effect_rules           |  13 | compare_number_max          | decimal(15,4)     | YES  | NULL   |
+| item_cost_effect_rules           |  14 | compare_boolean             | tinyint(1)        | YES  | NULL   |
+| item_cost_effect_rules           |  15 | measure_field               | varchar(20)       | YES  | NULL   |
+| item_cost_effect_rules           |  16 | effect_type                 | varchar(40)       | NO   | NULL   |
+| item_cost_effect_rules           |  17 | target_stage_id             | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  18 | target_material_link_id     | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  19 | stage_key                   | varchar(40)       | YES  | NULL   |
+| item_cost_effect_rules           |  20 | value_material_id           | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  21 | value_resource_id           | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  22 | consumption_source          | varchar(10)       | YES  | NULL   |
+| item_cost_effect_rules           |  23 | value_quantity              | decimal(12,4)     | YES  | NULL   |
+| item_cost_effect_rules           |  24 | value_unit                  | varchar(20)       | YES  | NULL   |
+| item_cost_effect_rules           |  25 | factor_material_unit        | decimal(16,6)     | YES  | NULL   |
+| item_cost_effect_rules           |  26 | factor_base_unit            | decimal(16,6)     | YES  | NULL   |
+| item_cost_effect_rules           |  27 | value_minutes               | decimal(10,4)     | YES  | NULL   |
+| item_cost_effect_rules           |  28 | quantity                    | decimal(10,4)     | YES  | NULL   |
+| item_cost_effect_rules           |  29 | is_primary                  | tinyint(1)        | YES  | NULL   |
+| item_cost_effect_rules           |  30 | effect_payload              | json              | YES  | NULL   |
+| item_cost_effect_rules           |  31 | notes                       | varchar(255)      | YES  | NULL   |
+| item_cost_effect_rules           |  32 | created_by                  | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  33 | updated_by                  | bigint unsigned   | YES  | NULL   |
+| item_cost_effect_rules           |  34 | created_at                  | timestamp         | NO   | NULL   |
+| item_cost_effect_rules           |  35 | updated_at                  | timestamp         | NO   | NULL   |
+| quote_item_configuration_choices |   1 | id                          | bigint unsigned   | NO   | NULL   |
+| quote_item_configuration_choices |   2 | company_id                  | bigint unsigned   | NO   | NULL   |
+| quote_item_configuration_choices |   3 | quote_item_configuration_id | bigint unsigned   | NO   | NULL   |
+| quote_item_configuration_choices |   4 | catalog_item_attribute_id   | bigint unsigned   | NO   | NULL   |
+| quote_item_configuration_choices |   5 | catalog_attribute_option_id | bigint unsigned   | YES  | NULL   |
+| quote_item_configuration_choices |   6 | value_text                  | varchar(255)      | YES  | NULL   |
+| quote_item_configuration_choices |   7 | value_number                | decimal(15,4)     | YES  | NULL   |
+| quote_item_configuration_choices |   8 | value_boolean               | tinyint(1)        | YES  | NULL   |
+| quote_item_configuration_choices |   9 | created_at                  | timestamp         | NO   | NULL   |
+| quote_item_configuration_choices |  10 | updated_at                  | timestamp         | NO   | NULL   |
+| quote_item_configurations        |   1 | id                          | bigint unsigned   | NO   | NULL   |
+| quote_item_configurations        |   2 | company_id                  | bigint unsigned   | NO   | NULL   |
+| quote_item_configurations        |   3 | catalog_item_id             | bigint unsigned   | NO   | NULL   |
+| quote_item_configurations        |   4 | technical_sheet_version_id  | bigint unsigned   | NO   | NULL   |
+| quote_item_configurations        |   5 | status                      | varchar(20)       | NO   | draft  |
+| quote_item_configurations        |   6 | width_m                     | decimal(10,4)     | YES  | NULL   |
+| quote_item_configurations        |   7 | height_m                    | decimal(10,4)     | YES  | NULL   |
+| quote_item_configurations        |   8 | linked_to_quote_item        | tinyint(1)        | NO   | 0      |
+| quote_item_configurations        |   9 | created_by                  | bigint unsigned   | YES  | NULL   |
+| quote_item_configurations        |  10 | updated_by                  | bigint unsigned   | YES  | NULL   |
+| quote_item_configurations        |  11 | archived_at                 | timestamp         | YES  | NULL   |
+| quote_item_configurations        |  12 | created_at                  | timestamp         | NO   | NULL   |
+| quote_item_configurations        |  13 | updated_at                  | timestamp         | NO   | NULL   |
+| quote_item_cost_snapshots        |   1 | id                          | bigint unsigned   | NO   | NULL   |
+| quote_item_cost_snapshots        |   2 | company_id                  | bigint unsigned   | NO   | NULL   |
+| quote_item_cost_snapshots        |   3 | quote_item_configuration_id | bigint unsigned   | NO   | NULL   |
+| quote_item_cost_snapshots        |   4 | catalog_item_id             | bigint unsigned   | NO   | NULL   |
+| quote_item_cost_snapshots        |   5 | technical_sheet_id          | bigint unsigned   | NO   | NULL   |
+| quote_item_cost_snapshots        |   6 | technical_sheet_version_id  | bigint unsigned   | NO   | NULL   |
+| quote_item_cost_snapshots        |   7 | quantity                    | decimal(12,4)     | NO   | NULL   |
+| quote_item_cost_snapshots        |   8 | composition_hash            | char(64)          | NO   | NULL   |
+| quote_item_cost_snapshots        |   9 | cost_hash                   | char(64)          | YES  | NULL   |
+| quote_item_cost_snapshots        |  10 | applied_rules               | json              | NO   | NULL   |
+| quote_item_cost_snapshots        |  11 | substitutions               | json              | NO   | NULL   |
+| quote_item_cost_snapshots        |  12 | measures                    | json              | NO   | NULL   |
+| quote_item_cost_snapshots        |  13 | insumos                     | json              | NO   | NULL   |
+| quote_item_cost_snapshots        |  14 | blockers                    | json              | NO   | NULL   |
+| quote_item_cost_snapshots        |  15 | result                      | json              | YES  | NULL   |
+| quote_item_cost_snapshots        |  16 | calculated_at               | timestamp         | YES  | NULL   |
+| quote_item_cost_snapshots        |  17 | created_by                  | bigint unsigned   | YES  | NULL   |
+| quote_item_cost_snapshots        |  18 | supersedes_id               | bigint unsigned   | YES  | NULL   |
+| quote_item_cost_snapshots        |  19 | created_at                  | timestamp         | NO   | NULL   |
++----------------------------------+-----+-----------------------------+-------------------+------+--------+

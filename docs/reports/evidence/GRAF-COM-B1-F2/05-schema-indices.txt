@@ -1,0 +1,53 @@
+# Indices e constraints UNIQUE das 5 tabelas do F2-09
+# fonte: information_schema.statistics / table_constraints — data: 2026-11-05 09:37:33 -03
+
++----------------------------------+---------------------------------------------------------------+--------+------------------------------------------------------------------+
+| tabela                           | indice                                                        | tipo   | colunas                                                          |
++----------------------------------+---------------------------------------------------------------+--------+------------------------------------------------------------------+
+| item_cost_effect_rule_options    | item_cost_effect_rule_options_rule_option_unique              | UNIQUE | item_cost_effect_rule_id,catalog_attribute_option_id             |
+| item_cost_effect_rule_options    | PRIMARY                                                       | UNIQUE | id                                                               |
+| item_cost_effect_rule_options    | item_cost_effect_rule_options_company_option_index            | INDEX  | company_id,catalog_attribute_option_id                           |
+| item_cost_effect_rule_options    | item_cost_effect_rule_options_option_foreign                  | INDEX  | catalog_attribute_option_id                                      |
+| item_cost_effect_rules           | item_cost_effect_rules_company_item_version_code_unique       | UNIQUE | company_id,catalog_item_id,technical_sheet_version_id,code       |
+| item_cost_effect_rules           | item_cost_effect_rules_company_item_version_precedence_unique | UNIQUE | company_id,catalog_item_id,technical_sheet_version_id,precedence |
+| item_cost_effect_rules           | PRIMARY                                                       | UNIQUE | id                                                               |
+| item_cost_effect_rules           | item_cost_effect_rules_catalog_item_attribute_id_foreign      | INDEX  | catalog_item_attribute_id                                        |
+| item_cost_effect_rules           | item_cost_effect_rules_catalog_item_id_foreign                | INDEX  | catalog_item_id                                                  |
+| item_cost_effect_rules           | item_cost_effect_rules_company_item_version_active_index      | INDEX  | company_id,catalog_item_id,technical_sheet_version_id,is_active  |
+| item_cost_effect_rules           | item_cost_effect_rules_compare_option_id_foreign              | INDEX  | compare_option_id                                                |
+| item_cost_effect_rules           | item_cost_effect_rules_created_by_foreign                     | INDEX  | created_by                                                       |
+| item_cost_effect_rules           | item_cost_effect_rules_target_material_link_id_foreign        | INDEX  | target_material_link_id                                          |
+| item_cost_effect_rules           | item_cost_effect_rules_target_stage_id_foreign                | INDEX  | target_stage_id                                                  |
+| item_cost_effect_rules           | item_cost_effect_rules_technical_sheet_version_id_foreign     | INDEX  | technical_sheet_version_id                                       |
+| item_cost_effect_rules           | item_cost_effect_rules_updated_by_foreign                     | INDEX  | updated_by                                                       |
+| item_cost_effect_rules           | item_cost_effect_rules_value_material_id_foreign              | INDEX  | value_material_id                                                |
+| item_cost_effect_rules           | item_cost_effect_rules_value_resource_id_foreign              | INDEX  | value_resource_id                                                |
+| quote_item_configuration_choices | PRIMARY                                                       | UNIQUE | id                                                               |
+| quote_item_configuration_choices | quote_item_configuration_choices_config_attribute_unique      | UNIQUE | quote_item_configuration_id,catalog_item_attribute_id            |
+| quote_item_configuration_choices | quote_item_configuration_choices_attribute_foreign            | INDEX  | catalog_item_attribute_id                                        |
+| quote_item_configuration_choices | quote_item_configuration_choices_company_attribute_index      | INDEX  | company_id,catalog_item_attribute_id                             |
+| quote_item_configuration_choices | quote_item_configuration_choices_option_foreign               | INDEX  | catalog_attribute_option_id                                      |
+| quote_item_configurations        | PRIMARY                                                       | UNIQUE | id                                                               |
+| quote_item_configurations        | quote_item_configurations_catalog_item_id_foreign             | INDEX  | catalog_item_id                                                  |
+| quote_item_configurations        | quote_item_configurations_company_item_index                  | INDEX  | company_id,catalog_item_id                                       |
+| quote_item_configurations        | quote_item_configurations_company_status_index                | INDEX  | company_id,status                                                |
+| quote_item_configurations        | quote_item_configurations_created_by_foreign                  | INDEX  | created_by                                                       |
+| quote_item_configurations        | quote_item_configurations_technical_sheet_version_id_foreign  | INDEX  | technical_sheet_version_id                                       |
+| quote_item_configurations        | quote_item_configurations_updated_by_foreign                  | INDEX  | updated_by                                                       |
+| quote_item_cost_snapshots        | PRIMARY                                                       | UNIQUE | id                                                               |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_catalog_item_id_foreign             | INDEX  | catalog_item_id                                                  |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_company_configuration_index         | INDEX  | company_id,quote_item_configuration_id                           |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_company_hash_index                  | INDEX  | company_id,composition_hash                                      |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_company_item_index                  | INDEX  | company_id,catalog_item_id                                       |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_created_by_foreign                  | INDEX  | created_by                                                       |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_quote_item_configuration_id_foreign | INDEX  | quote_item_configuration_id                                      |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_supersedes_id_foreign               | INDEX  | supersedes_id                                                    |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_technical_sheet_id_foreign          | INDEX  | technical_sheet_id                                               |
+| quote_item_cost_snapshots        | quote_item_cost_snapshots_technical_sheet_version_id_foreign  | INDEX  | technical_sheet_version_id                                       |
++----------------------------------+---------------------------------------------------------------+--------+------------------------------------------------------------------+
+# agregado
++-----------------+--------------------+-------------------------------+
+| uniques_negocio | indices_nao_unicos | unique_constraints_declaradas |
++-----------------+--------------------+-------------------------------+
+|               4 |                 31 |                             4 |
++-----------------+--------------------+-------------------------------+

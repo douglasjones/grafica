@@ -1,0 +1,21 @@
+# Estado das 5 migrations do F2-09 no banco de testes isolado
+# data: 2026-11-05 09:37:46 -03
+
+## php artisan migrate:status (recorte 2026_11_05)
+  Migration name .............................................. Batch / Status  
+  2026_11_05_120000_create_quote_item_configurations_table .......... [13] Ran  
+  2026_11_05_120100_create_quote_item_configuration_choices_table ... [13] Ran  
+  2026_11_05_120200_create_item_cost_effect_rules_table ............. [13] Ran  
+  2026_11_05_120300_create_item_cost_effect_rule_options_table ...... [13] Ran  
+  2026_11_05_120400_create_quote_item_cost_snapshots_table .......... [13] Ran  
+
+## registros na tabela migrations
++-----------------------------------------------------------------+-------+
+| migration                                                       | batch |
++-----------------------------------------------------------------+-------+
+| 2026_11_05_120000_create_quote_item_configurations_table        |    13 |
+| 2026_11_05_120100_create_quote_item_configuration_choices_table |    13 |
+| 2026_11_05_120200_create_item_cost_effect_rules_table           |    13 |
+| 2026_11_05_120300_create_item_cost_effect_rule_options_table    |    13 |
+| 2026_11_05_120400_create_quote_item_cost_snapshots_table        |    13 |
++-----------------------------------------------------------------+-------+

@@ -1,0 +1,5 @@
+# Banco de dev (gpros_grafica_dev) — prova de NAO aplicacao
+# data: 2026-11-05 09:36:58 -03
+dev_tabelas_f2=0
+dev_migrations_11_05=0
+dev_ultimo_batch=15

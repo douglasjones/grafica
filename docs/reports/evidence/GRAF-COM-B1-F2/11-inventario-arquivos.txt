@@ -1,0 +1,36 @@
+# Inventario dos 9 arquivos do F2-09 (linhas, hash SHA-256 e estado no git)
+# data: 2026-11-05 09:38:18 -03
+
+## wc -l
+      80 backend/database/migrations-core/2026_11_05_120000_create_quote_item_configurations_table.php
+      83 backend/database/migrations-core/2026_11_05_120100_create_quote_item_configuration_choices_table.php
+     123 backend/database/migrations-core/2026_11_05_120200_create_item_cost_effect_rules_table.php
+      67 backend/database/migrations-core/2026_11_05_120300_create_item_cost_effect_rule_options_table.php
+      95 backend/database/migrations-core/2026_11_05_120400_create_quote_item_cost_snapshots_table.php
+     119 backend/app/Modules/Commercial/Models/QuoteItemConfiguration.php
+      76 backend/app/Modules/Commercial/Models/QuoteItemConfigurationChoice.php
+     155 backend/app/Modules/Commercial/Models/ItemCostEffectRule.php
+     120 backend/app/Modules/Commercial/Models/QuoteItemCostSnapshot.php
+     918 total
+
+## shasum -a 256 (estado final)
+bf27f87d4d9a5a41f09913c2cdab414f49dc7fa1b19e4d0c2c35b4b1df83d8db  backend/database/migrations-core/2026_11_05_120000_create_quote_item_configurations_table.php
+46f24f52e83a95442deca021c7f200aa4bd415de53373e0b17f394a614a030b5  backend/database/migrations-core/2026_11_05_120100_create_quote_item_configuration_choices_table.php
+0d90ae0c9f0ec0145cd6cedff1d35907c322466eb9c7e84a0832774ed0197120  backend/database/migrations-core/2026_11_05_120200_create_item_cost_effect_rules_table.php
+91588d4338476a79b9ec752e9db963a6149f959c22b1ba3acd5f3fe75938cd01  backend/database/migrations-core/2026_11_05_120300_create_item_cost_effect_rule_options_table.php
+d7d7b40368a5606e8e49bf2f0d1fce19419ea79a4fc54dc7fefaf7a5ce04ff81  backend/database/migrations-core/2026_11_05_120400_create_quote_item_cost_snapshots_table.php
+8c0e95b812201316ce330f837daca1c6b4633be1f0b938f3910bc854cb4c63e3  backend/app/Modules/Commercial/Models/QuoteItemConfiguration.php
+cce1d07094fd130ecf142f2be3ee6fd5665b338cc429832c8435fa037049f5e8  backend/app/Modules/Commercial/Models/QuoteItemConfigurationChoice.php
+ec2cca836ccebae13363bf5984f5b2ec0b285924aa159b4dbeeb9f6f3dfe43c4  backend/app/Modules/Commercial/Models/ItemCostEffectRule.php
+494eb75aa5c108da56e3c9da6688c2835ddb5a3807c86f528e71b9253ac9c032  backend/app/Modules/Commercial/Models/QuoteItemCostSnapshot.php
+
+## git status --porcelain (recorte F2)
+?? backend/app/Modules/Commercial/Models/ItemCostEffectRule.php
+?? backend/app/Modules/Commercial/Models/QuoteItemConfiguration.php
+?? backend/app/Modules/Commercial/Models/QuoteItemConfigurationChoice.php
+?? backend/app/Modules/Commercial/Models/QuoteItemCostSnapshot.php
+?? backend/database/migrations-core/2026_11_05_120000_create_quote_item_configurations_table.php
+?? backend/database/migrations-core/2026_11_05_120100_create_quote_item_configuration_choices_table.php
+?? backend/database/migrations-core/2026_11_05_120200_create_item_cost_effect_rules_table.php
+?? backend/database/migrations-core/2026_11_05_120300_create_item_cost_effect_rule_options_table.php
+?? backend/database/migrations-core/2026_11_05_120400_create_quote_item_cost_snapshots_table.php

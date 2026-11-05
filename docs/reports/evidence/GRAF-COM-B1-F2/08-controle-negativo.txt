@@ -1,0 +1,112 @@
+# Controle negativo do F2-09 — 2 mutações deliberadas nas migrations
+# Transcrição literal das saídas obtidas nesta sessão (2026-11-05), com o comando e a saída de cada bloco.
+# Objetivo: provar que o smoke transacional (06-smoke-transacional.txt) NÃO é tautológico, isto é,
+# que ele detecta schema divergente do contrato F2-03.
+
+## NC-1 — M2: ON DELETE do vínculo com a configuração trocado de CASCADE para RESTRICT
+## NC-2 — M3: UNIQUE de precedência rebaixado para INDEX não único
+
+# --- 1. hashes antes da mutação (linha de base) ---
+$ shasum -a 256 backend/database/migrations-core/2026_11_05_120*.php backend/app/Modules/Commercial/Models/*.php
+bf27f87d4d9a5a41f09913c2cdab414f49dc7fa1b19e4d0c2c35b4b1df83d8db  backend/database/migrations-core/2026_11_05_120000_create_quote_item_configurations_table.php
+46f24f52e83a95442deca021c7f200aa4bd415de53373e0b17f394a614a030b5  backend/database/migrations-core/2026_11_05_120100_create_quote_item_configuration_choices_table.php
+0d90ae0c9f0ec0145cd6cedff1d35907c322466eb9c7e84a0832774ed0197120  backend/database/migrations-core/2026_11_05_120200_create_item_cost_effect_rules_table.php
+91588d4338476a79b9ec752e9db963a6149f959c22b1ba3acd5f3fe75938cd01  backend/database/migrations-core/2026_11_05_120300_create_item_cost_effect_rule_options_table.php
+d7d7b40368a5606e8e49bf2f0d1fce19419ea79a4fc54dc7fefaf7a5ce04ff81  backend/database/migrations-core/2026_11_05_120400_create_quote_item_cost_snapshots_table.php
+8c0e95b812201316ce330f837daca1c6b4633be1f0b938f3910bc854cb4c63e3  backend/app/Modules/Commercial/Models/QuoteItemConfiguration.php
+cce1d07094fd130ecf142f2be3ee6fd5665b338cc429832c8435fa037049f5e8  backend/app/Modules/Commercial/Models/QuoteItemConfigurationChoice.php
+ec2cca836ccebae13363bf5984f5b2ec0b285924aa159b4dbeeb9f6f3dfe43c4  backend/app/Modules/Commercial/Models/ItemCostEffectRule.php
+494eb75aa5c108da56e3c9da6688c2835ddb5a3807c86f528e71b9253ac9c032  backend/app/Modules/Commercial/Models/QuoteItemCostSnapshot.php
+
+# --- 2. mutações aplicadas ---
+# M2 (2026_11_05_120100_create_quote_item_configuration_choices_table.php), bloco do FK
+#   quote_item_configuration_choices_configuration_foreign:
+-                ->cascadeOnDelete();
++                ->restrictOnDelete();
+
+# M3 (2026_11_05_120200_create_item_cost_effect_rules_table.php), bloco da precedência:
+-            $table->unique(
++            $table->index(
+                 ['company_id', 'catalog_item_id', 'technical_sheet_version_id', 'precedence'],
+                 'item_cost_effect_rules_company_item_version_precedence_unique'
+             );
+
+# --- 3. rollback + reaplicação com as migrations mutadas ---
+$ php artisan migrate:rollback --step=5 --force
+  2026_11_05_120100_create_quote_item_configuration_choices_table  19.97ms DONE
+  2026_11_05_120000_create_quote_item_configurations_table ...... 19.64ms DONE
+
+$ php artisan migrate --force
+  2026_11_05_120000_create_quote_item_configurations_table ..... 392.65ms DONE
+  2026_11_05_120100_create_quote_item_configuration_choices_table  259.68ms DONE
+  2026_11_05_120200_create_item_cost_effect_rules_table ........ 848.01ms DONE
+  2026_11_05_120300_create_item_cost_effect_rule_options_table . 225.25ms DONE
+  2026_11_05_120400_create_quote_item_cost_snapshots_table ..... 536.77ms DONE
+
+# --- 4. prova de que as mutações chegaram ao schema efetivo ---
+mysql> SELECT constraint_name, delete_rule FROM information_schema.referential_constraints
+       WHERE constraint_schema='gpros_grafica_tests'
+         AND constraint_name='quote_item_configuration_choices_configuration_foreign';
++--------------------------------------------------------+-------------+
+| CONSTRAINT_NAME                                        | DELETE_RULE |
++--------------------------------------------------------+-------------+
+| quote_item_configuration_choices_configuration_foreign | RESTRICT    |
++--------------------------------------------------------+-------------+
+#  [na linha de base o mesmo FK está CASCADE — ver 04-schema-fks.txt]
+
+mysql> SELECT index_name, non_unique FROM information_schema.statistics
+       WHERE table_schema='gpros_grafica_tests' AND table_name='item_cost_effect_rules'
+         AND index_name LIKE '%precedence%';
++---------------------------------------------------------------+------------+
+| INDEX_NAME                                                    | NON_UNIQUE |
++---------------------------------------------------------------+------------+
+| item_cost_effect_rules_company_item_version_precedence_unique |          1 |
+| (4 linhas — uma por coluna do índice)                         |            |
++---------------------------------------------------------------+------------+
+#  [non_unique=1 prova que deixou de ser UNIQUE; na linha de base non_unique=0 — ver 05-schema-indices.txt]
+
+# --- 5. smoke transacional contra o schema mutado (FALHA ESPERADA) ---
+$ php artisan tinker --execute="require '/tmp/smoke.php';" | grep -Ev '^\[OK\]' | tail -12
+--- cadeia de apoio criada ---
+[FALHA] M3 unique precedence por item/versao => false
+RESIDUO_F2=0 RESIDUO_APOIO=0
+   Illuminate\Database\QueryException  SQLSTATE[23000]: Integrity constraint violation: 1451
+   Cannot delete or update a parent row: a foreign key constraint fails
+   (`gpros_grafica_tests`.`quote_item_configuration_choices`, CONSTRAINT
+   `quote_item_configuration_choices_configuration_foreign` FOREIGN KEY
+   (`quote_item_configuration_id`) REFERENCES `quote_item)
+   (Connection: mysql, SQL: delete from `quote_item_configurations` where `id` = 2).
+
+# Leitura do resultado:
+#  - NC-2 detectado pela checagem "M3 unique precedence por item/versao" => false.
+#  - NC-1 detectado pela checagem de CASCADE: a exclusão da configuração deixou de remover as
+#    choices e passou a violar o FK (erro 1451), abortando o script ANTES do "RESUMO".
+#  - O finally do script rodou mesmo em exceção: RESIDUO_F2=0 RESIDUO_APOIO=0 (nada persistido).
+#  - Logo o smoke falha (aborta) quando o schema não honra F2-03: as 34 checagens do arquivo
+#    06-smoke-transacional.txt não são tautológicas.
+
+# --- 6. restauração e revalidação ---
+$ shasum -a 256 -c /tmp/gpros-f2-shasum-antes.txt
+database/migrations-core/2026_11_05_120000_create_quote_item_configurations_table.php: OK
+database/migrations-core/2026_11_05_120100_create_quote_item_configuration_choices_table.php: OK
+database/migrations-core/2026_11_05_120200_create_item_cost_effect_rules_table.php: OK
+database/migrations-core/2026_11_05_120300_create_item_cost_effect_rule_options_table.php: OK
+database/migrations-core/2026_11_05_120400_create_quote_item_cost_snapshots_table.php: OK
+app/Modules/Commercial/Models/QuoteItemConfiguration.php: OK
+app/Modules/Commercial/Models/QuoteItemConfigurationChoice.php: OK
+app/Modules/Commercial/Models/ItemCostEffectRule.php: OK
+app/Modules/Commercial/Models/QuoteItemCostSnapshot.php: OK
+
+$ php artisan migrate:rollback --step=5 --force && php artisan migrate --force
+  2026_11_05_120000_create_quote_item_configurations_table ..... 345.08ms DONE
+  2026_11_05_120100_create_quote_item_configuration_choices_table  266.14ms DONE
+  2026_11_05_120200_create_item_cost_effect_rules_table ........ 905.14ms DONE
+  2026_11_05_120300_create_item_cost_effect_rule_options_table . 218.17ms DONE
+  2026_11_05_120400_create_quote_item_cost_snapshots_table ..... 478.22ms DONE
+
+$ php artisan tinker --execute="require '/tmp/smoke.php';" | grep -E '^\[FALHA|^RESIDUO|^RESUMO'
+RESIDUO_F2=0 RESIDUO_APOIO=0
+RESUMO 34/34 checagens OK
+
+# Conclusão: 2 mutações -> 2 detecções (1 falha explícita + 1 aborto por exceção de FK);
+# restauração byte a byte (shasum OK nos 9 arquivos) e retorno a 34/34 sem resíduo.
