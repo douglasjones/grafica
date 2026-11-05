@@ -1,0 +1,35 @@
+# F3-CF-02B - controles negativos (NC-1..NC-7) - 2026-11-05T18:06:22Z
+
+== NC-1 (isolamento) forCompany removido de find
+   resultado: Tests: 18, Assertions: 380, Failures: 2.
+   falhou: 1) Tests\Feature\ItemConfigurationServiceTest::test_find_treats_configuration_of_another_company_as_not_found
+   falhou: 2) Tests\Feature\ItemConfigurationServiceTest::test_archive_is_terminal_and_isolation_holds_on_write
+   restauracao: OK (diff vazio)
+== NC-2 (paginacao) clamp de per_page removido
+   resultado: Tests: 18, Assertions: 411, Failures: 1.
+   falhou: 1) Tests\Feature\ItemConfigurationServiceTest::test_paginate_filters_scopes_to_company_and_clamps_per_page
+   restauracao: OK (diff vazio)
+== NC-3 (trava) linked_to_quote_item ignorado
+   resultado: Tests: 18, Assertions: 398, Failures: 1.
+   falhou: 1) Tests\Feature\ItemConfigurationServiceTest::test_update_and_archive_fail_when_configuration_is_linked_to_quote
+   restauracao: OK (diff vazio)
+== NC-4 (estado) guarda de draft desativada
+   resultado: Tests: 18, Assertions: 381, Failures: 2.
+   falhou: 1) Tests\Feature\ItemConfigurationServiceTest::test_update_and_archive_reject_configuration_out_of_draft
+   falhou: 2) Tests\Feature\ItemConfigurationServiceTest::test_archive_is_terminal_and_isolation_holds_on_write
+   restauracao: OK (diff vazio)
+== NC-5 (medida) escala 4 alargada para 6 casas
+   resultado: Tests: 18, Assertions: 385, Failures: 1.
+   falhou: 1) Tests\Feature\ItemConfigurationServiceTest::test_create_rejects_measures_outside_the_four_decimal_scale
+   restauracao: OK (diff vazio)
+== NC-6 (isolamento de opcao) where company_id removido em optionsByAttribute
+   resultado: Tests: 18, Assertions: 407, Failures: 1.
+   falhou: 1) Tests\Feature\ItemConfigurationServiceTest::test_create_fails_when_option_does_not_belong_to_attribute
+   restauracao: OK (diff vazio)
+== NC-7 (vinculo de atributo ao item) where catalog_item_id removido da consulta de atributos
+   resultado: Tests: 18, Assertions: 396, Failures: 1.
+   falhou: 1) Tests\Feature\ItemConfigurationServiceTest::test_create_fails_when_attribute_does_not_belong_to_item
+   restauracao: OK (diff vazio)
+== estado final
+OK (18 tests, 416 assertions)
+   fonte restaurada: sim

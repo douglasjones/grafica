@@ -1,0 +1,24 @@
+# F3-CF-02B - varredura de codigos emitidos - 2026-11-05T18:06:29Z
+
+--- ItemCostCodes: constantes de codigo ---
+16
+--- codigos L3 no catalogo (nao emitidos pelo servico) ---
+    public const MEASURE_MISSING = 'configuration.measure_missing';
+    public const RULE_EFFECT_UNSUPPORTED = 'configuration.rule_effect_unsupported';
+    public const RULE_TARGET_FOREIGN = 'configuration.rule_target_foreign';
+    public const RULE_CONDITION_INVALID = 'configuration.rule_condition_invalid';
+    public const RULE_CONFLICT = 'configuration.rule_conflict';
+    public const RULE_MONEY_FORBIDDEN = 'configuration.rule_money_forbidden';
+    public const RULE_PRECEDENCE_DUPLICATED = 'configuration.rule_precedence_duplicated';
+--- ItemCostCodes:: usados no servico ---
+169:            throw ItemConfigurationException::forCode(ItemCostCodes::NOT_FOUND, 'id');
+348:            throw ItemConfigurationException::forCode(ItemCostCodes::ITEM_NOT_FOUND, 'catalog_item_id');
+384:                ItemCostCodes::ITEM_WITHOUT_ACTIVE_VERSION,
+391:                ItemCostCodes::ITEM_MULTIPLE_ACTIVE_VERSIONS,
+443:                    ItemCostCodes::CHOICE_FOREIGN_ATTRIBUTE,
+463:                    ItemCostCodes::REQUIRED_CHOICE_MISSING,
+548:                        ItemCostCodes::CHOICE_FOREIGN_OPTION,
+614:            ItemCostCodes::CHOICE_TYPE_MISMATCH,
+731:            throw ItemConfigurationException::forCode(ItemCostCodes::LOCKED, 'linked_to_quote_item');
+--- codigos herdados de ARQ-02 11.2 no servico (esperado: 0) ---
+0

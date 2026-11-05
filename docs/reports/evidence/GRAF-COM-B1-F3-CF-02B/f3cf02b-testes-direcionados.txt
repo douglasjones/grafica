@@ -1,0 +1,32 @@
+# F3-CF-02B - phpunit direcionado (testdox) - 2026-11-05T18:06:22Z
+
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+..................                                                18 / 18 (100%)
+
+Time: 00:01.060, Memory: 38.00 MB
+
+Item Configuration Service (Tests\Feature\ItemConfigurationService)
+ ✔ Create pins active version and persists choices with audit
+ ✔ Create fails with item not found when item does not exist
+ ✔ Create treats item of another company as not found
+ ✔ Create fails when item has no active version
+ ✔ Create fails when item has multiple active versions
+ ✔ Create fails when required choice is missing
+ ✔ Create fails when choice value is incompatible with value type
+ ✔ Create fails when option does not belong to attribute
+ ✔ Create fails when attribute does not belong to item
+ ✔ Find treats configuration of another company as not found
+ ✔ Paginate filters scopes to company and clamps per page
+ ✔ Update replaces choices only when the field is present
+ ✔ Update ignores immutable fields sent by client
+ ✔ Update and archive fail when configuration is linked to quote
+ ✔ Update and archive reject configuration out of draft
+ ✔ Archive is terminal and isolation holds on write
+ ✔ Create rejects measures outside the four decimal scale
+ ✔ Catalog has all sixteen codes and service does not emit cost rule codes
+
+OK (18 tests, 416 assertions)
