@@ -1,0 +1,59 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+.F....FFF.[2026-11-06 13:42:41] testing.ERROR: auditoria indisponível {"userId":27786,"exception":"[object] (RuntimeException(code: 0): auditoria indisponível at /var/www/html/tests/Feature/ProfileAuditTrailTest.php:482)
+[stacktrace]
+#0 /var/www/html/vendor/mockery/mockery/library/Mockery/Container.php(421): Tests\\Feature\\ProfileAuditTrailTest->Tests\\Feature\\{closure}(Object(Mockery_0_App_Services_Audit_AuditLogService))
+#1 /var/www/html/vendor/mockery/mockery/library/Mockery.php(477): Mockery\\Container->mock('App\\\\Services\\\\Au...', Object(Closure))
+#2 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithContainer.php(71): Mockery::mock('App\\\\Services\\\\Au...', Object(Closure))
+#3 /var/www/html/tests/Feature/ProfileAuditTrailTest.php(481): Illuminate\\Foundation\\Testing\\TestCase->mock('App\\\\Services\\\\Au...', Object(Closure))
+#4 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1667): Tests\\Feature\\ProfileAuditTrailTest->test_au_11_audit_failure_rolls_back_the_created_profile()
+#5 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(519): PHPUnit\\Framework\\TestCase->runTest()
+#6 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(87): PHPUnit\\Framework\\TestCase->runBare()
+#7 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(365): PHPUnit\\Framework\\TestRunner->run(Object(Tests\\Feature\\ProfileAuditTrailTest))
+#8 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestCase->run()
+#9 /var/www/html/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()
+#10 /var/www/html/vendor/phpunit/phpunit/src/TextUI/Application.php(211): PHPUnit\\TextUI\\TestRunner->run(Object(PHPUnit\\TextUI\\Configuration\\Configuration), Object(PHPUnit\\Runner\\ResultCache\\DefaultResultCache), Object(PHPUnit\\Framework\\TestSuite))
+#11 /var/www/html/vendor/phpunit/phpunit/phpunit(104): PHPUnit\\TextUI\\Application->run(Array)
+#12 /var/www/html/vendor/bin/phpunit(122): include('/var/www/html/v...')
+#13 {main}
+"} 
+.F....                                                  16 / 16 (100%)
+
+Time: 00:01.485, Memory: 40.50 MB
+
+There were 5 failures:
+
+1) Tests\Feature\ProfileAuditTrailTest::test_au_02_creation_with_matrix_audits_profile_and_matrix
+Failed asserting that actual size 1 matches expected size 2.
+
+/var/www/html/tests/Feature/ProfileAuditTrailTest.php:102
+
+2) Tests\Feature\ProfileAuditTrailTest::test_au_07_matrix_events_distinguish_revocation_from_explicit_denial
+Failed asserting that actual size 0 matches expected size 3.
+
+/var/www/html/tests/Feature/ProfileAuditTrailTest.php:315
+
+3) Tests\Feature\ProfileAuditTrailTest::test_au_08_composite_save_audits_metadata_then_matrix
+Uma requisição composta gera dois eventos distintos.
+Failed asserting that actual size 1 matches expected size 2.
+
+/var/www/html/tests/Feature/ProfileAuditTrailTest.php:381
+
+4) Tests\Feature\ProfileAuditTrailTest::test_au_09_repeated_identical_matrix_writes_one_event
+Failed asserting that actual size 0 matches expected size 1.
+
+/var/www/html/tests/Feature/ProfileAuditTrailTest.php:418
+
+5) Tests\Feature\ProfileAuditTrailTest::test_au_12_matrix_audit_failure_rolls_back_metadata_and_previous_event
+Expected response status code [500] but received 200.
+Failed asserting that 200 is identical to 500.
+
+/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:160
+/var/www/html/tests/Feature/ProfileAuditTrailTest.php:542
+
+FAILURES!
+Tests: 16, Assertions: 119, Failures: 5.

@@ -63,7 +63,8 @@ class GroupController extends Controller
                 (int) $request->attributes->get('company_id'),
                 $validated,
                 $request->user()?->id,
-                $permissions
+                $permissions,
+                $request
             ),
         ], 201);
     }
@@ -87,7 +88,8 @@ class GroupController extends Controller
                 (int) $request->attributes->get('company_id'),
                 $id,
                 $validated,
-                $request->user()?->id
+                $request->user()?->id,
+                $request
             ),
         ]);
     }
@@ -95,7 +97,12 @@ class GroupController extends Controller
     public function destroy(Request $request, int $id): JsonResponse
     {
         $this->basePolicy->authorize($request);
-        $this->permissionService->deleteGroup((int) $request->attributes->get('company_id'), $id);
+        $this->permissionService->deleteGroup(
+            (int) $request->attributes->get('company_id'),
+            $id,
+            $request->user()?->id,
+            $request
+        );
 
         return response()->json(['message' => 'Deleted']);
     }
@@ -123,7 +130,8 @@ class GroupController extends Controller
                 (int) $request->attributes->get('company_id'),
                 $id,
                 $validated['permissions'],
-                $request->user()?->id
+                $request->user()?->id,
+                $request
             ),
         ]);
     }
@@ -149,7 +157,8 @@ class GroupController extends Controller
                 $id,
                 $validated,
                 $permissions,
-                $request->user()?->id
+                $request->user()?->id,
+                $request
             ),
         ]);
     }
@@ -162,7 +171,8 @@ class GroupController extends Controller
             'data' => $this->permissionService->duplicateGroup(
                 (int) $request->attributes->get('company_id'),
                 $id,
-                $request->user()?->id
+                $request->user()?->id,
+                $request
             ),
         ], 201);
     }

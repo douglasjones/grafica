@@ -7,11 +7,36 @@ use App\Modules\Permissions\Models\Group;
 use App\Modules\Permissions\Models\GroupModulePermission;
 use App\Modules\Permissions\Models\GroupTemplate;
 use App\Modules\Permissions\Models\Module;
+use App\Services\Audit\AuditLogService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Serviços de Perfis e Permissões.
+ *
+ * R14 — rastreabilidade: toda operação **bem-sucedida** de Perfis grava um
+ * evento em `audit_log` pela mesma infraestrutura de auditoria já usada pelos
+ * demais módulos (`AuditLogService::log`), sempre **dentro** da transação de
+ * banco da operação de negócio. A consequência é simétrica:
+ *
+ * - falha na auditoria desfaz a alteração de negócio (o evento é escrito antes
+ *   do commit, então o *rollback* leva os dois);
+ * - falha na operação de negócio não deixa evento persistente;
+ * - a empresa auditada é sempre `$companyId`, que o controlador lê do contexto
+ *   autorizado da requisição (`company.context`), nunca do payload.
+ *
+ * Fora de escopo (permanecem **lacunas de cobertura**, conforme a SPEC): Cpanel,
+ * templates L2, alteração de perfil de usuário e provisionamento automático.
+ */
 class PermissionService
 {
+    /** Entidade de auditoria do perfil (`entity_id` = id do perfil). */
+    private const AUDIT_ENTITY_GROUP = 'group';
+
+    /** Entidade de auditoria da matriz de permissões (`entity_id` = id do perfil). */
+    private const AUDIT_ENTITY_GROUP_PERMISSIONS = 'group_permissions';
+
     private const INTERNAL_GROUP_NAMES = [
         'superadmin',
         'master gpros',
@@ -19,6 +44,10 @@ class PermissionService
         'usuario master gpros',
         'usuário master gpros',
     ];
+
+    public function __construct(private readonly AuditLogService $auditLogService)
+    {
+    }
 
     /**
      * Lista os perfis da empresa.
@@ -57,9 +86,9 @@ class PermissionService
      *
      * @param  array<int, array<string, mixed>>|null  $permissions
      */
-    public function createGroup(int $companyId, array $data, ?int $userId, ?array $permissions = null): Group
+    public function createGroup(int $companyId, array $data, ?int $userId, ?array $permissions = null, ?Request $request = null): Group
     {
-        return DB::transaction(function () use ($companyId, $data, $userId, $permissions) {
+        return DB::transaction(function () use ($companyId, $data, $userId, $permissions, $request) {
             $group = Group::create([
                 'company_id' => $companyId,
                 'group_template_id' => $data['group_template_id'] ?? null,
@@ -70,26 +99,61 @@ class PermissionService
                 'updated_by' => $userId,
             ]);
 
+            // R14: o evento nasce **depois** da criação e **antes** do commit —
+            // se a matriz falhar (ou a auditoria falhar), nada fica gravado.
+            $this->audit(
+                $userId,
+                $companyId,
+                'group.created',
+                self::AUDIT_ENTITY_GROUP,
+                (int) $group->id,
+                null,
+                $this->groupAuditPayload($group),
+                $request
+            );
+
             if ($permissions !== null) {
-                $this->applyPermissionPayload($companyId, $group, $permissions, $userId);
+                $this->applyPermissionPayload($companyId, $group, $permissions, $userId, $request);
             }
 
             return $group;
         });
     }
 
-    public function updateGroup(int $companyId, int $id, array $data, ?int $userId): Group
+    public function updateGroup(int $companyId, int $id, array $data, ?int $userId, ?Request $request = null): Group
     {
-        $group = $this->findGroupIncludingInactive($companyId, $id);
-        $this->guardAdministratorGroup($group);
-        $group->fill([
-            'name' => $data['name'],
-            'description' => $data['description'] ?? null,
-            'is_active' => $data['is_active'] ?? $group->is_active,
-            'updated_by' => $userId,
-        ])->save();
+        return DB::transaction(function () use ($companyId, $id, $data, $userId, $request) {
+            $group = $this->findGroupIncludingInactive($companyId, $id);
+            $this->guardAdministratorGroup($group);
 
-        return $group;
+            $before = $this->groupAuditPayload($group);
+
+            $group->fill([
+                'name' => $data['name'],
+                'description' => $data['description'] ?? null,
+                'is_active' => $data['is_active'] ?? $group->is_active,
+                'updated_by' => $userId,
+            ])->save();
+
+            $after = $this->groupAuditPayload($group);
+
+            // R14: `PUT` idêntico ao estado atual não é alteração — gravar
+            // `group.updated` aqui produziria um evento de mudança inexistente.
+            if ($before !== $after) {
+                $this->audit(
+                    $userId,
+                    $companyId,
+                    'group.updated',
+                    self::AUDIT_ENTITY_GROUP,
+                    (int) $group->id,
+                    $before,
+                    $after,
+                    $request
+                );
+            }
+
+            return $group;
+        });
     }
 
     /**
@@ -103,46 +167,64 @@ class PermissionService
      *
      * @param  array<int, array<string, mixed>>  $permissions
      */
-    public function saveGroupProfile(int $companyId, int $id, array $data, array $permissions, ?int $userId): array
+    public function saveGroupProfile(int $companyId, int $id, array $data, array $permissions, ?int $userId, ?Request $request = null): array
     {
-        DB::transaction(function () use ($companyId, $id, $data, $permissions, $userId) {
-            $group = $this->updateGroup($companyId, $id, $data, $userId);
-            $this->applyPermissionPayload($companyId, $group, $permissions, $userId);
+        DB::transaction(function () use ($companyId, $id, $data, $permissions, $userId, $request) {
+            $group = $this->updateGroup($companyId, $id, $data, $userId, $request);
+            $this->applyPermissionPayload($companyId, $group, $permissions, $userId, $request);
         });
 
         return $this->permissionMatrixForGroup($companyId, $id);
     }
 
-    public function deleteGroup(int $companyId, int $id): void
+    public function deleteGroup(int $companyId, int $id, ?int $userId = null, ?Request $request = null): void
     {
-        // R13 B2: o perfil inativo também pode ser excluído — é assim que o
-        // administrador se livra de um perfil desativado. As demais guardas
-        // (Administrador, usuários vinculados) continuam valendo.
-        $group = $this->findGroupIncludingInactive($companyId, $id);
-        $this->guardAdministratorGroup($group);
+        DB::transaction(function () use ($companyId, $id, $userId, $request) {
+            // R13 B2: o perfil inativo também pode ser excluído — é assim que o
+            // administrador se livra de um perfil desativado. As demais guardas
+            // (Administrador, usuários vinculados) continuam valendo.
+            $group = $this->findGroupIncludingInactive($companyId, $id);
+            $this->guardAdministratorGroup($group);
 
-        if ($group->users()->exists()) {
-            abort(422, 'Não é permitido excluir perfil com usuários vinculados.');
-        }
+            if ($group->users()->exists()) {
+                abort(422, 'Não é permitido excluir perfil com usuários vinculados.');
+            }
 
-        GroupModulePermission::forCompany($companyId)
-            ->where('group_id', $group->id)
-            ->get()
-            ->each
-            ->delete();
+            // R14: o estado anterior é lido antes do *soft delete* — depois que a
+            // linha é descartada (`deleted_at` preenchido) ele continua acessível
+            // por `withTrashed`, mas o evento fica mais simples de ler assim.
+            $before = $this->groupAuditPayload($group);
 
-        User::where('company_id', $companyId)
-            ->where('group_id', $group->id)
-            ->update(['group_id' => null]);
+            GroupModulePermission::forCompany($companyId)
+                ->where('group_id', $group->id)
+                ->get()
+                ->each
+                ->delete();
 
-        $group->delete();
+            User::where('company_id', $companyId)
+                ->where('group_id', $group->id)
+                ->update(['group_id' => null]);
+
+            $group->delete();
+
+            $this->audit(
+                $userId,
+                $companyId,
+                'group.deleted',
+                self::AUDIT_ENTITY_GROUP,
+                (int) $group->id,
+                $before,
+                null,
+                $request
+            );
+        });
     }
 
-    public function duplicateGroup(int $companyId, int $id, ?int $userId): Group
+    public function duplicateGroup(int $companyId, int $id, ?int $userId, ?Request $request = null): Group
     {
         $group = $this->findGroup($companyId, $id)->load('permissions');
 
-        return DB::transaction(function () use ($companyId, $group, $userId) {
+        return DB::transaction(function () use ($companyId, $group, $userId, $request) {
             $newName = $this->generateDuplicateGroupName($companyId, $group->name);
 
             $copy = Group::create([
@@ -169,6 +251,20 @@ class PermissionService
                 ]);
             }
 
+            // R14: `before` é o estado do perfil de origem e `after` o da cópia —
+            // como `name` é único por empresa, o par permite reconstruir a
+            // duplicação inteira (origem, destino e conteúdo copiado).
+            $this->audit(
+                $userId,
+                $companyId,
+                'group.duplicated',
+                self::AUDIT_ENTITY_GROUP,
+                (int) $copy->id,
+                $this->groupAuditPayload($group),
+                $this->groupAuditPayload($copy),
+                $request
+            );
+
             return $copy->load('template:id,name,slug');
         });
     }
@@ -190,12 +286,12 @@ class PermissionService
      *
      * @param  array<int, array<string, mixed>>  $permissions
      */
-    public function saveGroupPermissions(int $companyId, int $id, array $permissions, ?int $userId): Collection
+    public function saveGroupPermissions(int $companyId, int $id, array $permissions, ?int $userId, ?Request $request = null): Collection
     {
         $group = $this->findGroup($companyId, $id);
 
-        DB::transaction(function () use ($companyId, $group, $permissions, $userId) {
-            $this->applyPermissionPayload($companyId, $group, $permissions, $userId);
+        DB::transaction(function () use ($companyId, $group, $permissions, $userId, $request) {
+            $this->applyPermissionPayload($companyId, $group, $permissions, $userId, $request);
         });
 
         return $this->groupPermissions($companyId, $id);
@@ -214,8 +310,13 @@ class PermissionService
      *
      * @param  array<int, array<string, mixed>>  $permissions
      */
-    private function applyPermissionPayload(int $companyId, Group $group, array $permissions, ?int $userId): void
+    private function applyPermissionPayload(int $companyId, Group $group, array $permissions, ?int $userId, ?Request $request = null): void
     {
+        // R14: a matriz inteira (inclusive as linhas revogadas por *soft
+        // delete*) é fotografada antes e depois da escrita — o par de estados
+        // mostra concessão, alteração de flags, revogação e reconcessão.
+        $before = $this->permissionsAuditPayload($companyId, (int) $group->id);
+
         $submittedModuleIds = [];
 
         foreach ($permissions as $permission) {
@@ -259,6 +360,118 @@ class PermissionService
             ->where('group_id', $group->id)
             ->whereNotIn('module_id', $submittedModuleIds)
             ->delete();
+
+        $after = $this->permissionsAuditPayload($companyId, (int) $group->id);
+
+        // R14: `PUT` de matriz que não muda nada (mesmos módulos, mesmos flags)
+        // não gera evento — a auditoria registra mudança, não tráfego.
+        if ($before !== $after) {
+            $this->audit(
+                $userId,
+                $companyId,
+                'group_permissions.updated',
+                self::AUDIT_ENTITY_GROUP_PERMISSIONS,
+                (int) $group->id,
+                $before,
+                $after,
+                $request
+            );
+        }
+    }
+
+    /**
+     * Escreve o evento de auditoria da operação de Perfis.
+     *
+     * Sempre chamado **dentro** da transação de negócio — é isso que torna a
+     * auditoria atômica nos dois sentidos. `$request` é opcional apenas para não
+     * quebrar chamadas de serviço fora de HTTP (testes e console); nelas o
+     * evento fica com `ip`/`user_agent` vazios e `origin` padrão da
+     * infraestrutura, nunca com dados inventados.
+     */
+    private function audit(
+        ?int $userId,
+        int $companyId,
+        string $action,
+        string $entity,
+        ?int $entityId,
+        ?array $before,
+        ?array $after,
+        ?Request $request
+    ): void {
+        $this->auditLogService->log(
+            $userId,
+            $companyId,
+            $action,
+            $request ?? app(Request::class),
+            $entity,
+            $entityId,
+            $before,
+            $after
+        );
+    }
+
+    /**
+     * Estado de domínio do perfil registrado em `audit_log`.
+     *
+     * Só os campos que definem o perfil: a empresa vem de
+     * `audit_log.company_id` e o ator de `audit_log.user_id`, portanto
+     * `company_id`, `created_by`, `updated_by` e `deleted_at` ficam de fora
+     * (repeti-los no JSON daria a falsa impressão de que o ator pode ser outro
+     * que não o registrado no evento).
+     *
+     * @return array<string, mixed>
+     */
+    private function groupAuditPayload(Group $group): array
+    {
+        return [
+            'name' => (string) $group->name,
+            'description' => $group->description,
+            'is_active' => (bool) $group->is_active,
+            'group_template_id' => $group->group_template_id !== null ? (int) $group->group_template_id : null,
+        ];
+    }
+
+    /**
+     * Estado de domínio da matriz de permissões do perfil.
+     *
+     * Inclui as linhas **revogadas** (`deleted_at` preenchido) porque a revogação
+     * é ato administrativo (R06) e a reconcessão é um novo ato: suprimi-las do
+     * retrato faria a auditoria perder justamente a transição que importa. O
+     * campo `revoked` distingue a revogação por *soft delete* da negação
+     * explícita da tela (linha viva com os quatro flags em `false`).
+     *
+     * `module_slug` é copiado junto para que o evento continue legível se o
+     * módulo for renomeado depois.
+     *
+     * @return array{modules: array<int, array<string, mixed>>}
+     */
+    private function permissionsAuditPayload(int $companyId, int $groupId): array
+    {
+        $rows = GroupModulePermission::forCompany($companyId)
+            ->withTrashed()
+            ->where('group_id', $groupId)
+            ->orderBy('module_id')
+            ->get();
+
+        $slugs = Module::query()
+            ->whereIn('id', $rows->pluck('module_id')->map(fn ($id) => (int) $id)->unique()->values()->all())
+            ->pluck('slug', 'id');
+
+        return [
+            'modules' => $rows->map(function (GroupModulePermission $row) use ($slugs): array {
+                $moduleId = (int) $row->module_id;
+
+                return [
+                    'module_id' => $moduleId,
+                    'module_slug' => (string) ($slugs[$moduleId] ?? $slugs[(string) $moduleId] ?? ''),
+                    'can_view' => (bool) $row->can_view,
+                    'can_create' => (bool) $row->can_create,
+                    'can_update' => (bool) $row->can_update,
+                    'can_delete' => (bool) $row->can_delete,
+                    'revoked' => $row->trashed(),
+                ];
+            })->values()->all(),
+        ];
     }
 
     public function listModules(): Collection
