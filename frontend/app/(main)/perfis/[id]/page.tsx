@@ -8,18 +8,60 @@ import Tabs, { type TabsItem } from '@/components/ui/Tabs'
 
 type PermissionState = Record<number, PermissionPayloadItem>
 
+type ModulePermissionFlags = PermissionMatrixModuleItem['permissions']
+
+/**
+ * Flags neutros usados quando o módulo chega sem o bloco `permissions`.
+ *
+ * GRAF-COM-B1-F3-SC-R15-FIX01 (defeito D-R15-01): o `GET /api/v1/modules`
+ * devolvia o model cru, sem `permissions`, e a leitura direta
+ * `module.permissions.can_view` estourava com `TypeError` — a matriz nascia
+ * vazia e o perfil era gravado só com os módulos tocados à mão. O contrato foi
+ * corrigido no backend; esta leitura defensiva é a rede de proteção para uma
+ * resposta antiga, parcial ou em cache.
+ */
+const NO_PERMISSIONS: ModulePermissionFlags = {
+  can_view: false,
+  can_create: false,
+  can_update: false,
+  can_delete: false,
+}
+
+const readPermissionFlags = (module: PermissionMatrixModuleItem): Partial<ModulePermissionFlags> =>
+  (module as { permissions?: Partial<ModulePermissionFlags> | null }).permissions ?? NO_PERMISSIONS
+
 const emptyPermissionState = (modules: PermissionMatrixModuleItem[]): PermissionState =>
-  modules.reduce<PermissionState>((acc, module) => {
+  (Array.isArray(modules) ? modules : []).reduce<PermissionState>((acc, module) => {
+    const flags = readPermissionFlags(module)
+
     acc[module.id] = {
       module_id: module.id,
       slug: module.slug,
-      can_view: module.permissions.can_view,
-      can_create: module.permissions.can_create,
-      can_update: module.permissions.can_update,
-      can_delete: module.permissions.can_delete,
+      can_view: Boolean(flags.can_view),
+      can_create: Boolean(flags.can_create),
+      can_update: Boolean(flags.can_update),
+      can_delete: Boolean(flags.can_delete),
     }
     return acc
   }, {})
+
+/**
+ * Mensagem de falha de carregamento sem vazar texto técnico de JavaScript.
+ *
+ * Antes o `catch` mostrava `err.message` cru, então um erro de inicialização
+ * chegava ao usuário como "Cannot read properties of undefined (reading
+ * 'can_view')". Erros de API continuam exibindo a `message` do backend; qualquer
+ * outra falha (rede, TypeError) vira texto acionável em pt-BR.
+ */
+const loadErrorMessage = (err: unknown): string => {
+  const responseMessage = (err as { response?: { data?: { message?: unknown } } } | null)?.response?.data?.message
+
+  if (typeof responseMessage === 'string' && responseMessage.trim() !== '') {
+    return responseMessage
+  }
+
+  return 'Não foi possível carregar o perfil. Verifique sua conexão e tente novamente.'
+}
 
 /**
  * O perfil Administrador não é editável (mesma regra do backend: template
@@ -85,10 +127,11 @@ export default function PerfilPage() {
         }
 
         const availableModules = await groupService.listPermissionModules()
-        setModules(availableModules)
-        setPermissionState(emptyPermissionState(availableModules))
-      } catch (err: any) {
-        setError(err?.response?.data?.message || err?.message || 'Falha ao carregar perfil.')
+        const safeModules = Array.isArray(availableModules) ? availableModules : []
+        setModules(safeModules)
+        setPermissionState(emptyPermissionState(safeModules))
+      } catch (err: unknown) {
+        setError(loadErrorMessage(err))
       } finally {
         setLoading(false)
       }

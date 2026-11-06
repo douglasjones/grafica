@@ -1,0 +1,22 @@
+# NC-2 — perda silenciosa de módulos sem concessão no caminho de escrita (applyPermissionPayload)
+# Filtro: test_group_creation_persists_the_full_permission_matrix_from_the_modules_catalog
+
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:02.374, Memory: 32.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\PermissionsModuleTest::test_group_creation_persists_the_full_permission_matrix_from_the_modules_catalog
+A criação deve gravar uma linha de permissão por módulo do catálogo.
+Failed asserting that 1 is identical to 24.
+
+/var/www/html/tests/Feature/PermissionsModuleTest.php:624
+
+FAILURES!
+Tests: 1, Assertions: 5, Failures: 1.

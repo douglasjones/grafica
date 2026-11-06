@@ -1,0 +1,3 @@
+# npx tsc --noEmit (frontend) — 6-nov-2026, estado final
+
+TSC_EXIT=0

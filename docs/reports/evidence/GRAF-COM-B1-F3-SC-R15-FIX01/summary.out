@@ -1,0 +1,68 @@
+summary: {'checks': '11/11', 'assertions': '144/144'}
+profile: 15 modules: 24 rows: 22
+defects: []
+observations: ['O-R15-01', 'O-R15-02']
+console errors: 12
+  - Failed to load resource: the server responded with a status of 403 (Forbidden)
+  - Failed to load resource: the server responded with a status of 403 (Forbidden)
+  - Failed to load resource: the server responded with a status of 404 (Not Found)
+  - Failed to load resource: the server responded with a status of 404 (Not Found)
+  - Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+  - Failed to load resource: the server responded with a status of 404 (Not Found)
+  - Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+  - Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+  - Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+  - Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+  - Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+  - Failed to load resource: the server responded with a status of 404 (Not Found)
+http errors: 12
+  1x 403 logout:R15-05/pre /api/v1/customers
+  1x 403 logout:R15-05/pre /api/v1/groups
+  1x 404 logout:R15-08 /api/v1/groups/15
+  1x 404 logout:R15-08 /api/v1/groups/15/permissions
+  1x 422 logout:R15-08 /api/v1/groups/15/profile
+  1x 404 logout:R15-08 /api/v1/groups/15/profile
+  4x 422 R15-09 /api/v1/groups/15/profile
+  1x 422 R15-10 /api/v1/groups/15
+  1x 404 R15-10 /api/v1/groups/16
+writes: 36
+writes by route: Counter({'PUT /api/v1/groups/15/profile': 11, 'POST /api/v1/auth/login': 9, 'POST /api/v1/auth/logout': 8, 'POST /api/v1/groups': 1, 'PUT /api/v1/users/3': 1, 'PUT /api/v1/groups/15': 1, 'POST /api/v1/groups/15/permissions': 1, 'PUT /api/v1/groups/15/permissions': 1, 'POST /api/v1/groups/15/duplicate': 1, 'DELETE /api/v1/groups/15': 1, 'DELETE /api/v1/groups/16': 1})
+screenshots: 13
+  - 01-r15-novo-perfil-preenchido.png
+  - 02-r15-perfil-criado-listado.png
+  - 03-r15-edicao-nome-e-matriz.png
+  - 04-r15-perfil-editado.png
+  - 05-r15-perfil-inativo-na-lista.png
+  - 06-r15-perfil-reativado.png
+  - 07-r15-clientes-revogado.png
+  - 08-r15-limitado-sem-clientes.png
+  - 09-r15-clientes-reconcedido.png
+  - 10-r15-limitado-com-clientes.png
+  - 11-r15-empresa-b-lista.png
+  - 12-r15-erro-na-tela.png
+  - 13-r15-estado-final.png
+
+CHECKS
+  APROVADO  R15-01     Criacao de perfil com matriz pela tela                   17/17
+  APROVADO  R15-02     Edicao de perfil pelo contrato composto (metadados + mat 17/17
+  APROVADO  R15-03     Desativacao de perfil pela tela                          10/10
+  APROVADO  R15-04     Reativacao de perfil pela tela                           9/9
+  APROVADO  R15-05     Revogacao de permissao tem efeito real para o usuario do 16/16
+  APROVADO  R15-06     Reconcessao devolve o acesso ao usuario do perfil        7/7
+  APROVADO  R15-07     Auditoria das operacoes de perfil e matriz               14/14
+  APROVADO  R15-08     Isolamento multiempresa do contrato de Perfis            11/11
+  APROVADO  R15-09     Falha de validacao nao deixa escrita parcial             14/14
+  APROVADO  R15-10     Contratos legados de Perfis continuam funcionando        23/23
+  APROVADO  R15-HIGIENE Higiene da rodada                                        6/6
+
+DEFEITOS DE PRODUTO: 0
+
+OBSERVACOES (nao bloqueiam): 2
+  O-R15-01 Desmarcar "Visualizar" com "Registrar" marcado e revertido sem aviso
+    esperado: {"immediate": false, "settled": false}
+    obtido:   {"immediate": true, "settled": true, "flagsBeforeProbe": [true, true, false, false], "flagsAfterProbe": [true, true, false, false]}
+    nota:     O `normalizeRule` do PermissionMatrixEditor reacende "Visualizar" enquanto Registrar/Editar/Excluir estiverem marcados — e a regra nao e comunicada na tela. Aqui a linha estava com Visualizar + Registrar antes da sonda; a unica forma de chegar a [false,false,false,false] e desmarcar de 3 -> 0 (clearRow), como o cenario faz em seguida.
+  O-R15-02 Mensagem de validacao chega em ingles para o usuario
+    esperado: {"mensagemNaTela": "mensagem em pt-BR"}
+    obtido:   {"mensagemNaTela": "The name has already been taken."}
+    nota:     O backend nao tem diretorio de traducao (nem `lang/` nem `resources/lang/`), entao o 422 do Laravel sai em ingles; a tela exibe `err.response.data.message` sem traduzir. O 422 em si e o comportamento correto (validacao antes de qualquer escrita) e esta provado nas assercoes acima.

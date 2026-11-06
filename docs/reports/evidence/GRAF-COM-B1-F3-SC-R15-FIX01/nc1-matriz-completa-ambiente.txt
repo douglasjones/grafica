@@ -1,0 +1,30 @@
+# NC-1 (execução conjunta) — condição ambiental encontrada na 1ª tentativa
+# Filtro: catalog_for_active_company_modules|full_permission_matrix_from_the_modules_catalog
+# A 2ª asserção quebrou por DEADLOCK do rate limiter no login (SQLSTATE 40001), não pelo mutante;
+# repetida isoladamente em nc1-contrato.txt, ela não aparece.
+
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+F[2026-11-06 16:01:22] testing.ERROR: SQLSTATE[40001]: Serialization failure: 1213 Deadlock found when trying to get lock; try restarting transaction (Connection: mysql, SQL: insert ignore into `cache` (`key`, `value`, `expiration`) values (gpros_grafica_tests_cache_9280877424283f6ca2563a9f1f9c5c7c:timer, i:1793980942;, 1793980942)) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 40001): SQLSTATE[40001]: Serialization failure: 1213 Deadlock found when trying to get lock; try restarting transaction (Connection: mysql, SQL: insert ignore into `cache` (`key`, `value`, `expiration`) values (gpros_grafica_tests_cache_9280877424283f6ca2563a9f1f9c5c7c:timer, i:1793980942;, 1793980942)) at /var/www/html/vendor/laravel/framework/src/Illuminate/Database/Connection.php:825)
+[stacktrace]
+
+[previous exception] [object] (PDOException(code: 40001): SQLSTATE[40001]: Serialization failure: 1213 Deadlock found when trying to get lock; try restarting transaction at /var/www/html/vendor/laravel/framework/src/Illuminate/Database/Connection.php:596)
+[stacktrace]
+"} 
+F                                                                  2 / 2 (100%)
+
+Time: 00:03.585, Memory: 34.50 MB
+
+There were 2 failures:
+
+1) Tests\Feature\PermissionsModuleTest::test_modules_endpoint_returns_permission_matrix_catalog_for_active_company_modules
+Módulo sem a chave permissions.
+Failed asserting that an array has the key 'permissions'.
+
+/var/www/html/tests/Feature/PermissionsModuleTest.php:698
+/var/www/html/tests/Feature/PermissionsModuleTest.php:369
+
+2) Tests\Feature\PermissionsModuleTest::test_group_creation_persists_the_full_permission_matrix_from_the_modules_catalog

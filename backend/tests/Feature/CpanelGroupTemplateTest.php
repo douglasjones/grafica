@@ -103,6 +103,66 @@ class CpanelGroupTemplateTest extends TestCase
       $this->assertFalse($used['can_delete']);
     }
 
+    /**
+     * Regressão da extração do presenter (GRAF-COM-B1-F3-SC-R15-FIX01): os dois
+     * contratos de Perfis-modelo do Cpanel continuam devolvendo exatamente a
+     * mesma projeção da matriz — agora compartilhada com `GET /api/v1/modules`.
+     *
+     * O Cpanel é o único consumidor do catálogo **global** (sem recorte por
+     * empresa); se a projeção compartilhada mudasse de formato, a tela de
+     * Perfis-modelo perderia os flags e o editor estouraria do mesmo jeito.
+     */
+    public function test_group_template_contract_keeps_the_permission_matrix_projection(): void
+    {
+      [$user, $company] = $this->createUserWithAccess('superadmin');
+      $token = $this->login($user, $company);
+
+      $template = GroupTemplate::query()->create([
+          'name' => 'Template Matriz',
+          'slug' => 'template-matriz-' . uniqid(),
+          'description' => 'Template para o contrato da matriz.',
+          'is_active' => true,
+      ]);
+
+      $catalog = collect(
+          $this->withToken($token)
+              ->getJson('/api/v1/cpanel/group-templates/modules')
+              ->assertOk()
+              ->json('data')
+      );
+
+      $this->assertNotEmpty($catalog, 'O catálogo global do Cpanel não pode vir vazio.');
+
+      foreach ($catalog as $module) {
+          foreach (['id', 'name', 'slug', 'parent_id', 'level', 'is_permissionable', 'permissions', 'is_overridden'] as $key) {
+              $this->assertArrayHasKey($key, $module, 'Módulo ' . ($module['slug'] ?? '?') . ' sem a chave ' . $key . '.');
+          }
+
+          $this->assertFalse($module['is_overridden']);
+
+          foreach (['can_view', 'can_create', 'can_update', 'can_delete'] as $flag) {
+              $this->assertArrayHasKey($flag, $module['permissions']);
+              $this->assertFalse($module['permissions'][$flag]);
+          }
+      }
+
+      $detail = $this->withToken($token)
+          ->getJson('/api/v1/cpanel/group-templates/' . $template->id)
+          ->assertOk()
+          ->assertJsonStructure(['data' => ['modules', 'permissions']])
+          ->json('data');
+
+      $detailModules = collect($detail['modules']);
+
+      $this->assertSame(
+          $catalog->pluck('id')->all(),
+          $detailModules->pluck('id')->all(),
+          'O detalhe do perfil-modelo deve projetar o mesmo catálogo, na mesma ordem.'
+      );
+
+      $this->assertSame($catalog->count(), $detailModules->where('is_overridden', false)->count());
+    }
+
     private function createUserWithAccess(string $accessRole): array
     {
         $company = Company::create([

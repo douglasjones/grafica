@@ -1,0 +1,7 @@
+# Suíte oficial — infrastructure/tests/run-suites.sh suites (estado final, 6-nov-2026)
+
+unit     EXIT=0 DURATION=22s OK (31 tests, 409 assertions) 
+feature  EXIT=0 DURATION=133s OK (317 tests, 5963 assertions) 
+full     EXIT=0 DURATION=49s OK (348 tests, 6372 assertions) 
+steps_failed=0 suite_exit=0 suites_ran=1
+evidencias: /private/tmp/gpros-inf-p1/out

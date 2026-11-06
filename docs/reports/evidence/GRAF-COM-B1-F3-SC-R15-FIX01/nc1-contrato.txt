@@ -1,0 +1,23 @@
+# NC-1 — GET /api/v1/modules revertido ao estado do HEAD (modelo cru, sem presenter)
+# Filtro: test_modules_endpoint_returns_permission_matrix_catalog_for_active_company_modules
+
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:01.482, Memory: 32.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\PermissionsModuleTest::test_modules_endpoint_returns_permission_matrix_catalog_for_active_company_modules
+Módulo sem a chave permissions.
+Failed asserting that an array has the key 'permissions'.
+
+/var/www/html/tests/Feature/PermissionsModuleTest.php:698
+/var/www/html/tests/Feature/PermissionsModuleTest.php:369
+
+FAILURES!
+Tests: 1, Assertions: 10, Failures: 1.

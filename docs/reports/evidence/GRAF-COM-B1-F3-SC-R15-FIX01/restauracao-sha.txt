@@ -1,0 +1,14 @@
+# Restauração byte a byte — SHA-256 antes e depois das mutações, diff vazio
+
+## sha-before.txt
+ca3c1976f9506c6ec000fc28f2b0bde4bee98ad51b8d9fb69ab18355ff87415d  backend/app/Modules/Permissions/Controllers/ModuleController.php
+31a9623b244c80ed64b5d57bc138083df9f76f1a4006993e69afcc9c335f00d3  backend/app/Modules/Permissions/Services/PermissionService.php
+82b05b4e650992f462129f4386f863ce92670aca47db26ea026f766e4d63a8e9  backend/app/Modules/Permissions/Support/PermissionMatrixModulePresenter.php
+
+## sha-after.txt
+ca3c1976f9506c6ec000fc28f2b0bde4bee98ad51b8d9fb69ab18355ff87415d  backend/app/Modules/Permissions/Controllers/ModuleController.php
+31a9623b244c80ed64b5d57bc138083df9f76f1a4006993e69afcc9c335f00d3  backend/app/Modules/Permissions/Services/PermissionService.php
+82b05b4e650992f462129f4386f863ce92670aca47db26ea026f766e4d63a8e9  backend/app/Modules/Permissions/Support/PermissionMatrixModulePresenter.php
+
+## diff sha-before sha-after
+(vazio) SHA-IDENTICO

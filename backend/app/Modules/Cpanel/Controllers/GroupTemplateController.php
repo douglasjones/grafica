@@ -8,6 +8,7 @@ use App\Modules\Permissions\Models\GroupTemplate;
 use App\Modules\Permissions\Models\GroupTemplatePermission;
 use App\Modules\Permissions\Models\Module;
 use App\Modules\Permissions\Services\PermissionService;
+use App\Modules\Permissions\Support\PermissionMatrixModulePresenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
@@ -47,23 +48,9 @@ class GroupTemplateController extends Controller
                     ->with('module')
                     ->orderBy('module_id')
                     ->get(),
-                'modules' => $this->permissionService->permissionMatrixModules()
-                    ->map(fn ($module) => [
-                        'id' => $module->id,
-                        'name' => $module->name,
-                        'slug' => $module->slug,
-                        'parent_id' => $module->parent_id,
-                        'level' => $module->level,
-                        'is_permissionable' => $module->is_permissionable,
-                        'permissions' => [
-                            'can_view' => false,
-                            'can_create' => false,
-                            'can_update' => false,
-                            'can_delete' => false,
-                        ],
-                        'is_overridden' => false,
-                    ])
-                    ->values(),
+                'modules' => PermissionMatrixModulePresenter::collection(
+                    $this->permissionService->permissionMatrixModules()
+                ),
             ],
         ]);
     }
@@ -71,23 +58,9 @@ class GroupTemplateController extends Controller
     public function modules(): JsonResponse
     {
         return response()->json([
-            'data' => $this->permissionService->permissionMatrixModules()
-                ->map(fn ($module) => [
-                    'id' => $module->id,
-                    'name' => $module->name,
-                    'slug' => $module->slug,
-                    'parent_id' => $module->parent_id,
-                    'level' => $module->level,
-                    'is_permissionable' => $module->is_permissionable,
-                    'permissions' => [
-                        'can_view' => false,
-                        'can_create' => false,
-                        'can_update' => false,
-                        'can_delete' => false,
-                    ],
-                    'is_overridden' => false,
-                ])
-                ->values(),
+            'data' => PermissionMatrixModulePresenter::collection(
+                $this->permissionService->permissionMatrixModules()
+            ),
         ]);
     }
 

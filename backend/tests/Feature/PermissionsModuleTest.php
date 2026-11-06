@@ -12,6 +12,7 @@ use App\Modules\Permissions\Models\GroupTemplate;
 use App\Modules\Permissions\Models\GroupTemplatePermission;
 use App\Modules\Permissions\Models\Module;
 use App\Modules\Permissions\Services\MenuService;
+use App\Modules\Permissions\Services\PermissionService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -336,6 +337,15 @@ class PermissionsModuleTest extends TestCase
         $this->assertNotContains('Operacional', $names);
     }
 
+    /**
+     * Contrato do `GET /api/v1/modules` — GRAF-COM-B1-F3-SC-R15-FIX01.
+     *
+     * A tela de criação de Perfis monta a matriz a partir deste endpoint:
+     * `emptyPermissionState()` lê `permissions.can_*` de **cada** módulo e o
+     * editor lê `is_overridden`. Quando o endpoint devolvia o model cru (sem
+     * `permissions`), a tela estourava com `TypeError` e o `POST /groups` gravava
+     * apenas os módulos tocados à mão (defeito **D-R15-01**: 1 de 24).
+     */
     public function test_modules_endpoint_returns_permission_matrix_catalog_for_active_company_modules(): void
     {
         [, $company, $token] = $this->authenticatedUser('admin');
@@ -355,6 +365,8 @@ class PermissionsModuleTest extends TestCase
         $response = $this->withToken($token)->getJson('/api/v1/modules');
 
         $response->assertOk()->assertJsonStructure(['data']);
+
+        $this->assertPermissionMatrixCatalog($response->json('data'), $company->id);
     }
 
     public function test_company_creation_copies_active_group_templates(): void
@@ -564,6 +576,175 @@ class PermissionsModuleTest extends TestCase
         $this->assertFalse((bool) $after['commercial.configurations']['is_overridden']);
     }
 
+
+    /**
+     * D-R15-01 (caminho de escrita) — a criação de Perfis grava **uma linha por
+     * módulo do catálogo**, e não apenas os módulos tocados à mão.
+     *
+     * O payload é o mesmo que a tela monta com `emptyPermissionState()`: todos os
+     * módulos de `GET /modules`, com os flags neutros vindos do contrato, exceto
+     * um escopo concedido explicitamente. Se qualquer módulo do catálogo for
+     * perdido no caminho, o perfil nasce sem linha e a matriz do editor fica
+     * incoerente com o catálogo.
+     */
+    public function test_group_creation_persists_the_full_permission_matrix_from_the_modules_catalog(): void
+    {
+        [, $company, $token] = $this->authenticatedUser('admin');
+
+        $catalog = collect(
+            $this->withToken($token)->getJson('/api/v1/modules')->assertOk()->json('data')
+        );
+
+        $this->assertNotEmpty($catalog, 'O catálogo de módulos não pode vir vazio para a empresa.');
+
+        $granted = $catalog->firstWhere('slug', 'users.cadastro');
+        $this->assertNotNull($granted, 'O escopo users.cadastro precisa estar no catálogo de Perfis.');
+
+        $payload = $catalog->map(fn (array $module): array => [
+            'module_id' => $module['id'],
+            'slug' => $module['slug'],
+            'can_view' => $module['slug'] === 'users.cadastro',
+            'can_create' => false,
+            'can_update' => false,
+            'can_delete' => false,
+        ])->all();
+
+        $created = $this->withToken($token)
+            ->postJson('/api/v1/groups', [
+                'name' => 'Matriz completa ' . uniqid(),
+                'description' => 'Criação pela tela de Perfis (D-R15-01).',
+                'is_active' => true,
+                'permissions' => $payload,
+            ])
+            ->assertCreated()
+            ->json('data');
+
+        $groupId = (int) $created['id'];
+
+        $this->assertSame(
+            $catalog->count(),
+            GroupModulePermission::query()
+                ->where('company_id', $company->id)
+                ->where('group_id', $groupId)
+                ->count(),
+            'A criação deve gravar uma linha de permissão por módulo do catálogo.'
+        );
+
+        $this->assertSame(
+            1,
+            GroupModulePermission::query()
+                ->where('company_id', $company->id)
+                ->where('group_id', $groupId)
+                ->where('can_view', true)
+                ->count(),
+            'Somente o escopo concedido no payload pode ficar com can_view = true.'
+        );
+
+        $this->assertDatabaseHas('group_module_permissions', [
+            'company_id' => $company->id,
+            'group_id' => $groupId,
+            'module_id' => (int) $granted['id'],
+            'can_view' => true,
+            'can_create' => false,
+            'can_update' => false,
+            'can_delete' => false,
+        ]);
+
+        // Coerência dos dois contratos que a mesma tela consome: o catálogo da
+        // criação e a matriz da edição têm exatamente o mesmo conjunto de módulos.
+        $matrix = collect(
+            $this->withToken($token)
+                ->getJson('/api/v1/groups/' . $groupId . '/permissions')
+                ->assertOk()
+                ->json('data.modules')
+        );
+
+        $this->assertSame(
+            $catalog->pluck('id')->sort()->values()->all(),
+            $matrix->pluck('id')->sort()->values()->all(),
+            'A matriz devolvida ao editor precisa ter os mesmos módulos do catálogo.'
+        );
+
+        $this->assertSame(
+            $catalog->count(),
+            $matrix->where('is_overridden', true)->count(),
+            'Todos os módulos do catálogo foram gravados: is_overridden deve ser true em todos.'
+        );
+
+        $grantedRow = $matrix->firstWhere('slug', 'users.cadastro');
+        $this->assertTrue($grantedRow['permissions']['can_view']);
+        $this->assertFalse($grantedRow['permissions']['can_update']);
+
+        $untouchedRow = $matrix->firstWhere('slug', 'users.perfis');
+        $this->assertNotNull($untouchedRow, 'O escopo users.perfis precisa estar no catálogo de Perfis.');
+        $this->assertFalse($untouchedRow['permissions']['can_view'], 'Módulo não marcado não pode nascer concedido.');
+        $this->assertTrue((bool) $untouchedRow['is_overridden'], 'Módulo não marcado nasce com linha viva e zerada.');
+    }
+
+    /**
+     * Trava o formato do catálogo no padrão da matriz de permissões
+     * (GRAF-COM-B1-F3-SC-R15-FIX01): sete chaves por módulo, os quatro flags
+     * presentes e neutros, `is_overridden: false` e nenhum módulo duplicado. O
+     * recorte continua o de `permissionMatrixModules($companyId, true)`.
+     *
+     * @param  array<int, array<string, mixed>>  $catalog
+     */
+    private function assertPermissionMatrixCatalog(array $catalog, int $companyId): void
+    {
+        $this->assertNotEmpty($catalog, 'O catálogo de módulos não pode vir vazio para a empresa.');
+
+        foreach ($catalog as $module) {
+            foreach (['id', 'name', 'slug', 'parent_id', 'level', 'is_permissionable', 'permissions', 'is_overridden'] as $key) {
+                $this->assertArrayHasKey($key, $module, 'Módulo sem a chave ' . $key . '.');
+            }
+
+            $this->assertIsInt($module['level'], 'level deve ser inteiro.');
+            $this->assertIsBool($module['is_permissionable'], 'is_permissionable deve ser booleano.');
+            $this->assertFalse($module['is_overridden'], 'O catálogo não tem concessão: is_overridden deve ser false.');
+
+            $this->assertSame(
+                ['can_view', 'can_create', 'can_update', 'can_delete'],
+                array_keys($module['permissions']),
+                'O bloco permissions deve trazer exatamente os quatro flags da matriz.'
+            );
+
+            foreach (['can_view', 'can_create', 'can_update', 'can_delete'] as $flag) {
+                $this->assertFalse(
+                    $module['permissions'][$flag],
+                    'O catálogo é neutro: ' . $module['slug'] . '.' . $flag . ' deve ser false.'
+                );
+            }
+        }
+
+        $ids = array_map('intval', array_column($catalog, 'id'));
+        $this->assertSame(count($ids), count(array_unique($ids)), 'O catálogo não pode repetir módulos.');
+
+        $allowedIds = array_map('intval', Module::query()
+            ->where('is_active', true)
+            ->where('level', '<=', 3)
+            ->pluck('id')
+            ->all());
+
+        foreach ($ids as $id) {
+            $this->assertContains($id, $allowedIds, 'Módulo fora do catálogo permitido: ' . $id);
+        }
+
+        $this->assertContains(
+            'settings',
+            array_column($catalog, 'slug'),
+            'Módulo com entitlement habilitado precisa aparecer no catálogo.'
+        );
+
+        // O recorte por empresa é o mesmo da matriz do editor — a paridade é o que
+        // garante que a criação não ofereça módulo que a edição não mostra.
+        $expected = app(PermissionService::class)->permissionMatrixModules($companyId, true)->pluck('id')->all();
+
+        $this->assertSame(
+            array_map('intval', $expected),
+            $ids,
+            'O catálogo deve ser exatamente o de permissionMatrixModules($companyId, true).'
+        );
+    }
 
     private function authenticatedUser(string $role, ?string $email = null): array
     {
