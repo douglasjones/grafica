@@ -146,7 +146,7 @@ class PermissionService
                 $submittedModuleIds[] = (int) $module->id;
                 $resolved = $this->normalizePermissionFlags($permission);
 
-                GroupModulePermission::withTrashed()->updateOrCreate(
+                $permission = GroupModulePermission::withTrashed()->updateOrCreate(
                     [
                         'group_id' => $group->id,
                         'module_id' => $module->id,
@@ -159,9 +159,20 @@ class PermissionService
                         'can_delete' => $resolved['can_delete'],
                         'created_by' => $userId,
                         'updated_by' => $userId,
-                        'deleted_at' => null,
                     ]
                 );
+
+                // F3-SC-R06: `deleted_at` não está em `$fillable` (SoftDeletes),
+                // então o `updateOrCreate` acima **não** revive uma linha
+                // revogada — só os flags. Antes da correção da leitura isso
+                // passava despercebido porque a herança do pai devolvia o
+                // acesso; agora que a revogação vale, reconceder pela matriz
+                // precisa de `restore()` explícito, senão a revogação se
+                // tornaria irreversível (contrariando o caminho suportado de
+                // reconcessão da tela/API de Perfis).
+                if ($permission->trashed()) {
+                    $permission->restore();
+                }
             }
 
             GroupModulePermission::forCompany($companyId)
@@ -264,6 +275,16 @@ class PermissionService
         }
 
         if ($module->parent_id) {
+            // F3-SC-R06: `saveGroupPermissions` revoga por *soft delete* todo
+            // módulo omitido do payload, logo a linha *trashed* é o registro do
+            // ato administrativo de revogação — não a ausência de concessão.
+            // Herdar do pai depois disso transformaria a revogação em no-op;
+            // a revogação explícita prevalece sobre a herança (menor
+            // privilégio). Escopo que nunca teve linha continua herdando.
+            if ($this->hasRevokedPermission($companyId, $groupId, (int) $module->id)) {
+                return false;
+            }
+
             $parentPermission = $this->findPermissionByModuleId($companyId, $groupId, (int) $module->parent_id);
             if ($parentPermission) {
                 return (bool) $parentPermission->{$column};
@@ -385,6 +406,22 @@ class PermissionService
             ->where('group_id', $groupId)
             ->where('module_id', $moduleId)
             ->first();
+    }
+
+    /**
+     * Indica se a concessão do módulo foi **revogada** por administrador
+     * (linha *soft-deleted*). `GroupModulePermission` usa `SoftDeletes` e o
+     * único caminho de escrita — `saveGroupPermissions` — revoga exatamente
+     * assim (`whereNotIn(...)->delete()`), de modo que `deleted_at` preenchido
+     * expressa um ato administrativo, e não a falta de concessão (F3-SC-R06).
+     */
+    private function hasRevokedPermission(int $companyId, int $groupId, int $moduleId): bool
+    {
+        return GroupModulePermission::forCompany($companyId)
+            ->onlyTrashed()
+            ->where('group_id', $groupId)
+            ->where('module_id', $moduleId)
+            ->exists();
     }
 
     private function permissionColumn(string $action): ?string
