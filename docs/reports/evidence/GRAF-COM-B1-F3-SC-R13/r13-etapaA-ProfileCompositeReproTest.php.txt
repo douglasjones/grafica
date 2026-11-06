@@ -1,0 +1,258 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Modules\Auth\Models\Company;
+use App\Modules\Auth\Models\User;
+use App\Modules\Auth\Models\UserCompanyAccess;
+use App\Modules\Permissions\Models\Group;
+use App\Modules\Permissions\Models\GroupModulePermission;
+use App\Modules\Permissions\Models\Module;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Hash;
+use Tests\TestCase;
+
+/**
+ * GRAF-COM-B1-F3-SC-R13 — Etapa A (reprodução), artefato **temporário**.
+ *
+ * Esta classe NÃO testa o comportamento desejado: ela fixa o comportamento
+ * **defeituoso** do contrato atual para provar, sobre HTTP e com dados reais,
+ * o diagnóstico da R12 antes de qualquer alteração de código.
+ *
+ * - R13-A01: editar um perfil ativo e desativá-lo faz o `PUT` seguinte da
+ *   matriz responder 404 (`findGroup()` só enxerga `is_active = true`).
+ * - R13-A02: depois de desativado, o perfil fica inacessível a `GET`, `GET
+ *   permissions` e ao próprio `PUT /groups/{id}` — logo **não há** caminho de
+ *   reativação pelo contrato atual.
+ * - R13-A03: a gravação é não atômica — os metadados do primeiro `PUT`
+ *   permanecem gravados quando o segundo `PUT` falha.
+ *
+ * Depois de capturada a evidência, o arquivo é removido do repositório e
+ * substituído pela classe definitiva (comportamento corrigido).
+ */
+class ProfileCompositeReproTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    /**
+     * R13-A01 — desativar no primeiro `PUT` inviabiliza o `PUT` da matriz.
+     */
+    public function test_r13_a01_deactivating_the_profile_makes_the_matrix_write_return_404(): void
+    {
+        [$company, , $adminToken] = $this->companyWithActor();
+        $target = $this->group($company, 'Alvo R13-A01');
+
+        // Passo 1 da tela: metadados (incluindo o status).
+        $this->asActor($adminToken)
+            ->putJson('/api/v1/groups/' . $target->id, [
+                'name' => 'Alvo R13-A01 desativado',
+                'description' => 'descricao R13-A01',
+                'is_active' => false,
+            ])
+            ->assertOk();
+
+        $this->assertSame(
+            false,
+            Group::forCompany($company->id)->findOrFail($target->id)->is_active,
+            'O primeiro PUT precisa ter gravado a desativação (é isso que quebra o passo 2).'
+        );
+
+        // Passo 2 da tela: matriz de permissões — 404 pelo filtro de perfil ativo.
+        $response = $this->asActor($adminToken)->putJson('/api/v1/groups/' . $target->id . '/permissions', [
+            'permissions' => [
+                ['module_id' => $this->moduleId('users')] + $this->flags(true),
+            ],
+        ]);
+
+        $response->assertNotFound();
+
+        $this->assertSame(
+            0,
+            GroupModulePermission::withTrashed()->where('group_id', $target->id)->count(),
+            'O 404 do passo 2 precisa deixar a matriz intocada (é o defeito, não uma escrita).'
+        );
+    }
+
+    /**
+     * R13-A02 — perfil desativado não pode ser lido nem reativado.
+     */
+    public function test_r13_a02_deactivated_profile_cannot_be_read_or_reactivated(): void
+    {
+        [$company, , $adminToken] = $this->companyWithActor();
+        $target = $this->group($company, 'Alvo R13-A02');
+
+        $this->asActor($adminToken)
+            ->putJson('/api/v1/groups/' . $target->id, [
+                'name' => $target->name,
+                'is_active' => false,
+            ])
+            ->assertOk();
+
+        // Consulta: o perfil desaparece do contrato de leitura.
+        $this->asActor($adminToken)->getJson('/api/v1/groups/' . $target->id)->assertNotFound();
+        $this->asActor($adminToken)
+            ->getJson('/api/v1/groups/' . $target->id . '/permissions')
+            ->assertNotFound();
+
+        // Reativação pelo único contrato de atualização existente: também 404.
+        $this->asActor($adminToken)
+            ->putJson('/api/v1/groups/' . $target->id, [
+                'name' => $target->name,
+                'description' => null,
+                'is_active' => true,
+            ])
+            ->assertNotFound();
+
+        $this->assertSame(
+            false,
+            Group::forCompany($company->id)->findOrFail($target->id)->is_active,
+            'Sem caminho autorizado, o perfil permanece inativo (R13-A02 confirmado).'
+        );
+    }
+
+    /**
+     * R13-A03 — falha no segundo `PUT` não desfaz o primeiro: gravação parcial.
+     */
+    public function test_r13_a03_metadata_of_the_first_put_survives_a_failed_second_put(): void
+    {
+        [$company, , $adminToken] = $this->companyWithActor();
+        $target = $this->group($company, 'Alvo R13-A03');
+
+        $before = GroupModulePermission::withTrashed()->where('group_id', $target->id)->count();
+
+        // Passo 1: metadados gravados com sucesso.
+        $this->asActor($adminToken)
+            ->putJson('/api/v1/groups/' . $target->id, [
+                'name' => 'Alvo R13-A03 renomeado',
+                'description' => 'descricao R13-A03',
+                'is_active' => true,
+            ])
+            ->assertOk();
+
+        // Passo 2: matriz com módulo desativado — falha em tempo de execução
+        // (`Module::where('is_active', true)->findOrFail()`), exatamente o que a
+        // tela veria como "falha ao salvar".
+        $inactive = Module::where('slug', 'users.cadastro')->firstOrFail();
+        Module::whereKey($inactive->id)->update(['is_active' => false]);
+
+        $this->asActor($adminToken)
+            ->putJson('/api/v1/groups/' . $target->id . '/permissions', [
+                'permissions' => [
+                    ['module_id' => (int) $inactive->id] + $this->flags(true),
+                ],
+            ])
+            ->assertNotFound();
+
+        Module::whereKey($inactive->id)->update(['is_active' => true]);
+
+        // A gravação parcial: metadados do passo 1 continuam lá.
+        $group = Group::forCompany($company->id)->findOrFail($target->id);
+
+        $this->assertSame('Alvo R13-A03 renomeado', $group->name);
+        $this->assertSame('descricao R13-A03', $group->description);
+
+        // ...e a matriz do passo 2 não foi aplicada.
+        $this->assertSame(
+            $before,
+            GroupModulePermission::withTrashed()->where('group_id', $target->id)->count()
+        );
+    }
+
+    /**
+     * @return array{0: Company, 1: Group, 2: string}
+     */
+    private function companyWithActor(): array
+    {
+        $company = Company::create([
+            'name' => 'R13 Repro ' . uniqid('', true),
+            'cnpj' => (string) random_int(10000000000000, 99999999999999),
+            'plan_id' => $this->planId(),
+            'status' => 'active',
+            'settings' => [],
+        ]);
+
+        $group = Group::create([
+            'company_id' => $company->id,
+            'name' => 'Administrador R13 ' . uniqid(),
+            'is_active' => true,
+        ]);
+
+        foreach (['users', 'users.perfis'] as $slug) {
+            GroupModulePermission::create([
+                'company_id' => $company->id,
+                'group_id' => $group->id,
+                'module_id' => $this->moduleId($slug),
+                'can_view' => true,
+                'can_create' => true,
+                'can_update' => true,
+                'can_delete' => true,
+            ]);
+        }
+
+        return [$company, $group, $this->actorToken($company, $group)];
+    }
+
+    private function group(Company $company, string $label): Group
+    {
+        return Group::create([
+            'company_id' => $company->id,
+            'name' => $label . ' ' . uniqid(),
+            'is_active' => true,
+        ]);
+    }
+
+    private function actorToken(Company $company, Group $group): string
+    {
+        $user = User::create([
+            'company_id' => $company->id,
+            'name' => 'R13 Usuario',
+            'email' => 'r13-' . uniqid('', true) . '@example.com',
+            'password' => Hash::make('Password#123'),
+            'role' => 'admin',
+            'status' => 'active',
+        ]);
+
+        UserCompanyAccess::create([
+            'user_id' => $user->id,
+            'company_id' => $company->id,
+            'role' => 'admin',
+            'is_active' => true,
+            'is_default' => true,
+        ]);
+
+        $user->forceFill(['group_id' => $group->id])->save();
+
+        $token = (string) $this->postJson('/api/v1/auth/login', [
+            'email' => $user->email,
+            'password' => 'Password#123',
+            'company_id' => $company->id,
+        ])->json('data.token');
+
+        $this->assertNotSame('', $token, 'Login de teste deve devolver token.');
+
+        return $token;
+    }
+
+    private function asActor(string $token): static
+    {
+        return $this->withToken($token);
+    }
+
+    private function moduleId(string $slug): int
+    {
+        return (int) Module::where('slug', $slug)->firstOrFail()->id;
+    }
+
+    /**
+     * @return array{can_view: bool, can_create: bool, can_update: bool, can_delete: bool}
+     */
+    private function flags(bool $value): array
+    {
+        return [
+            'can_view' => $value,
+            'can_create' => $value,
+            'can_update' => $value,
+            'can_delete' => $value,
+        ];
+    }
+}

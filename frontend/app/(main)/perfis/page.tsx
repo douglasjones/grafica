@@ -21,7 +21,9 @@ export default function PerfisPage() {
     try {
       setLoading(true)
       setError(null)
-      setProfiles(await groupService.getGroups())
+      // R13 B2: inclui os perfis inativos — sem eles na lista não há como abrir
+      // o perfil e reativá-lo (o backend responde 200 para inativo no detalhe).
+      setProfiles(await groupService.getGroups({ includeInactive: true }))
     } catch (err: any) {
       setError(err?.response?.data?.message || err?.message || 'Falha ao carregar perfis.')
     } finally {
@@ -52,6 +54,10 @@ export default function PerfisPage() {
 
   const isAdministratorProfile = (profile: GroupListItem) =>
     (profile.template?.slug || '').toLowerCase() === 'admin' || ['admin', 'administrador'].includes(profile.name.toLowerCase())
+
+  // R13 B2: perfis inativos continuam listados (para reativação), mas o
+  // administrador precisa ser avisado de que eles não liberam acesso.
+  const inactiveProfilesCount = profiles.filter((profile) => !profile.is_active).length
 
   return (
     <div>
@@ -86,6 +92,13 @@ export default function PerfisPage() {
       <div className="table-card">
         <div className="table-toolbar">
           <strong>Perfis cadastrados</strong>
+          {inactiveProfilesCount > 0 ? (
+            <span className="form-hint" id="perfis-inactive-hint">
+              {inactiveProfilesCount === 1
+                ? '1 perfil inativo: abra o perfil e mude o status para Ativo para reativá-lo.'
+                : `${inactiveProfilesCount} perfis inativos: abra o perfil e mude o status para Ativo para reativá-lo.`}
+            </span>
+          ) : null}
         </div>
 
         {loading ? (
@@ -128,7 +141,13 @@ export default function PerfisPage() {
                         >
                           <PencilSquareIcon className="bi" />
                         </button>
-                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => void handleDuplicate(profile.id)}>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          disabled={!profile.is_active}
+                          title={profile.is_active ? 'Duplicar perfil' : 'Não é possível duplicar um perfil inativo. Reative-o antes de duplicar.'}
+                          onClick={() => void handleDuplicate(profile.id)}
+                        >
                           <SquaresPlusIcon className="bi" />
                         </button>
                         <button

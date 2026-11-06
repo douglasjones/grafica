@@ -1,0 +1,9 @@
+OK   v1 — V1 — lista de perfis inclui o inativo e explica a reativação
+OK   v2 — V2 — perfil inativo abre com metadados e matriz intactos
+OK   v3 — V3 — salvar perfil inativo faz UMA requisição com metadados + matriz
+OK   v4 — V4 — erro na gravação única mostra a mensagem do servidor e não grava pela metade
+OK   v5 — V5 — higiene da rodada
+
+5/5 verificações · 28/28 asserções aprovadas
+falhas: nenhuma
+EXIT=0

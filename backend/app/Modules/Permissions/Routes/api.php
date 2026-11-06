@@ -16,5 +16,7 @@ Route::prefix('api/v1')
         Route::get('/groups/{id}/permissions', [GroupController::class, 'permissions'])->middleware('module.permission:users.perfis,view');
         Route::post('/groups/{id}/permissions', [GroupController::class, 'savePermissions'])->middleware('module.permission:users.perfis,update');
         Route::put('/groups/{id}/permissions', [GroupController::class, 'savePermissions'])->middleware('module.permission:users.perfis,update');
+        // GRAF-COM-B1-F3-SC-R13: operação composta (metadados + matriz atômicos).
+        Route::put('/groups/{id}/profile', [GroupController::class, 'saveProfile'])->middleware('module.permission:users.perfis,update');
         Route::get('/modules', [ModuleController::class, 'index'])->middleware('module.permission:users.perfis,view');
     });

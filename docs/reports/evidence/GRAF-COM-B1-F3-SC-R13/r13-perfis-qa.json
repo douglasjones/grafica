@@ -1,0 +1,557 @@
+{
+  "spec": "GRAF-COM-B1-F3-SC-R13",
+  "generatedAt": "2026-11-06T12:47:16.328Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "syntheticProfile": {
+    "id": 901,
+    "name": "Perfil de QA R13 (inativo)",
+    "activeAfterSave": "Perfil de QA R13 (reativado)"
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "hydrated": true,
+        "redirected": true
+      }
+    ],
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "checks": {
+    "v1": {
+      "title": "V1 — lista de perfis inclui o inativo e explica a reativação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "a tela pede `GET /groups?include_inactive=1` (o padrão ativo-apenas deixou de esconder o inativo)",
+          "ok": true,
+          "actual": {
+            "total": 2,
+            "urlsDistintas": [
+              "http://localhost:8090/api/v1/groups?include_inactive=1"
+            ]
+          },
+          "expected": "1 URL distinta: /api/v1/groups?include_inactive=1 (repetição = duplo render do next dev)"
+        },
+        {
+          "label": "as 3 linhas injetadas são renderizadas (2 ativas + 1 inativa)",
+          "ok": true,
+          "actual": [
+            "Perfil de QA R13 (inativo)",
+            "Perfil de QA R13 (ativo)",
+            "Administrador"
+          ],
+          "expected": [
+            "Perfil de QA R13 (inativo)",
+            "Perfil de QA R13 (ativo)",
+            "Administrador"
+          ]
+        },
+        {
+          "label": "coluna Situação distingue ativo de inativo",
+          "ok": true,
+          "actual": {
+            "inativo": "Inativo",
+            "ativo": "Ativo"
+          },
+          "expected": {
+            "inativo": "Inativo",
+            "ativo": "Ativo"
+          }
+        },
+        {
+          "label": "aviso da lista orienta a reativar o único perfil inativo",
+          "ok": true,
+          "actual": "1 perfil inativo: abra o perfil e mude o status para Ativo para reativá-lo.",
+          "expected": "1 perfil inativo: abra o perfil e mude o status para Ativo para reativá-lo."
+        },
+        {
+          "label": "no inativo: editar liberado, duplicar bloqueado (não se duplica inativo) e excluir liberado",
+          "ok": true,
+          "actual": [
+            {
+              "title": "Editar perfil",
+              "disabled": false
+            },
+            {
+              "title": "Não é possível duplicar um perfil inativo. Reative-o antes de duplicar.",
+              "disabled": true
+            },
+            {
+              "title": "Excluir perfil",
+              "disabled": false
+            }
+          ],
+          "expected": "editar/excluir habilitados, duplicar desabilitado"
+        },
+        {
+          "label": "perfil Administrador segue protegido (editar e excluir bloqueados)",
+          "ok": true,
+          "actual": [
+            {
+              "title": "O perfil Administrador não pode ser editado.",
+              "disabled": true
+            },
+            {
+              "title": "Duplicar perfil",
+              "disabled": false
+            },
+            {
+              "title": "O perfil Administrador não pode ser excluído.",
+              "disabled": true
+            }
+          ],
+          "expected": "editar/excluir desabilitados"
+        }
+      ]
+    },
+    "v2": {
+      "title": "V2 — perfil inativo abre com metadados e matriz intactos",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "o detalhe consulta a matriz do perfil inativo (200, não 404)",
+          "ok": true,
+          "actual": {
+            "total": 2,
+            "urlsDistintas": [
+              "http://localhost:8090/api/v1/groups/901/permissions"
+            ]
+          },
+          "expected": "1 URL distinta: /api/v1/groups/901/permissions (repetição = duplo render do next dev)"
+        },
+        {
+          "label": "nome e status vêm do envelope do perfil inativo",
+          "ok": true,
+          "actual": {
+            "name": "Perfil de QA R13 (inativo)",
+            "status": "0"
+          },
+          "expected": {
+            "name": "Perfil de QA R13 (inativo)",
+            "status": "0"
+          }
+        },
+        {
+          "label": "faixa `#profile-inactive-notice` explica o efeito e a reativação",
+          "ok": true,
+          "actual": "Este perfil está inativo : os usuários vinculados a ele não recebem as permissões da matriz. Selecione o status Ativo e clique em Salvar para reativá-lo.",
+          "expected": "faixa com \"inativo\", \"Salvar\" e \"reativá-lo\""
+        },
+        {
+          "label": "sem falso alerta de perfil Administrador (inativo comum não é bloqueado)",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "a matriz renderiza os 4 módulos do payload, na ordem do contrato",
+          "ok": true,
+          "actual": [
+            "Operacional",
+            "Ordens de produção",
+            "Administração",
+            "Perfis de acesso"
+          ],
+          "expected": [
+            "Operacional",
+            "Ordens de produção",
+            "Administração",
+            "Perfis de acesso"
+          ]
+        },
+        {
+          "label": "as marcações da matriz são as do payload (não zeradas por o perfil estar inativo)",
+          "ok": true,
+          "actual": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "expected": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "os 16 checkboxes estão habilitados para edição",
+          "ok": true,
+          "actual": {
+            "total": 16,
+            "desabilitados": 0
+          },
+          "expected": {
+            "total": 16,
+            "desabilitados": 0
+          }
+        }
+      ]
+    },
+    "v3": {
+      "title": "V3 — salvar perfil inativo faz UMA requisição com metadados + matriz",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "o formulário entra em modo reativação (status Ativo selecionado antes de salvar)",
+          "ok": true,
+          "actual": {
+            "status": "1",
+            "name": "Perfil de QA R13 (reativado)",
+            "editarMarcado": true
+          },
+          "expected": {
+            "status": "1",
+            "name": "Perfil de QA R13 (reativado)",
+            "editarMarcado": true
+          }
+        },
+        {
+          "label": "exatamente 1 escrita: `PUT /groups/901/profile`",
+          "ok": true,
+          "actual": [
+            "PUT http://localhost:8090/api/v1/groups/901/profile"
+          ],
+          "expected": [
+            "PUT .../groups/901/profile"
+          ]
+        },
+        {
+          "label": "a matriz NÃO é enviada por um segundo PUT (o legado `/permissions` não é chamado)",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "o corpo leva metadados e a matriz inteira (4 módulos, um item por módulo)",
+          "ok": true,
+          "actual": {
+            "name": "Perfil de QA R13 (reativado)",
+            "is_active": true,
+            "description": "Desativado no QA do R13",
+            "moduleIds": [
+              101,
+              102,
+              103,
+              104
+            ]
+          },
+          "expected": {
+            "name": "Perfil de QA R13 (reativado)",
+            "is_active": true,
+            "description": "Desativado no QA do R13",
+            "moduleIds": [
+              101,
+              102,
+              103,
+              104
+            ]
+          }
+        },
+        {
+          "label": "a marcação alterada na tela viaja no corpo (módulo 102 com Editar ligado)",
+          "ok": true,
+          "actual": {
+            "module_id": 102,
+            "slug": "operacional.ordens",
+            "can_view": true,
+            "can_create": true,
+            "can_update": true,
+            "can_delete": false
+          },
+          "expected": {
+            "can_view": true,
+            "can_create": true,
+            "can_update": true,
+            "can_delete": false
+          }
+        },
+        {
+          "label": "as demais marcações do perfil inativo são preservadas (módulo 104 continua com Visualizar)",
+          "ok": true,
+          "actual": {
+            "101": {
+              "module_id": 101,
+              "slug": "operacional",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            },
+            "104": {
+              "module_id": 104,
+              "slug": "users.perfis",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            }
+          },
+          "expected": "can_view = true nos módulos 101 e 104"
+        },
+        {
+          "label": "sucesso devolve o usuário à lista de perfis",
+          "ok": true,
+          "actual": {
+            "redirected": true,
+            "pathname": "/perfis"
+          },
+          "expected": {
+            "redirected": true,
+            "pathname": "/perfis"
+          }
+        }
+      ]
+    },
+    "v4": {
+      "title": "V4 — erro na gravação única mostra a mensagem do servidor e não grava pela metade",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "a mensagem devolvida pelo servidor aparece na tela",
+          "ok": true,
+          "actual": "Falha simulada no QA do R13: nada foi gravado.",
+          "expected": "Falha simulada no QA do R13: nada foi gravado."
+        },
+        {
+          "label": "o usuário permanece no formulário (nada de redirect em caso de erro)",
+          "ok": true,
+          "actual": "/perfis/901",
+          "expected": "/perfis/901"
+        },
+        {
+          "label": "nenhuma requisição extra: a tentativa é 1 e ÚNICA (sem segundo PUT de matriz)",
+          "ok": true,
+          "actual": {
+            "writes": 1,
+            "matriz": 0
+          },
+          "expected": {
+            "writes": 1,
+            "matriz": 0
+          }
+        },
+        {
+          "label": "o único erro de API do passo é o 422 do próprio PUT (nada mais falhou)",
+          "ok": true,
+          "actual": [
+            {
+              "step": "v4-error",
+              "status": 422,
+              "url": "http://localhost:8090/api/v1/groups/901/profile"
+            }
+          ],
+          "expected": [
+            {
+              "status": 422,
+              "url": ".../groups/901/profile"
+            }
+          ]
+        }
+      ]
+    },
+    "v5": {
+      "title": "V5 — higiene da rodada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "só o POST de /auth/login saiu do navegador para fora de /groups",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "as 2 escritas de perfil foram respondidas pelo roteiro (uma por cenário) e nenhuma foi de matriz",
+          "ok": true,
+          "actual": {
+            "profileSaves": [
+              "v3-save",
+              "v4-error"
+            ],
+            "matriz": []
+          },
+          "expected": {
+            "profileSaves": [
+              "v3-save",
+              "v4-error"
+            ],
+            "matriz": []
+          }
+        },
+        {
+          "label": "nenhum 4xx/5xx inesperado (o 422 é o do cenário V4)",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "nenhum erro de console inesperado",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        }
+      ]
+    }
+  },
+  "totals": {
+    "checks": 5,
+    "passed": 5,
+    "assertions": 28,
+    "approvedAssertions": 28,
+    "failed": []
+  },
+  "hygiene": {
+    "insecureMethods": [
+      {
+        "step": "login",
+        "method": "POST",
+        "url": "http://localhost:8090/api/v1/auth/login"
+      },
+      {
+        "step": "v3-save",
+        "method": "PUT",
+        "url": "http://localhost:8090/api/v1/groups/901/profile"
+      },
+      {
+        "step": "v4-error",
+        "method": "PUT",
+        "url": "http://localhost:8090/api/v1/groups/901/profile"
+      }
+    ],
+    "matrixWrites": [],
+    "profileSaveBodies": [
+      {
+        "step": "v3-save",
+        "method": "PUT",
+        "url": "http://localhost:8090/api/v1/groups/901/profile",
+        "body": {
+          "name": "Perfil de QA R13 (reativado)",
+          "description": "Desativado no QA do R13",
+          "is_active": true,
+          "permissions": [
+            {
+              "module_id": 101,
+              "slug": "operacional",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            },
+            {
+              "module_id": 102,
+              "slug": "operacional.ordens",
+              "can_view": true,
+              "can_create": true,
+              "can_update": true,
+              "can_delete": false
+            },
+            {
+              "module_id": 103,
+              "slug": "administracao",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            },
+            {
+              "module_id": 104,
+              "slug": "users.perfis",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            }
+          ]
+        }
+      },
+      {
+        "step": "v4-error",
+        "method": "PUT",
+        "url": "http://localhost:8090/api/v1/groups/901/profile",
+        "body": {
+          "name": "Perfil de QA R13 (inativo)",
+          "description": "Desativado no QA do R13",
+          "is_active": false,
+          "permissions": [
+            {
+              "module_id": 101,
+              "slug": "operacional",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            },
+            {
+              "module_id": 102,
+              "slug": "operacional.ordens",
+              "can_view": true,
+              "can_create": true,
+              "can_update": false,
+              "can_delete": false
+            },
+            {
+              "module_id": 103,
+              "slug": "administracao",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            },
+            {
+              "module_id": 104,
+              "slug": "users.perfis",
+              "can_view": true,
+              "can_create": false,
+              "can_update": false,
+              "can_delete": false
+            }
+          ]
+        }
+      }
+    ],
+    "apiErrors": [
+      {
+        "step": "v4-error",
+        "status": 422,
+        "url": "http://localhost:8090/api/v1/groups/901/profile"
+      }
+    ],
+    "consoleErrors": []
+  },
+  "screenshots": [
+    "01-lista-perfis-inativo.png",
+    "02-perfil-inativo-matriz-preservada.png",
+    "03-lista-apos-salvar.png",
+    "04-erro-preserva-tela.png"
+  ]
+}

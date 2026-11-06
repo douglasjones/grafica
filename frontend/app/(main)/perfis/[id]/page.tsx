@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import PermissionMatrixEditor from '@/components/permissions/PermissionMatrixEditor'
-import { groupService, GroupPayload, PermissionPayloadItem, PermissionMatrixModuleItem } from '@/services/groupService'
+import { groupService, GroupPayload, GroupPermissionMatrixResponse, PermissionPayloadItem, PermissionMatrixModuleItem } from '@/services/groupService'
 import Tabs, { type TabsItem } from '@/components/ui/Tabs'
 
 type PermissionState = Record<number, PermissionPayloadItem>
@@ -20,6 +20,32 @@ const emptyPermissionState = (modules: PermissionMatrixModuleItem[]): Permission
     }
     return acc
   }, {})
+
+/**
+ * O perfil Administrador não é editável (mesma regra do backend: template
+ * `admin` ou nome `admin`/`administrador`). Duplicada aqui só para travar a
+ * tela antes da requisição.
+ */
+const isAdministratorProfile = (group: { name?: string | null; template?: { slug?: string | null } | null }): boolean => {
+  const templateSlug = (group.template?.slug || '').toLowerCase()
+  const groupName = (group.name || '').toLowerCase()
+
+  return templateSlug === 'admin' || ['admin', 'administrador'].includes(groupName)
+}
+
+/**
+ * Estado do formulário derivado do envelope canônico da matriz (`group` +
+ * `modules`), devolvido tanto pelo `GET /groups/{id}/permissions` quanto pelo
+ * `PUT /groups/{id}/profile`.
+ */
+const toFormState = (matrix: GroupPermissionMatrixResponse) => ({
+  name: matrix.group.name,
+  description: matrix.group.description || '',
+  isActive: matrix.group.is_active,
+  isLocked: isAdministratorProfile(matrix.group),
+  modules: matrix.modules,
+  permissions: emptyPermissionState(matrix.modules),
+})
 
 export default function PerfilPage() {
   const router = useRouter()
@@ -48,12 +74,13 @@ export default function PerfilPage() {
 
         if (isEdit) {
           const matrix = await groupService.getGroupPermissions(Number(id))
-          setName(matrix.group.name)
-          setDescription(matrix.group.description || '')
-          setIsActive(matrix.group.is_active)
-          setIsLocked((matrix.group.template?.slug || '').toLowerCase() === 'admin' || ['admin', 'administrador'].includes(matrix.group.name.toLowerCase()))
-          setModules(matrix.modules)
-          setPermissionState(emptyPermissionState(matrix.modules))
+          const next = toFormState(matrix)
+          setName(next.name)
+          setDescription(next.description)
+          setIsActive(next.isActive)
+          setIsLocked(next.isLocked)
+          setModules(next.modules)
+          setPermissionState(next.permissions)
           return
         }
 
@@ -101,13 +128,31 @@ export default function PerfilPage() {
       let savedId = Number(id)
 
       if (isEdit) {
-        await groupService.updateGroup(savedId, payload)
+        // R13 B1: metadados + matriz em **uma** requisição transacional. Antes
+        // eram dois PUTs; se o segundo falhasse (por exemplo, 404 porque o
+        // primeiro desativou o perfil), o nome novo ficava gravado com a matriz
+        // antiga. O backend desfaz tudo junto e devolve o estado canônico.
+        const saved = await groupService.saveGroupProfile(savedId, {
+          ...payload,
+          permissions: permissionList,
+        })
+        const next = toFormState(saved)
+        setName(next.name)
+        setDescription(next.description)
+        setIsActive(next.isActive)
+        setIsLocked(next.isLocked)
+        setModules(next.modules)
+        setPermissionState(next.permissions)
       } else {
-        const created = await groupService.createGroup(payload)
+        // Mesma garantia na criação: o perfil só existe se a matriz também foi
+        // gravada (falha da matriz desfaz o INSERT do perfil).
+        const created = await groupService.createGroup({
+          ...payload,
+          permissions: permissionList,
+        })
         savedId = created.id
       }
 
-      await groupService.updateGroupPermissions(savedId, permissionList)
       router.push('/perfis')
     } catch (err: any) {
       setError(err?.response?.data?.message || err?.message || 'Falha ao salvar perfil.')
@@ -144,6 +189,12 @@ export default function PerfilPage() {
 
       {error ? <div className="alert alert-danger">{error}</div> : null}
       {isLocked ? <div className="alert alert-warning">O perfil Administrador não pode ser editado.</div> : null}
+      {!loading && isEdit && !isActive && !isLocked ? (
+        <div className="alert alert-warning" id="profile-inactive-notice" role="status">
+          Este perfil está <strong>inativo</strong>: os usuários vinculados a ele não recebem as permissões da matriz.
+          Selecione o status <strong>Ativo</strong> e clique em <strong>Salvar</strong> para reativá-lo.
+        </div>
+      ) : null}
 
       {loading ? (
         <div className="empty-state"><p>Carregando perfil...</p></div>
