@@ -483,6 +483,88 @@ class PermissionsModuleTest extends TestCase
             ->assertStatus(422);
     }
 
+    /**
+     * T-SC-09 (GRAF-COM-B1-F2-08 §6.3) — os escopos criados pela migration
+     * **M-A** (`commercial.configurations`, `commercial.cost_rules`) precisam
+     * existir na matriz de Perfis: se a matriz não os expõe, o Gerente
+     * Comercial (G-4R) não consegue conceder a permissão pela interface e os
+     * grants criados pela **M-B** ficariam invisíveis/inalteráveis.
+     *
+     * O teste prova a cadeia inteira: aparecem como nível 3 sob `commercial`,
+     * sem override herdado, e a concessão é persistida e relida.
+     */
+    public function test_permission_matrix_exposes_commercial_cost_scopes(): void
+    {
+        [, $company, $token] = $this->authenticatedUser('admin');
+
+        $created = $this->withToken($token)
+            ->postJson('/api/v1/groups', ['name' => 'Custo comercial ' . uniqid()])
+            ->assertCreated()
+            ->json('data');
+
+        $groupId = (int) $created['id'];
+
+        $matrix = collect(
+            $this->withToken($token)
+                ->getJson('/api/v1/groups/' . $groupId . '/permissions')
+                ->assertOk()
+                ->json('data.modules')
+        )->keyBy('slug');
+
+        $parent = Module::where('slug', 'commercial')->firstOrFail();
+
+        foreach (['commercial.configurations', 'commercial.cost_rules'] as $slug) {
+            $this->assertTrue($matrix->has($slug), 'Escopo ausente da matriz de Perfis: ' . $slug);
+
+            $row = $matrix[$slug];
+
+            $this->assertSame(3, (int) $row['level'], $slug . ' deve ser nível 3.');
+            $this->assertSame((int) $parent->id, (int) $row['parent_id'], $slug . ' deve pendurar em commercial.');
+            $this->assertTrue((bool) $row['is_permissionable'], $slug . ' deve ser permissionável.');
+            $this->assertFalse((bool) $row['is_overridden'], $slug . ' não tem concessão própria antes do PUT.');
+            $this->assertFalse((bool) $row['permissions']['can_view'], $slug . ' não herda view sem concessão no pai.');
+        }
+
+        $costRulesId = (int) $matrix['commercial.cost_rules']['id'];
+
+        $this->withToken($token)
+            ->putJson('/api/v1/groups/' . $groupId . '/permissions', [
+                'permissions' => [
+                    [
+                        'module_id' => $costRulesId,
+                        'can_view' => true,
+                        'can_create' => false,
+                        'can_update' => false,
+                        'can_delete' => false,
+                    ],
+                ],
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.0.group_id', $groupId)
+            ->assertJsonPath('data.0.module_id', $costRulesId)
+            ->assertJsonPath('data.0.can_view', true)
+            ->assertJsonPath('data.0.can_create', false);
+
+        $this->assertDatabaseHas('group_module_permissions', [
+            'company_id' => $company->id,
+            'group_id' => $groupId,
+            'module_id' => $costRulesId,
+        ]);
+
+        $after = collect(
+            $this->withToken($token)
+                ->getJson('/api/v1/groups/' . $groupId . '/permissions')
+                ->assertOk()
+                ->json('data.modules')
+        )->keyBy('slug');
+
+        $this->assertTrue((bool) $after['commercial.cost_rules']['is_overridden']);
+        $this->assertTrue((bool) $after['commercial.cost_rules']['permissions']['can_view']);
+        $this->assertFalse((bool) $after['commercial.cost_rules']['permissions']['can_update']);
+        $this->assertFalse((bool) $after['commercial.configurations']['is_overridden']);
+    }
+
+
     private function authenticatedUser(string $role, ?string $email = null): array
     {
         $planId = $this->ensurePlanId();

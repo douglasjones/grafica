@@ -51,8 +51,15 @@ class BusinessDomainLegacyRemovalTest extends TestCase
      * Slugs estruturais que o saneamento preserva — espelho de `CoreModuleSeeder`.
      *
      * O domínio `commercial`/`commercial.customers` foi REINTRODUZIDO pela
-     * SPEC GRAF-COM-01 (cadastro de clientes). Os demais domínios de negócio
-     * herdados continuam ausentes.
+     * SPEC GRAF-COM-01 (cadastro de clientes) e os dois escopos de custo
+     * comercial (`commercial.configurations`, `commercial.cost_rules`) entram
+     * por `migrations-core` na migration **M-A** do GRAF-COM-B1
+     * (`2026_11_04_120000_provision_commercial_cost_scopes_navigation`), sem
+     * rota — são funcionalidades de permissão, não itens de menu. Os demais
+     * domínios de negócio herdados continuam ausentes.
+     *
+     * Este teste congela o catálogo: qualquer slug novo **deve** ser declarado
+     * aqui de propósito (T-SC-08 da SPEC GRAF-COM-B1-F2-08 §6.3).
      *
      * @var array<int, string>
      */
@@ -61,6 +68,9 @@ class BusinessDomainLegacyRemovalTest extends TestCase
         'commercial',
         'commercial.catalog',
         'commercial.categories',
+        // GRAF-COM-B1 (M-A): escopos de custo comercial, sem rota.
+        'commercial.configurations',
+        'commercial.cost_rules',
         'commercial.customers',
         'cpanel',
         'dashboard',
