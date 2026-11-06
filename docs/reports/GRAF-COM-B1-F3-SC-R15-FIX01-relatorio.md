@@ -1,8 +1,8 @@
 # GRAF-COM-B1-F3-SC-R15-FIX01 — correção do contrato `GET /api/v1/modules` (D-R15-01)
 
 **Documento:** relatório de entrega · **Fase:** GRAF-COM-B1-F3-SC-R15-FIX01
-**Produto:** GPROS Gráfica · **Data:** 6 de novembro de 2026 · **Revisão:** R0
-**Branch:** `main` · **HEAD:** `a6fbaea5395e524903191af73b6df4ebf3cb6ecb` · **Commit nesta rodada:** não · **Push/deploy:** não
+**Produto:** GPROS Gráfica · **Data:** 6 de novembro de 2026 · **Revisão:** **R1** (R0 = correção; R1 = consolidação documental `GRAF-COM-B1-F3-SC-R15-DOC01`)
+**Branch:** `main` · **HEAD de R0:** `a6fbaea5395e524903191af73b6df4ebf3cb6ecb` · **HEAD desta revisão:** `cd88134d885fcaa83ca31ef4c6ff88b397f3d7f6` · **Commit nesta rodada:** não · **Push/deploy:** não
 **Ambiente de teste:** container oficial `gpros-grafica-runtime:local` (rede `gpros_grafica_tests_network`) · **Homologação:** stack isolada `gpros-grafica-r15` em `http://127.0.0.1:8199`
 **Defeito corrigido:** `D-R15-01` — `/perfis/novo` não inicializa a matriz e grava **1** de **24** módulos
 **Documento de origem:** `docs/reports/GRAF-COM-B1-F3-SC-R15-relatorio.md` (§5, `R15-P01`/`R15-P02`)
@@ -26,6 +26,7 @@
 | `tsc --noEmit` | exit **0** (reexecutado ao final da fase) |
 | Commit / push / deploy / build | **não** |
 | Veredito | **CONCLUÍDO (FIX01)** — `D-R15-01` corrigido, `R15-P01` e `R15-P02` fechadas; **STOP** para homologação da Engenharia |
+| Revisão | **R0** = correção do contrato (§1–§6 preservados como registro histórico). **R1** = consolidação documental `GRAF-COM-B1-F3-SC-R15-DOC01`: corrige a **mensagem de erro implementada** (§3.4 — o texto real é `"Não foi possível carregar o perfil. Verifique sua conexão e tente novamente."` e a `message` do backend é preservada), troca a evidência de registro pelo **JSON sanitizado** (§7, `FIX01-P09`), atualiza a contagem do *working tree* (§8, `FIX01-P08`), corrige o **estado do repositório** e a **mensagem de commit efetiva** (§9.2/§9.3). **Nenhum resultado de teste ou de homologação foi reescrito.** |
 
 ## §1 — Objetivo, escopo e limites
 
@@ -145,7 +146,7 @@ futuro). Três mudanças, todas locais ao arquivo:
 | --- | --- | --- |
 | Estado inicial da matriz | `module.permissions.can_view` direto | `emptyPermissionState()` tolerante: usa `permissions` quando existe e cai em `NO_PERMISSIONS` (4 flags `false`) quando não existe |
 | Leitura de flags | acesso direto | helper `readPermissionFlags(module)` com fallback tipado — **nunca** lança |
-| Mensagem de erro | `err.message` cru na tela | `loadErrorMessage()` traduz para texto de produto ("Não foi possível carregar o catálogo de módulos. Tente novamente.") e o erro técnico fica no console |
+| Mensagem de erro | `err.message` cru na tela | `loadErrorMessage(err)` (`page.tsx:56-64`): se a resposta trouxer `message` não vazia, **preserva a mensagem do backend**; qualquer outra falha (rede, `TypeError`) vira o texto de produto **`"Não foi possível carregar o perfil. Verifique sua conexão e tente novamente."`** — o detalhe técnico não chega ao usuário |
 
 Sem mudança de comportamento de negócio: o payload continua sendo `modules: [{ module_id, can_view, … }]`
 com **todos** os módulos do catálogo.
@@ -159,7 +160,6 @@ com **todos** os módulos do catálogo.
 | Payload de `POST /groups` e `PUT /groups/{id}/permissions` | contrato estável, consumido por `R15-02`/`R15-07` |
 | Campos crus do model no `GET /modules` (`created_at`, `updated_at`, `route`, `order`, `is_active`, `company`…) | **auditoria de consumidores**: `grep` por `/modules` no `frontend/` → só dois pontos; `listPermissionModules` (tipado com os 8 campos do presenter) e `moduleService.getModules()` (tipagem legada, **sem nenhum consumidor** no app). Nenhum código lia os campos removidos. Registrado como `FIX01-P06` (candidato a remoção do método morto, fora do escopo) |
 | `frontend/services/groupService.ts` | a tipagem **já** descrevia o formato correto; era o backend que divergia |
-
 
 ## §4 — Testes automatizados
 
@@ -385,7 +385,7 @@ Pasta: `docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/`
 | --- | --- |
 | `summary.out` | resumo da rodada: `checks 11/11`, `assertions 144/144`, `profile: 15 modules: 24 rows: 22`, `defects: []`, `observations: [O-R15-01, O-R15-02]`, erros de rede esperados, `writes: 36` por rota, lista das 13 capturas e o veredito por cenário |
 | `assercoes-por-cenario.txt` | **170 linhas** com **todas** as asserções de **todos** os 11 cenários (valor medido × esperado) |
-| `r15-qa.json` | payload completo do driver (99 KB): requisições, respostas, escritas, console, screenshots |
+| `r15-qa.json` | payload completo do driver (99.978 bytes) — **bruto, com o corpo dos 9 `POST /auth/login` contendo `password`**; **não versionado** (preservado só no disco local, excluído por `.git/info/exclude`) |
 | `01-…png` a `13-…png` | 13 capturas (novo perfil preenchido, criado/listado, edição, inativo, reativado, revogado, empresa B, erro na tela, estado final) |
 | `suite-oficial.txt` | números da suíte oficial (§5.1) |
 | `testes-direcionados.txt` | `OK (15 tests, 502 assertions)` + `OK (4 tests, 430 assertions)` (§4.4) |
@@ -394,7 +394,13 @@ Pasta: `docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/`
 | `nc1-matriz-completa-ambiente.txt` | condição ambiental (deadlock do rate limiter) registrada em `FIX01-P07` |
 | `restauracao-sha.txt` | SHA-256 antes/depois das 3 classes + `SHA-IDENTICO` |
 | `tsc-noemit.txt` | `npx tsc --noEmit` no estado final (`TSC_EXIT=0`) |
+| `r15-qa.sanitized.json` | **evidência de registro** da mesma execução (100.619 bytes): `password` substituído por `<REDACTED_BY_R15_DOC01>` nos 9 corpos de login + bloco `_sanitization` com `originalSha256`; `11` checks, `144` asserções, `0` defeitos, `36` escritas, `13` capturas, `199` `apiCalls` e `12` 4xx **idênticos** ao bruto |
 | `r15-run-fix01.log` | log de execução do driver — **não versionado** (`*.log` no `.gitignore`, `FIX01-P02`) |
+
+> **Correção R1 (`DOC01`).** Em R0 esta tabela listava apenas o `r15-qa.json`. A auditoria de `DOC01`
+> encontrou **senhas de teste** nele: o bruto saiu do versionamento e a evidência de registro passou a ser
+> `r15-qa.sanitized.json` (mesma execução, métricas idênticas). Nenhum JWT/`Bearer`/`Authorization`/cookie
+> existia nas evidências desta pasta.
 
 ## §8 — Pendências
 
@@ -407,7 +413,8 @@ Pasta: `docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/`
 | `FIX01-P05` | `R15-P04`/`R15-P07`: `.log` não versionados e runbook da stack de homologação não documentado | baixo | absorver no runbook operacional da fase SC |
 | `FIX01-P06` | `frontend/services/moduleService.ts::getModules()` é **código morto** (sem consumidores) e tipado com o shape **antigo** de `/modules`; ficou intocado para não ampliar escopo | baixo (risco de reuso indevido) | remover ou reescrever para o shape do presenter numa limpeza dirigida |
 | `FIX01-P07` | **Deadlock** `SQLSTATE 40001` no `cache` do banco de testes quando dois filtros de feature rodam em sequência na mesma invocação | baixo (ambiental) | rodar filtros isoladamente no protocolo de NC, ou investigar contenção do store `cache` em `testing` |
-| `FIX01-P08` | *Working tree* com **204** entradas não commitadas (herdadas de entregas anteriores + esta) | médio | separar o commit do `GRAF-COM-B1-F3-SC-R15-FIX01` dos demais (`R15-P06`) |
+| `FIX01-P08` | *Working tree* com **198** entradas não commitadas (herdadas de entregas anteriores + esta) — contagem atualizada na revisão R1 de `DOC01` (**184** não rastreadas em bloco + **14** `M`; índice **vazio**) | médio | separar o commit desta fase dos demais (`R15-P06`); manifesto exato em `docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-DOC01/manifesto-candidatos.txt` |
+| `FIX01-P09` | **Senhas de teste nas evidências — FECHADA** por `DOC01`: `r15-qa.json` (bruto) guardava os 9 corpos de login com `password`; bruto fora do versionamento + cópia `r15-qa.sanitized.json` como evidência de registro | — | — |
 
 **Fechadas por esta entrega:** `R15-P01` (contrato do `GET /modules` divergente do consumidor) e `R15-P02`
 (criação de Perfil sem matriz completa) — as duas eram a mesma causa-raiz (§2), agora travadas por teste de
@@ -433,26 +440,39 @@ frontend e cobertura de teste em três camadas.
 
 ### 9.2 Estado do repositório ao final da fase
 
-`git status` dos arquivos desta entrega:
+**Atualizado na revisão R1 (`DOC01`).** O snapshot de R0 (que mostrava os 5 arquivos como `M`/`??` e
+HEAD em `a6fbaea5`) foi **superado**: a fase foi de fato commitada em
+**`cd88134d885fcaa83ca31ef4c6ff88b397f3d7f6`** — `fix(permissions): corrige contrato da matriz de perfis
+(GRAF-COM-B1-F3-SC-R15-FIX01)`, **29 arquivos**, `1199 insertions(+)`, `46 deletions(-)`:
 
 ```
- M backend/app/Modules/Permissions/Controllers/ModuleController.php
- M backend/app/Modules/Cpanel/Controllers/GroupTemplateController.php
- M backend/tests/Feature/PermissionsModuleTest.php
- M backend/tests/Feature/CpanelGroupTemplateTest.php
- M frontend/app/(main)/perfis/[id]/page.tsx
-?? backend/app/Modules/Permissions/Support/PermissionMatrixModulePresenter.php
-?? docs/reports/GRAF-COM-B1-F3-SC-R15-FIX01-relatorio.md
-?? docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/
+M  backend/app/Modules/Cpanel/Controllers/GroupTemplateController.php
+M  backend/app/Modules/Permissions/Controllers/ModuleController.php
+A  backend/app/Modules/Permissions/Support/PermissionMatrixModulePresenter.php
+M  backend/tests/Feature/CpanelGroupTemplateTest.php
+M  backend/tests/Feature/PermissionsModuleTest.php
+M  frontend/app/(main)/perfis/[id]/page.tsx
+A  docs/reports/GRAF-COM-B1-F3-SC-R15-FIX01-relatorio.md
+A  docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/…   (22 artefatos: 13 PNG, 8 .txt + summary.out)
 ```
 
 `PermissionService.php` **não** aparece — a semântica de autorização (`R06`/`R07`) segue intocada.
-`HEAD` permanece `a6fbaea5395e524903191af73b6df4ebf3cb6ecb`.
+Fora do commit por decisão: `r15-qa.json` (credenciais — `FIX01-P09`) e `r15-run-fix01.log` (`*.log`).
+
+**O que a revisão R1 acrescenta ao índice:** `docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/r15-qa.sanitized.json`
+(único artefato novo desta pasta), os documentos `GRAF-COM-B1-F3-SC-R15-relatorio.md` e
+`GRAF-COM-B1-F3-SC-R15-DOC01-relatorio.md`, a pasta de evidências da R15 inteira (sem o bruto e sem o `.log`)
+e a pasta `evidence/GRAF-COM-B1-F3-SC-R15-DOC01/`. O manifesto exato, com SHA-256 por arquivo, está em
+`docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-DOC01/manifesto-candidatos.txt`.
 
 ### 9.3 STOP
 
-**STOP para homologação da Engenharia.** Nada foi commitado, enviado (`push`), publicado (`build`) ou aplicado em
-`dev`/produção. Próximo passo sugerido, depois do aceite: commit isolado
-(`fix(permissions): publica o catálogo de módulos no formato da matriz de permissões (GRAF-COM-B1-F3-SC-R15-FIX01)`),
-tratando `FIX01-P08` (separação do *working tree*).
+**STOP para homologação da Engenharia.** Nada foi enviado (`push`), publicado (`build`) ou aplicado em
+`dev`/produção.
 
+**Correção R1 (`DOC01`) — mensagem de commit.** Em R0 esta seção propunha a mensagem
+`fix(permissions): publica o catálogo de módulos no formato da matriz de permissões (GRAF-COM-B1-F3-SC-R15-FIX01)`.
+A mensagem **efetivamente usada** no commit da fase foi
+**`fix(permissions): corrige contrato da matriz de perfis (GRAF-COM-B1-F3-SC-R15-FIX01)`**
+(`cd88134d`, 6-nov-2026). A proposta de commit **isolado** para o que resta (documentação + evidência
+sanitizada) está em `docs/reports/GRAF-COM-B1-F3-SC-R15-DOC01-relatorio.md` §5, também **não executada**.

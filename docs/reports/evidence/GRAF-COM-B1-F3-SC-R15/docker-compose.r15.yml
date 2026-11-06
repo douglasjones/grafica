@@ -1,0 +1,173 @@
+# ============================================================================
+# GPROS Grafica — ambiente DESCARTÁVEL da validação integrada GRAF-COM-B1-F3-SC-R15
+# ============================================================================
+# Arquivo TEMPORÁRIO, fora do repositório (/tmp/gpros-r15). NÃO altera nenhum
+# Compose oficial (raiz, infrastructure/dev, infrastructure/tests,
+# infrastructure/sanitization) e é removido no encerramento da R15.
+#
+# Isolamento:
+#   projeto Compose ...: gpros-grafica-r15
+#   containers ........: gpros_grafica_r15_* (nada colide com _dev_/_tests_)
+#   rede ..............: r15_network (192.168.67.0/24 — verificado livre)
+#   banco ..............: container próprio, volume próprio, SEM porta publicada
+#   única porta pública : 127.0.0.1:8199 -> nginx do R15 (loopback apenas)
+#
+# Código servido: MESMO repositório montado por bind mount (o código homologado
+# do HEAD a6fbaea), mesmas imagens já construídas do ambiente de dev. Nenhum
+# build, nenhuma cópia de código.
+# ============================================================================
+name: gpros-grafica-r15
+
+x-r15-labels: &r15-labels
+  com.gpros.projeto: gpros-grafica
+  com.gpros.ambiente: r15-descartavel
+  com.gpros.etapa: GRAF-COM-B1-F3-SC-R15
+  com.gpros.escopo: homologacao-integrada
+
+services:
+  # --------------------------------------------------------------------------
+  # Banco EXCLUSIVO e descartável desta validação (volume próprio, sem porta).
+  # --------------------------------------------------------------------------
+  mysql:
+    image: mysql:8.0
+    container_name: gpros_grafica_r15_mysql
+    restart: "no"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${R15_MYSQL_ROOT_PASSWORD:?R15_MYSQL_ROOT_PASSWORD nao definida - use --env-file /tmp/gpros-r15/env.r15}"
+      MYSQL_DATABASE: gpros_r15
+      MYSQL_USER: gpros_r15
+      MYSQL_PASSWORD: "${R15_MYSQL_APP_PASSWORD:?R15_MYSQL_APP_PASSWORD nao definida - use --env-file /tmp/gpros-r15/env.r15}"
+    volumes:
+      - r15_mysql_data:/var/lib/mysql
+    networks:
+      - r15_network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u gpros_r15 -e "SELECT 1" >/dev/null 2>&1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    labels: *r15-labels
+
+  # --------------------------------------------------------------------------
+  # Laravel — mesma imagem e MESMO código do dev, configurado para o banco R15.
+  # Variáveis de ambiente do Compose têm precedência sobre qualquer .env.
+  # --------------------------------------------------------------------------
+  backend:
+    image: gpros-grafica-dev-backend:local
+    container_name: gpros_grafica_r15_backend
+    restart: "no"
+    entrypoint: ["/opt/gpros/dev/backend-entrypoint.sh"]
+    # FastCGI consumido pelo nginx (`backend:9000`), igual ao ambiente de dev.
+    command: ["php-fpm"]
+    environment:
+      APP_NAME: "GPROS Grafica R15"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: "${R15_APP_KEY:?R15_APP_KEY nao definida - use --env-file /tmp/gpros-r15/env.r15}"
+      APP_URL: "http://127.0.0.1:8199"
+      APP_TIMEZONE: America/Sao_Paulo
+      SECURITY_FORCE_HTTPS: "false"
+      SECURITY_LOGIN_RATE_LIMIT_PER_MINUTE: "120"
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: gpros_r15
+      DB_USERNAME: gpros_r15
+      DB_PASSWORD: "${R15_MYSQL_APP_PASSWORD:?R15_MYSQL_APP_PASSWORD nao definida}"
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: database
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: debug
+    volumes:
+      # Código: o MESMO diretório do repositório (nada de cópia).
+      - /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend:/var/www/html
+      # Vendor Linux e cache de descoberta isolados (mesmo padrão do dev).
+      - r15_backend_vendor:/var/www/html/vendor
+      - r15_backend_cache:/var/www/html/bootstrap/cache
+      - /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/infrastructure/dev/docker/backend-entrypoint.sh:/opt/gpros/dev/backend-entrypoint.sh:ro
+      # Harness da R15 (fixtures/provas): somente leitura, fora do repositório.
+      - /tmp/gpros-r15:/r15:ro
+    networks:
+      - r15_network
+    depends_on:
+      mysql:
+        condition: service_healthy
+    labels: *r15-labels
+
+
+  # --------------------------------------------------------------------------
+  # Next.js (modo desenvolvimento) — mesma imagem/código; API relativa
+  # `/api/v1`, portanto o navegador fala com a MESMA origem publicada no nginx.
+  # --------------------------------------------------------------------------
+  frontend:
+    image: gpros-grafica-dev-frontend:local
+    container_name: gpros_grafica_r15_frontend
+    restart: "no"
+    entrypoint: ["/opt/gpros/dev/frontend-entrypoint.sh"]
+    command: ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
+    environment:
+      NEXT_PUBLIC_API_URL: /api/v1
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_ENV: development
+      PORT: "3000"
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/frontend:/app
+      - r15_frontend_node_modules:/app/node_modules
+      - r15_frontend_next:/app/.next
+      - /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/infrastructure/dev/docker/frontend-entrypoint.sh:/opt/gpros/dev/frontend-entrypoint.sh:ro
+    networks:
+      - r15_network
+    labels: *r15-labels
+
+  # --------------------------------------------------------------------------
+  # Entrada HTTP única do R15. Reutiliza READ-ONLY a configuração do nginx do
+  # dev (upstreams `backend:9000` / `frontend:3000`: os serviços acima têm
+  # exatamente esses nomes, por isso a config vale sem edição).
+  # --------------------------------------------------------------------------
+  nginx:
+    image: nginx:alpine
+    container_name: gpros_grafica_r15_nginx
+    restart: "no"
+    ports:
+      - "127.0.0.1:8199:80"
+    volumes:
+      - /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/infrastructure/dev/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend:/var/www/html:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - r15_network
+    labels: *r15-labels
+
+networks:
+  r15_network:
+    name: gpros_grafica_r15_network
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.67.0/24
+    labels: *r15-labels
+
+volumes:
+  r15_mysql_data:
+    name: gpros_grafica_r15_mysql_data
+    labels: *r15-labels
+  r15_backend_vendor:
+    name: gpros_grafica_r15_backend_vendor
+    labels: *r15-labels
+  r15_backend_cache:
+    name: gpros_grafica_r15_backend_cache
+    labels: *r15-labels
+  r15_frontend_node_modules:
+    name: gpros_grafica_r15_frontend_node_modules
+    labels: *r15-labels
+  r15_frontend_next:
+    name: gpros_grafica_r15_frontend_next
+    labels: *r15-labels

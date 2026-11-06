@@ -1,0 +1,26 @@
+GRAF-COM-B1-F3-SC-R15-DOC01 — sanitizacao das evidencias de QA
+Gerado em: 2026-11-06T17:33:02.799Z
+Placeholder aplicado: <REDACTED_BY_R15_DOC01>
+
+ARQUIVO: docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/r15-qa.json
+  original   sha256 = 3abe5214896ae3d12e42a7f8c2ce7d2838b333f39c31b98506571e7ec89564e2  (97868 bytes)  [preservado no disco, NAO versionado]
+  sanitizada sha256 = 9c1326a02f88cadc2603c5da1d358112b25deb5953ed7cbbf023dfd8984fd3d8  (98509 bytes)
+  arquivo sanitizado -> docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/r15-qa.sanitized.json
+  valores substituidos: 9 em apiCalls[].body + 0 por chave nomeada
+  preservacao identica ao original redigido: true
+  metricas original : {"checks":11,"checksPassed":10,"assertions":144,"assertionsOk":144,"defects":1,"observations":2,"writes":36,"screenshots":13,"apiCalls":200,"httpErrors":12}
+  metricas sanitizada: {"checks":11,"checksPassed":10,"assertions":144,"assertionsOk":144,"defects":1,"observations":2,"writes":36,"screenshots":13,"apiCalls":200,"httpErrors":12}
+  metricas iguais: true
+  valores sensiveis remanescentes na copia: 0
+
+ARQUIVO: docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/r15-qa.json
+  original   sha256 = 8eddd3e413f6ba955c1d8c4e0c5f72c873b9da1f35f2d90ca14e8fc17fd059fb  (99978 bytes)  [preservado no disco, NAO versionado]
+  sanitizada sha256 = 99f6b8450c30edf2b03c58475535c13a035b1a224bbf3141d5471b675c9d4c55  (100619 bytes)
+  arquivo sanitizado -> docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/r15-qa.sanitized.json
+  valores substituidos: 9 em apiCalls[].body + 0 por chave nomeada
+  preservacao identica ao original redigido: true
+  metricas original : {"checks":11,"checksPassed":11,"assertions":144,"assertionsOk":144,"defects":0,"observations":2,"writes":36,"screenshots":13,"apiCalls":199,"httpErrors":12}
+  metricas sanitizada: {"checks":11,"checksPassed":11,"assertions":144,"assertionsOk":144,"defects":0,"observations":2,"writes":36,"screenshots":13,"apiCalls":199,"httpErrors":12}
+  metricas iguais: true
+  valores sensiveis remanescentes na copia: 0
+

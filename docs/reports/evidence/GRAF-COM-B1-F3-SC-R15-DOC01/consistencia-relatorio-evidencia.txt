@@ -1,0 +1,40 @@
+GRAF-COM-B1-F3-SC-R15-DOC01 — consistencia relatorio x evidencia
+Gerado em: 2026-11-06T17:41:40.444Z
+
+OK     R15: 11 checks no sanitizado  [checks=11]
+OK     R15: 144 assercoes  [assertions=144]
+OK     R15 (R0): 10 aprovados de 11  [passed=10]
+OK     R15 (R0): 1 defeito  [defects=1]
+OK     R15: 2 observacoes  [observations=2]
+OK     R15: 36 escritas  [writes=36]
+OK     R15: 13 capturas  [screenshots=13]
+OK     R15: 200 apiCalls  [apiCalls=200]
+OK     R15: 4xx = 403x2 + 404x4 + 422x6  [{"403":2,"404":4,"422":6}]
+OK     FIX01: 11/11 checks  [11/11]
+OK     FIX01: 144 assercoes  [assertions=144]
+OK     FIX01: 0 defeitos  [defects=0]
+OK     FIX01: 2 observacoes  [observations=2]
+OK     FIX01: 36 escritas / 13 capturas  [36/13]
+OK     FIX01: 199 apiCalls / 12 4xx  [199 {"403":2,"404":4,"422":6}]
+OK     tamanho/hash: r15-qa.mjs 64.947 bytes
+OK     tamanho/hash: r15-qa.json bruto R15 97.868 bytes
+OK     tamanho/hash: r15-qa.sanitized.json R15 98.509 bytes
+OK     tamanho/hash: r15-qa.json bruto FIX01 99.978 bytes
+OK     tamanho/hash: r15-qa.sanitized.json FIX01 100.619 bytes
+OK     tamanho/hash: sha256 bruto R15 = 3abe5214...
+OK     tamanho/hash: sha256 sanitizado R15 = 9c1326a0...
+OK     tamanho/hash: sha256 bruto FIX01 = 8eddd3e4...
+OK     tamanho/hash: sha256 sanitizado FIX01 = 99f6b845...
+OK     mensagem real existe no page.tsx
+OK     mensagem errada nao esta no page.tsx
+OK     relatorio FIX01 usa a mensagem real
+OK     relatorio FIX01 nao cita mais a mensagem errada
+OK     HEAD completo no relatorio FIX01  [cd88134d]
+OK     assunto do HEAD no relatorio FIX01
+OK     mensagem de commit antiga marcada como proposta
+OK     R15 aponta o sanitizado como evidencia de registro
+OK     R15 marca o bruto como nao versionado
+OK     FIX01 marca o bruto como nao versionado
+
+TOTAL: 34 verificacoes · 34 OK · 0 falhas
+VEREDITO: CONSISTENTE

@@ -1,0 +1,3002 @@
+{
+  "spec": "GRAF-COM-B1-F3-SC-R15",
+  "generatedAt": "2026-11-06T15:33:06.330Z",
+  "baseUrl": "http://127.0.0.1:8199",
+  "durationMs": 207951,
+  "companyAId": 1,
+  "profileId": 13,
+  "moduleCount": 24,
+  "matrixRowCount": 22,
+  "defects": [
+    {
+      "id": "D-R15-01",
+      "title": "Tela /perfis/novo nao inicializa a matriz de permissoes",
+      "severity": "defeito",
+      "observed": {
+        "avisoNaTela": "Cannot read properties of undefined (reading 'can_view')",
+        "linhasDesenhadas": 22,
+        "modulosNoPayload": 1,
+        "linhasPersistidas": 1
+      },
+      "expected": {
+        "avisoNaTela": "",
+        "linhasDesenhadas": 22,
+        "modulosNoPayload": 24,
+        "linhasPersistidas": 24
+      },
+      "evidence": [
+        "01-r15-novo-perfil-preenchido.png"
+      ],
+      "note": null
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-R15-01",
+      "title": "Desmarcar \"Visualizar\" com \"Registrar\" marcado e revertido sem aviso",
+      "severity": "observacao",
+      "observed": {
+        "immediate": true,
+        "settled": true,
+        "flagsBeforeProbe": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "flagsAfterProbe": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "immediate": false,
+        "settled": false
+      },
+      "evidence": [
+        "07-r15-clientes-revogado.png"
+      ],
+      "note": "O `normalizeRule` do PermissionMatrixEditor reacende \"Visualizar\" enquanto Registrar/Editar/Excluir estiverem marcados — e a regra nao e comunicada na tela. Aqui a linha estava com Visualizar + Registrar antes da sonda; a unica forma de chegar a [false,false,false,false] e desmarcar de 3 -> 0 (clearRow), como o cenario faz em seguida."
+    },
+    {
+      "id": "O-R15-02",
+      "title": "Mensagem de validacao chega em ingles para o usuario",
+      "severity": "observacao",
+      "observed": {
+        "mensagemNaTela": "The name has already been taken."
+      },
+      "expected": {
+        "mensagemNaTela": "mensagem em pt-BR"
+      },
+      "evidence": [
+        "12-r15-erro-na-tela.png"
+      ],
+      "note": "O backend nao tem diretorio de traducao (nem `lang/` nem `resources/lang/`), entao o 422 do Laravel sai em ingles; a tela exibe `err.response.data.message` sem traduzir. O 422 em si e o comportamento correto (validacao antes de qualquer escrita) e esta provado nas assercoes acima."
+    }
+  ],
+  "checks": {
+    "R15-01": {
+      "title": "Criacao de perfil com matriz pela tela",
+      "passed": false,
+      "blockedBy": "D-R15-01",
+      "assertions": [
+        {
+          "label": "tela \"Novo Perfil\" abriu com a matriz carregada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "matriz desenha 1 linha por modulo de nivel 2/3",
+          "ok": true,
+          "actual": 22,
+          "expected": 22
+        },
+        {
+          "label": "checkbox \"Visualizar\" de Clientes tinha 4 colunas",
+          "ok": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "label": "\"Visualizar\" de Clientes marcado",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "exatamente 1 POST /groups",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "POST /groups responde 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "payload concedeu somente Clientes (visualizar)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "payload carrega can_view=true para Clientes",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "payload carrega can_create=false para Clientes",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "tela voltou para /perfis",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "perfil persistido na empresa A",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "perfil nasce ativo",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "perfil registra o autor (created_by)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "linhas gravadas acompanham o payload enviado",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "matriz persiste 1 concessao",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "listagem mostra o perfil como Ativo",
+          "ok": true,
+          "actual": "Ativo",
+          "expected": "Ativo"
+        },
+        {
+          "label": "listagem mostra 0 usuarios vinculados",
+          "ok": true,
+          "actual": "0",
+          "expected": "0"
+        }
+      ],
+      "notes": [
+        "DEFEITO D-R15-01: payload enviado com 1 de 24 modulos e aviso tecnico na tela: Cannot read properties of undefined (reading 'can_view')"
+      ]
+    },
+    "R15-02": {
+      "title": "Edicao de perfil pelo contrato composto (metadados + matriz)",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "matriz carregada na edicao",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "\"Registrar\" de Clientes marcado pela tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "exatamente 1 PUT /groups/{id}/profile",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "nenhum PUT /groups/{id} legado",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum PUT /groups/{id}/permissions",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "PUT composto responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "payload do PUT carrega can_create=true para Clientes",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nome persistido",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (editado)",
+          "expected": "R15 Perfil Operacao (editado)"
+        },
+        {
+          "label": "descricao persistida",
+          "ok": true,
+          "actual": "Perfil criado pela tela durante a homologacao R15.",
+          "expected": "Perfil criado pela tela durante a homologacao R15."
+        },
+        {
+          "label": "perfil segue ativo",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "matriz continua inteira (sem revogacao por omissao)",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "concessao de Clientes preserva visualizar",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "concessao de Clientes ganhou registrar",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "concessao nao ganhou editar",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "API devolve o nome canonico",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (editado)",
+          "expected": "R15 Perfil Operacao (editado)"
+        },
+        {
+          "label": "API devolve Clientes com can_create=true",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "API marca o escopo concedido como is_overridden",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "notes": []
+    },
+    "R15-03": {
+      "title": "Desativacao de perfil pela tela",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "1 PUT /groups/{id}/profile",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "PUT responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "banco marca is_active = 0",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "matriz permanece gravada na desativacao (linhas vivas)",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "concessoes seguem intactas",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "matriz na tela inalterada",
+          "ok": true,
+          "actual": 22,
+          "expected": 22
+        },
+        {
+          "label": "include_inactive=1 devolve o perfil inativo",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "listagem sem o parametro nao oferece o inativo",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "lista da tela mostra o selo Inativo",
+          "ok": true,
+          "actual": "Inativo",
+          "expected": "Inativo"
+        },
+        {
+          "label": "lista avisa sobre perfil inativo",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "notes": []
+    },
+    "R15-04": {
+      "title": "Reativacao de perfil pela tela",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "tela avisa que o perfil esta inativo",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "1 PUT /groups/{id}/profile",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "PUT responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "banco marca is_active = 1",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "matriz sobrevive ao ciclo desativar/reativar",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "concessoes sobrevivem ao ciclo",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "concessao de Clientes preservada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "lista volta a mostrar Ativo",
+          "ok": true,
+          "actual": "Ativo",
+          "expected": "Ativo"
+        },
+        {
+          "label": "aviso de inativos desaparece",
+          "ok": true,
+          "actual": "",
+          "expected": ""
+        }
+      ],
+      "notes": []
+    },
+    "R15-05": {
+      "title": "Revogacao de permissao tem efeito real para o usuario do perfil",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "tela desmarcou \"Visualizar\" de Clientes",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "tela desmarcou as 4 colunas do escopo",
+          "ok": true,
+          "actual": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "1 PUT /groups/{id}/profile",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "PUT responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "linha do escopo continua viva (negacao, nao soft delete)",
+          "ok": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "label": "can_view = 0 no banco",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "can_create = 0 no banco (cascata da tela)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "matriz nao perdeu linhas",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "usuario do perfil recebe 403 em GET /customers",
+          "ok": true,
+          "actual": 403,
+          "expected": 403
+        },
+        {
+          "label": "usuario do perfil recebe 403 em GET /groups (sem users.perfis)",
+          "ok": true,
+          "actual": 403,
+          "expected": 403
+        },
+        {
+          "label": "/me/modules deixa de oferecer commercial.customers",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "barra lateral montada para o usuario limitado",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "menu do usuario nao oferece /clientes",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "administrador continua autorizado em GET /customers",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "vinculo do usuario limitado com o perfil foi gravado",
+          "ok": true,
+          "actual": 13,
+          "expected": 13
+        },
+        {
+          "label": "PUT /users respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        }
+      ],
+      "notes": []
+    },
+    "R15-06": {
+      "title": "Reconcessao devolve o acesso ao usuario do perfil",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "tela remarcou \"Visualizar\" de Clientes",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "1 PUT /groups/{id}/profile",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "PUT responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "can_view = 1 no banco",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "usuario do perfil volta a receber 200 em GET /customers",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "/me/modules volta a oferecer commercial.customers",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "menu do usuario volta a oferecer /clientes",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "notes": []
+    },
+    "R15-07": {
+      "title": "Auditoria das operacoes de perfil e matriz",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "8 eventos registrados para o perfil",
+          "ok": true,
+          "actual": 8,
+          "expected": 8
+        },
+        {
+          "label": "1 evento group.created",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "3 eventos group.updated (edicao + desativar + reativar)",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "4 eventos group_permissions.updated (criacao + 3 gravacoes)",
+          "ok": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "label": "todos os eventos sao da empresa A",
+          "ok": true,
+          "actual": [
+            "1"
+          ],
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "label": "todos os eventos tem o administrador como autor",
+          "ok": true,
+          "actual": [
+            "1"
+          ],
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "label": "todos os eventos sao de origem api",
+          "ok": true,
+          "actual": [
+            "api"
+          ],
+          "expected": [
+            "api"
+          ]
+        },
+        {
+          "label": "todos os eventos registram IP",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "criacao nao tem estado anterior",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "criacao registra o estado posterior",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "alteracoes registram antes e depois",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "todos os eventos de matriz citam o escopo de Clientes",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "3 eventos com o escopo concedido (criacao, edicao e reconcessao)",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "a revogacao explicita ficou registrada",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        }
+      ],
+      "notes": [
+        "A coluna `company_id` do relatorio sai da 4a coluna projetada; o autor vem de `user_id`."
+      ]
+    },
+    "R15-08": {
+      "title": "Isolamento multiempresa do contrato de Perfis",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "empresa B lista apenas os proprios perfis",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "empresa B le o proprio perfil",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "GET de perfil de outra empresa responde 404",
+          "ok": true,
+          "actual": 404,
+          "expected": 404
+        },
+        {
+          "label": "GET de matriz de outra empresa responde 404",
+          "ok": true,
+          "actual": 404,
+          "expected": 404
+        },
+        {
+          "label": "PUT com matriz vazia responde 422 (validacao antes do escopo)",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "PUT composto em perfil de outra empresa responde 404",
+          "ok": true,
+          "actual": 404,
+          "expected": 404
+        },
+        {
+          "label": "nome do perfil da empresa A intacto",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (editado)",
+          "expected": "R15 Perfil Operacao (editado)"
+        },
+        {
+          "label": "perfil da empresa A segue ativo",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "matriz da empresa A intacta",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "nenhum evento de auditoria cruzado foi gravado",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "lista da empresa B nao mostra o perfil da empresa A",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ],
+      "notes": []
+    },
+    "R15-09": {
+      "title": "Falha de validacao nao deixa escrita parcial",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "module_id inexistente responde 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "422 aponta o item invalido da matriz",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nome duplicado responde 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "422 aponta o campo name",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "matriz ausente responde 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "422 aponta o campo permissions",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nome nao foi alterado por nenhuma tentativa",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (editado)",
+          "expected": "R15 Perfil Operacao (editado)"
+        },
+        {
+          "label": "linhas da matriz nao mudaram",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "concessoes nao mudaram",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "flags do escopo intactos",
+          "ok": true,
+          "actual": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "label": "tela tentou salvar o nome duplicado",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "tela recebeu 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "tela exibiu o erro ao usuario",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "tela nao gravou o nome invalido",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (editado)",
+          "expected": "R15 Perfil Operacao (editado)"
+        }
+      ],
+      "notes": [
+        "Mensagem exibida: The name has already been taken."
+      ]
+    },
+    "R15-10": {
+      "title": "Contratos legados de Perfis continuam funcionando",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "GET /groups/{id} responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "GET /groups/{id} devolve o nome canonico",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (editado)",
+          "expected": "R15 Perfil Operacao (editado)"
+        },
+        {
+          "label": "PUT legado de metadados responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "PUT legado atualiza o nome",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (final)",
+          "expected": "R15 Perfil Operacao (final)"
+        },
+        {
+          "label": "PUT legado nao toca a matriz",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "PUT legado preserva as concessoes",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "POST /groups/{id}/permissions responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "PUT /groups/{id}/permissions responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "reenviar a matriz inteira nao altera o estado",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "reenviar a matriz inteira nao perde concessao",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "duplicar responde 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "copia recebe id proprio",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "copia nasce com nome derivado",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "copia herda a matriz inteira",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "copia herda as concessoes",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "excluir perfil com usuario vinculado responde 422",
+          "ok": true,
+          "actual": 422,
+          "expected": 422
+        },
+        {
+          "label": "perfil original sobrevive a exclusao recusada",
+          "ok": true,
+          "actual": "R15 Perfil Operacao (final)",
+          "expected": "R15 Perfil Operacao (final)"
+        },
+        {
+          "label": "matriz original sobrevive a exclusao recusada",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "excluir a copia responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "copia deixa de ser consultavel (404)",
+          "ok": true,
+          "actual": 404,
+          "expected": 404
+        },
+        {
+          "label": "exclusao da copia gerou evento de auditoria",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "duplicacao gerou evento de auditoria",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "perfil final aparece na lista da empresa",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "notes": []
+    },
+    "R15-HIGIENE": {
+      "title": "Higiene da rodada",
+      "passed": true,
+      "blockedBy": null,
+      "assertions": [
+        {
+          "label": "nenhuma escrita fora de groups/users/auth",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "nenhuma resposta 5xx",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "erros HTTP apenas 4xx esperados",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nenhum erro fatal de console",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "perfil homologado tem matriz completa no estado final",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "usuario limitado continua vinculado ao perfil ao final",
+          "ok": true,
+          "actual": 13,
+          "expected": 13
+        }
+      ],
+      "notes": [
+        "Status 4xx observados: {\"403\":2,\"404\":4,\"422\":6}"
+      ]
+    }
+  },
+  "summary": {
+    "checks": "10/11",
+    "assertions": "144/144"
+  },
+  "failures": [],
+  "screenshots": [
+    "01-r15-novo-perfil-preenchido.png",
+    "02-r15-perfil-criado-listado.png",
+    "03-r15-edicao-nome-e-matriz.png",
+    "04-r15-perfil-editado.png",
+    "05-r15-perfil-inativo-na-lista.png",
+    "06-r15-perfil-reativado.png",
+    "07-r15-clientes-revogado.png",
+    "08-r15-limitado-sem-clientes.png",
+    "09-r15-clientes-reconcedido.png",
+    "10-r15-limitado-com-clientes.png",
+    "11-r15-empresa-b-lista.png",
+    "12-r15-erro-na-tela.png",
+    "13-r15-estado-final.png"
+  ],
+  "writes": [
+    {
+      "step": "boot",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "logout:boot",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "R15-01",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "R15-01",
+      "method": "POST",
+      "url": "/api/v1/groups"
+    },
+    {
+      "step": "R15-02",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-03",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-04",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-05/pre",
+      "method": "PUT",
+      "url": "/api/v1/users/3"
+    },
+    {
+      "step": "R15-05/pre",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "logout:logout:logout:R15-05/pre",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "R15-06",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "R15-06",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "logout:R15-06",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "logout:R15-06",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "logout:R15-07",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "logout:R15-07",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "logout:R15-08",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "logout:R15-08",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "logout:R15-08",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "logout:R15-08",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "logout:logout:R15-08",
+      "method": "POST",
+      "url": "/api/v1/auth/logout"
+    },
+    {
+      "step": "R15-09",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "R15-09",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-09",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-09",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-09",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-10",
+      "method": "PUT",
+      "url": "/api/v1/groups/13"
+    },
+    {
+      "step": "R15-10",
+      "method": "POST",
+      "url": "/api/v1/groups/13/permissions"
+    },
+    {
+      "step": "R15-10",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/permissions"
+    },
+    {
+      "step": "R15-10",
+      "method": "POST",
+      "url": "/api/v1/groups/13/duplicate"
+    },
+    {
+      "step": "R15-10",
+      "method": "DELETE",
+      "url": "/api/v1/groups/13"
+    },
+    {
+      "step": "R15-10",
+      "method": "DELETE",
+      "url": "/api/v1/groups/14"
+    }
+  ],
+  "httpErrors": [
+    {
+      "step": "logout:R15-05/pre",
+      "status": 403,
+      "url": "/api/v1/customers"
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "status": 403,
+      "url": "/api/v1/groups?include_inactive=1"
+    },
+    {
+      "step": "logout:R15-08",
+      "status": 404,
+      "url": "/api/v1/groups/13"
+    },
+    {
+      "step": "logout:R15-08",
+      "status": 404,
+      "url": "/api/v1/groups/13/permissions"
+    },
+    {
+      "step": "logout:R15-08",
+      "status": 422,
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "logout:R15-08",
+      "status": 404,
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-09",
+      "status": 422,
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-09",
+      "status": 422,
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-09",
+      "status": 422,
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-09",
+      "status": 422,
+      "url": "/api/v1/groups/13/profile"
+    },
+    {
+      "step": "R15-10",
+      "status": 422,
+      "url": "/api/v1/groups/13"
+    },
+    {
+      "step": "R15-10",
+      "status": 404,
+      "url": "/api/v1/groups/14"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "step": "logout:R15-05/pre",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "logout:R15-08",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "logout:R15-08",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "logout:R15-08",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "logout:R15-08",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "R15-09",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "R15-09",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "R15-09",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "R15-09",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "R15-10",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "R15-10",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "apiCalls": [
+    {
+      "step": "boot",
+      "requestId": "54428.74",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.75",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.76",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.admin.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.77",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.182",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.183",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": null
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.184",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": null
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.272",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.273",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.274",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.276",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.277",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.278",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.365",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.366",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.367",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.370",
+      "method": "GET",
+      "url": "/api/v1/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.371",
+      "method": "GET",
+      "url": "/api/v1/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "boot",
+      "requestId": "54428.372",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:boot",
+      "requestId": "54428.374",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.449",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.450",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.523",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.524",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.525",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.admin.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.526",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.633",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.634",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.635",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.637",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.638",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.639",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.640",
+      "method": "GET",
+      "url": "/api/v1/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.647",
+      "method": "GET",
+      "url": "/api/v1/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.648",
+      "method": "GET",
+      "url": "/api/v1/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.650",
+      "method": "POST",
+      "url": "/api/v1/groups",
+      "body": "{\"name\":\"R15 Perfil Operacao\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":true,\"permissions\":[{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 201
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.651",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-01",
+      "requestId": "54428.652",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.739",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.740",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.741",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.744",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.745",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.746",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.748",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Perfil Operacao (editado)\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":true,\"permissions\":[{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":true,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.755",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.756",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-02",
+      "requestId": "54428.757",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.844",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.845",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.846",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.849",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.850",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.851",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.853",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Perfil Operacao (editado)\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":false,\"permissions\":[{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":true,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.860",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.861",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.862",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.863",
+      "method": "GET",
+      "url": "/api/v1/groups",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.950",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.951",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.952",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.954",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.955",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-03",
+      "requestId": "54428.956",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1043",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1044",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1045",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1048",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1049",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1050",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1052",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Perfil Operacao (editado)\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":true,\"permissions\":[{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":true,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1059",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1060",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1147",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1148",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1149",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1151",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1152",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-04",
+      "requestId": "54428.1153",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1154",
+      "method": "PUT",
+      "url": "/api/v1/users/3",
+      "body": "{\"name\":\"Usuario Limitado R15 A\",\"email\":\"r15.limitado.a@gpros-grafica.test\",\"group_id\":13,\"role\":\"user\",\"status\":\"active\"}",
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1241",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1242",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1243",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1246",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1247",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1248",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1250",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Perfil Operacao (editado)\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":true,\"permissions\":[{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1257",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-05/pre",
+      "requestId": "54428.1258",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1259",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1334",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1335",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1408",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1409",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1410",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.limitado.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1411",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1426",
+      "method": "GET",
+      "url": "/api/v1/customers",
+      "body": null,
+      "status": 403
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1427",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 403
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1434",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1521",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1522",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1523",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-05/pre",
+      "requestId": "54428.1525",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1526",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1601",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1602",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1675",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1676",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1677",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.admin.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1678",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-05/pre",
+      "requestId": "54428.1699",
+      "method": "GET",
+      "url": "/api/v1/customers",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:logout:R15-05/pre",
+      "requestId": "54428.1700",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:logout:R15-05/pre",
+      "requestId": "54428.1775",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:logout:R15-05/pre",
+      "requestId": "54428.1776",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1849",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1850",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1851",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.admin.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1852",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1959",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1960",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1961",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1964",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1965",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1966",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1968",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Perfil Operacao (editado)\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":true,\"permissions\":[{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1975",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-06",
+      "requestId": "54428.1976",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.1977",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2052",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2053",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2126",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2127",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2128",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.limitado.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2129",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2150",
+      "method": "GET",
+      "url": "/api/v1/customers",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2151",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2238",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2239",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2240",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-06",
+      "requestId": "54428.2242",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-07",
+      "requestId": "54428.2243",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-07",
+      "requestId": "54428.2318",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-07",
+      "requestId": "54428.2319",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-07",
+      "requestId": "54428.2392",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-07",
+      "requestId": "54428.2393",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-07",
+      "requestId": "54428.2394",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.admin.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "logout:R15-07",
+      "requestId": "54428.2395",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2416",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2491",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2492",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2565",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2566",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2567",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.admin.b@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2568",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2589",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2590",
+      "method": "GET",
+      "url": "/api/v1/groups/2/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2591",
+      "method": "GET",
+      "url": "/api/v1/groups/13",
+      "body": null,
+      "status": 404
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2592",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 404
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2593",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Invasao\",\"description\":null,\"is_active\":true,\"permissions\":[]}",
+      "status": 422
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2594",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Invasao\",\"description\":null,\"is_active\":true,\"permissions\":[{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 404
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2681",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2682",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2683",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2685",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2686",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:R15-08",
+      "requestId": "54428.2687",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-08",
+      "requestId": "54428.2688",
+      "method": "POST",
+      "url": "/api/v1/auth/logout",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-08",
+      "requestId": "54428.2763",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "logout:logout:R15-08",
+      "requestId": "54428.2764",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2837",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2838",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2839",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "body": "{\"email\":\"r15.admin.a@gpros-grafica.test\",\"password\":\"<REDACTED_BY_R15_DOC01>\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2840",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2861",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Nome Fantasma\",\"description\":null,\"is_active\":true,\"permissions\":[{\"module_id\":999999,\"can_view\":true}]}",
+      "status": 422
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2862",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"Administrador\",\"description\":null,\"is_active\":true,\"permissions\":[{\"slug\":\"commercial.customers\",\"can_view\":true}]}",
+      "status": 422
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2863",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"R15 Sem Matriz\",\"description\":null,\"is_active\":true}",
+      "status": 422
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2950",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2951",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2952",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2955",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2956",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2957",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-09",
+      "requestId": "54428.2959",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/profile",
+      "body": "{\"name\":\"Administrador\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":true,\"permissions\":[{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 422
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2960",
+      "method": "GET",
+      "url": "/api/v1/groups/13",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2961",
+      "method": "PUT",
+      "url": "/api/v1/groups/13",
+      "body": "{\"name\":\"R15 Perfil Operacao (final)\",\"description\":\"Perfil criado pela tela durante a homologacao R15.\",\"is_active\":true}",
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2962",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2963",
+      "method": "POST",
+      "url": "/api/v1/groups/13/permissions",
+      "body": "{\"permissions\":[{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2964",
+      "method": "PUT",
+      "url": "/api/v1/groups/13/permissions",
+      "body": "{\"permissions\":[{\"module_id\":10,\"slug\":\"adm\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":13,\"slug\":\"cpanel\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":8,\"slug\":\"dashboard\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":14,\"slug\":\"manage-companies\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":11,\"slug\":\"users\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":9,\"slug\":\"commercial\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":12,\"slug\":\"settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":15,\"slug\":\"global-settings\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":1,\"slug\":\"productive\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":16,\"slug\":\"users.cadastro\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":20,\"slug\":\"commercial.customers\",\"can_view\":true,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":18,\"slug\":\"settings.empresa\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":7,\"slug\":\"productive.technical_sheets\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":21,\"slug\":\"commercial.catalog\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":19,\"slug\":\"settings.cnpjs\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":17,\"slug\":\"users.perfis\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":2,\"slug\":\"productive.materials\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":22,\"slug\":\"commercial.categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":3,\"slug\":\"productive.material_categories\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":23,\"slug\":\"commercial.configurations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":4,\"slug\":\"productive.resources\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":5,\"slug\":\"productive.processes\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":24,\"slug\":\"commercial.cost_rules\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false},{\"module_id\":6,\"slug\":\"productive.operations\",\"can_view\":false,\"can_create\":false,\"can_update\":false,\"can_delete\":false}]}",
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2965",
+      "method": "POST",
+      "url": "/api/v1/groups/13/duplicate",
+      "body": null,
+      "status": 201
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2966",
+      "method": "DELETE",
+      "url": "/api/v1/groups/13",
+      "body": null,
+      "status": 422
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2967",
+      "method": "DELETE",
+      "url": "/api/v1/groups/14",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2968",
+      "method": "GET",
+      "url": "/api/v1/groups/14",
+      "body": null,
+      "status": 404
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.2969",
+      "method": "GET",
+      "url": "/api/v1/groups?include_inactive=1",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.3056",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.3057",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.3058",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.3061",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.3062",
+      "method": "GET",
+      "url": "/api/v1/groups/13/permissions",
+      "body": null,
+      "status": 200
+    },
+    {
+      "step": "R15-10",
+      "requestId": "54428.3063",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "body": null,
+      "status": 200
+    }
+  ],
+  "_sanitization": {
+    "document": "GRAF-COM-B1-F3-SC-R15-DOC01",
+    "originalFile": "r15-qa.json",
+    "originalSha256": "3abe5214896ae3d12e42a7f8c2ce7d2838b333f39c31b98506571e7ec89564e2",
+    "originalBytes": 97868,
+    "redactions": {
+      "inLoginBodies": 9,
+      "namedKeys": 0
+    },
+    "placeholder": "<REDACTED_BY_R15_DOC01>",
+    "scope": "Somente valores de senha/token/cookie/autorizacao. Cenarios, requisicoes, status HTTP, assercoes, defeitos, observacoes, escritas, capturas e chamadas de API preservados.",
+    "originalPolicy": "O arquivo original permanece apenas no disco local e NAO e versionado (contem senhas de teste da stack descartavel)."
+  }
+}

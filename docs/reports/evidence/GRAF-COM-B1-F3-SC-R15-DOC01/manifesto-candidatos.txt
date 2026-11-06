@@ -1,0 +1,71 @@
+GRAF-COM-B1-F3-SC-R15-DOC01 — manifesto e verificacao dos candidatos ao versionamento
+Gerado em: 2026-11-06T17:41:40.492Z
+HEAD: cd88134d885fcaa83ca31ef4c6ff88b397f3d7f6
+
+CANDIDATOS (29 arquivos):
+ 1. docs/reports/GRAF-COM-B1-F3-SC-R15-relatorio.md
+    bytes=33622  sha256[0..16]=fd309d4f3fcbbc79  segredos_suspeitos=0
+ 2. docs/reports/GRAF-COM-B1-F3-SC-R15-FIX01-relatorio.md
+    bytes=32383  sha256[0..16]=0a2a8cf109aa272d  segredos_suspeitos=0
+ 3. docs/reports/GRAF-COM-B1-F3-SC-R15-DOC01-relatorio.md
+    bytes=24816  sha256[0..16]=9660d0eb7377d35b  segredos_suspeitos=0
+ 4. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/01-r15-novo-perfil-preenchido.png
+    bytes=120199  sha256[0..16]=de297cb9e8b66023  segredos_suspeitos=0
+ 5. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/02-r15-perfil-criado-listado.png
+    bytes=93112  sha256[0..16]=8f6f348fa6bf4c0f  segredos_suspeitos=0
+ 6. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/03-r15-edicao-nome-e-matriz.png
+    bytes=117504  sha256[0..16]=af6f10853cc45e6f  segredos_suspeitos=0
+ 7. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/04-r15-perfil-editado.png
+    bytes=93473  sha256[0..16]=61b847a2412751a9  segredos_suspeitos=0
+ 8. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/05-r15-perfil-inativo-na-lista.png
+    bytes=97367  sha256[0..16]=b0a3dc7d0df823d5  segredos_suspeitos=0
+ 9. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/06-r15-perfil-reativado.png
+    bytes=93473  sha256[0..16]=61b847a2412751a9  segredos_suspeitos=0
+10. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/07-r15-clientes-revogado.png
+    bytes=93198  sha256[0..16]=5e173406f8183fe4  segredos_suspeitos=0
+11. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/08-r15-limitado-sem-clientes.png
+    bytes=132471  sha256[0..16]=e81d5fab8fd0d9fa  segredos_suspeitos=0
+12. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/09-r15-clientes-reconcedido.png
+    bytes=93198  sha256[0..16]=5e173406f8183fe4  segredos_suspeitos=0
+13. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/10-r15-limitado-com-clientes.png
+    bytes=126345  sha256[0..16]=8f7f2026c79e2c57  segredos_suspeitos=0
+14. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/11-r15-empresa-b-lista.png
+    bytes=87184  sha256[0..16]=5f6dd335eacbe929  segredos_suspeitos=0
+15. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/12-r15-erro-na-tela.png
+    bytes=107707  sha256[0..16]=055a4b296a5428a6  segredos_suspeitos=0
+16. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/13-r15-estado-final.png
+    bytes=116313  sha256[0..16]=8f6ea849dded4d89  segredos_suspeitos=0
+17. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/assercoes-por-cenario.txt
+    bytes=11420  sha256[0..16]=e7b2ee6b8c98d762  segredos_suspeitos=0
+18. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/docker-compose.r15.yml
+    bytes=7057  sha256[0..16]=2c297c7357dd544c  segredos_suspeitos=0
+19. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/dump_checks.py
+    bytes=816  sha256[0..16]=fcfb77e7f4af7946  segredos_suspeitos=0
+20. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/fixtures.php
+    bytes=7406  sha256[0..16]=8061d4ac2602df60  segredos_suspeitos=0
+21. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/r15-qa.mjs
+    bytes=64947  sha256[0..16]=58599f00ce354c9f  segredos_suspeitos=0
+22. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/r15-qa.sanitized.json
+    bytes=98509  sha256[0..16]=9c1326a02f88cadc  segredos_suspeitos=0
+23. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/reset-fixtures.sh
+    bytes=1282  sha256[0..16]=2664e8c2bc11dece  segredos_suspeitos=0
+24. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/summary.out
+    bytes=4988  sha256[0..16]=118a56dc7aacbb3f  segredos_suspeitos=0
+25. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/summary.py
+    bytes=2110  sha256[0..16]=c0f73395ca16857a  segredos_suspeitos=0
+26. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/r15-qa.sanitized.json
+    bytes=100619  sha256[0..16]=99f6b8450c30edf2  segredos_suspeitos=0
+27. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-DOC01/consistencia-relatorio-evidencia.txt
+    bytes=1855  sha256[0..16]=3527899c00570328  segredos_suspeitos=0
+28. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-DOC01/manifesto-candidatos.txt
+    bytes=4851  sha256[0..16]=dfe784dd0d4e1fae  segredos_suspeitos=0
+29. docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-DOC01/sanitizacao-sha.txt
+    bytes=2051  sha256[0..16]=ac7f940aa354208a  segredos_suspeitos=0
+
+EXCLUIDOS DO VERSIONAMENTO (4):
+  - docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/r15-qa.json  (credenciais de teste (original local))
+  - docs/reports/evidence/GRAF-COM-B1-F3-SC-R15/r15-run.log  (*.log ignorado pelo .gitignore (linha 62))
+  - docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/r15-qa.json  (credenciais de teste (original local; ja fora do HEAD))
+  - docs/reports/evidence/GRAF-COM-B1-F3-SC-R15-FIX01/r15-run-fix01.log  (*.log ignorado pelo .gitignore (linha 62))
+
+VEREDITO: TODOS OS CANDIDATOS LIMPOS (0 segredos suspeitos)
