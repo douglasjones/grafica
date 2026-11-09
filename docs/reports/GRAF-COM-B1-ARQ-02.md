@@ -1,22 +1,22 @@
 # GRAF-COM-B1-ARQ-02 — CONTRATO DE INTEGRAÇÃO DO MOTOR DE CUSTOS COM OS ITENS COMERCIAIS
 
 **Produto:** GPROS Gráfica · **Módulo:** Comercial (B1) × Fichas Técnicas (motor L3)
-**SPEC de origem:** GRAF-COM-B1-ARQ-02 (contrato de integração L2 × L3), revisada por **GRAF-COM-B1-ARQ-03** (R1: escopo de precificação, consistência documental e governança), por **GRAF-COM-B1-ARQ-04** (R2: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes), por **GRAF-COM-B1-F3-03** (R3: mecanismo **R-1** de criação dos escopos de permissão — migration, não seeder) e por **GRAF-COM-B1-F3-CF-02A** (R4: contrato de erro para item com mais de uma ficha técnica com versão ativa)
+**SPEC de origem:** GRAF-COM-B1-ARQ-02 (contrato de integração L2 × L3), revisada por **GRAF-COM-B1-ARQ-03** (R1: escopo de precificação, consistência documental e governança), por **GRAF-COM-B1-ARQ-04** (R2: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes), por **GRAF-COM-B1-F3-03** (R3: mecanismo **R-1** de criação dos escopos de permissão — migration, não seeder) e por **GRAF-COM-B1-F3-CF-02A** (R4: contrato de erro para item com mais de uma ficha técnica com versão ativa) e por **GRAF-COM-B1-R5** (R5: estabilização do contrato HTTP de configuração comercial — ratificação de `D02`, emenda de `D03`, errata de `D04` e higiene de identificadores `D05`)
 **Natureza desta entrega:** **especificação** — nenhum código, migration, dependência ou dado é alterado
-**Data:** 5 de novembro de 2026
+**Data:** 9 de novembro de 2026
 
 ## 0. Controle do documento
 
 | Campo | Valor |
 | --- | --- |
 | Documento | `docs/reports/GRAF-COM-B1-ARQ-02.md` |
-| Revisão vigente | **R4** — contrato de erro da ambiguidade de versão ativa (SPEC GRAF-COM-B1-F3-CF-02A): código aditivo `configuration.item_multiple_active_versions` (**422**, L2) em §8.2 e §11.1, **sem** seleção automática da versão técnica e **preservando** o mecanismo **R-1** da R3 |
-| Revisões anteriores | **R3** — alinhamento ao mecanismo **R-1**: os escopos de permissão do B1 nascem por **migration de provisionamento** em `migrations-core`, não por `CoreModuleSeeder` (SPEC GRAF-COM-B1-F3-03); **R2** — gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes (SPEC GRAF-COM-B1-ARQ-04); **R1** — escopo de precificação do B1, consistência documental e governança (SPEC GRAF-COM-B1-ARQ-03, 4-nov-2026); **R0** — primeira emissão do contrato (3 de novembro de 2026) |
-| Entrada | SPEC **GRAF-COM-B1-ARQ-04** + R1 deste documento + SPEC GRAF-COM-B1-ARQ-03 + R0 deste documento + `docs/reports/GRAF-COM-B1-DIAG-01.md` + `docs/reports/GRAF-COM-01-B-ARQUITETURA.md` **R1** (inclui §9.3, §7.9 e o registro **DP-A…DP-M**) |
-| Saída | Contratos de composição, fluxo ponta a ponta, estruturas mínimas, validação/erros, compatibilidade, matriz de testes, impacto, riscos/pendências e sequência recomendada — com as decisões `D-B1-01`…`D-B1-09` incorporadas (§16), as inconsistências da R0 corrigidas (§17) e, na R2, o **gate único de implementação** (§10.3), as **dependências por fase** (§19) e a **fase única dos hashes** (§6.3.1) |
-| Executado nesta rodada | **[R4]** redação das correções `I-18`…`I-20` (§17.2) e conferência da condição no schema (`technical_sheets`, `technical_sheet_versions`) — nenhuma alteração de código. A **R3** redigiu `I-13`…`I-17` sem leitura de código; a **R2** executou as correções C1–C6; a **R1** leu código (motor de custo, aptidão, módulo Comercial) via CodeGraph |
-| **NÃO executado nesta rodada** | Nenhum build, suíte, migration, seed, commit, push ou deploy |
-| Estado | **AGUARDANDO HOMOLOGAÇÃO DO GERENTE (R4)** — `D-B1-01`…`D-B1-09` **aprovadas** e já incorporadas; `D-B1-10`, `D-B1-11` e `D-B1-12` (§15.2) seguem **pendentes** e **não** bloqueiam F1–F4 (§10.3). **Nenhuma** fase (F1–F7) começa sem a homologação desta revisão **e** a autorização específica do Gerente para a fase (§10.3) |
+| Revisão vigente | **R5** — estabilização do contrato HTTP de configuração comercial (SPEC GRAF-COM-B1-R5): `D02` ratifica a forma **plana** das medidas (`width_m`/`height_m`/`area_m2` em `data`) e `choices[].catalog_item_attribute_id`; `D03` transfere `T-CF-09` ao gate da **F4** sem eliminar a cobertura; `D04` documenta `GET /commercial/configurations` como listagem; `D05` fecha a numeração `CB1-*` (§17.3); registra ainda a decisão de UX de que a configuração é usada **dentro do processo comercial**, **sem** ponto de entrada no Catálogo. **Nenhuma** linha de código, migration ou dependência |
+| Revisões anteriores | **R4** — contrato de erro da ambiguidade de versão ativa (SPEC GRAF-COM-B1-F3-CF-02A): código aditivo `configuration.item_multiple_active_versions` (**422**, L2) em §8.2 e §11.1, **sem** seleção automática da versão técnica e **preservando** o mecanismo **R-1** da R3; **R3** — alinhamento ao mecanismo **R-1**: os escopos de permissão do B1 nascem por **migration de provisionamento** em `migrations-core`, não por `CoreModuleSeeder` (SPEC GRAF-COM-B1-F3-03); **R2** — gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes (SPEC GRAF-COM-B1-ARQ-04); **R1** — escopo de precificação do B1, consistência documental e governança (SPEC GRAF-COM-B1-ARQ-03, 4-nov-2026); **R0** — primeira emissão do contrato (3 de novembro de 2026) |
+| Entrada | SPEC **GRAF-COM-B1-R5** + R4 deste documento + `docs/reports/GRAF-COM-B1-F3-CF-04A-relatorio.md` + `docs/reports/GRAF-COM-B1-UX-01-relatorio.md` + código real de `Modules/Commercial` (controller, presenter, requests, rotas, serviço, models) + `ItemConfigurationHttpTest`; base histórica: SPEC **GRAF-COM-B1-ARQ-04** + R3/R2/R1/R0 deste documento + `docs/reports/GRAF-COM-B1-DIAG-01.md` + `docs/reports/GRAF-COM-01-B-ARQUITETURA.md` **R1** (inclui §9.3, §7.9 e o registro **DP-A…DP-M**) |
+| Saída | Contratos de composição, fluxo ponta a ponta, estruturas mínimas, validação/erros, compatibilidade, matriz de testes, impacto, riscos/pendências e sequência recomendada — com as decisões `D-B1-01`…`D-B1-09` incorporadas (§16), as inconsistências da R0 corrigidas (§17) e, na R2, o **gate único de implementação** (§10.3), as **dependências por fase** (§19) e a **fase única dos hashes** (§6.3.1); na **R5**, o envelope real de §5.3, a listagem de §5.2, a emenda de `T-CF-09` (§13.3/§13.4/§13.10/§19), a numeração `CB1-*` fechada (§5.2 e §17.3) e os critérios de aceite 17–22 (§20.1) |
+| Executado nesta rodada | **[R5]** conferência dos quatro pontos da SPEC contra o código **real**: `ItemConfigurationController` (assinaturas, envelopes e mensagens), `QuoteItemConfigurationPresenter` (campos e chaves de `choices`), `ItemConfigurationIndexRequest`/rotas de `Modules/Commercial` (listagem e filtros) e `ItemConfigurationHttpTest` (asserções de `width_m`/`height_m`/`area_m2` e de `choices`); correção **somente** de prosa e tabelas — nenhuma alteração de código. A **R4** redigiu `I-18`…`I-20`; a **R3** redigiu `I-13`…`I-17`; a **R2** executou C1–C6; a **R1** leu código via CodeGraph |
+| **NÃO executado nesta rodada** | Nenhum build, suíte, migration, seed, commit, push ou deploy. Nenhuma alteração de `backend/`, `frontend/`, migration ou dependência |
+| Estado | **AGUARDANDO HOMOLOGAÇÃO DO GERENTE (R5)** — `D-B1-01`…`D-B1-09` **aprovadas** e já incorporadas; `D-B1-10`, `D-B1-11` e `D-B1-12` (§15.2) seguem **pendentes** e **não** bloqueiam F1–F4 (§10.3). As decisões `D02`…`D05` desta revisão estão **fechadas** sem dependência do Gerente (são fidelidade ao código); a **F4** e qualquer trabalho de frontend (FE-02) continuam parados até a homologação **e** a autorização específica da fase (§10.3) |
 
 ### 0.1 Descoberta de código (CodeGraph)
 
@@ -111,7 +111,8 @@ Todo parágrafo com carga técnica relevante é marcado:
 | **R1** | 4-nov-2026 | Revisão de escopo, consistência e governança (SPEC GRAF-COM-B1-ARQ-03) | (a) precificação passa a integrar o escopo do B1 como **mecanismo** (§4.12, §7); (b) `D-B1-01`…`D-B1-09` incorporadas e rastreadas (§16); (c) 12 inconsistências da R0 corrigidas (§17); (d) três decisões **novas** abertas (§15.2: `D-B1-10`, `D-B1-11`, `D-B1-12`); (e) seções finais de entrega: matriz de decisões, inconsistências, pendências, sequência, aceite e declaração de ausência de implementação (§16-§21) | Substituída pela R2 |
 | **R2** | 4-nov-2026 | Correção documental final: gate de implementação, dependências por fase, sequência e hashes (SPEC GRAF-COM-B1-ARQ-04) | (a) **C1** — gate único de implementação em **§10.3**, referenciado por §0, §14.3, §15.2, §15.5, §15.6, §19 e §21, eliminando a afirmação de bloqueio integral (`D-B1-10…12` **não** bloqueiam F1–F4); (b) **C2** — dependências por fase revistas em §10, §15 e §19 (F5 ← `D-B1-10`; efeito `add_stage` ← `D-B1-11`; F6 ← `D-B1-12` + política; F7 ← fases anteriores + evidências); (c) **C3** — “seis fases” corrigido para **sete fases (F1–F7)** em §10; (d) **C4** — fase única dos hashes em **§6.3.1** (implementados em **F4**, persistidos em **F5**), com §10.1, §13.4, §13.10, §16.1 e §19 alinhados e a divergência da R1 registrada em `P-B1-13`; (e) **C5** — precificação **preservada** sem nenhum parâmetro acrescentado, F6 bloqueada por `D-B1-12` + política aprovada; (f) **C6** — rastreabilidade em §0.6, §16.1, §18, §19 e §20.1 | Substituída pela R3 |
 | **R3** | 5-nov-2026 | Alinhamento ao **mecanismo R-1** de criação dos escopos de permissão do B1 (SPEC GRAF-COM-B1-F3-03) | (a) **`I-13`** — `D-B1-07` passa a prescrever criação por **migration de provisionamento** em `migrations-core` (**M-A**/**M-B**), com `commercial.pricing_policies` criado por migration própria na **F6**; (b) **`I-14`** — §9.6 sem `CoreModuleSeeder` e com M-A nascendo com `route = NULL` (não publica menu); (c) **`I-15`** — §10.1 deixa de listar `CoreModuleSeeder.php` como arquivo alterado em F2/F6; (d) **`I-16`** — mapa de impacto §14.1 troca a linha do seeder por "escopos + concessões por migration"; (e) **`I-17`** — gate de F3 (§19) exige `D-B1-07` **por migration**; (f) **§17.1** novo com a tabela de correções e o porquê técnico (`gpros:provision-core` bloqueado fora de local/development/testing e `updateOrCreate(..., ['is_active' => true])` reativando módulo desativado) | Substituída pela R4 |
-| **R4** | 5-nov-2026 | Contrato de erro para **item com mais de uma ficha técnica com versão ativa** (SPEC GRAF-COM-B1-F3-CF-02A), desbloqueio de `F3-CF-02` (`F3-CF-02-P02`) | (a) **`I-18`** — linha **16** em **§8.2** (`422 configuration.item_multiple_active_versions`, erro ancorado em `errors.catalog_item_id`) e linha correspondente em **§11.1**, com a **mesma string**, o mesmo HTTP e a mesma camada; (b) **`I-19`** — registro de que **não existe seleção automática** da versão técnica (0 fichas com versão ativa ⇒ `item_without_active_version`; 1 ⇒ derivada no servidor; 2+ ⇒ erro nomeado), por **P12**/`P3`; (c) **`I-20`** — **múltiplas fichas por item** permanecem estruturalmente possíveis (índice **não único** `technical_sheets_company_item_index`), sem migration, unicidade ou regra nova; (d) **§17.2** novo com a rastreabilidade `I-18`…`I-20`. Nenhum código anterior renomeado, nenhuma decisão reaberta, nenhuma regra de cálculo, persistência ou segurança tocada | **Vigente** |
+| **R4** | 5-nov-2026 | Contrato de erro para **item com mais de uma ficha técnica com versão ativa** (SPEC GRAF-COM-B1-F3-CF-02A), desbloqueio de `F3-CF-02` (`F3-CF-02-P02`) | (a) **`I-18`** — linha **16** em **§8.2** (`422 configuration.item_multiple_active_versions`, erro ancorado em `errors.catalog_item_id`) e linha correspondente em **§11.1**, com a **mesma string**, o mesmo HTTP e a mesma camada; (b) **`I-19`** — registro de que **não existe seleção automática** da versão técnica (0 fichas com versão ativa ⇒ `item_without_active_version`; 1 ⇒ derivada no servidor; 2+ ⇒ erro nomeado), por **P12**/`P3`; (c) **`I-20`** — **múltiplas fichas por item** permanecem estruturalmente possíveis (índice **não único** `technical_sheets_company_item_index`), sem migration, unicidade ou regra nova; (d) **§17.2** novo com a rastreabilidade `I-18`…`I-20`. Nenhum código anterior renomeado, nenhuma decisão reaberta, nenhuma regra de cálculo, persistência ou segurança tocada | Substituída pela R5 |
+| **R5** | 9-nov-2026 | Estabilização do contrato **HTTP** de configuração comercial (SPEC GRAF-COM-B1-R5), sobre o que já está implementado e homologado em `F3-CF-04A` e `UX-01` | (a) **`I-21`/`D02`** — §5.3 passa a mostrar o envelope **real**: medidas **planas** (`width_m`, `height_m`, `area_m2`) dentro de `data`, `choices[].catalog_item_attribute_id`, `catalog_item`/`technical_sheet` resumidos e `message` nas respostas de escrita — **não existe** objeto `measures`; (b) **`I-22`/`D03`** — `T-CF-09` sai do gate da **F3** e passa ao gate da **F4** (§13.3, §13.4, §13.10, §19), sem eliminar a cobertura (61 linhas preservadas); (c) **`I-23`/`D04`** — `GET /commercial/configurations` documentado em §5.2 como **listagem paginada** com filtros, ordenação e envelope `data`+`meta`; (d) **`I-24`/`D05`** — numeração `CB1-*` fechada: `CB1-01`…`CB1-15` = contratos (§1.2), superfície HTTP = `CB1-E01`…`CB1-E11`, `CB1-16` declarado **vago**, `CB1-17` resolvido como o endpoint de **cópia** (`CB1-E08`, F5); (e) **`I-25`** — decisão de UX registrada: a configuração é usada **dentro do processo comercial**, **sem** ponto de entrada, aba ou ação no **Catálogo** (`D-UX-01` = **b**); (f) **§17.3** novo com a tabela das cinco correções e o que a R5 **não** fez; (g) critérios de aceite **17–22** em §20.1. Nenhum identificador de contrato renumerado, nenhuma decisão reaberta, nenhuma regra de cálculo, persistência ou segurança tocada, **nenhuma linha de código alterada** | **Vigente** |
 
 **[R1] O que a R1 preserva da R0, sem reabrir:** a alternativa **A-2**, a extensão aditiva do motor (P-01), o motor único de custo, a projeção da versão para DTO, a configuração declarativa com vocabulário fechado de efeitos, o snapshot append-only com dois hashes, as cinco migrations, a matriz de testes e a sequência de fases. A R1 **não** reescreve o documento: corrige pontos localizados e acrescenta o que faltava, registrando cada correção em §17.
 
@@ -120,6 +121,8 @@ Todo parágrafo com carga técnica relevante é marcado:
 **[R3] O que a R3 preserva da R2, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o escopo de precificação como **mecanismo** (§4.12/§7, sem parâmetro presumido), o vocabulário fechado de efeitos, o snapshot com dois hashes e a matriz de testes (§13). A R3 corrige **um único ponto factual** — o **mecanismo** de criação dos escopos (seeder → migration) — e suas cinco consequências de rastreabilidade (`I-13`…`I-17`, §17.1); nenhuma outra seção foi reescrita e nenhuma decisão nova foi tomada.
 
 **[R4] O que a R4 preserva da R3, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o mecanismo **R-1** da R3 (§9.6, `D-B1-07`), o escopo de precificação como **mecanismo** (§4.12/§7, sem parâmetro presumido), o vocabulário fechado de efeitos, o snapshot com dois hashes e a matriz de testes (§13, **61** linhas — a R4 **não** acrescenta caso de teste). A R4 mexe **apenas no contrato de erros**: **um** código aditivo, presente em §8.2 e §11.1 com a mesma string, os parágrafos de leitura obrigatória que o acompanham e a rastreabilidade em §17.2. Nenhum código anterior mudou de string, HTTP ou camada; nenhuma fórmula, escala, portão, migration, permissão, seeder ou regra de cálculo foi tocada.
+
+**[R5] O que a R5 preserva da R4, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o mecanismo **R-1** da R3 (§9.6, `D-B1-07`), o contrato de erro da R4 (§8.2/§11.1), o escopo de precificação como **mecanismo** (§4.12/§7, sem parâmetro presumido), o vocabulário fechado de efeitos, o snapshot com dois hashes, a matriz de testes (§13, **61** linhas) e o vocabulário de erro (§8.2, sem código novo). A R5 é **fidelidade ao código já entregue**: os quatro pontos que ela corrige (envelope de §5.3, gate de `T-CF-09`, listagem de §5.2, numeração `CB1-*`) são divergências **entre o documento e a API real**, não mudanças de requisito. Nenhum endpoint, campo, filtro, permissão, código de erro, fórmula ou fase teve o **comportamento** alterado; nenhuma decisão de produto foi tomada — a única decisão registrada (`I-25`) é a **confirmação** da decisão de UX já tomada no `UX-01`, restringindo (não ampliando) a superfície de frontend.
 
 ---
 
@@ -167,6 +170,8 @@ Todo parágrafo com carga técnica relevante é marcado:
 | CB1-13 | `QuoteItemMeasureResolver` (L2) | L2 | Converte medidas informadas em **quantidade declarada por unidade** dos vínculos de material | Não calcula dinheiro, não faz imposição/aproveitamento, não altera `base_quantity` |
 | CB1-14 | `QuoteItemCostService` (L2) | L2 | Orquestra: resolve composição → chama L3 → grava snapshot → devolve resposta comercial | Não reimplementa portão nem fórmula de L3 |
 | CB1-15 | `QuoteItemCostSnapshot` (L2) | L2 | Registro append-only do cálculo: entrada resolvida, hashes e o `result` de L3 | Não é atualizado nem apagado |
+
+**[R5 / `D05`] Esta série é de contratos, não de rotas.** `CB1-01`…`CB1-15` designam **contratos, serviços, DTOs, migrations e regras**; a **superfície HTTP** tem série própria em §5.2 (`CB1-E01`…`CB1-E11`), com a coluna “Rótulo histórico” mapeando os antigos `CB1-08`…`CB1-15` de §5.2. `CB1-16` está **vago** e `CB1-17` é apelido histórico do endpoint de **cópia** (`CB1-E08`). Nenhum número desta tabela mudou de significado na R5.
 
 **[FATO]** O motor atual tem **um único método público** além do construtor: `calculate(int $companyId, int $sheetId, int $versionId, mixed $quantity): array` (`TechnicalSheetCostService.php:73`). Portanto **acrescentar** um método público (`calculateFromComposition`) é mudança aditiva; nenhuma assinatura pública existente muda.
 
@@ -721,7 +726,7 @@ A pergunta é obrigatória porque uma etapa criada por regra **não existe no ba
 | 1 | Vínculo a versão específica, imutável após o primeiro snapshot | §9.2 (`technical_sheet_version_id` + `snapshot_*`), §5.5 |
 | 2 | Histórico preservado e legível mesmo com a versão inativa | §6.5 (leitura do snapshot não recalcula) |
 | 3 | Nenhuma migração automática (nem por job, nem por "usar a versão ativa atual") | §5.5, §8.2 |
-| 4 | Cópia autorizada (`POST /configurations/{id}/copy`) com revalidação completa de insumos, regras e custo | §4.11 (pipeline inteiro), §5.2 (CB1-17) |
+| 4 | Cópia autorizada (`POST /configurations/{id}/copy`) com revalidação completa de insumos, regras e custo | §4.11 (pipeline inteiro), §5.2 (`CB1-E08` — apelido histórico `CB1-17`) |
 
 ### 3.8 Invariante de equivalência (a prova central de compatibilidade)
 
@@ -1153,17 +1158,71 @@ interface PricingService
 
 ### 5.2 Endpoints novos
 
-| # | Método | Rota | Permissão | Função |
-| --- | --- | --- | --- | --- |
-| CB1-08 | `GET` | `/api/v1/commercial/configurations/permissions` | `commercial.configurations,view` | capacidades do usuário |
-| CB1-08 | `GET` | `/api/v1/commercial/configurations/options` | `commercial.configurations,view` | itens com ficha ativa + atributos/opções |
-| CB1-09 | `POST` | `/api/v1/commercial/configurations` | `commercial.configurations,create` | cria configuração (rascunho) |
-| CB1-10 | `GET` | `/api/v1/commercial/configurations/{id}` | `commercial.configurations,view` | detalhe + escolhas + medidas |
-| CB1-11 | `PUT` | `/api/v1/commercial/configurations/{id}` | `commercial.configurations,update` | atualiza rascunho |
-| CB1-12 | `POST` | `/api/v1/commercial/configurations/{id}/preview` | `commercial.configurations,update` | **executa o motor** e devolve envelope + prévia |
-| CB1-13 | `GET` | `/api/v1/commercial/cost-rules` | `commercial.cost_rules,view` | lista regras do item/versão |
-| CB1-14 | `POST`/`PUT` | `/api/v1/commercial/cost-rules[/{id}]` | `commercial.cost_rules` (`create`/`update`) | cadastro de regra (gestor) |
-| CB1-15 | `PATCH` | `/api/v1/commercial/cost-rules/{id}/status` | `commercial.cost_rules,update` | ativa/inativa regra |
+| ID do endpoint | Método | Rota | Permissão | Função | Rótulo histórico |
+| --- | --- | --- | --- | --- | --- |
+| `CB1-E01` | `GET` | `/api/v1/commercial/configurations/permissions` | `commercial.configurations,view` | capacidades do usuário | `CB1-08` |
+| `CB1-E02` | `GET` | `/api/v1/commercial/configurations/options` | `commercial.configurations,view` | itens com ficha ativa + atributos/opções | `CB1-08` |
+| `CB1-E03` | `GET` | `/api/v1/commercial/configurations` | `commercial.configurations,view` | **listagem paginada** (§5.2.1, `D04`) | — (novo na R5) |
+| `CB1-E04` | `POST` | `/api/v1/commercial/configurations` | `commercial.configurations,create` | cria configuração (rascunho) | `CB1-09` |
+| `CB1-E05` | `GET` | `/api/v1/commercial/configurations/{id}` | `commercial.configurations,view` | detalhe + escolhas + medidas | `CB1-10` |
+| `CB1-E06` | `PUT` | `/api/v1/commercial/configurations/{id}` | `commercial.configurations,update` | atualiza rascunho | `CB1-11` |
+| `CB1-E07` | `POST` | `/api/v1/commercial/configurations/{id}/preview` | `commercial.configurations,update` | **executa o motor** e devolve envelope + prévia | `CB1-12` |
+| `CB1-E08` | `POST` | `/api/v1/commercial/configurations/{id}/copy` | `commercial.configurations,create` | **cópia autorizada** para versão nova, com revalidação (§4.11 item 4, `D-B1-09`); entrega em **F5** (§19) | `CB1-17` |
+| `CB1-E09` | `GET` | `/api/v1/commercial/cost-rules` | `commercial.cost_rules,view` | lista regras do item/versão | `CB1-13` |
+| `CB1-E10` | `POST`/`PUT` | `/api/v1/commercial/cost-rules[/{id}]` | `commercial.cost_rules` (`create`/`update`) | cadastro de regra (gestor) | `CB1-14` |
+| `CB1-E11` | `PATCH` | `/api/v1/commercial/cost-rules/{id}/status` | `commercial.cost_rules,update` | ativa/inativa regra | `CB1-15` |
+
+**[FATO — R5 / `D05`] Dois namespaces de identificador, sem colisão.** A R0 usou a **mesma** série `CB1-nn` para duas coisas diferentes — **contratos/classes** (§1.2) e **endpoints HTTP** (este §5.2) — e daí saíram quatro defeitos de leitura, todos reais nesta revisão: `CB1-13`, `CB1-14` e `CB1-15` designavam ao mesmo tempo um contrato de §1.2 e uma rota daqui; `CB1-08` aparecia **duas vezes** no mesmo quadro (`/permissions` e `/options`); `CB1-16` não era definido em lugar nenhum; e `CB1-17` era citado em §4.11 sem existir neste §5.2. A R5 fecha a série **sem renumerar nenhum requisito funcional**:
+
+| Série | O que designa | Dono | Situação após a R5 |
+| --- | --- | --- | --- |
+| `CB1-01`…`CB1-15` | contratos, serviços, DTOs, migrations e regras de negócio | §1.2 e §3 | **inalterada** — nenhum número desta série mudou de significado |
+| `CB1-E01`…`CB1-E11` | endpoints HTTP (a superfície deste §5.2) | §5.2 | **nova** série; substitui o uso antigo de `CB1-08`…`CB1-15` na coluna “#” |
+| `CB1-16` | — | — | **vago**: declarado e **não** reutilizado; não atribuir `CB1-16` a nada novo sem registrar antes o que ele designa |
+| `CB1-17` | endpoint de **cópia** da configuração (`CB1-E08`, §4.11 item 4) | §5.2 | **resolvido**: mantido como apelido histórico do endpoint de cópia |
+
+**[FATO]** As citações `CB1-08`…`CB1-11` no **código já entregue** (`ItemConfigurationController`, `Modules/Commercial/Routes/api.php`, `QuoteItemConfigurationPresenter`, comentários de `F3-CF-04A`) permanecem **válidas como rótulos históricos** — é exatamente o que a coluna “Rótulo histórico” preserva. Portanto **nenhuma** alteração de código, comentário ou teste é necessária por causa de `D05`.
+
+**[INFERÊNCIA]** A fase da **cópia** de configuração (`CB1-E08`) é **F5**, e não F4: a revalidação exigida por `D-B1-09` precisa do snapshot de custo, que nasce em F5 (§19). O `copy` que aparece na linha de **F4** em §10 é o **copy de regras** (`POST /cost-rules/copy`, §5.6), não este. Se o Gerente preferir antecipar `CB1-E08` para F4, o impacto documental é apenas esta linha e §19.
+
+#### 5.2.1 [R5 / `D04`] `CB1-E03` — listagem `GET /commercial/configurations`
+
+**[FATO]** A rota **existe e está implementada** (`Modules/Commercial/Routes/api.php` → `ItemConfigurationController@index`, request `ItemConfigurationIndexRequest`, serviço `ItemConfigurationService::paginate`) e **não** estava documentada neste contrato. A R5 a documenta **como ela é**, sem propor mudança.
+
+| Item | Contrato verificado no código |
+| --- | --- |
+| Filtros aceitos | `catalog_item_id` (inteiro) e `status` (`draft`/`ready`/`archived`) — opcionais, combináveis; o escopo do filtro é o **item**, não uma configuração específica |
+| Paginação | `page` (≥ 1) e `per_page` (padrão **15**, teto **100**); `per_page > 100` é **recusado** pelo request (`422`, `"O limite por página é de 100 registros."`) e o serviço ainda limita por segurança — nunca ilimitado |
+| Ordenação | fixa no servidor: `created_at DESC`, `id DESC` (desempate estável); **não** há parâmetro de ordenação |
+| Escopo multiempresa | `forCompany(company_id)` da sessão; `company_id` enviado pelo cliente é **ignorado** (não é chave validada) — §8.6 |
+| Envelope | `200` + `data[]` (o **mesmo** objeto de §5.3, um por configuração) + `meta{current_page, per_page, total, last_page, from, to}`; **sem** `message` |
+| Conjunto vazio | `200` + `data: []` + `meta.total = 0` — nunca `404` |
+| O que **não** faz | não filtra por usuário/criador, **não** esconde `archived` por padrão (o filtro é explícito), não calcula custo e não devolve registro de outra empresa em nenhuma página |
+| Permissão | `commercial.configurations,view` — a mesma do detalhe (`CB1-E05`) |
+
+```json
+{
+  "data": [ { "id": 31, "catalog_item": { "id": 14 }, "status": "draft", "area_m2": "0.4500" } ],
+  "meta": {"current_page": 1, "per_page": 15, "total": 1, "last_page": 1, "from": 1, "to": 1}
+}
+```
+
+*Exemplo **abreviado**: cada elemento de `data` é o objeto **completo** de §5.3 (`catalog_item`, `technical_sheet`, medidas, `choices`, `status`, `linked_to_quote_item`, `archived_at`, `created_at`, `updated_at`) — a listagem reusa `QuoteItemConfigurationPresenter::toArray`.*
+
+**[FATO]** Nenhuma tela consome esta listagem hoje: o `UX-01` navegou por `CB1-E01`…`CB1-E06` a partir do **item**. **[INFERÊNCIA]** Ela existe para o **deep link** e para o painel do item em B2 — **não** para uma tela administrativa de “todas as configurações”, que este contrato não autoriza (§5.2.2).
+
+#### 5.2.2 [DECISÃO — R5] Onde a configuração comercial é usada (`D-UX-01` = **b**)
+
+**[DECISÃO]** A configuração de item comercial é usada **dentro do processo comercial** (orçamento/item — **B2**). **Não** existe ponto de entrada no **Catálogo**: nenhuma aba, nenhuma ação de linha, nenhum item de menu e **nenhum acesso temporário** em forma de ponte. É a opção **(b)** de `D-UX-01` no `GRAF-COM-B1-UX-01`; a ponte descrita naquele relatório fica **rejeitada** para este produto.
+
+| Consequência | Efeito no B1 |
+| --- | --- |
+| Frontend da configuração | existe **somente após B2**; nenhuma entrega de tela antes disso (`P-B1-14`, §18) |
+| `CB1-E01`…`CB1-E07` | continuam especificados e implementados; ficam **sem consumidor de tela** até B2 — o contrato não muda |
+| Permissão e menu | `commercial.configurations` continua sendo o escopo e **`route = NULL`** (M-A) permanece correto: não há menu a publicar |
+| `CB1-E03` (listagem) | serve ao deep link e ao painel do item em B2, **não** a uma tela de catálogo |
+| Rascunhos órfãos | deixam de ser dívida de UX da ponte: quando houver interface, a configuração já nasce vinculada ao item do orçamento |
+| Proibição | é **proibido** criar aba, lista, contador ou ação de configuração no Catálogo “para não perder o trabalho já feito” — a existência do código `CB1-*` não é motivo para furar esta decisão |
 
 **[DECISÃO] D-B1-07 — slugs de permissão.** **[RECOMENDAÇÃO — atualizada em R3 pelo mecanismo R-1]** duas funcionalidades novas **sob o módulo `commercial`**: `commercial.configurations` ("Configurações de item") e `commercial.cost_rules` ("Regras de custo"). Vendedor recebe `configurations`; só o gestor recebe `cost_rules` — porque uma regra muda o custo de **todos** os orçamentos futuros daquele item. Alternativa rejeitada: reutilizar `commercial.catalog` (daria a quem edita catálogo o poder de mudar custo por regra sem nova decisão gerencial).
 
@@ -1200,28 +1259,43 @@ Motivo da troca: o seeder é **ferramenta de provisionamento de desenvolvimento*
 | `choices[].*` | §4.2 (um por atributo, tipo coerente, opção do atributo) |
 | `status` | sempre `draft` na criação (nunca aceito do cliente) |
 
-**Response `201`** (`QuoteItemConfigurationPresenter`):
+**Response `201`** — envelope **real** de `QuoteItemConfigurationPresenter` (`D02`, R5):
 
 ```json
 {
   "data": {
     "id": 31,
-    "catalog_item": {"id": 14, "code": "CART-01", "name": "Cartão de visita", "unit": "thousand"},
-    "technical_sheet": {"id": 28, "version_id": 32, "version_status": "active", "version_label": "v3", "base_unit": "thousand"},
-    "measures": {"width_m": "0.9000", "height_m": "0.5000", "area_m2": "0.4500"},
-    "choices": [{"attribute": "Acabamento", "attribute_id": 5, "value": "Laminação fosca", "option_id": 12}],
+    "catalog_item": {"id": 14, "code": "CART-01", "name": "Cartão de visita", "unit": "thousand", "unit_label": "Milheiro", "status": "active"},
+    "technical_sheet": {"id": 28, "code": "FT-0028", "name": "Cartão de visita 9×5", "version_id": 32, "version": 3, "version_label": "v3", "version_status": "active", "base_quantity": "1000.0000", "base_unit": "thousand"},
+    "width_m": "0.9000",
+    "height_m": "0.5000",
+    "area_m2": "0.4500",
+    "choices": [{"id": 77, "catalog_item_attribute_id": 5, "attribute": "Acabamento", "value_type": "single_select", "value_type_label": "Seleção única", "option_id": 12, "option": "Fosco", "value": "Fosco"}],
     "status": "draft",
     "linked_to_quote_item": false,
-    "created_at": "2026-11-03T12:00:00-03:00"
-  }
+    "archived_at": null,
+    "created_at": "2026-11-03T12:00:00-03:00",
+    "updated_at": "2026-11-03T12:00:00-03:00"
+  },
+  "message": "Configuração de item criada com sucesso."
 }
 ```
 
-| Campo derivado | Origem |
+**[FATO — R5 / `D02`] Não existe objeto `measures`.** A redação anterior deste §5.3 mostrava `"measures": {"width_m": …}` e `choices[].attribute_id` — **nenhuma das duas chaves existe**. O presenter devolve `width_m`, `height_m` e `area_m2` na **raiz de `data`**, e a escolha se identifica por `catalog_item_attribute_id`. `ItemConfigurationHttpTest` assere exatamente `data.width_m`, `data.height_m` e `data.area_m2` (`:96-98`, `:458-459`, `:521-523`) e **nunca** `data.measures` (`grep` = 0 no arquivo de teste); o `QuoteItemConfigurationPresenter` (`:49-65`, `:184-200`) é a fonte. Esta é uma correção de **fidelidade ao código**: nenhum campo, nome ou valor foi alterado por causa da R5. **Escopo do `D02`:** o objeto `measures` continua sendo **proposta** (não implementada) no bloco `composition` de §5.4 e como **coluna** do snapshot em §6.2 — o que a R5 corrige é **apenas** a resposta de **configuração** (§5.3), que já está implementada e em uso.
+
+| Campo | Regra / origem (verificado no código) |
 | --- | --- |
-| `area_m2` | `round(width_m × height_m, 4)` (§4.3) — exibição, não persistido |
-| `technical_sheet.version_id` | versão ativa **no momento da criação**, persistida na configuração (D-B1-09) |
-| `linked_to_quote_item` | `false` nesta fase (vínculo com orçamento é B2) |
+| `width_m`, `height_m` | `decimal(12,4)` **planos** em `data`; saem como **string** (`"0.9000"`), nunca número; `null` quando a configuração não tem medida |
+| `area_m2` | derivado `round(width_m × height_m, 4)` por `bcmul`/`bcdiv` (§4.3) — **leitura**, não persistido; `null` se faltar uma das medidas |
+| `choices[]` | `id`, `catalog_item_attribute_id`, `attribute` (nome), `value_type`, `value_type_label`, `option_id`, `option` (valor da opção), `value` (o valor na coluna do tipo: opção, texto, número ou booleano — nunca duas) |
+| `catalog_item` | `id`, `code`, `name`, `unit`, `unit_label`, `status` (os rótulos vêm de `CatalogItem::unitLabel`) |
+| `technical_sheet` | `id`, `code`, `name`, `version_id`, `version`, `version_label`, `version_status`, `base_quantity`, `base_unit` — é a versão **pinada** na criação (§5.5, `D-B1-09`) |
+| `status`, `linked_to_quote_item`, `archived_at` | `draft` na criação; `linked_to_quote_item` é `false` nesta fase (vínculo com orçamento é B2); `archived_at` só existe após descarte |
+| `message` | **só** nas respostas de escrita: `201` “Configuração de item criada com sucesso.” e `200` “Configuração de item atualizada com sucesso.” — `GET` de item, `GET` de listagem, `/options` e `/permissions` **não** têm `message` |
+| Fora do envelope | `company_id`, `created_by`, `updated_by` e `technical_sheet_version_id` **não** saem: empresa é contexto (§8.4/§8.6), autoria é auditoria e a versão pinada aparece dentro de `technical_sheet` |
+
+**[INFERÊNCIA] Contrato para o frontend comercial (quando B2 existir):** ler `width_m`/`height_m`/`area_m2` na **raiz de `data`** é obrigatório; ler `data.measures` é **erro de contrato** e não deve ser acomodado com fallback. `area_m2` é geometria declarada, **não** custo e **não** preço (§5.3, DA-03).
+
 
 
 ### 5.4 `POST /configurations/{id}/preview` — o ponto de contato com o motor
@@ -1943,7 +2017,8 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | T-CF-06 | `PUT` não troca versão | campo imutável |
 | T-CF-07 | `/options` lista só itens com versão ativa | contagem |
 | T-CF-08 | `company_id` do payload é ignorado | cria na empresa do token |
-| T-CF-09 | geometria exigida sem medida ⇒ `422` | `configuration.measure_missing` |
+
+**[R5 / `D03`] `T-CF-09` está no gate da **F4**, não da F3.** A obrigação (`422 configuration.measure_missing`) só é **observável** quando existe uma **regra de área** aplicável — e regras nascem em F4 (§13.4). Em F3 nenhuma regra existe, logo a linha não tinha como ficar vermelha por motivo próprio: manter `T-CF-09` no gate da F3 criava um **gate impossível**. A obrigação **não** é eliminada nem o identificador renumerado: a linha migra para §13.4, continua contando **uma** linha da matriz (total de §13.10 permanece **61**) e a cobertura de geometria passou a ser exigida no gate da F4 (§19). `T-CF-01`…`T-CF-08` continuam sendo o gate da F3.
 
 ### 13.4 F4 — regras e hashes (`composition_hash`/`cost_hash`, §6.3.1)
 
@@ -1960,6 +2035,9 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | T-HS-01 | mesma composição + custos diferentes ⇒ `composition_hash` igual, `cost_hash` diferente | §6.3 |
 | T-HS-02 | hashes estáveis entre duas execuções | determinismo |
 | T-HS-03 | hash não inclui `calculated_at` | mudança de relógio não muda hash |
+| T-CF-09 | geometria exigida sem medida ⇒ `422` | `configuration.measure_missing` — **movido da F3 na R5 (`D03`)** |
+
+**[R5 / `D03`] `T-CF-09` é obrigação da F4.** A linha veio de §13.3 porque é aqui que a condição se torna **produzível**: sem regra de área aplicável (`effect_type` de geometria) o `422 configuration.measure_missing` não tem gatilho, e a regra só existe a partir da F4. A linha **não** foi apagada, renumerada nem duplicada: é a **mesma** asserção, agora no gate em que pode ser executada (§19, F4), e a contagem total da matriz (§13.10) permanece **61**. A cobertura de área na **execução do cálculo** continua em `T-PV-06` (F5), que verifica o uso de `area_m2` no valor, não a sua ausência.
 
 
 ### 13.5 F5 — preview e snapshot
@@ -2032,13 +2110,15 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | Grupo | Testes previstos |
 | --- | --- |
 | F1 (T-EQ + T-PR) | 10 |
-| F3 (T-CF) | 9 |
-| F4 (T-RL + T-HS — hashes em F4, §6.3.1) | 11 |
+| F3 (T-CF-01…08) — 9 até a R5 | 8 |
+| F4 (T-RL + T-HS + T-CF-09 — hashes em F4, §6.3.1) — 11 até a R5 | 12 |
 | F5 (T-PV + T-SN) | 11 |
 | F6 (T-PZ) | 9 |
 | Isolamento (T-IS) | 6 |
 | Regressão (T-RG) | 5 (execução, não código novo) |
 | **Total de linhas da matriz** | **61** — sendo **56 testes novos** + **5 regressões reexecutadas**, mais **5 verificações de navegador** (T-HM) |
+
+**[R5 / `D03`] A redistribuição não muda o total:** `T-CF-09` saiu de **F3** (9 → **8**) e entrou em **F4** (11 → **12**), porque é na F4 que existe regra de área para exigir a medida. São **as mesmas 61 linhas** e os **mesmos 56 testes novos**; nenhuma linha foi apagada ou renumerada.
 
 **[INFERÊNCIA]** 56 é o piso de testes **novos**: cada linha da matriz é uma asserção obrigatória, mas um teste pode cobrir várias. Se a implementação chegar ao fim com menos casos, algum item da matriz foi pulado.
 
@@ -2259,14 +2339,44 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 | --- | --- | --- |
 | 1 | criar `ItemCostCodes` | é artefato de código e continua apenas **especificado** em §11.1 (classe `ItemCostCodes`, sem arquivo — `F3-CF-02-P06`) |
 | 2 | alterar §5.3 (linha do campo `catalog_item_id`) | a linha continua correta para o caso de **0** versões ativas; o código novo entra pelo **§8.2**, e o §5.3 não perde validade — a especificação desta rodada limita a mudança a §8.2 + §11.1 |
-| 3 | acrescentar caso em §13.3 | a R4 é mudança de **contrato**, não de matriz: `T-CF-01…09` e a contagem de §13.10 (**61** linhas) permanecem. O caso *item com 2+ versões ativas* (o nº 3 da tabela de testes do `F3-CF-02`) **não** tem linha `T-CF` própria e deve ser acrescentado na revisão que abrir a matriz — registrar como pendência de F3-CF, não desta revisão |
+| 3 | acrescentar caso em §13.3 | a R4 é mudança de **contrato**, não de matriz: `T-CF-01…09` e a contagem de §13.10 (**61** linhas) permanecem. **`[R5]` superado apenas no gate:** `T-CF-09` passou para §13.4 (gate da F4) sem mudar a contagem — ver §17.3 (`I-22`). O caso *item com 2+ versões ativas* (o nº 3 da tabela de testes do `F3-CF-02`) **não** tem linha `T-CF` própria e deve ser acrescentado na revisão que abrir a matriz — registrar como pendência de F3-CF, não desta revisão |
 | 4 | tocar §12.3, §13.10, §19 ou §20 | nenhuma contagem ou gate é afetado por um código **aditivo** de validação de L2 |
 | 5 | acrescentar o cenário irmão em §12.3 (versionamento de ficha) | a tabela de §12.3 já registra “ficha sem versão ativa ⇒ `422` na criação”; o caso 2+ versões ativas entra por §8.2 e §11.1, e replicá-lo em §12.3 ficaria fora do par de seções autorizado nesta rodada |
 | 6 | reescrever as citações absolutas `:NNNN` existentes | a R4 **não** criou nenhuma citação absoluta nova (a que existia no rascunho foi trocada por referência de seção), mas as inserções desta revisão deslocam as citações posteriores — **+3** a partir de §0.6 e **+29** a partir de §8.2. Corrigi-las exigiria tocar dezenas de linhas fora do contrato de erro; fica registrado como defeito conhecido (§7 da entrega R4) para a revisão que abrir o documento por inteiro |
 
 **[INFERÊNCIA]** `I-18` é a única correção da R4 que muda **comportamento esperado** — de "escolher uma versão por conta própria" (proibido por `P3`/`P12`) para "recusar com erro nomeado". `I-19` e `I-20` apenas tornam explícito o que já era implícito no contrato: não se adivinha versão e não se restringe a quantidade de fichas por item.
 
-## 18. Pendências (`P-B1-01`…`P-B1-13`)
+### 17.3 [R5] Estabilização do contrato HTTP de configuração comercial
+
+**[FATO — R5]** A SPEC `GRAF-COM-B1-R5` nasce de duas homologações do que **já foi entregue** (`GRAF-COM-B1-F3-CF-04A` e `GRAF-COM-B1-UX-01`) e registra apenas divergências entre **este contrato** e o **código em produção de F3**. Nenhuma delas exigia alteração de código: em todas, o documento descrevia algo diferente do que a API faz. Correções desta revisão:
+
+| ID | O que o documento dizia | Correção (R5) | Onde |
+| --- | --- | --- | --- |
+| `I-21` (`D02`) | §5.3 com `"measures": {width_m, height_m, area_m2}` e `choices[].attribute_id` — **chaves inexistentes** | envelope **real**: medidas **planas** em `data`, `choices[].catalog_item_attribute_id`, `catalog_item`/`technical_sheet` completos, `archived_at`/`updated_at` e `message` **só** nas respostas de escrita | §5.3 |
+| `I-22` (`D03`) | `T-CF-09` cobrado no gate da **F3**, onde nenhuma regra de área existe e o caso é impossível de produzir | linha **movida** para §13.4 (gate da **F4**), sem apagar, renumerar ou duplicar; §13.3 passa a `T-CF-01…08`, §13.4 a 12, total de §13.10 **mantido em 61** e os dois gates de §19 reescritos | §13.3, §13.4, §13.10, §19 |
+| `I-23` (`D04`) | §5.2 sem `GET /commercial/configurations`, que **existe desde F3** | §5.2.1 nova, com filtros (`catalog_item_id`, `status`), paginação (padrão 15, teto 100), ordenação fixa (`created_at DESC, id DESC`), envelope `data`+`meta` sem `message` e escopo `forCompany` (`company_id` do cliente ignorado) | §5.2, §5.2.1 |
+| `I-24` (`D05`) | a mesma série `CB1-nn` para **contratos** e para **rotas** (com `CB1-08` repetido em duas linhas); `CB1-16` sem definição; `CB1-17` citado em §4.11 sem existir em §5.2 | séries separadas (`CB1-01`…`CB1-15` = contratos; `CB1-E01`…`CB1-E11` = endpoints), `CB1-16` declarado **vago**, `CB1-17` resolvido como o endpoint de **cópia** (`CB1-E08`) e coluna “Rótulo histórico” preservando `CB1-08`…`CB1-15` — inclusive as citações do código entregue | §1.2, §5.2, §4.11 |
+| `I-25` (UX) | §5.2 não dizia **onde** a tela vive; o `UX-01` previa uma **ponte** no Catálogo | decisão registrada: a configuração é usada **dentro do processo comercial** (**B2**), **sem** aba, ação, menu ou acesso temporário no **Catálogo**; frontend da configuração **só depois de B2** (`P-B1-14`) | §5.2.2, §18 |
+
+**O que a R5 deliberadamente não fez** (para não ampliar o escopo desta rodada):
+
+| # | Não feito | Motivo |
+| --- | --- | --- |
+| 1 | alterar código, comentário de código ou teste | a API é a **fonte** e já está correta; as citações `CB1-08`…`CB1-11` no código continuam válidas como rótulos históricos (§5.2) |
+| 2 | renumerar `CB1-01`…`CB1-15` | a série de **contratos** não mudou de significado; a série nova é dos **endpoints** — renumerar contrato seria quebrar rastreabilidade sem motivo |
+| 3 | atribuir `CB1-16` a alguma coisa | o número está **vago** de propósito: preenchê-lo agora seria inventar requisito que ninguém pediu |
+| 4 | “consertar” o `measures` de §5.4 e a coluna `measures` de §6.2 | ali são **propostas** (F5 e F2), não código: o `D02` corrige **apenas** a resposta de configuração de §5.3, que está em uso |
+| 5 | acrescentar caso de teste à matriz | a R5 não cria requisito: `T-CF-09` só **mudou de gate**, e o total continua 61 (§13.10) |
+| 6 | tocar `D-B1-10`…`D-B1-12` | seguem **pendentes** e intocadas (§15.2); nenhuma delas se cruza com os quatro pontos desta revisão |
+| 7 | anexar os relatórios de homologação | `F3-CF-04A` e `UX-01` continuam as **evidências externas**; aqui fica só o delta documental |
+| 8 | reescrever as citações absolutas `:NNNN` herdadas | defeito conhecido desde a R4 (item 6 de §17.2); a R5 só cita linhas **novas** que conferiu no código |
+
+**[INFERÊNCIA]** `I-21`, `I-23` e `I-24` são **higiene de contrato** (o documento passa a descrever a API e a numeração que já existem); `I-22` muda o **gate** de uma obrigação, não a obrigação; e `I-25` **reduz** a superfície prevista (elimina a ponte no Catálogo), o que é restrição de escopo, nunca requisito novo. Nenhuma linha de código, migration, permissão, fórmula ou fase foi alterada por esta revisão.
+
+**[FATO — R5] Evidência usada e lacuna registrada.** A conferência desta revisão foi feita direto no código: `QuoteItemConfigurationPresenter` (campos de `data`, `choices`, `message`), `ItemConfigurationController` (`index`/`store`/`show`/`update` e envelopes), `Modules/Commercial/Routes/api.php` (permissões por rota), `ItemConfigurationIndexRequest` + `ItemConfigurationService::paginate` (filtros, `DEFAULT_PER_PAGE = 15`, `MAX_PER_PAGE = 100`, ordenação e `meta`) e `ItemConfigurationHttpTest` (asserções de `data.width_m`/`data.height_m`/`data.area_m2`). O relatório **`GRAF-COM-B1-FE-01`**, citado no `GRAF-COM-B1-UX-01`, **não existe** em `docs/reports/` (busca por nome: **0** ocorrências) — nenhuma afirmação desta revisão depende dele, e a ausência fica registrada.
+
+
+## 18. Pendências (`P-B1-01`…`P-B1-14`)
 
 Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar colisão com a numeração usada nas seções novas (`I-09`). Pendências **não bloqueiam** a aprovação das decisões de §16 — o que bloqueia está marcado na coluna "Impacto".
 
@@ -2286,7 +2396,9 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 | `P-B1-12` | novo | `PricingPolicy` **não existe** no schema: sem migration, sem model, sem seeder | **bloqueia F6** | migration nova em `migrations-core` só em F6, após D-B1-12 |
 | `P-B1-13` | **[R2]** | a R1 indicava **duas** fases para os hashes: §10 dizia **F5** (`preview` + snapshot `+ hashes`) e §13.4/§13.10/§19 contavam `T-HS-01…03` em **F4** | não bloqueia | a R2 fixou **F4** para implementar e **F5** para persistir, com critério em §6.3.1; **ratificação do Gerente** na homologação — se preferir F5, mudam apenas §6.3.1, §10 e §10.1 |
 
-**[INFERÊNCIA]** **Cinco** pendências bloqueiam fase ou homologação — `P-B1-01` (efeito `add_stage`), `P-B1-09` (**F5**), `P-B1-11`/`P-B1-12` (**F6**) e `P-B1-07` (**F7**) — e as **oito** restantes são observações que devem sobreviver à implementação sem virar bloqueio silencioso. **[R2]** Nenhuma delas bloqueia **F1–F4** (§10.3): o bloqueio é por contrato de fase, não integral.
+| `P-B1-14` | **[R5]** | a **tela** de configuração do item não existe: o `UX-01` previa ponte no Catálogo e a R5 decidiu que o uso é **dentro do processo comercial** (§5.2.2, `I-25`) | **bloqueia o frontend da configuração** (não bloqueia B2 nem a API) | construir só **depois** de B2, consumindo `CB1-E02`/`CB1-E03`/`CB1-E04`/`CB1-E06`/`CB1-E07`/`CB1-E08`/`CB1-E11`; **nenhum** ponto de entrada no Catálogo |
+
+**[INFERÊNCIA]** **Cinco** pendências bloqueiam fase ou homologação — `P-B1-01` (efeito `add_stage`), `P-B1-09` (**F5**), `P-B1-11`/`P-B1-12` (**F6**) e `P-B1-07` (**F7**) — e as **nove** restantes são observações que devem sobreviver à implementação sem virar bloqueio silencioso. **[R2]** Nenhuma delas bloqueia **F1–F4** (§10.3): o bloqueio é por contrato de fase, não integral. **[R5]** `P-B1-14` é a única acrescentada nesta revisão e restringe **interface**, não contrato: a API de F3 já está entregue e testada.
 
 ## 19. Sequência de implementação
 
@@ -2296,8 +2408,8 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 | --- | --- | --- | --- |
 | **F1** | núcleo aritmético compartilhado em L3 + `TechnicalSheetCostComposition` | **homologação desta R4** + **autorização específica** do Gerente (§10.3) | T-EQ-01…05 **verdes** + regressão T-RG sem asserção alterada; **zero** código comercial |
 | **F2** | migrations de L2 (`commercial_*`) em `migrations-core` | F1 verde + **autorização específica** | `php artisan migrate` limpo + `down()` testado |
-| **F3** | configuração do item (serviços, requests, rotas, permissões) | F2 verde + **autorização específica** | T-CF + testes de permissão; `D-B1-07` por **migration de provisionamento** (mecanismo **R-1**), **não** por `CoreModuleSeeder` |
-| **F4** | regras declarativas + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) | F3 verde + **autorização específica**; `D-B1-11` **apenas** para o efeito `add_stage` | T-RL + T-HS; `409` de conflito (§4.13.2) |
+| **F3** | configuração do item (serviços, requests, rotas, permissões) | F2 verde + **autorização específica** | `T-CF-01`…`T-CF-08` + testes de permissão; `D-B1-07` por **migration de provisionamento** (mecanismo **R-1**), **não** por `CoreModuleSeeder` |
+| **F4** | regras declarativas + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) | F3 verde + **autorização específica**; `D-B1-11` **apenas** para o efeito `add_stage` | T-RL + T-HS + **`T-CF-09`** (R5); `409` de conflito (§4.13.2) |
 | **F5** | preview e snapshot de custo (**persistência dos hashes** + `drift`) | F4 verde + **autorização específica** + **`D-B1-10` aprovada** | T-PV + T-SN; `copy` com revalidação |
 | **F6** | **mecanismo** de precificação | **`D-B1-12` aprovada + política comercial aplicável aprovada** + **autorização específica** | T-PZ-01…09; nenhum literal monetário no serviço |
 | **F7** | homologação em navegador | **fases anteriores concluídas + evidências + homologação** + `P-B1-07` (`E-01`) + **autorização específica** | T-HM (5 verificações) + suíte completa verde |
@@ -2326,6 +2438,12 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 | **14** | **[R2]** sequência com **sete** fases (F1–F7) em todas as menções, sem nenhuma referência vigente a “seis fases” | §10 e §19 com 7 fases cada; `grep` por “seis fases” = **3** menções, todas **histórico** da correção (§0.6, §10 e esta linha) |
 | **15** | **[R2]** `composition_hash` e `cost_hash` com **fase única** declarada (implementação **F4**; persistência **F5**) e coerente entre §6.3.1, §10, §10.1, §13.4, §13.10, §16.1 e §19; divergência da R1 registrada | §6.3.1 + `P-B1-13` (§18) |
 | **16** | **[R2]** `D-B1-10`, `D-B1-11` e `D-B1-12` permanecem **pendentes**, sem nenhum parâmetro de precificação acrescentado | §15.2, §16.1, §18; §4.12/§7.3 sem valor novo |
+| **17** | **[R5]** o envelope de configuração de §5.3 bate **campo a campo** com o `QuoteItemConfigurationPresenter` (medidas planas em `data`, `catalog_item_attribute_id`, sem objeto `measures` e sem `attribute_id`) | conferência §5.3 × presenter × asserções de `ItemConfigurationHttpTest`; `grep` por `measures`/`attribute_id` em §5.3 = **0** |
+| **18** | **[R5]** os **onze** endpoints de §5.2 têm série própria (`CB1-E01`…`CB1-E11`) e **cada** um o rótulo histórico correspondente; `CB1-16` está **vago** e `CB1-17` resolve para `CB1-E08` | tabela de §5.2 (11 linhas + coluna “Rótulo histórico”) + §1.2 (`D05`) + §4.11 item 4 |
+| **19** | **[R5]** `GET /commercial/configurations` está documentado com filtros, paginação, ordenação, envelope e escopo de empresa iguais aos do código | §5.2.1 × `ItemConfigurationController@index`/`ItemConfigurationIndexRequest`/`ItemConfigurationService::paginate` |
+| **20** | **[R5]** `T-CF-09` é cobrado **no gate da F4** e **não** no da F3, sem alterar o total da matriz (**61**) nem a contagem de testes novos (**56**) | §13.3, §13.4, §13.10, §19; soma de §13.10 = 8 + 12 + 10 + 11 + 9 + 6 + 5 = **61** |
+| **21** | **[R5]** o uso da configuração está decidido **dentro do processo comercial**, com proibição explícita de ponto de entrada no Catálogo, e o frontend da configuração registrado como pendência (`P-B1-14`) | §5.2.2 + §18 (`P-B1-14`) + §17.3 (`I-25`) |
+| **22** | **[R5]** nenhuma alteração funcional foi introduzida: nenhum requisito `CB1-01…CB1-15` mudou de significado, nenhum código/migration/teste foi tocado | §17.3 (tabela “o que a R5 não fez”) + status Git da entrega |
 
 ### 20.2 Aceite da **implementação** (quando as fases rodarem)
 
@@ -2341,13 +2459,15 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | Seeder, rota, permissão ou model criado | **nenhum** |
 | Build, suíte ou roteiro executado | **nenhum** (entrega documental) |
 | Commit, push ou deploy | **nenhum** |
-| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R4) |
+| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R5) |
 
 **[FATO]** Esta revisão é **exclusivamente documental**: altera um único arquivo Markdown. Nada de `backend/` ou `frontend/` foi tocado, portanto não existe build, suíte, migration ou homologação a executar — e nada do que já estava verde pode ter regredido por causa dela. A implementação do **B1 não foi iniciada**; **F1** só começa após a homologação desta R4 **e** a autorização específica do Gerente, e as dependências de **F5** (`D-B1-10`), do efeito `add_stage` (`D-B1-11`) e de **F6** (`D-B1-12` + política aprovada) estão em §10.3 — **não** há bloqueio integral da implementação.
 
 **[FATO — R3]** A R3 registra que as migrations **M-A**/**M-B** e o runbook operacional existem **fora** deste documento (entregues em `GRAF-COM-B1-F3` e `GRAF-COM-B1-F3-SC`); citá-los aqui **não** transfere implementação para esta especificação: o único arquivo desta revisão continua sendo este `.md`.
 
 **[FATO — R4]** A R4 acrescenta **um** código ao catálogo (§11.1) e **uma** linha à matriz de validação de L2 (§8.2), com a **mesma string**, o mesmo HTTP (`422`) e a mesma camada (L2); a mensagem pt-BR é a aprovada pela SPEC `GRAF-COM-B1-F3-CF-02A`. Nenhum código de §11.1/§11.2 foi renomeado ou removido, nenhuma conversão HTTP de L3 mudou e nenhuma decisão de §15.2/§16 foi reaberta. O que **fica** para a fase `F3-CF`, sem bloquear esta revisão: (a) criar `ItemCostCodes` com a constante do código novo (`F3-CF-02-P06`); (b) acrescentar o caso de teste *item com 2+ versões ativas* em §13.3 quando a matriz for aberta (§17.2, item 3); (c) decidir o critério de `/options` para item ambíguo (`F3-CF-02-P03`), que **não** é alterado por esta revisão.
+
+**[FATO — R5]** A R5 **não** acrescenta código, teste ou requisito: reescreve **§5.3** (envelope real de configuração), **§5.2** (série `CB1-E*` + rótulos históricos), cria **§5.2.1** (listagem já existente) e **§5.2.2** (decisão de UX), **move** `T-CF-09` de §13.3 para §13.4 e atualiza as contagens/gates (§13.10, §19) e os critérios de aceite (§20.1, 17–22). O total da matriz continua **61** linhas e **56** testes novos; `D-B1-01`…`D-B1-12` e as pendências `P-B1-01`…`P-B1-13` estão **intocadas**, com **uma** pendência nova (`P-B1-14`, frontend da configuração). Nada em `backend/` ou `frontend/` foi tocado, logo não há build, suíte, migration ou homologação a executar por causa desta revisão.
 
 ## Anexo A — Rastreabilidade de decisões anteriores
 
@@ -2382,13 +2502,13 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | 14 | Impacto e riscos |
 | 15 | Registro de decisões e encerramento |
 | 16 | Matriz de decisões (`D-B1-01`…`D-B1-12`) |
-| 17 | Inconsistências da R0 corrigidas (`I-01`…`I-12`) |
-| 18 | Pendências (`P-B1-01`…`P-B1-12`) |
+| 17 | Inconsistências da R0 corrigidas (`I-01`…`I-12`) — e, nas revisões seguintes, `I-13`…`I-17` ([R3] §17.1), `I-18`…`I-20` ([R4] §17.2) e `I-21`…`I-25` ([R5] §17.3) |
+| 18 | Pendências (`P-B1-01`…`P-B1-14`) |
 | 19 | Sequência de implementação (F1…F7) |
 | 20 | Critérios de aceite (revisão × implementação) |
 | 21 | Declaração de ausência de implementação |
 
-### Anexo B.1 — Subseções [R1]/[R2] acrescentadas ou reescritas
+### Anexo B.1 — Subseções [R1]/[R2]/[R5] acrescentadas ou reescritas
 
 | Subseção | Natureza |
 | --- | --- |
@@ -2404,4 +2524,10 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | §20.1/§20.2 | aceite da revisão × aceite da implementação |
 | **§6.3.1** | **[R2]** fase de implementação dos hashes (`composition_hash`/`cost_hash` em F4, persistidos em F5) |
 | **§10.3** | **[R2]** gate único de implementação e dependências por fase |
+| **§5.2** | **[R5]** superfície HTTP com série própria `CB1-E01`…`CB1-E11` + coluna “Rótulo histórico” (`D05`) |
+| **§5.2.1** | **[R5]** listagem `GET /commercial/configurations` — filtros, paginação, ordenação e envelope reais (`D04`) |
+| **§5.2.2** | **[R5]** decisão de UX: configuração usada dentro do processo comercial, **sem** ponte no Catálogo (`I-25`) |
+| **§5.3** | **[R5]** reescrita do envelope real de configuração (`D02`) |
+| **§13.3 / §13.4 / §13.10 / §19** | **[R5]** `T-CF-09` no gate da **F4**, não da F3 (`D03`) |
+| **§17.3** | **[R5]** rastreabilidade `I-21`…`I-25` e o que a revisão **não** fez |
 
