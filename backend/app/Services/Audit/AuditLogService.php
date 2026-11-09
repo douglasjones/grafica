@@ -7,6 +7,22 @@ use Illuminate\Support\Facades\DB;
 
 class AuditLogService
 {
+    /**
+     * Origem padrão: escrita por humano via API HTTP — comportamento histórico
+     * preservado para todos os chamadores que não informam `$origin`.
+     */
+    public const ORIGIN_API = 'api';
+
+    /**
+     * Registra um evento em `audit_log`.
+     *
+     * SPEC GRAF-COM-B0 §B0.1 — `$origin` é um parâmetro **opcional** acrescentado
+     * ao final da assinatura: chamadas existentes (posicionais ou nomeadas) não
+     * mudam e continuam gravando `api`. O parâmetro apenas prepara as origens
+     * previstas pela arquitetura GRAF-COM-01-B/R1 (`human`, `agent`, `whatsapp`
+     * — §5.9); nenhuma delas é obrigatória e a coluna `origin` já existe, logo
+     * não há migration nem alteração de schema.
+     */
     public function log(
         ?int $userId,
         ?int $companyId,
@@ -15,7 +31,8 @@ class AuditLogService
         string $entity = 'auth',
         ?int $entityId = null,
         ?array $before = null,
-        ?array $after = null
+        ?array $after = null,
+        string $origin = self::ORIGIN_API
     ): void {
         DB::table('audit_log')->insert([
             'company_id' => $companyId,
@@ -26,7 +43,7 @@ class AuditLogService
             'entity_id' => $entityId,
             'before_json' => $before ? json_encode($before, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
             'after_json' => $after ? json_encode($after, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
-            'origin' => 'api',
+            'origin' => $origin,
             'ip' => (string) $request->ip(),
             'user_agent' => mb_substr((string) $request->userAgent(), 0, 500),
             'created_at' => now(),
