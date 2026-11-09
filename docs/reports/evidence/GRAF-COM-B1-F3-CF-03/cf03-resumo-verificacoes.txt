@@ -1,0 +1,59 @@
+GPROS GRAFICA — GRAF-COM-B1 · F3-CF-03 (camada HTTP da configuração de item)
+Resumo das verificações executadas em 6 de novembro de 2026
+
+AMBIENTE
+  PHP 8.3.33 / PHPUnit 11.5.55 dentro de `gpros-grafica-runtime:local`
+  MySQL exclusivo de testes `gpros_grafica_tests_mysql` (rede gpros_grafica_tests_network)
+  Credenciais: ~/.config/gpros-grafica-tests/runner.env (nunca em linha de comando)
+  Banco `dev` NÃO consultado nesta fase.
+
+ARQUIVOS DE EVIDÊNCIA (logs brutos; `*.log` é gitignored)
+  cf03-http-run1-falha-auditoria.log  primeira execução do artefato: 1 falha
+                                      (test_update_returns_409_...: auditoria esperada
+                                       como 1, comportamento real 0) — defeito do TESTE
+  cf03-http-run2-verde.log            após a correção da asserção: OK (20 tests, 240 assertions)
+  cf03-direcionados.log               tripla direcionada: OK (68 tests, 1071 assertions)
+                                      ItemConfigurationHttpTest + ItemConfigurationServiceTest + CatalogModuleTest
+  cf03-direcionados-pos-nc.log        mesma tripla depois dos 3 controles negativos e da
+                                      restauração: OK (68 tests, 1071 assertions)
+  cf03-nc1-company-id-cliente.log     NC-1: `company_id` do cliente virou autoridade no index
+                                      → 1 falha (test_index_is_scoped_to_the_token_company_...)
+  cf03-nc2-delete-anunciado.log       NC-2: `delete` anunciado em /permissions
+                                      → 1 falha (test_permissions_reports_only_the_abilities_that_exist)
+  cf03-nc3-409-achatado.log           NC-3: LOCKED mapeado para 422
+                                      → 2 falhas (HTTP 409 + serviço 409)
+  cf03-route-list.log                 route:list --path=commercial/configurations → 6 rotas
+  cf03-suites.log                     suíte oficial (infrastructure/tests/run-suites.sh suites)
+
+CONTAGENS
+  ItemConfigurationHttpTest .......... 20 testes / 240 asserções
+  tripla direcionada ................. 68 testes / 1071 asserções
+  unit ............................... 31 testes / 410 asserções
+  feature ............................ 337 testes / 6233 asserções
+  full ............................... 368 testes / 6643 asserções
+  steps_failed=0  suite_exit=0
+
+ATRIBUIÇÃO DO DELTA (medida no mesmo estado da árvore)
+  cf03-baseline-feature-sem-artefato.log  php vendor/bin/phpunit tests/Feature --colors=never
+                                       --exclude-filter='ItemConfigurationHttpTest'
+                                      → OK (317 tests, 5993 assertions)
+  feature com o artefato              → OK (337 tests, 6233 assertions)
+  delta atribuível a esta fase ........ +20 testes / +240 asserções (exatamente o artefato)
+  Observação: unit está em 410 (a linha de base documentada em R15-FIX01 é 409) e o feature
+  de base em 5993 (documentado 5963). `git status backend/tests` não tem nenhum `M`, ou seja,
+  a diferença vem do código não commitado que a árvore já carregava — registrada em CF03-P04.
+
+
+RESTAURAÇÃO DOS CONTROLES NEGATIVOS (sha256 antes == depois)
+  c193702b585faf2bbba9330e600f52f7b1ad02fa16caeebf934cc84646068041
+    backend/app/Modules/Commercial/Controllers/ItemConfigurationController.php
+  c23449776e8b2f8b4ce9c68a3cd397b5930983298823e98f64ed21546407b26f
+    backend/app/Modules/Commercial/Support/ItemCostCodes.php
+  `diff` entre os hashes antes/depois: vazio (RESTAURACAO_IDENTICA).
+
+LINT
+  php -l em 8 arquivos (6 novos de produto, rotas e o artefato de teste): sem erros.
+
+LIMITES
+  Nenhum commit, push, deploy ou build. Nenhuma migration, seeder, dependência,
+  configuração ou arquivo de `frontend/` alterado. Nenhum dado de produção tocado.

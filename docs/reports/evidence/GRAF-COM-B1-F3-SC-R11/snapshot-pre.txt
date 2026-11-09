@@ -1,0 +1,9 @@
+companies	1
+groups_all	3
+groups_live	1
+users_all	1
+users_live	1
+gmp_all	40
+gmp_live	18
+customers_all	1
+audit_logs	158

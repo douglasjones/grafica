@@ -1,0 +1,4537 @@
+{
+  "spec": "GRAF-COM-B1-F3-SC-R11",
+  "generatedAt": "2026-11-06T11:36:35.143Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "browser": "Chrome/157.0.8103.38",
+  "mass": {
+    "groupId": 3254,
+    "groupName": "QA-R11 Perfil 1793964954283",
+    "userId": 3554,
+    "userEmail": "qa.r11.1793964954283@example.test",
+    "companyScope": "empresa de teste do ambiente dev"
+  },
+  "totals": {
+    "checks": 27,
+    "passed": 27,
+    "failed": 0,
+    "observations": 1
+  },
+  "checks": [
+    {
+      "id": "PRE-01",
+      "name": "login real do gestor pela tela (sem senha a trocar)",
+      "passed": true,
+      "expected": {
+        "loggedIn": true,
+        "needsPasswordChange": false
+      },
+      "observed": {
+        "loggedIn": true,
+        "pathname": "/meu-trabalho",
+        "needsPasswordChange": false
+      },
+      "note": null
+    },
+    {
+      "id": "SETUP-01",
+      "name": "grupo de teste criado pela API da aplicação",
+      "passed": true,
+      "expected": {
+        "status": 201,
+        "id": "inteiro"
+      },
+      "observed": {
+        "status": 201,
+        "id": 3254
+      },
+      "note": null
+    },
+    {
+      "id": "SETUP-02",
+      "name": "usuário de teste criado (sem troca de senha obrigatória)",
+      "passed": true,
+      "expected": {
+        "status": 201,
+        "temporary_credentials": null
+      },
+      "observed": {
+        "status": 201,
+        "temporary_credentials": "ausente",
+        "id": 3554
+      },
+      "note": null
+    },
+    {
+      "id": "SETUP-03",
+      "name": "matriz de permissões do grupo lida pela API (fonte de verdade do grid)",
+      "passed": true,
+      "expected": {
+        "status": 200,
+        "modules": "> 0"
+      },
+      "observed": {
+        "status": 200,
+        "modules": 22
+      },
+      "note": null
+    },
+    {
+      "id": "SETUP-04",
+      "name": "escopos-alvo existem no catálogo (pai Comercial, Clientes, Catálogo)",
+      "passed": true,
+      "expected": {
+        "commercial": "presente",
+        "commercial.customers": "presente",
+        "commercial.catalog": "presente"
+      },
+      "observed": {
+        "commercial": "Comercial",
+        "customers": "Clientes",
+        "catalog": "Catálogo"
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-01a",
+      "name": "grupo de teste listado na tela Perfis (GET /groups)",
+      "passed": true,
+      "expected": {
+        "grupoVisivel": true,
+        "status": 200
+      },
+      "observed": {
+        "grupoVisivel": true,
+        "linhas": 2,
+        "status": 200
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-01b",
+      "name": "matriz renderizada tem exatamente as linhas e a ordem da API",
+      "passed": true,
+      "expected": [
+        "Dashboard",
+        "Gerenciar Empresas",
+        "Usuários",
+        "Cadastro de usuários",
+        "Gestão de perfis/grupos",
+        "Comercial",
+        "Clientes",
+        "Catálogo",
+        "Categorias",
+        "Configurações",
+        "Dados da empresa",
+        "CNPJs vinculados",
+        "Configurações Globais",
+        "Recursos produtivos",
+        "Fichas técnicas",
+        "Materiais e insumos",
+        "Categorias de materiais",
+        "Máquinas e equipamentos",
+        "Processos de produção",
+        "Operações e acabamentos"
+      ],
+      "observed": [
+        "Dashboard",
+        "Gerenciar Empresas",
+        "Usuários",
+        "Cadastro de usuários",
+        "Gestão de perfis/grupos",
+        "Comercial",
+        "Clientes",
+        "Catálogo",
+        "Categorias",
+        "Configurações",
+        "Dados da empresa",
+        "CNPJs vinculados",
+        "Configurações Globais",
+        "Recursos produtivos",
+        "Fichas técnicas",
+        "Materiais e insumos",
+        "Categorias de materiais",
+        "Máquinas e equipamentos",
+        "Processos de produção",
+        "Operações e acabamentos"
+      ],
+      "note": "GET /groups/3254/permissions → 200"
+    },
+    {
+      "id": "T-R11-01c",
+      "name": "cada checkbox renderizado reflete a flag salva na API",
+      "passed": true,
+      "expected": [
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "observed": [
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "note": null
+    },
+    {
+      "id": "T-R11-01d",
+      "name": "perfil novo abre com todas as 4 flags desmarcadas e editáveis",
+      "passed": true,
+      "expected": {
+        "todasDesmarcadas": true,
+        "editavel": true
+      },
+      "observed": {
+        "todasDesmarcadas": true,
+        "editavel": true,
+        "linhas": 20
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-02a",
+      "name": "ligar Visualizar no módulo-pai propaga a coluna para todas as filhas (comportamento da tela)",
+      "passed": true,
+      "expected": {
+        "paiVisualizar": true,
+        "filhasVisualizar": "todas true"
+      },
+      "observed": {
+        "paiVisualizar": true,
+        "filhasVisualizar": [
+          true,
+          true,
+          true
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-02b",
+      "name": "desmarcar Visualizar da filha afeta só ela (pai e irmã permanecem concedidos)",
+      "passed": true,
+      "expected": {
+        "filhaVisualizar": false,
+        "paiVisualizar": true,
+        "irmaVisualizar": true
+      },
+      "observed": {
+        "filhaVisualizar": false,
+        "paiVisualizar": true,
+        "irmaVisualizar": true
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-02c",
+      "name": "gravação pela tela concluída com sucesso (PUT /permissions → 200 e volta para a lista)",
+      "passed": true,
+      "expected": {
+        "redirect": "/perfis",
+        "status": 200
+      },
+      "observed": {
+        "redirect": "/perfis",
+        "status": 200,
+        "chamadas": [
+          "PUT /api/v1/groups/3254 → 200",
+          "PUT /api/v1/groups/3254/permissions → 200"
+        ],
+        "escritas": 2
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-02d",
+      "name": "servidor confirma a revogação e preserva pai/irmã (fonte de verdade após o PUT)",
+      "passed": true,
+      "expected": {
+        "pai": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "filha": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "irma": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "observed": {
+        "pai": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "filha": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "irma": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-08a",
+      "name": "payload real do PUT envia TODOS os escopos da matriz (nenhuma omissão)",
+      "passed": true,
+      "expected": {
+        "escoposNoPayload": 22
+      },
+      "observed": {
+        "puts": 1,
+        "escoposNoPayload": 22,
+        "faltando": []
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-08b",
+      "name": "a revogação viaja como linha com flags zeradas, não como escopo omitido",
+      "passed": true,
+      "expected": {
+        "commercial.customers": {
+          "can_view": false,
+          "can_create": false,
+          "can_update": false,
+          "can_delete": false
+        }
+      },
+      "observed": {
+        "module_id": 32,
+        "slug": "commercial.customers",
+        "can_view": false,
+        "can_create": false,
+        "can_update": false,
+        "can_delete": false
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-05a",
+      "name": "login real do usuário de teste (grupo sem administração de perfis)",
+      "passed": true,
+      "expected": {
+        "loggedIn": true,
+        "needsPasswordChange": false
+      },
+      "observed": {
+        "loggedIn": true,
+        "pathname": "/meu-trabalho",
+        "needsPasswordChange": false
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-05b",
+      "name": "escopo revogado é negado no endpoint protegido mesmo com o módulo-pai concedido",
+      "passed": true,
+      "expected": {
+        "GET /customers": 403
+      },
+      "observed": {
+        "GET /customers": 403
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-05c",
+      "name": "controle positivo: escopo concedido do mesmo módulo-pai continua autorizado",
+      "passed": true,
+      "expected": {
+        "GET /catalog/items": 200
+      },
+      "observed": {
+        "GET /catalog/items": 200
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-05d",
+      "name": "usuário do grupo não administra perfis (negação em GET /groups)",
+      "passed": true,
+      "expected": {
+        "GET /groups": 403
+      },
+      "observed": {
+        "GET /groups": 403
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-05e",
+      "name": "tela de Clientes comunica a negação e não apresenta dados ao usuário revogado",
+      "passed": true,
+      "expected": {
+        "negacaoVisivel": true,
+        "botaoNovoCliente": false,
+        "linhas": 0
+      },
+      "observed": {
+        "alerts": [
+          "Você não possui permissão para acessar esta funcionalidade.",
+          "Você não possui permissão para acessar esta funcionalidade."
+        ],
+        "forbidden": false,
+        "h1": "Clientes",
+        "rows": 1,
+        "hasNewButton": false
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-03",
+      "name": "após reload completo e nova sessão a matriz reabre com a revogação persistida",
+      "passed": true,
+      "expected": {
+        "paiVisualizar": true,
+        "filhaVisualizar": false,
+        "irmaVisualizar": true
+      },
+      "observed": {
+        "pai": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "filha": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "irma": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-04a",
+      "name": "remarcar a filha e salvar persiste a reconcessão (PUT → 200)",
+      "passed": true,
+      "expected": {
+        "marcado": true,
+        "status": 200,
+        "filhaVisualizar": true
+      },
+      "observed": {
+        "marcado": true,
+        "status": 200,
+        "uiAntesDeSalvar": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "servidorDepois": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-04b",
+      "name": "usuário de teste volta a acessar Clientes após a reconcessão e o botão \"Novo cliente\" acompanha a flag create da API",
+      "passed": true,
+      "expected": {
+        "GET /customers": 200,
+        "GET /customers/permissions": 200,
+        "telaBloqueada": false,
+        "linhas": "> 0",
+        "botaoNovoCliente": "igual a data.create"
+      },
+      "observed": {
+        "GET /customers": 200,
+        "createNaApi": false,
+        "forbidden": false,
+        "rows": 1,
+        "hasNewButton": false
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-04c",
+      "name": "matriz reaberta pelo gestor mostra a reconcessão persistida",
+      "passed": true,
+      "expected": {
+        "paiVisualizar": true,
+        "filhaVisualizar": true
+      },
+      "observed": {
+        "pai": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "filha": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-07b",
+      "name": "falha da gravação exibe mensagem, mantém a tela e não altera o estado salvo",
+      "passed": true,
+      "expected": {
+        "alerta": "presente",
+        "pathname": "/perfis/3254",
+        "botao": "Salvar habilitado",
+        "estadoSalvo": "inalterado (filha=v)"
+      },
+      "observed": {
+        "alerts": [
+          "Falha simulada pelo roteiro R11 (HTTP 500)."
+        ],
+        "pathname": "/perfis/3254",
+        "saveLabel": "Salvar",
+        "saveDisabled": false,
+        "putsInterceptados": 1,
+        "estadoSalvoFilha": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "T-R11-06a",
+      "name": "perfil inacessível a partir do contexto da empresa retorna 404 (fronteira de escopo)",
+      "passed": true,
+      "expected": {
+        "GET /groups/{id+1000000}/permissions": 404
+      },
+      "observed": {
+        "status": 404,
+        "idsVisiveis": [
+          2,
+          3254
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "CLEANUP-01",
+      "name": "massa de teste removida pela API (usuário e grupo)",
+      "passed": true,
+      "expected": {
+        "usuario": 200,
+        "grupo": 200,
+        "grupoForaDaLista": true
+      },
+      "observed": {
+        "usuario": 200,
+        "grupo": 200,
+        "grupoForaDaLista": true
+      },
+      "note": null
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-R11-01",
+      "step": "T-R11-02-salvar",
+      "description": "após salvar as permissões, a lista de perfis não exibe mensagem de sucesso (ausência de confirmação)",
+      "evidence": {
+        "alertasNaLista": []
+      }
+    }
+  ],
+  "apiCalls": [
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 304
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "PRE-01-login-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "SETUP-grupo",
+      "method": "POST",
+      "path": "/api/v1/groups",
+      "status": 201
+    },
+    {
+      "step": "SETUP-usuario",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "status": 201
+    },
+    {
+      "step": "SETUP-catalogo",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/perfis",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/_b5411e._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_page_tsx_5c3457._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_ui_Tabs_module_5ff075.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-listagem",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/perfis/3254",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9eaaf2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_[id]_page_tsx_a77bd3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_ui_Tabs_module_5ff075.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_%5Bid%5D_page_tsx_a77bd3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-01-matriz",
+      "method": "GET",
+      "path": "image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/perfis",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/perfis",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/_next/static/chunks/_b5411e._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_page_tsx_5c3457._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/_next/static/chunks/_b5411e._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_page_tsx_5c3457._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    },
+    {
+      "step": "T-R11-02-persistencia-api",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 304
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-login-usuario-teste",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-negacao-efetiva",
+      "method": "GET",
+      "path": "/api/v1/customers",
+      "status": 403
+    },
+    {
+      "step": "T-R11-05-negacao-efetiva",
+      "method": "GET",
+      "path": "/api/v1/catalog/items",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-negacao-efetiva",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 403
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/clientes",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9b3d4b._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_@heroicons_react_24_outline_esm_af3702._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_clientes_page_tsx_47d02f._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_051e1a._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_af3702._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 403
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 403
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 403
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/customers",
+      "status": 403
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 403
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 304
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/perfis/3254",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9eaaf2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_[id]_page_tsx_a77bd3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_ui_Tabs_module_5ff075.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_%5Bid%5D_page_tsx_a77bd3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-03-reload-gestor",
+      "method": "GET",
+      "path": "image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/perfis",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/perfis",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/_next/static/chunks/_b5411e._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_page_tsx_5c3457._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/_next/static/chunks/_b5411e._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_page_tsx_5c3457._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 304
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/clientes",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9b3d4b._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_@heroicons_react_24_outline_esm_af3702._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_clientes_page_tsx_47d02f._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_051e1a._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_af3702._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-acesso-de-volta",
+      "method": "GET",
+      "path": "/api/v1/customers/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/images/logo_gppros_branco.svg",
+      "status": 304
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/meu-trabalho",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_d706f9._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/perfis/3254",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/images/logo_g_branco.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/images/logo-gpros.png",
+      "status": 304
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_70160c._.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_e1611d.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_065de3.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_7d0625._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_3cc383._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/_9eaaf2._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_[id]_page_tsx_a77bd3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/components_ui_Tabs_module_5ff075.css",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/css2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/_next/static/chunks/app_(main)_perfis_%5Bid%5D_page_tsx_a77bd3._.js",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "T-R11-04-matriz-final",
+      "method": "GET",
+      "path": "image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200
+    },
+    {
+      "step": "T-R11-07-erro-ao-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254",
+      "status": 200
+    },
+    {
+      "step": "T-R11-07-erro-ao-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 500
+    },
+    {
+      "step": "T-R11-07-erro-ao-salvar",
+      "method": "GET",
+      "path": "/api/v1/groups/3254/permissions",
+      "status": 200
+    },
+    {
+      "step": "T-R11-06-isolamento",
+      "method": "GET",
+      "path": "/api/v1/groups/1003254/permissions",
+      "status": 404
+    },
+    {
+      "step": "T-R11-06-isolamento",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    },
+    {
+      "step": "CLEANUP-usuario",
+      "method": "DELETE",
+      "path": "/api/v1/users/3554",
+      "status": 200
+    },
+    {
+      "step": "CLEANUP-grupo",
+      "method": "DELETE",
+      "path": "/api/v1/groups/3254",
+      "status": 200
+    },
+    {
+      "step": "CLEANUP-verificacao",
+      "method": "GET",
+      "path": "/api/v1/groups",
+      "status": 200
+    }
+  ],
+  "apiErrors": [
+    {
+      "step": "T-R11-05-negacao-efetiva",
+      "status": 403,
+      "url": "http://localhost:8090/api/v1/customers"
+    },
+    {
+      "step": "T-R11-05-negacao-efetiva",
+      "status": 403,
+      "url": "http://localhost:8090/api/v1/groups"
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "status": 403,
+      "url": "http://localhost:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "status": 403,
+      "url": "http://localhost:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "status": 403,
+      "url": "http://localhost:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "status": 403,
+      "url": "http://localhost:8090/api/v1/customers?sort=name&direction=asc&page=1&per_page=10"
+    },
+    {
+      "step": "T-R11-05-tela-clientes",
+      "status": 403,
+      "url": "http://localhost:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T-R11-07-erro-ao-salvar",
+      "status": 500,
+      "url": "http://localhost:8090/api/v1/groups/3254/permissions"
+    },
+    {
+      "step": "T-R11-06-isolamento",
+      "status": 404,
+      "url": "http://localhost:8090/api/v1/groups/1003254/permissions"
+    }
+  ],
+  "writeCalls": [
+    {
+      "step": "SETUP-grupo",
+      "method": "POST",
+      "path": "/api/v1/groups"
+    },
+    {
+      "step": "SETUP-usuario",
+      "method": "POST",
+      "path": "/api/v1/users"
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254"
+    },
+    {
+      "step": "T-R11-02-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254/permissions"
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254"
+    },
+    {
+      "step": "T-R11-04-reconceder",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254/permissions"
+    },
+    {
+      "step": "T-R11-07-erro-ao-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254"
+    },
+    {
+      "step": "T-R11-07-erro-ao-salvar",
+      "method": "PUT",
+      "path": "/api/v1/groups/3254/permissions"
+    },
+    {
+      "step": "CLEANUP-usuario",
+      "method": "DELETE",
+      "path": "/api/v1/users/3554"
+    },
+    {
+      "step": "CLEANUP-grupo",
+      "method": "DELETE",
+      "path": "/api/v1/groups/3254"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedPermissionPayloads": [
+    {
+      "step": "T-R11-02-salvar",
+      "url": "http://localhost:8090/api/v1/groups/3254/permissions",
+      "modulesSent": 22
+    }
+  ]
+}
