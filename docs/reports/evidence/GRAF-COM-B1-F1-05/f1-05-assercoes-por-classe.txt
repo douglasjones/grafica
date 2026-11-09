@@ -1,0 +1,14 @@
+# Assercoes por classe — ambiente isolado x arvore de diagnostico (iso + testes do B0 + AuditLogService do working tree)
+
+iso : 19 classes
+diag: 21 classes
+
+## Diferenca (diff dos TSV)
+0a1
+> var/www/html/tests/Feature/AuditLogOriginTest.php	4	30
+4a6
+> var/www/html/tests/Feature/CompanyIsolationHarnessTest.php	1	26
+
+## Totais
+iso   testes=214 assercoes=3675
+diag  testes=219 assercoes=3731

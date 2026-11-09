@@ -1,0 +1,613 @@
+{
+    "suite": "GRAF-COM-B1-F1-02 — diferencial regra por regra do R-16 (memória, sem escrita)",
+    "environment": {
+        "app_env": "local",
+        "db_database": "gpros_grafica_dev",
+        "mode": "in-memory (nenhum modelo persistido; nenhuma escrita)"
+    },
+    "summary": {
+        "cases": 20,
+        "identical": 18,
+        "explained_by_r13_f1_setup_cost_mode": 2,
+        "unexplained": 0,
+        "expectations_met": 20
+    },
+    "verdict": {
+        "rules_equivalent": true,
+        "expectations_independently_confirmed": true,
+        "database_untouched": true,
+        "approved": true
+    },
+    "rules_exercised": [
+        "version.no_stages",
+        "version.base_unit_mismatch",
+        "version.commercial_unit_factor_missing",
+        "item.inactive",
+        "stage.operation_inactive",
+        "stage.setup_time_missing",
+        "stage.setup_cost_missing",
+        "stage.run_time_missing",
+        "stage.primary_resource_missing",
+        "stage.resource_inactive",
+        "stage.material_inactive",
+        "material.material_unit_factor_missing",
+        "material.base_unit_factor_missing",
+        "outsourced.cost_missing",
+        "outsourced.basis_missing"
+    ],
+    "database": {
+        "statements_distinct": [
+            "select count(*) as total, max(updated_at) as last from `technical_sheet_versions` limit 1",
+            "select count(*) as total, max(updated_at) as last from `technical_sheet_versions` limit 1"
+        ],
+        "statements_total": 2,
+        "non_select_statements": [],
+        "versions_before": {
+            "total": 12,
+            "last": "2026-10-26 16:30:14"
+        },
+        "versions_after": {
+            "total": 12,
+            "last": "2026-10-26 16:30:14"
+        },
+        "snapshot_unchanged": true
+    },
+    "cases": [
+        {
+            "id": "C-01",
+            "rule": "version.no_stages",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "version.no_stages"
+            ],
+            "expected_f1": [
+                "version.no_stages"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "version.no_stages"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "version.no_stages"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-02",
+            "rule": "version.base_unit_mismatch",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "version.base_unit_mismatch"
+            ],
+            "expected_f1": [
+                "version.base_unit_mismatch"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "version.base_unit_mismatch"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "version.base_unit_mismatch"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-03",
+            "rule": "version.commercial_unit_factor_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "version.commercial_unit_factor_missing"
+            ],
+            "expected_f1": [
+                "version.commercial_unit_factor_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "version.commercial_unit_factor_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "version.commercial_unit_factor_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-04",
+            "rule": "item.inactive",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "item.inactive"
+            ],
+            "expected_f1": [
+                "item.inactive"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "item.inactive"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "item.inactive"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-05",
+            "rule": "stage.operation_inactive",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.operation_inactive"
+            ],
+            "expected_f1": [
+                "stage.operation_inactive"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.operation_inactive"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.operation_inactive"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-06",
+            "rule": "stage.setup_time_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.setup_time_missing"
+            ],
+            "expected_f1": [
+                "stage.setup_time_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_time_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_time_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-07",
+            "rule": "stage.setup_cost_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.setup_cost_missing"
+            ],
+            "expected_f1": [
+                "stage.setup_cost_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_cost_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_cost_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-08",
+            "rule": "stage.run_time_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.run_time_missing"
+            ],
+            "expected_f1": [
+                "stage.run_time_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.run_time_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.run_time_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-09",
+            "rule": "stage.primary_resource_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.primary_resource_missing"
+            ],
+            "expected_f1": [
+                "stage.primary_resource_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.primary_resource_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.primary_resource_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-10",
+            "rule": "stage.resource_inactive",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.resource_inactive"
+            ],
+            "expected_f1": [
+                "stage.resource_inactive"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.resource_inactive"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.resource_inactive"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-11",
+            "rule": "stage.material_inactive",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.material_inactive"
+            ],
+            "expected_f1": [
+                "stage.material_inactive"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.material_inactive"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.material_inactive"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-12",
+            "rule": "material.material_unit_factor_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "material.material_unit_factor_missing"
+            ],
+            "expected_f1": [
+                "material.material_unit_factor_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "material.material_unit_factor_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "material.material_unit_factor_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-13",
+            "rule": "material.base_unit_factor_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "material.base_unit_factor_missing"
+            ],
+            "expected_f1": [
+                "material.base_unit_factor_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "material.base_unit_factor_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "material.base_unit_factor_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-14",
+            "rule": "outsourced.cost_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "outsourced.cost_missing"
+            ],
+            "expected_f1": [
+                "outsourced.cost_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "outsourced.cost_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "outsourced.cost_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-15",
+            "rule": "outsourced.basis_missing",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "outsourced.basis_missing"
+            ],
+            "expected_f1": [
+                "outsourced.basis_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "outsourced.basis_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "outsourced.basis_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-16",
+            "rule": "(nenhuma pendência)",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [],
+            "expected_f1": [],
+            "head": {
+                "ready": true,
+                "codes": []
+            },
+            "f1": {
+                "ready": true,
+                "codes": []
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-17",
+            "rule": "stage.setup_cost_missing × modalidade resource",
+            "identical": false,
+            "classification": "explained_by_r13_f1_setup_cost_mode",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.setup_cost_missing"
+            ],
+            "expected_f1": [],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_cost_missing"
+                ]
+            },
+            "f1": {
+                "ready": true,
+                "codes": []
+            },
+            "messages_equal": false,
+            "paths_equal": false
+        },
+        {
+            "id": "C-18",
+            "rule": "stage.setup_cost_missing × modalidade stage_plus_resource",
+            "identical": false,
+            "classification": "explained_by_r13_f1_setup_cost_mode",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.setup_cost_missing"
+            ],
+            "expected_f1": [
+                "stage.setup_cost_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_cost_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_cost_missing"
+                ]
+            },
+            "messages_equal": false,
+            "paths_equal": true
+        },
+        {
+            "id": "C-19",
+            "rule": "stage.setup_cost_missing × modalidade legada (ausente)",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "stage.setup_cost_missing"
+            ],
+            "expected_f1": [
+                "stage.setup_cost_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_cost_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "stage.setup_cost_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        },
+        {
+            "id": "C-20",
+            "rule": "ordem com múltiplos bloqueios em duas etapas",
+            "identical": true,
+            "classification": "identical",
+            "expectation_met": true,
+            "expected_head": [
+                "version.base_unit_mismatch",
+                "item.inactive",
+                "stage.operation_inactive",
+                "stage.setup_time_missing",
+                "stage.run_time_missing",
+                "stage.primary_resource_missing",
+                "stage.material_inactive",
+                "material.base_unit_factor_missing"
+            ],
+            "expected_f1": [
+                "version.base_unit_mismatch",
+                "item.inactive",
+                "stage.operation_inactive",
+                "stage.setup_time_missing",
+                "stage.run_time_missing",
+                "stage.primary_resource_missing",
+                "stage.material_inactive",
+                "material.base_unit_factor_missing"
+            ],
+            "head": {
+                "ready": false,
+                "codes": [
+                    "version.base_unit_mismatch",
+                    "item.inactive",
+                    "stage.operation_inactive",
+                    "stage.setup_time_missing",
+                    "stage.run_time_missing",
+                    "stage.primary_resource_missing",
+                    "stage.material_inactive",
+                    "material.base_unit_factor_missing"
+                ]
+            },
+            "f1": {
+                "ready": false,
+                "codes": [
+                    "version.base_unit_mismatch",
+                    "item.inactive",
+                    "stage.operation_inactive",
+                    "stage.setup_time_missing",
+                    "stage.run_time_missing",
+                    "stage.primary_resource_missing",
+                    "stage.material_inactive",
+                    "material.base_unit_factor_missing"
+                ]
+            },
+            "messages_equal": true,
+            "paths_equal": true
+        }
+    ]
+}

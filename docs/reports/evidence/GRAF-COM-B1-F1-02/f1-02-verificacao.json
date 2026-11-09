@@ -1,0 +1,1850 @@
+{
+    "task": "GRAF-COM-B1-F1-02",
+    "read_only": true,
+    "head_commit": "32b0c0b",
+    "environment": {
+        "app_env": "local",
+        "db_connection": "mysql",
+        "db_database": "gpros_grafica_dev",
+        "db_host": "mysql",
+        "server": {
+            "db": "gpros_grafica_dev",
+            "host": "7b4482c1e85b",
+            "version": "8.0.46"
+        },
+        "companies": 1,
+        "versions": 12,
+        "active_versions": 8
+    },
+    "snapshot_before": {
+        "counts": {
+            "technical_sheets": 10,
+            "technical_sheet_versions": 12,
+            "technical_sheet_stages": 9,
+            "technical_sheet_stage_materials": 11,
+            "technical_sheet_stage_resources": 9,
+            "technical_sheet_variables": 11,
+            "materials": 5,
+            "productive_resources": 3,
+            "productive_operations": 8,
+            "audit_logs": null
+        },
+        "last_update": {
+            "technical_sheets": "2026-10-26 16:30:14",
+            "technical_sheet_versions": "2026-10-26 16:30:14",
+            "technical_sheet_stages": "2026-10-26 16:30:14",
+            "technical_sheet_stage_materials": "2026-10-26 16:30:14",
+            "technical_sheet_stage_resources": "2026-10-26 16:30:14",
+            "technical_sheet_variables": "2026-10-21 16:40:51",
+            "materials": "2026-10-26 15:18:46",
+            "productive_resources": "2026-10-26 15:31:17",
+            "productive_operations": "2026-10-21 07:32:52",
+            "audit_logs": null
+        }
+    },
+    "snapshot_after": {
+        "counts": {
+            "technical_sheets": 10,
+            "technical_sheet_versions": 12,
+            "technical_sheet_stages": 9,
+            "technical_sheet_stage_materials": 11,
+            "technical_sheet_stage_resources": 9,
+            "technical_sheet_variables": 11,
+            "materials": 5,
+            "productive_resources": 3,
+            "productive_operations": 8,
+            "audit_logs": null
+        },
+        "last_update": {
+            "technical_sheets": "2026-10-26 16:30:14",
+            "technical_sheet_versions": "2026-10-26 16:30:14",
+            "technical_sheet_stages": "2026-10-26 16:30:14",
+            "technical_sheet_stage_materials": "2026-10-26 16:30:14",
+            "technical_sheet_stage_resources": "2026-10-26 16:30:14",
+            "technical_sheet_variables": "2026-10-21 16:40:51",
+            "materials": "2026-10-26 15:18:46",
+            "productive_resources": "2026-10-26 15:31:17",
+            "productive_operations": "2026-10-21 07:32:52",
+            "audit_logs": null
+        }
+    },
+    "checks": {
+        "readiness_reconstructed_vs_head": {
+            "total": 11,
+            "equal": 11,
+            "diff": []
+        },
+        "readiness_evaluate_vs_composition": {
+            "total": 11,
+            "equal": 11,
+            "diff": []
+        },
+        "envelope_calculate_vs_expected": {
+            "total": 44,
+            "equal": 44,
+            "diff": []
+        },
+        "result_calculate_vs_composition": {
+            "total": 32,
+            "equal": 32,
+            "diff": []
+        },
+        "insumos_relations_vs_company_query": {
+            "total": 44,
+            "equal": 44,
+            "diff": []
+        },
+        "foreign_company_blocked": {
+            "total": 44,
+            "blocked": 44,
+            "diff": []
+        },
+        "determinism": {
+            "total": 11,
+            "equal": 11,
+            "diff": []
+        }
+    },
+    "gate_coverage": {
+        "D-5": 12,
+        "R-16": 0,
+        "D-2": 0,
+        "conta": 32
+    },
+    "blocker_code_coverage": {
+        "version.no_stages": 2
+    },
+    "versions": [
+        {
+            "version_id": 32,
+            "company_id": 2,
+            "sheet_id": 28,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1000.0000",
+            "base_unit": "unit",
+            "links": {
+                "stages": 1,
+                "materials": 2,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0067",
+                        "time": "96.2006",
+                        "setup": "25.5000",
+                        "setup_stage": "25.5000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "121.7073",
+                        "unit_cost": "1217073.474683"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "1217073.474683"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "67.0614",
+                        "time": "102.6133",
+                        "setup": "25.5000",
+                        "setup_stage": "25.5000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "195.1747",
+                        "unit_cost": "195.174683"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "195.174683"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "67061.3500",
+                        "time": "6509.5333",
+                        "setup": "25.5000",
+                        "setup_stage": "25.5000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "73596.3833",
+                        "unit_cost": "73.596383"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "73.596383"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "67094.8807",
+                        "time": "6608.9400",
+                        "setup": "51.0000",
+                        "setup_stage": "51.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "73754.8207",
+                        "unit_cost": "73.717962"
+                    },
+                    "setup_batches": 2,
+                    "unit_cost": "73.717962"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 5,
+                        "reference_cost": "38.9000"
+                    },
+                    {
+                        "material_id": 2,
+                        "reference_cost": "2.3470"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 34,
+            "company_id": 2,
+            "sheet_id": 29,
+            "version": 1,
+            "status": "draft",
+            "base_quantity": "100.0000",
+            "base_unit": "unit",
+            "links": {
+                "stages": 0,
+                "materials": 0,
+                "resources": 0
+            },
+            "readiness": null,
+            "readiness_head": null,
+            "readiness_equal": null,
+            "quantities": [],
+            "notes": [
+                "load: Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException: Ficha técnica não encontrada."
+            ],
+            "calculate_on_orphan": {
+                "ok": false,
+                "exception": "Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException",
+                "message": "Ficha técnica não encontrada."
+            }
+        },
+        {
+            "version_id": 35,
+            "company_id": 2,
+            "sheet_id": 30,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "thousand",
+            "links": {
+                "stages": 1,
+                "materials": 1,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0024",
+                        "time": "64.1333",
+                        "setup": "35.0000",
+                        "setup_stage": "35.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "99.1358",
+                        "unit_cost": "991357.667765"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "991357.667765"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "24.1741",
+                        "time": "64.2937",
+                        "setup": "35.0000",
+                        "setup_stage": "35.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "123.4678",
+                        "unit_cost": "123.467767"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "123.467767"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "24174.1000",
+                        "time": "64293.6667",
+                        "setup": "35000.0000",
+                        "setup_stage": "35000.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "123467.7667",
+                        "unit_cost": "123.467767"
+                    },
+                    "setup_batches": 1000,
+                    "unit_cost": "123.467767"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "24186.1871",
+                        "time": "64357.8802",
+                        "setup": "35035.0000",
+                        "setup_stage": "35035.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "123579.0672",
+                        "unit_cost": "123.517309"
+                    },
+                    "setup_batches": 1001,
+                    "unit_cost": "123.517309"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 2,
+                        "reference_cost": "2.3470"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 36,
+            "company_id": 2,
+            "sheet_id": 31,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "square_meter",
+            "links": {
+                "stages": 1,
+                "materials": 1,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0207",
+                        "time": "48.1008",
+                        "setup": "40.0000",
+                        "setup_stage": "40.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "88.1215",
+                        "unit_cost": "881214.680290"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "881214.680290"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "206.6636",
+                        "time": "56.1167",
+                        "setup": "40.0000",
+                        "setup_stage": "40.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "302.7803",
+                        "unit_cost": "302.780292"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "302.780292"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "206663.6250",
+                        "time": "56116.6667",
+                        "setup": "40000.0000",
+                        "setup_stage": "40000.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "302780.2917",
+                        "unit_cost": "302.780292"
+                    },
+                    "setup_batches": 1000,
+                    "unit_cost": "302.780292"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "206766.9568",
+                        "time": "56168.7750",
+                        "setup": "40040.0000",
+                        "setup_stage": "40040.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "302975.7318",
+                        "unit_cost": "302.824320"
+                    },
+                    "setup_batches": 1001,
+                    "unit_cost": "302.824320"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 3,
+                        "reference_cost": "187.4500"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 37,
+            "company_id": 2,
+            "sheet_id": 32,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "unit",
+            "links": {
+                "stages": 1,
+                "materials": 1,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0156",
+                        "time": "96.2144",
+                        "setup": "60.0000",
+                        "setup_stage": "60.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "156.2300",
+                        "unit_cost": "1562300.360000"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "1562300.360000"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "156.0600",
+                        "time": "240.5000",
+                        "setup": "60.0000",
+                        "setup_stage": "60.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "456.5600",
+                        "unit_cost": "456.560000"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "456.560000"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "156060.0000",
+                        "time": "240500.0000",
+                        "setup": "60000.0000",
+                        "setup_stage": "60000.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "456560.0000",
+                        "unit_cost": "456.560000"
+                    },
+                    "setup_batches": 1000,
+                    "unit_cost": "456.560000"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "156138.0300",
+                        "time": "240668.3500",
+                        "setup": "60060.0000",
+                        "setup_stage": "60060.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "456866.3800",
+                        "unit_cost": "456.638061"
+                    },
+                    "setup_batches": 1001,
+                    "unit_cost": "456.638061"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 4,
+                        "reference_cost": "12.7500"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 38,
+            "company_id": 2,
+            "sheet_id": 33,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "unit",
+            "links": {
+                "stages": 1,
+                "materials": 1,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0273",
+                        "time": "80.1859",
+                        "setup": "35.0000",
+                        "setup_stage": "35.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "115.2132",
+                        "unit_cost": "1152132.144665"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "1152132.144665"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "273.0780",
+                        "time": "272.5667",
+                        "setup": "35.0000",
+                        "setup_stage": "35.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "580.6447",
+                        "unit_cost": "580.644667"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "580.644667"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "273078.0000",
+                        "time": "272566.6667",
+                        "setup": "35000.0000",
+                        "setup_stage": "35000.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "580644.6667",
+                        "unit_cost": "580.644667"
+                    },
+                    "setup_batches": 1000,
+                    "unit_cost": "580.644667"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "273214.5390",
+                        "time": "272743.0333",
+                        "setup": "35035.0000",
+                        "setup_stage": "35035.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "580992.5723",
+                        "unit_cost": "580.702221"
+                    },
+                    "setup_batches": 1001,
+                    "unit_cost": "580.702221"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 5,
+                        "reference_cost": "38.9000"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 43,
+            "company_id": 2,
+            "sheet_id": 28,
+            "version": 7,
+            "status": "draft",
+            "base_quantity": "1000.0000",
+            "base_unit": "unit",
+            "links": {
+                "stages": 1,
+                "materials": 2,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1000": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1000.5": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 5,
+                        "reference_cost": "38.9000"
+                    },
+                    {
+                        "material_id": 2,
+                        "reference_cost": "2.3470"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 44,
+            "company_id": 2,
+            "sheet_id": 30,
+            "version": 2,
+            "status": "draft",
+            "base_quantity": "1.0000",
+            "base_unit": "thousand",
+            "links": {
+                "stages": 0,
+                "materials": 0,
+                "resources": 0
+            },
+            "readiness": {
+                "ready": false,
+                "codes": [
+                    "version.no_stages"
+                ]
+            },
+            "readiness_head": {
+                "ready": false,
+                "codes": [
+                    "version.no_stages"
+                ]
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1000": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1000.5": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [],
+                "resources": []
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 210,
+            "company_id": 2,
+            "sheet_id": 180,
+            "version": 1,
+            "status": "draft",
+            "base_quantity": "1.0000",
+            "base_unit": "square_meter",
+            "links": {
+                "stages": 0,
+                "materials": 0,
+                "resources": 0
+            },
+            "readiness": {
+                "ready": false,
+                "codes": [
+                    "version.no_stages"
+                ]
+            },
+            "readiness_head": {
+                "ready": false,
+                "codes": [
+                    "version.no_stages"
+                ]
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1000": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                },
+                "1000.5": {
+                    "gate": "D-5",
+                    "envelope_equal": true,
+                    "result_equal": null,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": false,
+                    "codes": [
+                        "version.not_active"
+                    ],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": null,
+                    "setup_batches": null,
+                    "unit_cost": null
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [],
+                "resources": []
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 211,
+            "company_id": 2,
+            "sheet_id": 181,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "square_meter",
+            "links": {
+                "stages": 1,
+                "materials": 1,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0207",
+                        "time": "48.1008",
+                        "setup": "40.0000",
+                        "setup_stage": "40.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "88.1215",
+                        "unit_cost": "881214.680290"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "881214.680290"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "206.6636",
+                        "time": "56.1167",
+                        "setup": "40.0000",
+                        "setup_stage": "40.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "302.7803",
+                        "unit_cost": "302.780292"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "302.780292"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "206663.6250",
+                        "time": "56116.6667",
+                        "setup": "40000.0000",
+                        "setup_stage": "40000.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "302780.2917",
+                        "unit_cost": "302.780292"
+                    },
+                    "setup_batches": 1000,
+                    "unit_cost": "302.780292"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "206766.9568",
+                        "time": "56168.7750",
+                        "setup": "40040.0000",
+                        "setup_stage": "40040.0000",
+                        "setup_resource": "0.0000",
+                        "outsourced": "0.0000",
+                        "total": "302975.7318",
+                        "unit_cost": "302.824320"
+                    },
+                    "setup_batches": 1001,
+                    "unit_cost": "302.824320"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 3,
+                        "reference_cost": "187.4500"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 212,
+            "company_id": 2,
+            "sheet_id": 182,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "square_meter",
+            "links": {
+                "stages": 1,
+                "materials": 1,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0187",
+                        "time": "96.2144",
+                        "setup": "22.7500",
+                        "setup_stage": "0.0000",
+                        "setup_resource": "22.7500",
+                        "outsourced": "0.0000",
+                        "total": "118.9832",
+                        "unit_cost": "1189831.750000"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "1189831.750000"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "187.4500",
+                        "time": "240.5000",
+                        "setup": "22.7500",
+                        "setup_stage": "0.0000",
+                        "setup_resource": "22.7500",
+                        "outsourced": "0.0000",
+                        "total": "450.7000",
+                        "unit_cost": "450.700000"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "450.700000"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "187450.0000",
+                        "time": "240500.0000",
+                        "setup": "22750.0000",
+                        "setup_stage": "0.0000",
+                        "setup_resource": "22750.0000",
+                        "outsourced": "0.0000",
+                        "total": "450700.0000",
+                        "unit_cost": "450.700000"
+                    },
+                    "setup_batches": 1000,
+                    "unit_cost": "450.700000"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "187543.7250",
+                        "time": "240668.3500",
+                        "setup": "22772.7500",
+                        "setup_stage": "0.0000",
+                        "setup_resource": "22772.7500",
+                        "outsourced": "0.0000",
+                        "total": "450984.8250",
+                        "unit_cost": "450.759445"
+                    },
+                    "setup_batches": 1001,
+                    "unit_cost": "450.759445"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 3,
+                        "reference_cost": "187.4500"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        },
+        {
+            "version_id": 213,
+            "company_id": 2,
+            "sheet_id": 183,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "square_meter",
+            "links": {
+                "stages": 1,
+                "materials": 1,
+                "resources": 1
+            },
+            "readiness": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_head": {
+                "ready": true,
+                "codes": []
+            },
+            "readiness_equal": true,
+            "quantities": {
+                "0.0001": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "0.0375",
+                        "time": "80.1859",
+                        "setup": "57.7500",
+                        "setup_stage": "35.0000",
+                        "setup_resource": "22.7500",
+                        "outsourced": "0.0000",
+                        "total": "137.9734",
+                        "unit_cost": "1379733.966665"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "1379733.966665"
+                },
+                "1": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "374.9000",
+                        "time": "272.5667",
+                        "setup": "57.7500",
+                        "setup_stage": "35.0000",
+                        "setup_resource": "22.7500",
+                        "outsourced": "0.0000",
+                        "total": "705.2167",
+                        "unit_cost": "705.216667"
+                    },
+                    "setup_batches": 1,
+                    "unit_cost": "705.216667"
+                },
+                "1000": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "374900.0000",
+                        "time": "272566.6667",
+                        "setup": "57750.0000",
+                        "setup_stage": "35000.0000",
+                        "setup_resource": "22750.0000",
+                        "outsourced": "0.0000",
+                        "total": "705216.6667",
+                        "unit_cost": "705.216667"
+                    },
+                    "setup_batches": 1000,
+                    "unit_cost": "705.216667"
+                },
+                "1000.5": {
+                    "gate": "conta",
+                    "envelope_equal": true,
+                    "result_equal": true,
+                    "insumos_equal": true,
+                    "foreign_blocked": true,
+                    "ready": true,
+                    "codes": [],
+                    "exception": null,
+                    "composition_exception": null,
+                    "totals": {
+                        "materials": "375087.4500",
+                        "time": "272743.0333",
+                        "setup": "57807.7500",
+                        "setup_stage": "35035.0000",
+                        "setup_resource": "22772.7500",
+                        "outsourced": "0.0000",
+                        "total": "705638.2333",
+                        "unit_cost": "705.285591"
+                    },
+                    "setup_batches": 1001,
+                    "unit_cost": "705.285591"
+                }
+            },
+            "notes": [],
+            "insumos": {
+                "materials": [
+                    {
+                        "material_id": 3,
+                        "reference_cost": "187.4500"
+                    }
+                ],
+                "resources": [
+                    {
+                        "productive_resource_id": 1,
+                        "hourly_cost": "192.4000"
+                    }
+                ]
+            },
+            "deterministic": true,
+            "quantity_zero_guard": {
+                "calculate": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ],
+                "calculateComposition": [
+                    false,
+                    "Illuminate\\Validation\\ValidationException",
+                    "A quantidade deve ser maior que zero."
+                ]
+            }
+        }
+    ],
+    "results": [
+        {
+            "version_id": 32,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "67061.3500",
+                "time": "6509.5333",
+                "setup": "25.5000",
+                "setup_stage": "25.5000",
+                "setup_resource": "0.0000",
+                "outsourced": "0.0000",
+                "total": "73596.3833",
+                "unit_cost": "73.596383"
+            },
+            "unit_cost": "73.596383",
+            "setup_batches": 1
+        },
+        {
+            "version_id": 35,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "24174.1000",
+                "time": "64293.6667",
+                "setup": "35000.0000",
+                "setup_stage": "35000.0000",
+                "setup_resource": "0.0000",
+                "outsourced": "0.0000",
+                "total": "123467.7667",
+                "unit_cost": "123.467767"
+            },
+            "unit_cost": "123.467767",
+            "setup_batches": 1000
+        },
+        {
+            "version_id": 36,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "206663.6250",
+                "time": "56116.6667",
+                "setup": "40000.0000",
+                "setup_stage": "40000.0000",
+                "setup_resource": "0.0000",
+                "outsourced": "0.0000",
+                "total": "302780.2917",
+                "unit_cost": "302.780292"
+            },
+            "unit_cost": "302.780292",
+            "setup_batches": 1000
+        },
+        {
+            "version_id": 37,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "156060.0000",
+                "time": "240500.0000",
+                "setup": "60000.0000",
+                "setup_stage": "60000.0000",
+                "setup_resource": "0.0000",
+                "outsourced": "0.0000",
+                "total": "456560.0000",
+                "unit_cost": "456.560000"
+            },
+            "unit_cost": "456.560000",
+            "setup_batches": 1000
+        },
+        {
+            "version_id": 38,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "273078.0000",
+                "time": "272566.6667",
+                "setup": "35000.0000",
+                "setup_stage": "35000.0000",
+                "setup_resource": "0.0000",
+                "outsourced": "0.0000",
+                "total": "580644.6667",
+                "unit_cost": "580.644667"
+            },
+            "unit_cost": "580.644667",
+            "setup_batches": 1000
+        },
+        {
+            "version_id": 211,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "206663.6250",
+                "time": "56116.6667",
+                "setup": "40000.0000",
+                "setup_stage": "40000.0000",
+                "setup_resource": "0.0000",
+                "outsourced": "0.0000",
+                "total": "302780.2917",
+                "unit_cost": "302.780292"
+            },
+            "unit_cost": "302.780292",
+            "setup_batches": 1000
+        },
+        {
+            "version_id": 212,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "187450.0000",
+                "time": "240500.0000",
+                "setup": "22750.0000",
+                "setup_stage": "0.0000",
+                "setup_resource": "22750.0000",
+                "outsourced": "0.0000",
+                "total": "450700.0000",
+                "unit_cost": "450.700000"
+            },
+            "unit_cost": "450.700000",
+            "setup_batches": 1000
+        },
+        {
+            "version_id": 213,
+            "status": "active",
+            "quantity": "1000",
+            "totals": {
+                "materials": "374900.0000",
+                "time": "272566.6667",
+                "setup": "57750.0000",
+                "setup_stage": "35000.0000",
+                "setup_resource": "22750.0000",
+                "outsourced": "0.0000",
+                "total": "705216.6667",
+                "unit_cost": "705.216667"
+            },
+            "unit_cost": "705.216667",
+            "setup_batches": 1000
+        }
+    ],
+    "non_select_statements": [],
+    "statements_total": 2006,
+    "snapshot_unchanged": true,
+    "statements_sample": [
+        "select database() as db, @@hostname as host, version() as version",
+        "select count(*) as aggregate from `companies`",
+        "select count(*) as aggregate from `technical_sheet_versions`",
+        "select count(*) as aggregate from `technical_sheet_versions` where `status` = ?",
+        "select count(*) as aggregate from `technical_sheets`",
+        "select max(`updated_at`) as aggregate from `technical_sheets`",
+        "select max(`updated_at`) as aggregate from `technical_sheet_versions`",
+        "select count(*) as aggregate from `technical_sheet_stages`",
+        "select max(`updated_at`) as aggregate from `technical_sheet_stages`",
+        "select count(*) as aggregate from `technical_sheet_stage_materials`",
+        "select max(`updated_at`) as aggregate from `technical_sheet_stage_materials`",
+        "select count(*) as aggregate from `technical_sheet_stage_resources`",
+        "select max(`updated_at`) as aggregate from `technical_sheet_stage_resources`",
+        "select count(*) as aggregate from `technical_sheet_variables`",
+        "select max(`updated_at`) as aggregate from `technical_sheet_variables`",
+        "select count(*) as aggregate from `materials`",
+        "select max(`updated_at`) as aggregate from `materials`",
+        "select count(*) as aggregate from `productive_resources`",
+        "select max(`updated_at`) as aggregate from `productive_resources`",
+        "select count(*) as aggregate from `productive_operations`",
+        "select max(`updated_at`) as aggregate from `productive_operations`",
+        "select exists (select 1 from information_schema.tables where table_schema = 'gpros_grafica_dev' and table_name = 'audit_logs' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`",
+        "select max(`id`) as aggregate from `companies` where `id` > ?",
+        "select `id`, `company_id`, `technical_sheet_id`, `version`, `status`, `base_quantity`, `base_unit` from `technical_sheet_versions` order by `id` asc",
+        "select `technical_sheets`.*, (select count(*) from `technical_sheet_versions` where `technical_sheets`.`id` = `technical_sheet_versions`.`technical_sheet_id`) as `versions_count` from `technical_sheets` where `company_id` = ? and `technical_sheets`.`id` = ? and `technical_sheets`.`deleted_at` is null limit 1",
+        "select `id`, `company_id`, `code`, `name`, `unit`, `status` from `catalog_items` where `catalog_items`.`id` in (6) and `catalog_items`.`deleted_at` is null",
+        "select `technical_sheet_versions`.*, (select count(*) from `technical_sheet_stages` where `technical_sheet_versions`.`id` = `technical_sheet_stages`.`technical_sheet_version_id`) as `stages_count` from `technical_sheet_versions` where `technical_sheet_versions`.`technical_sheet_id` in (28) order by `version` desc",
+        "select `id`, `name` from `users` where `users`.`id` in (2)",
+        "select `technical_sheet_versions`.*, (select count(*) from `technical_sheet_stages` where `technical_sheet_versions`.`id` = `technical_sheet_stages`.`technical_sheet_version_id`) as `stages_count` from `technical_sheet_versions` inner join (select max(`technical_sheet_versions`.`id`) as `id_aggregate`, min(`technical_sheet_versions`.`version`) as `version_aggregate`, `technical_sheet_versions`.`technical_sheet_id` from `technical_sheet_versions` inner join (select max(`technical_sheet_versions`.`version`) as `version_aggregate`, `technical_sheet_versions`.`technical_sheet_id` from `technical_sheet_versions` where `technical_sheet_versions`.`technical_sheet_id` in (28) group by `technical_sheet_versions`.`technical_sheet_id`) as `currentVersion` on `currentVersion`.`version_aggregate` = `technical_sheet_versions`.`version` and `currentVersion`.`technical_sheet_id` = `technical_sheet_versions`.`technical_sheet_id` group by `technical_sheet_versions`.`technical_sheet_id`) as `currentVersion` on `currentVersion`.`id_aggregate` = `technical_sheet_versions`.`id` and `currentVersion`.`version_aggregate` = `technical_sheet_versions`.`version` and `currentVersion`.`technical_sheet_id` = `technical_sheet_versions`.`technical_sheet_id`",
+        "select * from `technical_sheet_stages` where `technical_sheet_stages`.`technical_sheet_version_id` in (43) order by `sequence` asc",
+        "select * from `productive_operations` where `productive_operations`.`id` in (5) and `productive_operations`.`deleted_at` is null",
+        "select * from `technical_sheet_stage_resources` where `technical_sheet_stage_resources`.`technical_sheet_stage_id` in (36) order by `is_primary` desc, `id` asc",
+        "select * from `productive_resources` where `productive_resources`.`id` in (1) and `productive_resources`.`deleted_at` is null",
+        "select * from `technical_sheet_stage_materials` where `technical_sheet_stage_materials`.`technical_sheet_stage_id` in (36) order by `id` asc",
+        "select * from `materials` where `materials`.`id` in (2, 5) and `materials`.`deleted_at` is null",
+        "select * from `technical_sheet_variables` where `technical_sheet_variables`.`technical_sheet_version_id` in (43) order by `position` asc, `name` asc",
+        "select * from `technical_sheets` where `company_id` = ? and `technical_sheets`.`id` = ? and `technical_sheets`.`deleted_at` is null limit 1",
+        "select `technical_sheet_versions`.*, (select count(*) from `technical_sheet_stages` where `technical_sheet_versions`.`id` = `technical_sheet_stages`.`technical_sheet_version_id`) as `stages_count` from `technical_sheet_versions` where `company_id` = ? and `technical_sheet_id` = ? and `technical_sheet_versions`.`id` = ? limit 1",
+        "select * from `technical_sheet_stages` where `technical_sheet_stages`.`technical_sheet_version_id` in (32) order by `sequence` asc",
+        "select * from `technical_sheet_stage_resources` where `technical_sheet_stage_resources`.`technical_sheet_stage_id` in (26) order by `is_primary` desc, `id` asc"
+    ],
+    "readiness_diff_classification": {
+        "total": 0,
+        "explained_by_r13_f1_setup_cost_mode": 0,
+        "unexplained": 0
+    },
+    "verdict": {
+        "readiness_equivalent": true,
+        "envelope_equivalent": true,
+        "result_equivalent": true,
+        "insumos_equivalent": true,
+        "company_isolation_held": true,
+        "deterministic": true,
+        "database_untouched": true,
+        "approved": true
+    }
+}

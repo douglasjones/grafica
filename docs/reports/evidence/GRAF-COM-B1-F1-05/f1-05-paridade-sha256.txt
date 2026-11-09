@@ -1,0 +1,35 @@
+# GRAF-COM-B1-F1-05 — paridade sha256 working tree x ambiente isolado (32 itens)
+OK   29bc2f41037683aa9e6361b97f151d86a40a8cc3845676e7f1fbe63236c67c4e  backend/app/Modules/TechnicalSheets/Support/Cost/CompositionMaterialLink.php
+OK   8c10480a9373f747145c0e429f93ac88b81b26e154b6c539a57a62817b7aef8d  backend/app/Modules/TechnicalSheets/Support/Cost/CompositionResourceLink.php
+OK   eabf10795c8ab43aac0474ee8b4a83759a902934f035d11cf355b87e107a3d9b  backend/app/Modules/TechnicalSheets/Support/Cost/CompositionStage.php
+OK   0adf040354b936467594b8b7ad3fa815f42080f4d1951d52ee1298f7a39a1124  backend/app/Modules/TechnicalSheets/Support/Cost/CostInsumoMap.php
+OK   2b87cfb42aa131994a6f66776603e95d0a291317656f34912c8c8395c7a251db  backend/app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostComposition.php
+OK   35e9cbf4416df843cff9c28e76760e6b27503c78ac217569febd50d016d4b209  backend/app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostCompositionProjector.php
+OK   d6137c9630c2b740ad22d5a0716b45e77c686f942842c91138a6b0563c481217  backend/app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostInsumoResolver.php
+OK   8c727448a2988fc1a819689dfcc9aef91fc9352d450faa40fd82c1b6a858f5c6  backend/app/Modules/TechnicalSheets/Services/TechnicalSheetCostService.php
+OK   8e9077fc3a86883efbcdccf4451708f761737087d0f3e898ab3e0a9ede877cd9  backend/app/Modules/TechnicalSheets/Services/TechnicalSheetReadinessService.php
+OK   dc46d16fb6ec7282dc3d69ca8735e248a68bafaacaaed4a273913c282de8764e  backend/app/Modules/TechnicalSheets/Models/TechnicalSheetStage.php
+OK   e1862178a42c5045d202563bd9cef24ae102997e50774190902ebcf5dadd44a2  backend/app/Modules/TechnicalSheets/Services/TechnicalSheetService.php
+OK   b6d0f8517590b50ce4eaa228e3c2acfe28a04a417405c957f3fbc6b74221c9dd  backend/app/Modules/TechnicalSheets/Presenters/TechnicalSheetVersionPresenter.php
+OK   c6fa312c58e528da8477aa8ad71fab9a1110595a3429dcf0c8747326b88c4e01  backend/app/Modules/TechnicalSheets/Requests/Concerns/ValidatesVersionPayload.php
+OK   d79cbb75357babdb2ae3eeca7fbf85b74df235c0f22e4c51ef292e3cf76b58d9  backend/app/Modules/TechnicalSheets/Requests/StoreTechnicalSheetRequest.php
+OK   51f41ed0e3619d9bb38fb6ae3e1237a12e4ae5a174cf7c7630696b2c4c5e2865  backend/app/Modules/TechnicalSheets/Requests/UpdateTechnicalSheetVersionRequest.php
+OK   ec64c487527b7a8d76b389d722519017b9282056871c16d1af7a8c81ba8ac514  backend/database/migrations-core/2026_10_26_120000_add_setup_cost_mode_to_technical_sheet_stages.php
+OK   ffd5066165a02272b72382f78a584fde34f2675dd51e2a43086f33884c780156  backend/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php
+OK   15a5863ee41a198652914795e87551b3366fc2077f82b6e7c0bf806a21d28083  backend/tests/Feature/TechnicalSheetCostCalculationTest.php
+OK   545d9c283feb989b25a1183afcc7861dc2ae5039e8827db57a4745576414b35f  backend/tests/Feature/TechnicalSheetsModuleTest.php
+OK   da27bb4d9789d6c6b75383962811c464181dc4836fb9a61d3576e6ad2d6a6e11  docs/reports/GRAF-COM-B1-ARQ-02.md
+OK   0aa8c8a2d6a055f47b9aad03f4efbe7aebf61e11d2360e01558eeaabce7827ee  docs/reports/GRAF-COM-B1-F1-relatorio.md
+OK   3d28a4daca5a608b6cacf1056127580f4e8eaff37e2ef643247f60eb142e176b  docs/reports/GRAF-COM-B1-F1-02-verificacao.md
+OK   eb3f339a73a9494cf0ccb2f98f90ba6459c0486b79860b402729e392f296282b  docs/reports/GRAF-COM-B1-F1-03-versionamento.md
+OK   a3c10b953f6edfa551f29386d58d9183831fb29686d0ce4dfeff1cd64c21ee70  docs/reports/GRAF-COM-B1-F1-04-commit-composto.md
+OK   d882c472dd9e69ac570c0e8d4fdb5a0c908d6e8a5f6eec0e6328d65929a6a86e  docs/reports/GRAF-BASE-04.R13-F4.2-B3-FIX-relatorio.md
+OK   1340e4bc5ea54ee5de4218793d69df961e7a4b5259e59ce993d1189b6c6b99ce  docs/reports/evidence/GRAF-COM-B1-F1/b1f1-after-restore.log
+OK   b60ae56dda57f071f8d92a6cdd5e01385d3d7a8acb330bda758b4053c5eb3f94  docs/reports/evidence/GRAF-COM-B1-F1/b1f1-negative-control-mutant.log
+OK   22553805add45f9a10219b360bed84a330f6716755b1c9eefc572e83d6be26da  docs/reports/evidence/GRAF-COM-B1-F1/b1f1-php-lint.log
+OK   57e41559d1557d36ba4f72ed09ad582556ee759e27b8d29a1b499424c72acf7a  docs/reports/evidence/GRAF-COM-B1-F1/b1f1-suites.log
+OK   a8344ab441c8c6dce15274850f7832a1cd88464818691fedac21d56a3209b914  docs/reports/evidence/GRAF-COM-B1-F1/b1f1-targeted-tests.log
+OK   c956b33157eb7062c6ae231af1487dfb942f7d9804843eba5cbae23dbff57711  docs/reports/evidence/GRAF-COM-B1-F1-02/f1-02-suites.log
+OK   a0c49fe7a969837a6271008c551eb3edceda4ba6c95531a324341fb18bfeb772  docs/reports/evidence/GRAF-COM-B1-F1-02/f1-02-testes-direcionados.log
+
+paridade_ok=32 divergentes=0

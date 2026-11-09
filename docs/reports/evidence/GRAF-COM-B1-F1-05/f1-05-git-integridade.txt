@@ -1,0 +1,45 @@
+# GRAF-COM-B1-F1-05 — integridade do repositorio principal (somente leitura)
+# captura final: 2026-11-04T14:07:10Z (apos gravar o relatorio e a evidencia)
+
+## HEAD
+32b0c0ba7e21d4cc96828dd919a2002f1a105a6b
+Douglas Jones <douglas.jones.lopes@gmail.com> | Mon Oct 26 10:41:00 2026 -0300 | docs(reports): consolida relatorios tecnicos, auditorias e evidencias de QA
+
+## branch
+main
+
+## git status --porcelain (agregado)
+ 173 ??
+  24 M
+
+## git status --porcelain -uall
+ 420 ??
+  24 M
+
+## arquivos rastreados modificados (os mesmos 24 do F1-04)
+ M AGENTS.md
+ M backend/app/Modules/TechnicalSheets/Models/TechnicalSheetStage.php
+ M backend/app/Modules/TechnicalSheets/Presenters/TechnicalSheetVersionPresenter.php
+ M backend/app/Modules/TechnicalSheets/Requests/Concerns/ValidatesVersionPayload.php
+ M backend/app/Modules/TechnicalSheets/Requests/StoreTechnicalSheetRequest.php
+ M backend/app/Modules/TechnicalSheets/Requests/UpdateTechnicalSheetVersionRequest.php
+ M backend/app/Modules/TechnicalSheets/Services/TechnicalSheetCostService.php
+ M backend/app/Modules/TechnicalSheets/Services/TechnicalSheetReadinessService.php
+ M backend/app/Modules/TechnicalSheets/Services/TechnicalSheetService.php
+ M backend/app/Services/Audit/AuditLogService.php
+ M backend/tests/Feature/TechnicalSheetCostCalculationTest.php
+ M backend/tests/Feature/TechnicalSheetsModuleTest.php
+ M frontend/app/(main)/fichas-tecnicas/TechnicalSheetCostPanel.tsx
+ M frontend/app/(main)/fichas-tecnicas/TechnicalSheetStageCard.tsx
+ M frontend/app/(main)/fichas-tecnicas/TechnicalSheetVersionEditor.tsx
+ M frontend/app/(main)/fichas-tecnicas/[id]/page.tsx
+ M frontend/app/(main)/fichas-tecnicas/nova/page.tsx
+ M frontend/app/(main)/fichas-tecnicas/technicalSheetBlockerTargets.ts
+ M frontend/components/super-agent/SuperAgent.module.css
+ M frontend/components/super-agent/SuperAgentPanel.tsx
+ M frontend/lib/superAgent.ts
+ M frontend/package.json
+ M frontend/services/technicalSheetService.ts
+ M frontend/styles/ui-kit.css
+
+## nenhum comando de escrita no Git foi executado nesta rodada

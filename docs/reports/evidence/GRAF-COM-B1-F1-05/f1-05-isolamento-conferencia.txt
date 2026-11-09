@@ -1,0 +1,17 @@
+# GRAF-COM-B1-F1-05 — conferencia de composicao do ambiente isolado
+rastreados_no_HEAD=821
+novos_de_codigo_do_conjunto=9
+itens_de_documentacao_e_evidencia=13
+bootstrap_cache=2
+artefatos_de_execucao=2  (backend/.phpunit.result.cache e 1 view compilada)
+total_esperado=847
+arquivos_no_iso=847
+
+## Arquivos do iso fora do indice e fora do conjunto autorizado
+backend/.phpunit.result.cache
+backend/bootstrap/cache/packages.php
+backend/bootstrap/cache/services.php
+backend/storage/framework/views/19d1ca22cd8db231f88e0685e9c3a20e.php
+
+## Nao ha .git no ambiente isolado
+confirmado: sem .git

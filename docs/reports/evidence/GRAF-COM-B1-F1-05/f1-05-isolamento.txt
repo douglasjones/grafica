@@ -1,0 +1,64 @@
+# Ambiente isolado — prova de composicao (2026-11-04T13:58:33Z)
+
+## 1. Arquivos rastreados copiados do working tree e restaurados para o HEAD
+##    (14 arquivos modificados e NAO autorizados pelo conjunto)
+OK        AGENTS.md
+OK        backend/app/Services/Audit/AuditLogService.php
+OK        frontend/app/(main)/fichas-tecnicas/TechnicalSheetCostPanel.tsx
+OK        frontend/app/(main)/fichas-tecnicas/TechnicalSheetStageCard.tsx
+OK        frontend/app/(main)/fichas-tecnicas/TechnicalSheetVersionEditor.tsx
+OK        frontend/app/(main)/fichas-tecnicas/[id]/page.tsx
+OK        frontend/app/(main)/fichas-tecnicas/nova/page.tsx
+OK        frontend/app/(main)/fichas-tecnicas/technicalSheetBlockerTargets.ts
+OK        frontend/components/super-agent/SuperAgent.module.css
+OK        frontend/components/super-agent/SuperAgentPanel.tsx
+OK        frontend/lib/superAgent.ts
+OK        frontend/package.json
+OK        frontend/services/technicalSheetService.ts
+OK        frontend/styles/ui-kit.css
+restaurados_ok=14 divergentes=0
+
+## 2. Contagem de arquivos do ambiente isolado (fora de backend/vendor)
+arquivos_no_iso=847
+esperado = tracked(821) + novos_codigo(9) + docs(13) + bootstrap_cache(2) = 845
+
+## 3. Arquivos presentes no iso e ausentes do indice do Git (esperado: 9 + 13)
+backend/.phpunit.result.cache
+backend/app/Modules/TechnicalSheets/Support/Cost/CompositionMaterialLink.php
+backend/app/Modules/TechnicalSheets/Support/Cost/CompositionResourceLink.php
+backend/app/Modules/TechnicalSheets/Support/Cost/CompositionStage.php
+backend/app/Modules/TechnicalSheets/Support/Cost/CostInsumoMap.php
+backend/app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostComposition.php
+backend/app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostCompositionProjector.php
+backend/app/Modules/TechnicalSheets/Support/Cost/TechnicalSheetCostInsumoResolver.php
+backend/bootstrap/cache/packages.php
+backend/bootstrap/cache/services.php
+backend/database/migrations-core/2026_10_26_120000_add_setup_cost_mode_to_technical_sheet_stages.php
+backend/storage/framework/views/19d1ca22cd8db231f88e0685e9c3a20e.php
+backend/tests/Unit/TechnicalSheetCostCompositionEquivalenceTest.php
+docs/reports/GRAF-BASE-04.R13-F4.2-B3-FIX-relatorio.md
+docs/reports/GRAF-COM-B1-ARQ-02.md
+docs/reports/GRAF-COM-B1-F1-02-verificacao.md
+docs/reports/GRAF-COM-B1-F1-03-versionamento.md
+docs/reports/GRAF-COM-B1-F1-04-commit-composto.md
+docs/reports/GRAF-COM-B1-F1-relatorio.md
+docs/reports/evidence/GRAF-COM-B1-F1-02/f1-02-suites.log
+docs/reports/evidence/GRAF-COM-B1-F1-02/f1-02-testes-direcionados.log
+docs/reports/evidence/GRAF-COM-B1-F1/b1f1-after-restore.log
+docs/reports/evidence/GRAF-COM-B1-F1/b1f1-negative-control-mutant.log
+docs/reports/evidence/GRAF-COM-B1-F1/b1f1-php-lint.log
+docs/reports/evidence/GRAF-COM-B1-F1/b1f1-suites.log
+docs/reports/evidence/GRAF-COM-B1-F1/b1f1-targeted-tests.log
+
+## 4. Arquivos rastreados ausentes do iso (esperado: 0)
+
+## 5. Vendors/dependencias copiadas (nao versionadas)
+ 75M	/tmp/gpros-f1-05/gpros-grafica/backend/vendor
+packages.php
+services.php
+
+## 6. Nao ha diretorio .git no ambiente isolado
+confirmado: sem .git
+/tmp/gpros-f1-05/gpros-grafica/backend/.gitignore
+/tmp/gpros-f1-05/gpros-grafica/backend/.gitattributes
+/tmp/gpros-f1-05/gpros-grafica/.gitignore
