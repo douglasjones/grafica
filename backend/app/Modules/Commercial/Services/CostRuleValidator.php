@@ -281,7 +281,12 @@ final class CostRuleValidator
      * convenção de {@see \App\Modules\Commercial\Support\Cost\ItemCostEffectApplier}
      * para regra gravada fora do contrato.
      *
-     * `remove_resource` e `remove_stage` dispensam valor: o alvo basta.
+     * `remove_stage` dispensa valor: o alvo (a etapa) basta. `remove_resource`
+     * **exige** `value_resource_id` — o alvo diz **de onde** o recurso sai, mas
+     * quem diz **qual** recurso sai é o valor (matriz por `effect_type` de §5.6.6,
+     * `R6.2`). É a mesma falta que a avaliação recusa em
+     * `ItemCostEffectApplier::removeResource()` (`A-1`, `P-B1-17(b)`): aceitá-la
+     * aqui criava uma regra que **nunca** poderia ser calculada.
      *
      * @param  array<string, mixed>  $payload
      *
@@ -335,6 +340,17 @@ final class CostRuleValidator
 
                 if (($payload['quantity'] ?? null) !== null && ! $this->isPositive($payload['quantity'] ?? null, false)) {
                     $this->rejectValue($effect, 'quantity');
+                }
+
+                return;
+
+            case CostRuleVocabulary::EFFECT_REMOVE_RESOURCE:
+                // `A-1`: o efeito retira **um** recurso da etapa; sem o valor ele
+                // não diz qual. O aplicador já devolve `422 rule_effect_unsupported`
+                // para essa regra (`ItemCostEffectApplier:620-624`), então aceitá-la
+                // na escrita só produzia um cadastro que o cálculo jamais aprova.
+                if ($this->integer($payload['value_resource_id'] ?? null) === null) {
+                    $this->rejectValue($effect, 'value_resource_id');
                 }
 
                 return;

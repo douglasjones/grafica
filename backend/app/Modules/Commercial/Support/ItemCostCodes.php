@@ -17,7 +17,7 @@ use InvalidArgumentException;
  *
  * ## Escopo desta classe
  *
- * Só os **16 códigos de L2** (§11.1). Ficam de fora, de propósito:
+ * Só os **18 códigos de L2** (§11.1, revisão R6.1). Ficam de fora, de propósito:
  *
  * - `composition.*` — são de **L3** (§8.3) e continuam sendo emitidos pelo
  *   motor (`TechnicalSheetCostService`), não por L2;
@@ -84,6 +84,26 @@ final class ItemCostCodes
     /** `precedence` repetida no escopo (§8.2 linha 15). */
     public const RULE_PRECEDENCE_DUPLICATED = 'configuration.rule_precedence_duplicated';
 
+    /**
+     * Regra de custo inexistente, de outra empresa ou descartada (§8.2 linha 17).
+     *
+     * Nasce na **F4** (`D-2`, §5.6.3): `configuration.not_found` fala da
+     * **configuração de item** e não descreve o sujeito “regra”.
+     */
+    public const RULE_NOT_FOUND = 'configuration.rule_not_found';
+
+    /**
+     * Referência da regra não resolvível na empresa/versão informada (§8.2
+     * linha 18, `D-6`, `R6.1`).
+     *
+     * Cobre `technical_sheet_version_id`, `value_material_id` e
+     * `value_resource_id`, e responde **exatamente** o mesmo corpo para
+     * referência inexistente e para referência de outra empresa — mesma
+     * `message`, mesmo status e mesma âncora em `errors.<campo>` —, para não
+     * enumerar registro alheio (§8.4/§8.6).
+     */
+    public const REFERENCE_NOT_FOUND = 'configuration.reference_not_found';
+
     /** Status HTTP dos erros de "não existe" — nunca 403, para não vazar outro tenant (§8.4). */
     public const HTTP_NOT_FOUND = 404;
 
@@ -115,6 +135,8 @@ final class ItemCostCodes
         self::RULE_CONFLICT => self::HTTP_CONFLICT,
         self::RULE_MONEY_FORBIDDEN => self::HTTP_UNPROCESSABLE,
         self::RULE_PRECEDENCE_DUPLICATED => self::HTTP_UNPROCESSABLE,
+        self::RULE_NOT_FOUND => self::HTTP_NOT_FOUND,
+        self::REFERENCE_NOT_FOUND => self::HTTP_NOT_FOUND,
     ];
 
     /**
@@ -139,6 +161,8 @@ final class ItemCostCodes
         self::RULE_CONFLICT => 'Duas regras alteram o mesmo alvo com valores diferentes.',
         self::RULE_MONEY_FORBIDDEN => 'Regra de custo não pode declarar valor monetário.',
         self::RULE_PRECEDENCE_DUPLICATED => 'Já existe regra com a precedência {n}.',
+        self::RULE_NOT_FOUND => 'Regra de custo não encontrada.',
+        self::REFERENCE_NOT_FOUND => 'Referência não encontrada.',
     ];
 
     /**

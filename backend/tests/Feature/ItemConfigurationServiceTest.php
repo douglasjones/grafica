@@ -1051,14 +1051,15 @@ class ItemConfigurationServiceTest extends TestCase
     }
 
     /**
-     * 18 — §11.1: o catálogo de L2 tem os **16** códigos com status e mensagem, e
-     * este serviço **não** emite as sete linhas de §8.2 do `CostRuleValidator`
-     * (F4) — `measure_missing` e as seis `rule_*` —, que nascem no catálogo para
-     * uso de F4.
+     * 18 — §11.1: o catálogo de L2 tem os **18** códigos com status e mensagem, e
+     * este serviço **não** emite as nove linhas de §8.2 do `CostRuleValidator`
+     * (F4) — `measure_missing`, as seis `rule_*` e as duas acrescentadas pela
+     * `F4-HTTP-02` (`rule_not_found` por `D-2`, `reference_not_found` por `D-6`)
+     * —, que nascem no catálogo e são emitidas pela escrita da regra.
      */
     public function test_catalog_has_all_sixteen_codes_and_service_does_not_emit_cost_rule_codes(): void
     {
-        $this->assertCount(16, ItemCostCodes::codes(), '§11.1 tem 16 códigos de L2.');
+        $this->assertCount(18, ItemCostCodes::codes(), '§11.1 tem 18 códigos de L2.');
 
         $examples = ['{atributo}' => 'Acabamento', '{regra}' => 'Área', '{effect_type}' => 'x', '{n}' => 1];
 
@@ -1081,14 +1082,14 @@ class ItemConfigurationServiceTest extends TestCase
             static fn (mixed $value): bool => is_string($value) && str_starts_with($value, 'configuration.')
         ));
 
-        $this->assertCount(16, $names, 'Constantes de código em §11.1: 16, nem uma a mais.');
+        $this->assertCount(18, $names, 'Constantes de código em §11.1: 18, nem uma a mais.');
 
         foreach ($names as $name) {
             $this->assertContains($constants[$name], ItemCostCodes::codes(), "{$name} fora do catálogo.");
         }
 
-        // Fronteira de fase: as sete linhas de §8.2 do F4 vivem no catálogo, não
-        // no serviço.
+        // Fronteira de fase: as nove linhas de §8.2 do F4 vivem no catálogo, não
+        // no serviço de configuração.
         $l3 = [
             'MEASURE_MISSING',
             'RULE_EFFECT_UNSUPPORTED',
@@ -1097,6 +1098,8 @@ class ItemConfigurationServiceTest extends TestCase
             'RULE_CONFLICT',
             'RULE_MONEY_FORBIDDEN',
             'RULE_PRECEDENCE_DUPLICATED',
+            'RULE_NOT_FOUND',
+            'REFERENCE_NOT_FOUND',
         ];
 
         $file = (new \ReflectionClass(ItemConfigurationService::class))->getFileName();

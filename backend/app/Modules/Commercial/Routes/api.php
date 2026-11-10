@@ -4,6 +4,7 @@ use App\Modules\Commercial\Controllers\CatalogCategoryController;
 use App\Modules\Commercial\Controllers\CatalogItemController;
 use App\Modules\Commercial\Controllers\CustomerController;
 use App\Modules\Commercial\Controllers\ItemConfigurationController;
+use App\Modules\Commercial\Controllers\ItemCostRuleController;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -145,5 +146,28 @@ Route::prefix('api/v1/commercial/configurations')
         Route::post('/{id}/copy', [ItemConfigurationController::class, 'copy'])
             ->whereNumber('id')
             ->middleware('module.permission:commercial.configurations,create');
+    });
+
+/**
+ * SPEC GRAF-COM-B1-ARQ-02 R6.1 §5.6 — `CB1-E10`: gestão das regras de custo
+ * comercial.
+ *
+ * **Prefixos diferentes de propósito**: `cost-rules` é recurso próprio (não vive
+ * sob `configurations`, que é da configuração de item por versão) e a permissão
+ * é `commercial.cost_rules`, não `commercial.configurations` — dois escopos
+ * provisionados separadamente (F3, `CB1-E10` × `CB1-E08`).
+ *
+ * `POST` exige `create`; `PUT` exige `update`. Sem `DELETE` (§5.1) e sem `GET`
+ * nesta fase (§5.6.2).
+ */
+Route::prefix('api/v1/commercial/cost-rules')
+    ->middleware(['token.expiration', 'auth:sanctum', 'company.context', 'password.changed'])
+    ->group(function () {
+        Route::post('/', [ItemCostRuleController::class, 'store'])
+            ->middleware('module.permission:commercial.cost_rules,create');
+
+        Route::put('/{id}', [ItemCostRuleController::class, 'update'])
+            ->whereNumber('id')
+            ->middleware('module.permission:commercial.cost_rules,update');
     });
 
