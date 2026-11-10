@@ -3,14 +3,12 @@
 namespace App\Modules\TechnicalSheets\Services;
 
 use App\Modules\Commercial\Models\CatalogItem;
-use App\Modules\Commercial\Support\Cost\AppliedCostComposition;
-use App\Modules\Commercial\Support\Cost\CompositionHasher;
-use App\Modules\Commercial\Support\Cost\ItemCostEffectApplier;
-use App\Modules\Commercial\Support\Cost\ItemCostRuleMatcher;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetStage;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetStageMaterial;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
 use App\Modules\TechnicalSheets\Support\BcMath;
+use App\Modules\TechnicalSheets\Support\Cost\AppliedCostComposition;
+use App\Modules\TechnicalSheets\Support\Cost\CompositionHasher;
 use App\Modules\TechnicalSheets\Support\Cost\CompositionMaterialLink;
 use App\Modules\TechnicalSheets\Support\Cost\CompositionStage;
 use App\Modules\TechnicalSheets\Support\Cost\CostInsumoMap;
@@ -49,6 +47,18 @@ use InvalidArgumentException;
  * versão (`TechnicalSheetCostCompositionProjector`), resolve os insumos com
  * `company_id` (`TechnicalSheetCostInsumoResolver`) e delega a conta a
  * `calculateFromComposition()`. Nenhuma fórmula, escala ou arredondamento mudou.
+ *
+ * SPEC GRAF-COM-B1-ARQ-FIX-02 (aditivo): a **aplicação de regras de custo** do
+ * item deixou de acontecer aqui (§3.1). O motor técnico importava
+ * `ItemCostRuleMatcher` e `ItemCostEffectApplier` — duas classes do Comercial —,
+ * o que fazia L3 depender de L2. Agora o pipeline é
+ * `prepareComposition()` (L3: quantidade → D-5 → R-16 → projeção) →
+ * aplicação de regras (L2, `CompositionAssembler`) →
+ * `evaluateEffectiveComposition()` (L3: insumos → D-2 → conta). L3 recebe a
+ * composição efetiva em `AppliedCostComposition` e **não conhece** regra,
+ * condição, efeito nem vocabulário comercial: fórmula, escala, portão, envelope
+ * e hashes permanecem idênticos, e a rota da ficha (`calculate()`) deixa de
+ * aplicar `always` — quem aplica regra é o Comercial, que tem configuração.
  */
 class TechnicalSheetCostService
 {
@@ -81,11 +91,8 @@ class TechnicalSheetCostService
         private readonly TechnicalSheetReadinessService $readiness,
         private readonly TechnicalSheetCostCompositionProjector $projector,
         private readonly TechnicalSheetCostInsumoResolver $insumos,
-        // F4: camada de regras de custo do item (§4.6). A leitura é em lote
-        // (`ItemCostRuleMatcher`), a aplicação é pura (`ItemCostEffectApplier`) e
-        // a identidade da execução é determinística (`CompositionHasher`).
-        private readonly ItemCostRuleMatcher $rules,
-        private readonly ItemCostEffectApplier $effects,
+        // A identidade da execução é determinística (`CompositionHasher`) e é
+        // função pura dos DTOs: nenhum vocabulário comercial entra aqui.
         private readonly CompositionHasher $hasher
     ) {
     }
@@ -108,33 +115,34 @@ class TechnicalSheetCostService
         $sheet = $this->sheetService->find($companyId, $sheetId);
         $version = $this->sheetService->findVersion($companyId, $sheetId, $versionId);
 
-        // F5 §4.11: `calculate()` passa a ser o **envelope** do pipeline; o
-        // rastro (composição efetiva, regras aplicadas, insumos resolvidos) sai
-        // por `evaluateWithTrace()` e é descartado aqui. A ordem dos portões, o
+        // F5 §4.11: `calculate()` é o **envelope** do pipeline técnico; o rastro
+        // (composição projetada, insumos resolvidos) sai por
+        // `evaluateWithTrace()` e é descartado aqui. A ordem dos portões, o
         // formato de retorno e todas as fórmulas continuam os mesmos — a
-        // extração é de transporte de dado, não de regra.
+        // extração é de transporte de dado, não de regra. Regra de custo não
+        // entra nesta rota: ela pertence ao Comercial (ARQ-FIX-02 §3.1).
         return $this->envelope(
             $this->evaluateWithTrace($companyId, $version, $sheet->item, $quantity)
         );
     }
 
     /**
-     * SPEC GRAF-COM-B1-F5 §4.11 — pipeline completo **com rastro**.
+     * SPEC GRAF-BASE-04.C1-F5 §4.11 — pipeline **técnico** completo, com rastro.
      *
-     * É a mesma sequência de `calculate()` (quantidade → D-5 → aptidão R-16 →
-     * projeção → regras → insumos → D-2 → conta), devolvendo também o que fica
-     * **fora** do envelope: a composição efetiva, o `AppliedCostComposition` e o
-     * `CostInsumoMap` resolvido. Existe para que o `CompositionAssembler` de L2
-     * monte o snapshot (§6.2) sem reimplementar portão nenhum — dois conjuntos de
-     * portões divergiriam na primeira correção, e o congelamento passaria a
-     * registrar uma conta que o motor não faria.
+     * Sequência preservada de `calculate()`: quantidade → D-5 → aptidão R-16 →
+     * projeção → insumos → D-2 → conta. O que saiu daqui foi a **aplicação de
+     * regras** (SPEC GRAF-COM-B1-ARQ-FIX-02 §3.1): L3 deixa de importar
+     * `ItemCostRuleMatcher`/`ItemCostEffectApplier`, e quem decide a composição
+     * efetiva é o `CompositionAssembler` de L2, chamando `prepareComposition()`
+     * e devolvendo o resultado a `evaluateEffectiveComposition()`.
      *
-     * Diferença única em relação a `calculate()`: o `$context` de avaliação de
-     * condições (§4.5) pode ser informado. `calculate()` continua chamando sem
-     * contexto, logo só `always` aplica na rota da ficha; o caminho comercial
-     * passa as escolhas e as medidas da configuração.
+     * Esta porta continua existindo porque é ela que publica o rastro fora do
+     * envelope congelado (`composition`, `applied`, `insumos`). Nela não há
+     * configuração comercial, logo nenhuma regra a aplicar: `applied` é o
+     * `AppliedCostComposition` **vazio** (a composição da ficha, registros em
+     * branco) e o mapa de insumos vem das relações já carregadas por
+     * `findVersion()` — zero consulta extra.
      *
-     * @param  array<string, mixed>  $context
      * @return array{
      *     ready: bool,
      *     status: string,
@@ -146,14 +154,141 @@ class TechnicalSheetCostService
      * }
      *
      * @throws ValidationException quantidade não positiva
-     * @throws \App\Modules\Commercial\Support\ItemConfigurationException regra inválida (§4.6)
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException ficha sem item
      */
     public function evaluateWithTrace(
         int $companyId,
         TechnicalSheetVersion $version,
         ?CatalogItem $item,
+        mixed $quantity
+    ): array {
+        // Passos 1-5 em uma porta só: nenhum portão é reimplementado aqui.
+        $prepared = $this->prepareComposition($version, $item, $quantity);
+
+        if (! $prepared['composition'] instanceof TechnicalSheetCostComposition) {
+            return $this->trace(
+                $version,
+                $prepared['blockers'],
+                null,
+                null,
+                null,
+                CostInsumoMap::empty()
+            );
+        }
+
+        // Sem configuração não há regra a aplicar: a composição efetiva é a da
+        // ficha, com registro vazio (`hasAppliedRules() === false`), e o mapa de
+        // insumos sai das relações já carregadas.
+        return $this->evaluateEffectiveComposition(
+            $companyId,
+            $version,
+            $item,
+            $quantity,
+            new AppliedCostComposition($prepared['composition'])
+        );
+    }
+
+    /**
+     * §4.11 passos 8-10 — custo sobre a composição **efetiva** (porta de L2).
+     *
+     * SPEC GRAF-COM-B1-ARQ-FIX-02 §3.2: recebe o que L2 decidiu (regras
+     * aplicadas) e roda os portões de **custo** sobre o que será calculado —
+     * uma regra pode substituir o material sem preço ou acrescentar um recurso,
+     * e o D-2 tem de recair sobre a composição efetiva, não sobre a da ficha.
+     *
+     * Sem regra aplicada, o mapa de insumos continua vindo das relações já
+     * carregadas (caminho F1, zero consulta). Com regra, ele é recomposto a
+     * partir da composição efetiva, senão um insumo introduzido pela regra
+     * chegaria sem preço ao motor e viraria bloqueio falso de D-2.
+     *
+     * @return array{
+     *     ready: bool,
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     result: array<string, mixed>|null,
+     *     composition: TechnicalSheetCostComposition|null,
+     *     applied: AppliedCostComposition|null,
+     *     insumos: CostInsumoMap
+     * }
+     *
+     * @throws ValidationException quantidade não positiva
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException ficha sem item
+     */
+    public function evaluateEffectiveComposition(
+        int $companyId,
+        TechnicalSheetVersion $version,
+        ?CatalogItem $item,
         mixed $quantity,
-        array $context = []
+        AppliedCostComposition $effective
+    ): array {
+        // Revalidado aqui porque esta porta é pública: quem a chama pode não ter
+        // passado por `prepareComposition()`.
+        $amount = BcMath::of($quantity);
+
+        if (BcMath::compare($amount, '0') <= 0) {
+            throw ValidationException::withMessages([
+                'quantity' => ['A quantidade deve ser maior que zero.'],
+            ]);
+        }
+
+        $item = $this->requireItem($item);
+
+        $composition = $effective->composition;
+
+        $insumos = $effective->hasAppliedRules()
+            ? $this->insumos->resolve($companyId, $composition)
+            : $this->insumos->fromRelations($version);
+
+        $blockers = $this->zeroCostBlockers($composition, $insumos);
+
+        if ($blockers !== []) {
+            return $this->trace($version, array_values($blockers), null, $composition, $effective, $insumos);
+        }
+
+        return $this->trace(
+            $version,
+            [],
+            $this->calculateFromComposition($composition, $item, $amount, $insumos, $effective),
+            $composition,
+            $effective,
+            $insumos
+        );
+    }
+
+    /**
+     * §4.11 passos 1-5 — composição **técnica** de uma versão (porta de L2).
+     *
+     * SPEC GRAF-COM-B1-ARQ-FIX-02 §3.2: o `CompositionAssembler` precisa da
+     * composição projetada para aplicar as regras do item, e **não pode**
+     * reimplementar os portões — dois conjuntos de portões divergiriam na
+     * primeira correção. Por isso a preparação sai como porta pública:
+     *
+     * 1. quantidade (422, antes de tudo — como sempre foi);
+     * 2. D-5: versão não ativa (bloqueio `version.not_active`, 409 no HTTP);
+     * 3. item comercial da ficha (404 — sem item não há o que calcular);
+     * 4. aptidão R-16 do 04.B (bloqueios do checklist);
+     * 5. projeção da composição (`TechnicalSheetCostCompositionProjector`).
+     *
+     * `composition === null` acompanha `blockers` não vazio — ou a versão não é
+     * ativa, ou R-16 reprovou. Não há composição a projetar nos dois casos, e
+     * inventar uma produziria hash de algo que o motor não executou.
+     *
+     * Regra de custo **não** é aplicada aqui: quem aplica é L2, sobre a
+     * composição devolvida, antes de chamar `evaluateEffectiveComposition()`.
+     *
+     * @return array{
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     composition: TechnicalSheetCostComposition|null
+     * }
+     *
+     * @throws ValidationException quantidade não positiva
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException ficha sem item
+     */
+    public function prepareComposition(
+        TechnicalSheetVersion $version,
+        ?CatalogItem $item,
+        mixed $quantity
     ): array {
         $amount = BcMath::of($quantity);
 
@@ -164,72 +299,54 @@ class TechnicalSheetCostService
         }
 
         if ($version->status !== TechnicalSheetVersion::STATUS_ACTIVE) {
-            return $this->trace(
-                $version,
-                $this->notActiveBlockers(),
-                null,
-                null,
-                null,
-                CostInsumoMap::empty()
-            );
+            return [
+                'status' => (string) $version->status,
+                'blockers' => $this->notActiveBlockers(),
+                'composition' => null,
+            ];
         }
 
+        $item = $this->requireItem($item);
+
+        // Reaproveita a aptidão do 04.B (R-16) como pré-condição: sem ela a
+        // conta combinaria nulos e devolveria um número enganoso.
+        $blockers = array_values($this->readiness->evaluate($version, $item)['blockers']);
+
+        if ($blockers !== []) {
+            return [
+                'status' => (string) $version->status,
+                'blockers' => $blockers,
+                'composition' => null,
+            ];
+        }
+
+        // F1: a conta é feita sobre a composição. A versão é lida uma única vez
+        // (as relações já vêm carregadas de `findVersion`) e o motor deixa de
+        // conhecer Eloquent — projeção de dado, não de regra (§3.2).
+        return [
+            'status' => (string) $version->status,
+            'blockers' => [],
+            'composition' => $this->projector->project($version),
+        ];
+    }
+
+    /**
+     * Item comercial da versão, garantido para o cálculo.
+     *
+     * A ficha sem item não é calculável (não há o que orçar) e o 404 é o desfecho
+     * que a rota sempre publicou. Fica em um método porque **as duas** portas
+     * públicas precisam da mesma recusa, sem depender da ordem em que foram
+     * chamadas.
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+     */
+    private function requireItem(?CatalogItem $item): CatalogItem
+    {
         if (! $item instanceof CatalogItem) {
             abort(404, 'Ficha técnica não encontrada.');
         }
 
-        // Reaproveita a aptidão do 04.B (R-16) como pré-condição: sem ela a
-        // conta combinaria nulos e devolveria um número enganoso.
-        $blockers = $this->readiness->evaluate($version, $item)['blockers'];
-
-        if ($blockers !== []) {
-            // Sem composição aqui de propósito: a versão não é estruturalmente
-            // calculável, e projetá-la para "ter um hash" produziria o
-            // congelamento de algo que o motor não executou.
-            return $this->trace($version, array_values($blockers), null, null, null, CostInsumoMap::empty());
-        }
-
-        // F1: a conta passou a ser feita sobre a composição. A versão é lida uma
-        // única vez (as relações já vêm carregadas de `findVersion`) e o motor
-        // deixa de conhecer Eloquent — projeção de dado, não de regra (§3.2).
-        $composition = $this->projector->project($version);
-
-        // F4 §4.6: as regras do item+versão entram **antes** dos portões de
-        // custo (D-2), para que eles julguem a composição **efetiva** — uma regra
-        // pode substituir o material sem preço ou acrescentar um recurso, e o
-        // veredito de custo zero tem de recair sobre o que será calculado.
-        $applied = $this->applyCostRules(
-            $companyId,
-            (int) $item->id,
-            (int) $version->id,
-            $composition,
-            $context
-        );
-
-        $composition = $applied->composition;
-
-        // Sem regra aplicada, o mapa continua vindo das relações já carregadas
-        // (caminho F1, zero consulta). Com regra, ele é recomposto a partir da
-        // composição efetiva, senão um insumo introduzido pela regra chegaria sem
-        // preço ao motor e viraria bloqueio falso de D-2.
-        $insumos = $applied->hasAppliedRules()
-            ? $this->insumos->resolve($companyId, $composition)
-            : $this->insumos->fromRelations($version);
-
-        $blockers = $this->zeroCostBlockers($composition, $insumos);
-
-        if ($blockers !== []) {
-            return $this->trace($version, array_values($blockers), null, $composition, $applied, $insumos);
-        }
-
-        return $this->trace(
-            $version,
-            [],
-            $this->calculateFromComposition($composition, $item, $amount, $insumos, $applied),
-            $composition,
-            $applied,
-            $insumos
-        );
+        return $item;
     }
 
     /**
@@ -338,45 +455,6 @@ class TechnicalSheetCostService
     }
 
     /**
-     * F4 §4.6 — composição **efetiva** (regras aplicadas) de um item+versão.
-     *
-     * A leitura é uma só para todas as regras (`ItemCostRuleMatcher::load`, com
-     * `with('options')`): o número de consultas não cresce com o número de regras
-     * (`T-RL-06`). Sem versão persistida não há regra a considerar — a regra é da
-     * versão (§9.4) —, e o retorno é a composição recebida, intacta.
-     *
-     * O contexto de condição é vazio por padrão: as condições por atributo e por
-     * medida dependem da **configuração do item** (`QuoteItemConfiguration`), que
-     * não existe nesta porta (ela calcula a partir da versão). Condição sem dado
-     * não é satisfeita (`CostRuleConditionEvaluator`), então só `always` aplica
-     * aqui; o consumo por área continua exigindo medidas e falha em
-     * `422 configuration.measure_missing` (`T-CF-09`) quando elas faltam.
-     *
-     * @param  array<string, mixed>  $context  ver `CostRuleConditionEvaluator::contextFromConfiguration()`
-     *
-     * @throws \App\Modules\Commercial\Support\ItemConfigurationException
-     */
-    public function applyCostRules(
-        int $companyId,
-        int $catalogItemId,
-        ?int $versionId,
-        TechnicalSheetCostComposition $composition,
-        array $context = []
-    ): AppliedCostComposition {
-        if ($versionId === null) {
-            return new AppliedCostComposition($composition);
-        }
-
-        $rules = $this->rules->applicable($companyId, $catalogItemId, $versionId, $context);
-
-        if ($rules === []) {
-            return new AppliedCostComposition($composition);
-        }
-
-        return $this->effects->apply($composition, $rules, $context);
-    }
-
-    /**
      * §2.5: modalidade desconhecida **não** é corrigida em silêncio.
      *
      * A etapa persistida sempre chega normalizada (a escrita valida o
@@ -408,6 +486,12 @@ class TechnicalSheetCostService
      * Aplica o D-2 e devolve o mesmo envelope de `calculate()`, sem o portão de
      * versão ativa (que não existe para uma composição ainda não persistida).
      *
+     * **Regra de custo não é aplicada aqui** (SPEC GRAF-COM-B1-ARQ-FIX-02 §3.2):
+     * quem tem a configuração do item é o Comercial, e é ele que aplica as regras
+     * e devolve a composição efetiva a `evaluateEffectiveComposition()`. Uma
+     * composição montada fora da versão, sem configuração, não tem por que
+     * aplicar `always` — a regra é da versão (§9.4).
+     *
      * @return array{
      *     ready: bool,
      *     status: string,
@@ -421,15 +505,6 @@ class TechnicalSheetCostService
         CatalogItem $item,
         mixed $quantity
     ): array {
-        $applied = $this->applyCostRules(
-            $companyId,
-            (int) $item->id,
-            $composition->sourceVersionId,
-            $composition
-        );
-
-        $composition = $applied->composition;
-
         $insumos = $this->insumos->resolve($companyId, $composition);
         $blockers = $this->zeroCostBlockers($composition, $insumos);
         $status = (string) ($composition->versionStatus ?? '');
@@ -447,7 +522,7 @@ class TechnicalSheetCostService
             'ready' => true,
             'status' => $status,
             'blockers' => [],
-            'result' => $this->calculateFromComposition($composition, $item, $quantity, $insumos, $applied),
+            'result' => $this->calculateFromComposition($composition, $item, $quantity, $insumos),
         ];
     }
 

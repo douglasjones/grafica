@@ -1,8 +1,6 @@
 <?php
 
-namespace App\Modules\Commercial\Support\Cost;
-
-use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
+namespace App\Modules\TechnicalSheets\Support\Cost;
 
 /**
  * SPEC GRAF-COM-B1-ARQ-02 §4.11 — resultado do passo 7 (composição efetiva).
@@ -11,6 +9,15 @@ use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
  * Existe para que o cálculo (passo 10) e o snapshot (passo 11) recebam a mesma
  * coisa: o motor não precisa saber que houve regra, e o snapshot não precisa
  * reavaliar condição para saber o que aconteceu.
+ *
+ * ## Por que este DTO é de L3 (SPEC GRAF-COM-B1-ARQ-FIX-02 §3.3)
+ *
+ * Ele estava em `Commercial\Support\Cost` e era o argumento de
+ * `TechnicalSheetCostService::calculateFromComposition()` — o que obrigava L3 a
+ * importar L2. O DTO não tem nada de comercial: é a composição efetiva + duas
+ * listas de registro, sem regra, condição, efeito ou vocabulário. Movido para
+ * cá, L3 recebe a composição efetiva pronta sem depender do Comercial, e L2
+ * continua sendo quem **produz** o registro (passo 7).
  *
  * ## Só leitura
  *
@@ -61,8 +68,9 @@ final class AppliedCostComposition
      * Houve efeito destrutivo (`remove_stage`/`remove_resource`)?
      *
      * §7.6: só estes entram no registro de decisão do orçamento (B2). O
-     * indicador é calculado aqui para que a regra "o que é destrutivo" fique em
-     * {@see CostRuleVocabulary}, não repetida em cada camada.
+     * indicador é calculado aqui para que a regra "o que é destrutivo" fique no
+     * vocabulário de efeitos do Comercial (L2, `CostRuleVocabulary`), não
+     * repetida em cada camada — L3 só lê o que foi registrado.
      */
     public function isDestructive(): bool
     {

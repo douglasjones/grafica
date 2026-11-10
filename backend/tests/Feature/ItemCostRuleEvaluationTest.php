@@ -9,10 +9,9 @@ use App\Modules\Commercial\Models\CatalogCategory;
 use App\Modules\Commercial\Models\CatalogItem;
 use App\Modules\Commercial\Models\CatalogItemAttribute;
 use App\Modules\Commercial\Models\ItemCostEffectRule;
+use App\Modules\Commercial\Services\CompositionAssembler;
 use App\Modules\Commercial\Services\CostRuleValidator;
 use App\Modules\Commercial\Services\ItemConfigurationService;
-use App\Modules\Commercial\Support\Cost\AppliedCostComposition;
-use App\Modules\Commercial\Support\Cost\CompositionHasher;
 use App\Modules\Commercial\Support\Cost\CostRuleConditionEvaluator;
 use App\Modules\Commercial\Support\Cost\ItemCostEffectApplier;
 use App\Modules\Commercial\Support\Cost\ItemCostRuleMatcher;
@@ -32,6 +31,8 @@ use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
 use App\Modules\TechnicalSheets\Services\TechnicalSheetCostService;
 use App\Modules\TechnicalSheets\Services\TechnicalSheetService;
 use App\Modules\TechnicalSheets\Support\BcMath;
+use App\Modules\TechnicalSheets\Support\Cost\AppliedCostComposition;
+use App\Modules\TechnicalSheets\Support\Cost\CompositionHasher;
 use App\Modules\TechnicalSheets\Support\Cost\CostInsumoMap;
 use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
 use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostCompositionProjector;
@@ -403,7 +404,7 @@ class ItemCostRuleEvaluationTest extends TestCase
         DB::flushQueryLog();
         DB::enableQueryLog();
 
-        $applied = $this->costService()->applyCostRules(
+        $applied = $this->assembler()->applyCostRules(
             (int) $context['company']->id,
             (int) $context['item']->id,
             (int) $fixture['version']->id,
@@ -534,7 +535,7 @@ class ItemCostRuleEvaluationTest extends TestCase
             'value_minutes' => '3',
         ]);
 
-        $applied = $this->costService()->applyCostRules(
+        $applied = $this->assembler()->applyCostRules(
             (int) $context['company']->id,
             (int) $context['item']->id,
             (int) $fixture['version']->id,
@@ -1591,7 +1592,7 @@ class ItemCostRuleEvaluationTest extends TestCase
     ): array {
         $composition = $this->compositionOf($context, $fixture);
 
-        $applied = $this->costService()->applyCostRules(
+        $applied = $this->assembler()->applyCostRules(
             (int) $context['company']->id,
             (int) $context['item']->id,
             (int) $fixture['version']->id,
@@ -1781,6 +1782,17 @@ class ItemCostRuleEvaluationTest extends TestCase
     private function costService(): TechnicalSheetCostService
     {
         return $this->app->make(TechnicalSheetCostService::class);
+    }
+
+    /**
+     * Aplicação de regras é de L2 desde a SPEC GRAF-COM-B1-ARQ-FIX-02 §3.2.
+     *
+     * O método saiu de `TechnicalSheetCostService` para cá — é a mesma
+     * matcher/aplicador, agora sem obrigar L3 a importar o Comercial.
+     */
+    private function assembler(): CompositionAssembler
+    {
+        return $this->app->make(CompositionAssembler::class);
     }
 
     private function configurations(): ItemConfigurationService

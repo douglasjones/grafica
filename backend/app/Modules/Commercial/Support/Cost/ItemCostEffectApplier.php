@@ -7,6 +7,7 @@ use App\Modules\Commercial\Support\CostRuleVocabulary;
 use App\Modules\Commercial\Support\ItemConfigurationException;
 use App\Modules\Commercial\Support\ItemCostCodes;
 use App\Modules\TechnicalSheets\Support\BcMath;
+use App\Modules\TechnicalSheets\Support\Cost\AppliedCostComposition;
 use App\Modules\TechnicalSheets\Support\Cost\CompositionMaterialLink;
 use App\Modules\TechnicalSheets\Support\Cost\CompositionResourceLink;
 use App\Modules\TechnicalSheets\Support\Cost\CompositionStage;

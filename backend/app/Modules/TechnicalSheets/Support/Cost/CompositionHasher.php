@@ -1,11 +1,6 @@
 <?php
 
-namespace App\Modules\Commercial\Support\Cost;
-
-use App\Modules\TechnicalSheets\Support\Cost\CompositionMaterialLink;
-use App\Modules\TechnicalSheets\Support\Cost\CompositionResourceLink;
-use App\Modules\TechnicalSheets\Support\Cost\CompositionStage;
-use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
+namespace App\Modules\TechnicalSheets\Support\Cost;
 
 /**
  * SPEC GRAF-COM-B1-ARQ-02 §6.3 / D-B1-06 — os **dois** hashes da composição.
@@ -40,11 +35,15 @@ use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
  * `outsourced_cost_basis` **fica dentro**: é a base de cobrança
  * (`per_unit`/`per_batch`), estrutura que muda a conta.
  *
- * ## Camada
+ * ## Camada (SPEC GRAF-COM-B1-ARQ-FIX-02 §3.3)
  *
- * L2 (§6.3.1): o hash é do Comercial, calculado aqui e persistido em F5 pelo
- * `QuoteItemCostSnapshotService`. **L3 não conhece hash** — a composição não
- * carrega hash e o motor segue sem saber que existe snapshot.
+ * L3: o hash é **função pura** dos DTOs da composição e da projeção monetária —
+ * nenhum modelo, nenhuma consulta, nenhum vocabulário comercial. Ele vive aqui
+ * porque quem publica `composition_hash`/`cost_hash` no resultado é o motor
+ * (§3.9), e um motor que importa L2 para hashear reinstala a dependência que
+ * esta SPEC corta. L2 consome a mesma função: o `QuoteItemCostSnapshotService`
+ * apenas **persiste** o valor (§6.3.1) e usa `canonicalJson()` para hashear o
+ * registro do snapshot, sem recalcular custo.
  */
 final class CompositionHasher
 {

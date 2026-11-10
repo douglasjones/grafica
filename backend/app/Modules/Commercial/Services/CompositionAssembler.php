@@ -3,12 +3,14 @@
 namespace App\Modules\Commercial\Services;
 
 use App\Modules\Commercial\Models\QuoteItemConfiguration;
-use App\Modules\Commercial\Support\Cost\AppliedCostComposition;
 use App\Modules\Commercial\Support\Cost\CostRuleConditionEvaluator;
+use App\Modules\Commercial\Support\Cost\ItemCostEffectApplier;
+use App\Modules\Commercial\Support\Cost\ItemCostRuleMatcher;
 use App\Modules\Commercial\Support\Cost\QuoteItemMeasureResolver;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
 use App\Modules\TechnicalSheets\Services\TechnicalSheetCostService;
 use App\Modules\TechnicalSheets\Services\TechnicalSheetService;
+use App\Modules\TechnicalSheets\Support\Cost\AppliedCostComposition;
 use App\Modules\TechnicalSheets\Support\Cost\CostInsumoMap;
 use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
 
@@ -20,15 +22,27 @@ use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
  * Ela não calcula custo: projeta, seleciona regras, aplica efeitos, resolve
  * insumos e entrega a composição efetiva ao motor. Toda a aritmética continua
  * em L3 (`calculateFromComposition()`) e nenhum portão é reimplementado aqui —
- * `evaluateWithTrace()` já devolve `ready`/`status`/`blockers`/`result` com o
- * mesmo veredito de `GET .../versions/{versionId}/cost` (§3.4/§5.4).
+ * L3 expõe a preparação (`prepareComposition()`) e o cálculo sobre a composição
+ * efetiva (`evaluateEffectiveComposition()`), e o resultado tem o mesmo
+ * veredito de `GET .../versions/{versionId}/cost` (§3.4/§5.4).
+ *
+ * ## Dependência L3 ↔ L2 (SPEC GRAF-COM-B1-ARQ-FIX-02 §3.1/§3.2)
+ *
+ * **Aplicar regra é responsabilidade desta camada.** Até a F4, quem aplicava era
+ * o `TechnicalSheetCostService`, que por isso importava `ItemCostRuleMatcher` e
+ * `ItemCostEffectApplier` — uma dependência de L3 para L2 que esta SPEC corta.
+ * Agora o fluxo é: L3 prepara (§4.11 passos 1-5) → **L2 aplica as regras**
+ * (passos 6-7) → L3 calcula sobre a composição efetiva (passos 8-10). A ordem
+ * importa: as regras entram **antes** do D-2, para que o portão de custo julgue
+ * o que será calculado e não o que a ficha declarou.
  *
  * ## Por que o rastro sai por aqui
  *
  * O snapshot (§6.2) precisa de composição, regras aplicadas e insumos **com
- * custo** — dados que o envelope congelado não publica (§3.9). `evaluateWithTrace()`
- * existe desde a F4 exatamente para isso; duplicar a sequência de portões criaria
- * dois motores que divergiriam na primeira correção.
+ * custo** — dados que o envelope congelado não publica (§3.9). Duplicar a
+ * sequência de portões criaria dois motores que divergiriam na primeira
+ * correção; por isso `trace()` compõe as duas portas de L3 em vez de
+ * reimplementar portão.
  *
  * ## Somente leitura
  *
@@ -56,6 +70,11 @@ final class CompositionAssembler
         private readonly TechnicalSheetService $sheets,
         private readonly TechnicalSheetCostService $costService,
         private readonly QuoteItemMeasureResolver $measureResolver,
+        // SPEC GRAF-COM-B1-ARQ-FIX-02 §3.2: a leitura de regras continua em lote
+        // (`ItemCostRuleMatcher`, T-RL-06) e a aplicação continua pura e
+        // determinística (`ItemCostEffectApplier`), agora aqui e não em L3.
+        private readonly ItemCostRuleMatcher $rules,
+        private readonly ItemCostEffectApplier $effects,
     ) {
     }
 
@@ -86,13 +105,45 @@ final class CompositionAssembler
         // escolhas e as medidas vêm da configuração, nunca de default.
         $context = CostRuleConditionEvaluator::contextFromConfiguration($configuration);
 
-        $trace = $this->costService->evaluateWithTrace(
-            $companyId,
+        // §4.11 passos 1-5 em L3 (quantidade → D-5 → R-16 → projeção): nenhum
+        // portão é reimplementado aqui.
+        $prepared = $this->costService->prepareComposition(
             $version,
             $configuration->catalogItem,
-            $quantity,
-            $context
+            $quantity
         );
+
+        // Passos 6-7 — regras e efeitos — **antes** dos portões de custo de L3
+        // (passos 8-10): o D-2 julga a composição efetiva, não a da ficha.
+        // A aplicação é passo próprio e **anterior** à avaliação; encadeá-la
+        // como argumento esconderia a ordem que o §4.11 exige (T-AL-04).
+        $effective = $prepared['composition'] instanceof TechnicalSheetCostComposition
+            ? $this->applyCostRules(
+                $companyId,
+                (int) $configuration->catalog_item_id,
+                (int) $version->id,
+                $prepared['composition'],
+                $context
+            )
+            : null;
+
+        $trace = $effective instanceof AppliedCostComposition
+            ? $this->costService->evaluateEffectiveComposition(
+                $companyId,
+                $version,
+                $configuration->catalogItem,
+                $quantity,
+                $effective
+            )
+            : [
+                'ready' => false,
+                'status' => (string) $prepared['status'],
+                'blockers' => array_values($prepared['blockers']),
+                'result' => null,
+                'composition' => null,
+                'applied' => null,
+                'insumos' => CostInsumoMap::empty(),
+            ];
 
         return $trace + [
             'version' => $version,
@@ -101,6 +152,53 @@ final class CompositionAssembler
                 $configuration->height_m !== null ? (string) $configuration->height_m : null,
             ),
         ];
+    }
+
+    /**
+     * §4.11 passos 6-7 — composição **efetiva** (regras aplicadas) de um item+versão.
+     *
+     * Vive aqui desde a SPEC GRAF-COM-B1-ARQ-FIX-02 §3.2: era um método de
+     * `TechnicalSheetCostService` e obrigava o motor técnico a importar
+     * `ItemCostRuleMatcher`/`ItemCostEffectApplier` — dependência de L3 para L2.
+     * Nada mais mudou:
+     *
+     * - a leitura é uma só para todas as regras (`ItemCostRuleMatcher::load`, com
+     *   `with('options')`), então o número de consultas não cresce com o número
+     *   de regras (`T-RL-06`);
+     * - sem versão persistida não há regra a considerar — a regra é da versão
+     *   (§9.4) — e o retorno é a composição recebida, intacta;
+     * - sem regra aplicável o retorno também é a composição intacta, com registro
+     *   vazio (`hasAppliedRules() === false`), o que mantém o caminho sem regra
+     *   sem consulta de insumo extra em L3.
+     *
+     * O contexto de condição é vazio por padrão: as condições por atributo e por
+     * medida dependem da **configuração do item** (`QuoteItemConfiguration`).
+     * Condição sem dado não é satisfeita (`CostRuleConditionEvaluator`), então só
+     * `always` aplica nesse caso; o consumo por área continua exigindo medidas e
+     * falha em `422 configuration.measure_missing` (`T-CF-09`) quando elas faltam.
+     *
+     * @param  array<string, mixed>  $context  ver `CostRuleConditionEvaluator::contextFromConfiguration()`
+     *
+     * @throws \App\Modules\Commercial\Support\ItemConfigurationException
+     */
+    public function applyCostRules(
+        int $companyId,
+        int $catalogItemId,
+        ?int $versionId,
+        TechnicalSheetCostComposition $composition,
+        array $context = []
+    ): AppliedCostComposition {
+        if ($versionId === null) {
+            return new AppliedCostComposition($composition);
+        }
+
+        $rules = $this->rules->applicable($companyId, $catalogItemId, $versionId, $context);
+
+        if ($rules === []) {
+            return new AppliedCostComposition($composition);
+        }
+
+        return $this->effects->apply($composition, $rules, $context);
     }
 
     /**
