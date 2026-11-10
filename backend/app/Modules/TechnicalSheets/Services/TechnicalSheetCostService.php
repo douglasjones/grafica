@@ -3,6 +3,10 @@
 namespace App\Modules\TechnicalSheets\Services;
 
 use App\Modules\Commercial\Models\CatalogItem;
+use App\Modules\Commercial\Support\Cost\AppliedCostComposition;
+use App\Modules\Commercial\Support\Cost\CompositionHasher;
+use App\Modules\Commercial\Support\Cost\ItemCostEffectApplier;
+use App\Modules\Commercial\Support\Cost\ItemCostRuleMatcher;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetStage;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetStageMaterial;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
@@ -76,7 +80,13 @@ class TechnicalSheetCostService
         private readonly TechnicalSheetService $sheetService,
         private readonly TechnicalSheetReadinessService $readiness,
         private readonly TechnicalSheetCostCompositionProjector $projector,
-        private readonly TechnicalSheetCostInsumoResolver $insumos
+        private readonly TechnicalSheetCostInsumoResolver $insumos,
+        // F4: camada de regras de custo do item (§4.6). A leitura é em lote
+        // (`ItemCostRuleMatcher`), a aplicação é pura (`ItemCostEffectApplier`) e
+        // a identidade da execução é determinística (`CompositionHasher`).
+        private readonly ItemCostRuleMatcher $rules,
+        private readonly ItemCostEffectApplier $effects,
+        private readonly CompositionHasher $hasher
     ) {
     }
 
@@ -98,6 +108,53 @@ class TechnicalSheetCostService
         $sheet = $this->sheetService->find($companyId, $sheetId);
         $version = $this->sheetService->findVersion($companyId, $sheetId, $versionId);
 
+        // F5 §4.11: `calculate()` passa a ser o **envelope** do pipeline; o
+        // rastro (composição efetiva, regras aplicadas, insumos resolvidos) sai
+        // por `evaluateWithTrace()` e é descartado aqui. A ordem dos portões, o
+        // formato de retorno e todas as fórmulas continuam os mesmos — a
+        // extração é de transporte de dado, não de regra.
+        return $this->envelope(
+            $this->evaluateWithTrace($companyId, $version, $sheet->item, $quantity)
+        );
+    }
+
+    /**
+     * SPEC GRAF-COM-B1-F5 §4.11 — pipeline completo **com rastro**.
+     *
+     * É a mesma sequência de `calculate()` (quantidade → D-5 → aptidão R-16 →
+     * projeção → regras → insumos → D-2 → conta), devolvendo também o que fica
+     * **fora** do envelope: a composição efetiva, o `AppliedCostComposition` e o
+     * `CostInsumoMap` resolvido. Existe para que o `CompositionAssembler` de L2
+     * monte o snapshot (§6.2) sem reimplementar portão nenhum — dois conjuntos de
+     * portões divergiriam na primeira correção, e o congelamento passaria a
+     * registrar uma conta que o motor não faria.
+     *
+     * Diferença única em relação a `calculate()`: o `$context` de avaliação de
+     * condições (§4.5) pode ser informado. `calculate()` continua chamando sem
+     * contexto, logo só `always` aplica na rota da ficha; o caminho comercial
+     * passa as escolhas e as medidas da configuração.
+     *
+     * @param  array<string, mixed>  $context
+     * @return array{
+     *     ready: bool,
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     result: array<string, mixed>|null,
+     *     composition: TechnicalSheetCostComposition|null,
+     *     applied: AppliedCostComposition|null,
+     *     insumos: CostInsumoMap
+     * }
+     *
+     * @throws ValidationException quantidade não positiva
+     * @throws \App\Modules\Commercial\Support\ItemConfigurationException regra inválida (§4.6)
+     */
+    public function evaluateWithTrace(
+        int $companyId,
+        TechnicalSheetVersion $version,
+        ?CatalogItem $item,
+        mixed $quantity,
+        array $context = []
+    ): array {
         $amount = BcMath::of($quantity);
 
         if (BcMath::compare($amount, '0') <= 0) {
@@ -107,21 +164,17 @@ class TechnicalSheetCostService
         }
 
         if ($version->status !== TechnicalSheetVersion::STATUS_ACTIVE) {
-            return [
-                'ready' => false,
-                'status' => (string) $version->status,
-                'blockers' => [[
-                    'code' => self::CODE_VERSION_NOT_ACTIVE,
-                    'message' => 'Somente versões ativas podem ser usadas no cálculo de custo.',
-                    'path' => 'status',
-                ]],
-                'result' => null,
-            ];
+            return $this->trace(
+                $version,
+                $this->notActiveBlockers(),
+                null,
+                null,
+                null,
+                CostInsumoMap::empty()
+            );
         }
 
-        $item = $sheet->item;
-
-        if ($item === null) {
+        if (! $item instanceof CatalogItem) {
             abort(404, 'Ficha técnica não encontrada.');
         }
 
@@ -130,37 +183,126 @@ class TechnicalSheetCostService
         $blockers = $this->readiness->evaluate($version, $item)['blockers'];
 
         if ($blockers !== []) {
-            return [
-                'ready' => false,
-                'status' => (string) $version->status,
-                'blockers' => array_values($blockers),
-                'result' => null,
-            ];
+            // Sem composição aqui de propósito: a versão não é estruturalmente
+            // calculável, e projetá-la para "ter um hash" produziria o
+            // congelamento de algo que o motor não executou.
+            return $this->trace($version, array_values($blockers), null, null, null, CostInsumoMap::empty());
         }
 
         // F1: a conta passou a ser feita sobre a composição. A versão é lida uma
         // única vez (as relações já vêm carregadas de `findVersion`) e o motor
         // deixa de conhecer Eloquent — projeção de dado, não de regra (§3.2).
         $composition = $this->projector->project($version);
-        $insumos = $this->insumos->fromRelations($version);
+
+        // F4 §4.6: as regras do item+versão entram **antes** dos portões de
+        // custo (D-2), para que eles julguem a composição **efetiva** — uma regra
+        // pode substituir o material sem preço ou acrescentar um recurso, e o
+        // veredito de custo zero tem de recair sobre o que será calculado.
+        $applied = $this->applyCostRules(
+            $companyId,
+            (int) $item->id,
+            (int) $version->id,
+            $composition,
+            $context
+        );
+
+        $composition = $applied->composition;
+
+        // Sem regra aplicada, o mapa continua vindo das relações já carregadas
+        // (caminho F1, zero consulta). Com regra, ele é recomposto a partir da
+        // composição efetiva, senão um insumo introduzido pela regra chegaria sem
+        // preço ao motor e viraria bloqueio falso de D-2.
+        $insumos = $applied->hasAppliedRules()
+            ? $this->insumos->resolve($companyId, $composition)
+            : $this->insumos->fromRelations($version);
 
         $blockers = $this->zeroCostBlockers($composition, $insumos);
 
         if ($blockers !== []) {
-            return [
-                'ready' => false,
-                'status' => (string) $version->status,
-                'blockers' => array_values($blockers),
-                'result' => null,
-            ];
+            return $this->trace($version, array_values($blockers), null, $composition, $applied, $insumos);
         }
 
+        return $this->trace(
+            $version,
+            [],
+            $this->calculateFromComposition($composition, $item, $amount, $insumos, $applied),
+            $composition,
+            $applied,
+            $insumos
+        );
+    }
+
+    /**
+     * Envelope congelado de §3.9 — só as quatro chaves do contrato.
+     *
+     * O rastro nunca vaza para o HTTP: `ready/status/blockers/result` é o que a
+     * ficha técnica e o comercial consomem, e acrescentar chaves aqui mudaria o
+     * contrato de L3 sem necessidade.
+     *
+     * @param  array<string, mixed>  $trace
+     * @return array{
+     *     ready: bool,
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     result: array<string, mixed>|null
+     * }
+     */
+    private function envelope(array $trace): array
+    {
         return [
-            'ready' => true,
-            'status' => (string) $version->status,
-            'blockers' => [],
-            'result' => $this->calculateFromComposition($composition, $item, $amount, $insumos),
+            'ready' => (bool) $trace['ready'],
+            'status' => (string) $trace['status'],
+            'blockers' => $trace['blockers'],
+            'result' => $trace['result'],
         ];
+    }
+
+    /**
+     * Rastro do pipeline, na forma única usada por todos os desfechos.
+     *
+     * @param  array<int, array{code: string, message: string, path: string}>  $blockers
+     * @param  array<string, mixed>|null  $result
+     * @return array{
+     *     ready: bool,
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     result: array<string, mixed>|null,
+     *     composition: TechnicalSheetCostComposition|null,
+     *     applied: AppliedCostComposition|null,
+     *     insumos: CostInsumoMap
+     * }
+     */
+    private function trace(
+        TechnicalSheetVersion $version,
+        array $blockers,
+        ?array $result,
+        ?TechnicalSheetCostComposition $composition,
+        ?AppliedCostComposition $applied,
+        CostInsumoMap $insumos
+    ): array {
+        return [
+            'ready' => $blockers === [] && $result !== null,
+            'status' => (string) $version->status,
+            'blockers' => $blockers,
+            'result' => $result,
+            'composition' => $composition,
+            'applied' => $applied,
+            'insumos' => $insumos,
+        ];
+    }
+
+    /**
+     * Bloqueio de D-5, na forma exata que o envelope sempre publicou.
+     *
+     * @return array<int, array{code: string, message: string, path: string}>
+     */
+    private function notActiveBlockers(): array
+    {
+        return [[
+            'code' => self::CODE_VERSION_NOT_ACTIVE,
+            'message' => 'Somente versões ativas podem ser usadas no cálculo de custo.',
+            'path' => 'status',
+        ]];
     }
 
     /**
@@ -179,7 +321,8 @@ class TechnicalSheetCostService
         TechnicalSheetCostComposition $composition,
         CatalogItem $item,
         mixed $quantity,
-        CostInsumoMap $insumos
+        CostInsumoMap $insumos,
+        ?AppliedCostComposition $applied = null
     ): array {
         $this->assertSetupCostModesAreComputable($composition);
 
@@ -191,7 +334,46 @@ class TechnicalSheetCostService
             ]);
         }
 
-        return $this->buildResult($composition, $item, $amount, $insumos);
+        return $this->buildResult($composition, $item, $amount, $insumos, $applied);
+    }
+
+    /**
+     * F4 §4.6 — composição **efetiva** (regras aplicadas) de um item+versão.
+     *
+     * A leitura é uma só para todas as regras (`ItemCostRuleMatcher::load`, com
+     * `with('options')`): o número de consultas não cresce com o número de regras
+     * (`T-RL-06`). Sem versão persistida não há regra a considerar — a regra é da
+     * versão (§9.4) —, e o retorno é a composição recebida, intacta.
+     *
+     * O contexto de condição é vazio por padrão: as condições por atributo e por
+     * medida dependem da **configuração do item** (`QuoteItemConfiguration`), que
+     * não existe nesta porta (ela calcula a partir da versão). Condição sem dado
+     * não é satisfeita (`CostRuleConditionEvaluator`), então só `always` aplica
+     * aqui; o consumo por área continua exigindo medidas e falha em
+     * `422 configuration.measure_missing` (`T-CF-09`) quando elas faltam.
+     *
+     * @param  array<string, mixed>  $context  ver `CostRuleConditionEvaluator::contextFromConfiguration()`
+     *
+     * @throws \App\Modules\Commercial\Support\ItemConfigurationException
+     */
+    public function applyCostRules(
+        int $companyId,
+        int $catalogItemId,
+        ?int $versionId,
+        TechnicalSheetCostComposition $composition,
+        array $context = []
+    ): AppliedCostComposition {
+        if ($versionId === null) {
+            return new AppliedCostComposition($composition);
+        }
+
+        $rules = $this->rules->applicable($companyId, $catalogItemId, $versionId, $context);
+
+        if ($rules === []) {
+            return new AppliedCostComposition($composition);
+        }
+
+        return $this->effects->apply($composition, $rules, $context);
     }
 
     /**
@@ -239,6 +421,15 @@ class TechnicalSheetCostService
         CatalogItem $item,
         mixed $quantity
     ): array {
+        $applied = $this->applyCostRules(
+            $companyId,
+            (int) $item->id,
+            $composition->sourceVersionId,
+            $composition
+        );
+
+        $composition = $applied->composition;
+
         $insumos = $this->insumos->resolve($companyId, $composition);
         $blockers = $this->zeroCostBlockers($composition, $insumos);
         $status = (string) ($composition->versionStatus ?? '');
@@ -256,7 +447,7 @@ class TechnicalSheetCostService
             'ready' => true,
             'status' => $status,
             'blockers' => [],
-            'result' => $this->calculateFromComposition($composition, $item, $quantity, $insumos),
+            'result' => $this->calculateFromComposition($composition, $item, $quantity, $insumos, $applied),
         ];
     }
 
@@ -313,7 +504,8 @@ class TechnicalSheetCostService
         TechnicalSheetCostComposition $composition,
         CatalogItem $item,
         string $quantity,
-        CostInsumoMap $insumos
+        CostInsumoMap $insumos,
+        ?AppliedCostComposition $applied = null
     ): array {
         $baseQuantity = BcMath::of($composition->baseQuantity);
 
@@ -353,7 +545,7 @@ class TechnicalSheetCostService
             ? BcMath::of($composition->commercialUnitFactor)
             : null;
 
-        return [
+        $result = [
             'technical_sheet_id' => (int) $composition->sourceSheetId,
             'technical_sheet_version_id' => (int) $composition->sourceVersionId,
             'version' => (int) $composition->sourceVersionNumber,
@@ -388,6 +580,67 @@ class TechnicalSheetCostService
             'stages' => $stages,
             'calculated_at' => now()->toIso8601String(),
         ];
+
+        // F4 §6.3 — identidade determinística da execução. As duas chaves entram
+        // **depois** do envelope congelado (aditivas) e cobrem apenas estrutura e
+        // dinheiro: `calculated_at`, `source_*`, `version_status` e os próprios
+        // hashes ficam de fora, senão a mesma conta mudaria de hash a cada leitura.
+        $result['composition_hash'] = $this->hasher->compositionHash($composition);
+        $result['cost_hash'] = $this->hasher->costHash(
+            (string) $result['quantity'],
+            $result['totals'],
+            $this->insumoCostRows($composition, $insumos)
+        );
+
+        // §4.6/§7.6: o que a regra fez faz parte do resultado (é o insumo do
+        // registro de decisão do B2) — vazio quando nenhuma regra se aplicou.
+        $result['applied_rules'] = $applied !== null ? $applied->appliedRules : [];
+        $result['rule_substitutions'] = $applied !== null ? $applied->substitutions : [];
+
+        return $result;
+    }
+
+    /**
+     * Insumos que a composição **executada** usa, na forma que `cost_hash` espera.
+     *
+     * A lista passa a ser montada depois das regras (e não a partir das relações
+     * da versão), o que mantém o hash coerente com a conta de fato executada. Cada
+     * par `(tipo, id)` aparece uma vez: repetir a mesma linha mudaria o hash sem
+     * mudar um centavo.
+     *
+     * @return array<int, array{type: string, id: int, unit_cost: ?string}>
+     */
+    private function insumoCostRows(TechnicalSheetCostComposition $composition, CostInsumoMap $insumos): array
+    {
+        $rows = [];
+
+        foreach ($composition->stages as $stage) {
+            foreach ($stage->materials as $link) {
+                if ($link->materialId === null) {
+                    continue;
+                }
+
+                $rows['material:' . $link->materialId] = [
+                    'type' => 'material',
+                    'id' => (int) $link->materialId,
+                    'unit_cost' => $insumos->referenceCost($link->materialId),
+                ];
+            }
+
+            foreach ($stage->resources as $link) {
+                if ($link->productiveResourceId === null) {
+                    continue;
+                }
+
+                $rows['resource:' . $link->productiveResourceId] = [
+                    'type' => 'resource',
+                    'id' => (int) $link->productiveResourceId,
+                    'unit_cost' => $insumos->hourlyCost($link->productiveResourceId),
+                ];
+            }
+        }
+
+        return array_values($rows);
     }
 
     /**

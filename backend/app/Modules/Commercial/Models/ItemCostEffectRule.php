@@ -12,6 +12,7 @@ use App\Support\Models\TracksUserAudit;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * SPEC GRAF-COM-B1-F2-09 — regra "condição → efeito"
@@ -151,5 +152,16 @@ class ItemCostEffectRule extends Model
     public function valueResource(): BelongsTo
     {
         return $this->belongsTo(ProductiveResource::class, 'value_resource_id');
+    }
+
+    /**
+     * Conjunto de opções da condição `attribute_option_in` (F4).
+     *
+     * Carregado com `with('options')` na avaliação para que a decisão de
+     * aplicabilidade não faça uma consulta por regra (§6.4).
+     */
+    public function options(): HasMany
+    {
+        return $this->hasMany(ItemCostEffectRuleOption::class, 'item_cost_effect_rule_id');
     }
 }
