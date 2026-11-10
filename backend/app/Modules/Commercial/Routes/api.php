@@ -3,6 +3,7 @@
 use App\Modules\Commercial\Controllers\CatalogCategoryController;
 use App\Modules\Commercial\Controllers\CatalogItemController;
 use App\Modules\Commercial\Controllers\CustomerController;
+use App\Modules\Commercial\Controllers\ItemConfigurationController;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -97,5 +98,52 @@ Route::prefix('api/v1/catalog/categories')
         Route::patch('/{id}/status', [CatalogCategoryController::class, 'updateStatus'])
             ->whereNumber('id')
             ->middleware('module.permission:commercial.categories,update');
+    });
+
+/**
+ * SPEC GRAF-COM-B1-ARQ-02 R4 §5.2 — configuração de item comercial (CB1-08…CB1-11).
+ *
+ * Permissão própria (`commercial.configurations`, D-B1-07): quem edita catálogo
+ * **não** passa a configurar custo por isso. `/permissions` e `/options` vêm
+ * antes de `/{id}` e o `{id}` é numérico (§5.1), para que nenhum dos dois seja
+ * capturado como identificador.
+ *
+ * Sem `DELETE`: a convenção herdada (§5.1) fecha o encerramento em transição de
+ * estado, e a rota de transição não é desta fase.
+ */
+Route::prefix('api/v1/commercial/configurations')
+    ->middleware(['token.expiration', 'auth:sanctum', 'company.context', 'password.changed'])
+    ->group(function () {
+        Route::get('/permissions', [ItemConfigurationController::class, 'permissions'])
+            ->middleware('module.permission:commercial.configurations,view');
+
+        Route::get('/options', [ItemConfigurationController::class, 'options'])
+            ->middleware('module.permission:commercial.configurations,view');
+
+        Route::get('/', [ItemConfigurationController::class, 'index'])
+            ->middleware('module.permission:commercial.configurations,view');
+
+        Route::post('/', [ItemConfigurationController::class, 'store'])
+            ->middleware('module.permission:commercial.configurations,create');
+
+        Route::get('/{id}', [ItemConfigurationController::class, 'show'])
+            ->whereNumber('id')
+            ->middleware('module.permission:commercial.configurations,view');
+
+        Route::put('/{id}', [ItemConfigurationController::class, 'update'])
+            ->whereNumber('id')
+            ->middleware('module.permission:commercial.configurations,update');
+
+        // F5 §5.2 — `CB1-E07` (`preview`, permissão `update`: roda o motor para
+        // quem já pode alterar a configuração) e `CB1-E08` (`copy`, permissão
+        // `create`: a cópia é uma configuração nova, e quem não pode criar não
+        // pode copiar).
+        Route::post('/{id}/preview', [ItemConfigurationController::class, 'preview'])
+            ->whereNumber('id')
+            ->middleware('module.permission:commercial.configurations,update');
+
+        Route::post('/{id}/copy', [ItemConfigurationController::class, 'copy'])
+            ->whereNumber('id')
+            ->middleware('module.permission:commercial.configurations,create');
     });
 

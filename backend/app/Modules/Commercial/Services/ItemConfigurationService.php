@@ -21,9 +21,10 @@ use Illuminate\Validation\ValidationException;
  * Serviço de domínio das **configurações de item** do Comercial
  * (SPEC GRAF-COM-B1-ARQ-02 §5.3, §5.5, §8.2 — revisão R4).
  *
- * Cinco operações: `create`, `find`, `paginate`, `update` e `archive`. Não há
- * controller nem rota nesta entrega (F3-CF-02B): o contrato de §5.3/§5.5 está
- * aqui, mas quem traduz `Request` → array é o F4.
+ * Seis operações: `create`, `find`, `paginate`, `update`, `archive` e `copy`
+ * (F5). Não há controller nem rota de cálculo nesta entrega: o **custo** da
+ * configuração é derivado pelo `CompositionAssembler` (F5), que consome o motor
+ * de L3 — este serviço continua sem chamar o motor e sem recalcular nada.
  *
  * ## Invariantes
  *
@@ -66,6 +67,13 @@ class ItemConfigurationService
     public const AUDIT_UPDATED = 'quote_item_configuration.updated';
 
     public const AUDIT_ARCHIVED = 'quote_item_configuration.archived';
+
+    /**
+     * F5 §5.6: a cópia é um evento próprio — `created` diria que o vendedor
+     * criou do zero, e a origem (`copied_from_id`) é o que permite reconstruir de
+     * onde a configuração veio depois de várias cópias em cadeia.
+     */
+    public const AUDIT_COPIED = 'quote_item_configuration.copied';
 
     /**
      * Relações carregadas em toda leitura: o presenter de F4 não faz N+1.
@@ -352,6 +360,87 @@ class ItemConfigurationService
                 $configuration->id,
                 $before,
                 $this->auditPayload($configuration)
+            );
+
+            return $configuration;
+        });
+    }
+
+    /**
+     * SPEC GRAF-COM-B1-F5 §5.6 — nova configuração em `draft` a partir de outra
+     * (`POST /api/v1/commercial/configurations/{id}/copy`).
+     *
+     * Existe porque `linked_to_quote_item` torna a configuração imutável (§5.5):
+     * sem cópia, o vendedor que já orçou uma vez não teria como reaproveitar a
+     * configuração padrão do item para o cliente seguinte.
+     *
+     * ## Revalidação, não herança (D-B1-09, §5.6)
+     *
+     * A cópia **não** replica a versão pinada da origem. Ela resolve a versão
+     * ativa **vigente** do item e revalida cada escolha contra os atributos e
+     * opções **de hoje** — a origem pode ter sido criada antes de uma versão nova,
+     * de uma opção desativada ou de uma mudança de `is_required`. Herdar o pin
+     * faria a cópia nascer apontando para uma versão que não é mais a vigente, e
+     * reaproveitar as linhas de escolha sem passar pelo resolvedor gravaria
+     * referência a opção que não existe mais. As recusas são as mesmas da criação:
+     * `422 configuration.item_without_active_version`,
+     * `422 configuration.item_multiple_active_versions`,
+     * `422 configuration.choice_foreign_attribute`, `422 choice_foreign_option`,
+     * `422 required_choice_missing` e `422 choice_type_mismatch`.
+     *
+     * ## O que **não** é copiado
+     *
+     * `status` (nasce `draft`), `linked_to_quote_item` (`false`: a cópia não está
+     * em orçamento nenhum), `archived_at`, `created_by`/`updated_by` (é o autor da
+     * cópia) e os snapshots de custo — eles pertencem à origem e são históricos
+     * (§6.5). A origem **não** é alterada: nenhum campo dela muda, e por isso a
+     * leitura não é bloqueante.
+     *
+     * @throws ItemConfigurationException configuração de origem inexistente (404),
+     *                                    item inativo, item sem versão ativa, item
+     *                                    com duas fichas ativas, escolha incoerente
+     *
+     * @throws ValidationException medida ou escolha incoerente no estado atual
+     */
+    public function copy(int $companyId, int $id, ?int $userId, Request $request): QuoteItemConfiguration
+    {
+        return DB::transaction(function () use ($companyId, $id, $userId, $request): QuoteItemConfiguration {
+            $source = $this->find($companyId, $id);
+            $sourceId = (int) $source->id;
+
+            // `requireActive: true` é a revalidação do item: copiar a configuração
+            // de um item que saiu de linha produziria um rascunho que já nasce
+            // impossível de usar — e que só falharia adiante, na tela de custo.
+            $item = $this->resolveItem($companyId, $source->catalog_item_id, requireActive: true);
+            $version = $this->resolveActiveVersion($companyId, $item);
+            $choices = $this->resolveChoices($companyId, $item, $this->choicesFrom($source));
+
+            $configuration = QuoteItemConfiguration::create([
+                'company_id' => $companyId,
+                'catalog_item_id' => $item->id,
+                'technical_sheet_version_id' => $version->id,
+                'status' => QuoteItemConfiguration::STATUS_DRAFT,
+                'width_m' => $source->width_m,
+                'height_m' => $source->height_m,
+                'linked_to_quote_item' => false,
+                'created_by' => $userId,
+                'updated_by' => $userId,
+                'archived_at' => null,
+            ]);
+
+            $this->persistChoices($configuration, $choices);
+
+            $configuration = $this->reload($configuration);
+
+            $this->auditLogService->log(
+                $userId,
+                $companyId,
+                self::AUDIT_COPIED,
+                $request,
+                'quote_item_configuration',
+                $configuration->id,
+                null,
+                $this->auditPayload($configuration) + ['copied_from_id' => $sourceId]
             );
 
             return $configuration;
@@ -777,6 +866,35 @@ class ItemConfigurationService
         }
 
         return bcadd(trim($candidate), '0', 4);
+    }
+
+    /**
+     * Escolhas persistidas → payload de `choices` (§4.2), para a cópia passar de
+     * novo pelo **mesmo** resolvedor.
+     *
+     * A conversão é deliberadamente fiel ao contrato HTTP (`option_id`,
+     * `value_text`, `value_number`, `value_boolean`) e não à linha do banco: se a
+     * cópia montasse `catalog_attribute_option_id` direto, ela pularia a
+     * verificação de que a opção ainda pertence ao atributo e de que o tipo do
+     * valor continua compatível. `value_boolean` sai como `bool` de verdade
+     * porque o `$cast` do modelo não é garantido na leitura de relação.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function choicesFrom(QuoteItemConfiguration $configuration): array
+    {
+        return $configuration->choices
+            ->map(static fn (QuoteItemConfigurationChoice $choice): array => [
+                'catalog_item_attribute_id' => (int) $choice->catalog_item_attribute_id,
+                'option_id' => $choice->catalog_attribute_option_id === null
+                    ? null
+                    : (int) $choice->catalog_attribute_option_id,
+                'value_text' => $choice->value_text,
+                'value_number' => $choice->value_number,
+                'value_boolean' => $choice->value_boolean === null ? null : (bool) $choice->value_boolean,
+            ])
+            ->values()
+            ->all();
     }
 
     /**
