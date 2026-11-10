@@ -1,22 +1,22 @@
 # GRAF-COM-B1-ARQ-02 — CONTRATO DE INTEGRAÇÃO DO MOTOR DE CUSTOS COM OS ITENS COMERCIAIS
 
 **Produto:** GPROS Gráfica · **Módulo:** Comercial (B1) × Fichas Técnicas (motor L3)
-**SPEC de origem:** GRAF-COM-B1-ARQ-02 (contrato de integração L2 × L3), revisada por **GRAF-COM-B1-ARQ-03** (R1: escopo de precificação, consistência documental e governança), por **GRAF-COM-B1-ARQ-04** (R2: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes), por **GRAF-COM-B1-F3-03** (R3: mecanismo **R-1** de criação dos escopos de permissão — migration, não seeder) e por **GRAF-COM-B1-F3-CF-02A** (R4: contrato de erro para item com mais de uma ficha técnica com versão ativa) e por **GRAF-COM-B1-R5** (R5: estabilização do contrato HTTP de configuração comercial — ratificação de `D02`, emenda de `D03`, errata de `D04` e higiene de identificadores `D05`)
+**SPEC de origem:** GRAF-COM-B1-ARQ-02 (contrato de integração L2 × L3), revisada por **GRAF-COM-B1-ARQ-03** (R1: escopo de precificação, consistência documental e governança), por **GRAF-COM-B1-ARQ-04** (R2: gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes), por **GRAF-COM-B1-F3-03** (R3: mecanismo **R-1** de criação dos escopos de permissão — migration, não seeder) e por **GRAF-COM-B1-F3-CF-02A** (R4: contrato de erro para item com mais de uma ficha técnica com versão ativa) e por **GRAF-COM-B1-R5** (R5: estabilização do contrato HTTP de configuração comercial — ratificação de `D02`, emenda de `D03`, errata de `D04` e higiene de identificadores `D05`) e por **GRAF-COM-B1-R6** (R6: consolidação das decisões `D-0`…`D-9` do relatório `GRAF-COM-B1-F4-HTTP-01` no contrato HTTP de regras de custo — `CB1-E10`) e por **GRAF-COM-B1-R6-FIX-01** (R6.1: encerramento do STOP `R6-S01`/`P-B1-15` com o código **`configuration.reference_not_found`** — 404, L2 —, com resposta indistinguível entre referência inexistente e de outra empresa) e por **GRAF-COM-B1-F4-CF-03** (R6.2: **matriz de validação por `effect_type`** — a segunda metade da linha 1552 de §5.6.6, “insumo **usado pela versão**”, é **retirada** do contrato, mantida apenas a pertença à **empresa**, porque `replace_material`/`add_resource` existem para trazer insumo que a composição **ainda não usa** e `remove_resource` trata a ausência como *no-op* legítimo; §13.4 ganha `T-RL-15` e §18 ganha `P-B1-17`)
 **Natureza desta entrega:** **especificação** — nenhum código, migration, dependência ou dado é alterado
-**Data:** 9 de novembro de 2026
+**Data:** 10 de novembro de 2026
 
 ## 0. Controle do documento
 
 | Campo | Valor |
 | --- | --- |
 | Documento | `docs/reports/GRAF-COM-B1-ARQ-02.md` |
-| Revisão vigente | **R5** — estabilização do contrato HTTP de configuração comercial (SPEC GRAF-COM-B1-R5): `D02` ratifica a forma **plana** das medidas (`width_m`/`height_m`/`area_m2` em `data`) e `choices[].catalog_item_attribute_id`; `D03` transfere `T-CF-09` ao gate da **F4** sem eliminar a cobertura; `D04` documenta `GET /commercial/configurations` como listagem; `D05` fecha a numeração `CB1-*` (§17.3); registra ainda a decisão de UX de que a configuração é usada **dentro do processo comercial**, **sem** ponto de entrada no Catálogo. **Nenhuma** linha de código, migration ou dependência |
-| Revisões anteriores | **R4** — contrato de erro da ambiguidade de versão ativa (SPEC GRAF-COM-B1-F3-CF-02A): código aditivo `configuration.item_multiple_active_versions` (**422**, L2) em §8.2 e §11.1, **sem** seleção automática da versão técnica e **preservando** o mecanismo **R-1** da R3; **R3** — alinhamento ao mecanismo **R-1**: os escopos de permissão do B1 nascem por **migration de provisionamento** em `migrations-core`, não por `CoreModuleSeeder` (SPEC GRAF-COM-B1-F3-03); **R2** — gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes (SPEC GRAF-COM-B1-ARQ-04); **R1** — escopo de precificação do B1, consistência documental e governança (SPEC GRAF-COM-B1-ARQ-03, 4-nov-2026); **R0** — primeira emissão do contrato (3 de novembro de 2026) |
-| Entrada | SPEC **GRAF-COM-B1-R5** + R4 deste documento + `docs/reports/GRAF-COM-B1-F3-CF-04A-relatorio.md` + `docs/reports/GRAF-COM-B1-UX-01-relatorio.md` + código real de `Modules/Commercial` (controller, presenter, requests, rotas, serviço, models) + `ItemConfigurationHttpTest`; base histórica: SPEC **GRAF-COM-B1-ARQ-04** + R3/R2/R1/R0 deste documento + `docs/reports/GRAF-COM-B1-DIAG-01.md` + `docs/reports/GRAF-COM-01-B-ARQUITETURA.md` **R1** (inclui §9.3, §7.9 e o registro **DP-A…DP-M**) |
-| Saída | Contratos de composição, fluxo ponta a ponta, estruturas mínimas, validação/erros, compatibilidade, matriz de testes, impacto, riscos/pendências e sequência recomendada — com as decisões `D-B1-01`…`D-B1-09` incorporadas (§16), as inconsistências da R0 corrigidas (§17) e, na R2, o **gate único de implementação** (§10.3), as **dependências por fase** (§19) e a **fase única dos hashes** (§6.3.1); na **R5**, o envelope real de §5.3, a listagem de §5.2, a emenda de `T-CF-09` (§13.3/§13.4/§13.10/§19), a numeração `CB1-*` fechada (§5.2 e §17.3) e os critérios de aceite 17–22 (§20.1) |
-| Executado nesta rodada | **[R5]** conferência dos quatro pontos da SPEC contra o código **real**: `ItemConfigurationController` (assinaturas, envelopes e mensagens), `QuoteItemConfigurationPresenter` (campos e chaves de `choices`), `ItemConfigurationIndexRequest`/rotas de `Modules/Commercial` (listagem e filtros) e `ItemConfigurationHttpTest` (asserções de `width_m`/`height_m`/`area_m2` e de `choices`); correção **somente** de prosa e tabelas — nenhuma alteração de código. A **R4** redigiu `I-18`…`I-20`; a **R3** redigiu `I-13`…`I-17`; a **R2** executou C1–C6; a **R1** leu código via CodeGraph |
+| Revisão vigente | **R6.2** — correção pontual da **R6.1** (SPEC GRAF-COM-B1-F4-CF-03): substitui, em **§5.6.6**, a dimensão “`value_material_id`/`value_resource_id` … **usado pela versão**” pela **matriz de validação por `effect_type`** (§5.6.6, matriz `R6.2`; registro em §17.6) — a escrita exige do **insumo de valor** apenas **existência na empresa** (`404 configuration.reference_not_found`, `D-6`), e a pertença à **composição** continua exigida **só** do **alvo estrutural** (`422 configuration.rule_target_foreign`, `D-5`). Motivo, medido no código: `replace_material` (`ItemCostEffectApplier:328-356`) troca o `material_id` de um vínculo existente e `add_resource` (`:589-599`) **anexa** recurso ausente — os dois existem para trazer insumo que a versão **ainda não usa** —, `remove_resource` (`:628-640`, docblock `:609`) é *no-op* quando o recurso não está na etapa, e o alvo persistido **não** é reconferido porque a composição pode ser reescrita depois do cadastro (`ItemCostRuleService:186-188`). Propagação: §5.6.6 (linha 1552 + matriz nova), §5.6.9 (etapa 4), §8.2 (linha 18), §11.1 (aplicação), §13.4 (`T-RL-15`), §13.10 (19 na F4 / **68** no total), §17.5 (nota de recorte), §17.6 (novo), §18 (`P-B1-17`), §19, §20.1 (critérios 32–34), §20.2, §21 e anexos. **Nenhum** arquivo de produto, teste, migration ou dependência foi tocado; nenhuma das decisões `D-0`…`D-9` é reaberta e o **código já implementa** a matriz (§17.6). A **R6.1**, herdada integralmente, é — correção pontual da **R6** (SPEC GRAF-COM-B1-R6-FIX-01): **encerra `R6-S01`** acrescentando ao catálogo L2 o código **`configuration.reference_not_found`** (**404**, mensagem “Referência não encontrada.”), aplicável a referência inexistente **ou** inacessível por isolamento multiempresa — versão técnica, material e recurso —, com resposta **idêntica** nos dois casos. Propagação: §5.6.2/§5.6.6 (tabela e decisão `D-6`), §8.2 (linha **18**), §8.6, §11.1, §11.3, `T-RL-14` reescrito (§13.4), §13.10, gate §10.3, STOP §15.4 (14), §15.2.1, §15.3, §15.5, §17.5 (novo), §18 (`P-B1-15` **encerrada**), §19, §20.1 (critérios 29–31), §21 e anexos. **Nenhuma** das dez decisões `D-0`…`D-9` é reaberta e **nenhuma** linha de código, migration ou dependência foi tocada. A **R6**, herdada integralmente, é — consolidação das decisões `D-0`…`D-9` do relatório `GRAF-COM-B1-F4-HTTP-01` no contrato HTTP de regras de custo (**`CB1-E10`**): §5.6 reescrita como contrato completo (payload, `PUT` integral, `option_ids` transacional, estado, validação de escrita × aplicabilidade de cálculo, envelope `201`/`200` e whitelist de chaves); `configuration.rule_not_found` (**404**) entra no catálogo (§8.2, §11.1) por **`D-2`**; `configuration.rule_conflict` é **reclassificado** como erro de **avaliação** — `D-7` (§4.6, §4.13.2, §8.2, §11.1, §11.3, §19); `D-0` fixa a autoridade (gestor humano escreve com auditoria; **agente** segue categoria **B** e, sem mecanismo de aprovação, fica **`deny`**); as contradições `C-1`/`C-2`/`C-3` são corrigidas (§17.4). **Um STOP** foi registrado na R6 (`R6-S01`, §15.2/§18) — o `404` de **referência** não resolvida na escrita (`technical_sheet_version_id`, `value_material_id`, `value_resource_id`) não tinha **código** no catálogo homologado — e **encerrado na R6.1** (§17.5), que o define como `configuration.reference_not_found`. **Nenhuma** linha de código, migration ou dependência |
+| Revisões anteriores | **R6** — consolidação das decisões `D-0`…`D-9` no contrato de `CB1-E10` (§5.6 reescrita), com `configuration.rule_not_found` (§8.2/§11.1), a reclassificação de `configuration.rule_conflict` como erro de **avaliação** e as erratas `C-1`/`C-2`/`C-3` (§17.4) — o STOP `R6-S01` que ela devolveu foi **encerrado pela R6.1** (§17.5); **R5** — estabilização do contrato HTTP de configuração comercial (SPEC GRAF-COM-B1-R5): `D02` ratifica a forma **plana** das medidas (`width_m`/`height_m`/`area_m2` em `data`) e `choices[].catalog_item_attribute_id`; `D03` transfere `T-CF-09` ao gate da **F4**; `D04` documenta `GET /commercial/configurations` como listagem; `D05` fecha a numeração `CB1-*` (§17.3); **R4** — contrato de erro da ambiguidade de versão ativa (SPEC GRAF-COM-B1-F3-CF-02A): código aditivo `configuration.item_multiple_active_versions` (**422**, L2) em §8.2 e §11.1, **sem** seleção automática da versão técnica e **preservando** o mecanismo **R-1** da R3; **R3** — alinhamento ao mecanismo **R-1**: os escopos de permissão do B1 nascem por **migration de provisionamento** em `migrations-core`, não por `CoreModuleSeeder` (SPEC GRAF-COM-B1-F3-03); **R2** — gate de implementação, dependências por fase, sequência F1–F7 e responsabilidade dos hashes (SPEC GRAF-COM-B1-ARQ-04); **R1** — escopo de precificação do B1, consistência documental e governança (SPEC GRAF-COM-B1-ARQ-03, 4-nov-2026); **R0** — primeira emissão do contrato (3 de novembro de 2026) |
+| Entrada | SPEC **GRAF-COM-B1-R6** + R5 deste documento + `docs/reports/GRAF-COM-B1-F4-HTTP-01-relatorio.md` (§10/§11 — as dez lacunas `D-0`…`D-9` e as três contradições `C-1`/`C-2`/`C-3`) + código real de `Modules/Commercial` (`CostRuleValidator` 1-722, `ItemCostEffectRule`, `ItemCostCodes`, `CostRuleVocabulary`, `ItemCostEffectApplier`, `Routes/api.php`) + `ItemConfigurationController`/`ItemConfigurationException` como padrão de envelope; base histórica: SPEC **GRAF-COM-B1-R5** + R4/R3/R2/R1/R0 deste documento + `docs/reports/GRAF-COM-B1-F3-CF-04A-relatorio.md` + `docs/reports/GRAF-COM-B1-UX-01-relatorio.md` + `docs/reports/GRAF-COM-B1-DIAG-01.md` + `docs/reports/GRAF-COM-01-B-ARQUITETURA.md` **R1** (inclui §9.3, §7.9 e o registro **DP-A…DP-M**) |
+| Saída | Contratos de composição, fluxo ponta a ponta, estruturas mínimas, validação/erros, compatibilidade, matriz de testes, impacto, riscos/pendências e sequência recomendada — com as decisões `D-B1-01`…`D-B1-09` incorporadas (§16), as inconsistências da R0 corrigidas (§17), o **gate único de implementação** (§10.3, R2), a **fase única dos hashes** (§6.3.1, R2), o envelope real de §5.3 e a listagem de §5.2 (R5) e, na **R6**, o **contrato completo de `CB1-E10`** (§5.6), o código `configuration.rule_not_found` (§8.2/§11.1), a **reclassificação** de `rule_conflict` (§4.6/§4.13.2/§11.3) e as correções `C-1`/`C-2`/`C-3` (§17.4), com os critérios de aceite 23–28 (§20.1) e, na **R6.1**, o código `configuration.reference_not_found` (§8.2 linha 18 / §11.1) que encerra `R6-S01`/`P-B1-15`, com `T-RL-14` cobrindo referência inexistente **e** estrangeira sob resposta indistinguível (§13.4), o registro em §17.5 e os critérios 29–31 (§20.1) e, na **R6.2**, a **matriz de validação por `effect_type`** (§5.6.6) que **retira** de `value_material_id`/`value_resource_id` a exigência “insumo usado pela versão” — mantida **apenas** a pertença à **empresa** —, com `T-RL-15` (§13.4), `P-B1-17` (§18) e os critérios 32–34 (§20.1) |
+| Executado nesta rodada | **[R6]** leitura integral de `CostRuleValidator` (722 linhas), `ItemCostCodes` (22 constantes públicas = **16** códigos + 3 HTTP + 3 tabelas), `ItemCostEffectRule` (29 colunas), `CostRuleVocabulary` e `ItemCostEffectApplier` (conflict check em `:940-966`), confrontando cada uma das **dez** lacunas do relatório `F4-HTTP-01` com o código **real** e com as decisões do Gerente; `grep` de `cost-rules` em `Routes/api.php` = **0** (superfície inexistente) e no contrato (dispersão mapeada). Correção **somente** de prosa e tabelas — nenhuma alteração de código. A **R5** conferiu quatro pontos contra o código; a **R4** redigiu `I-18`…`I-20`; a **R3** redigiu `I-13`…`I-17`; a **R2** executou C1–C6; a **R1** leu código via CodeGraph. **[R6.2]** releitura dirigida de `ItemCostEffectApplier` (`replaceMaterial:328-356`, `addResource:547-604`, `removeResource:616-641`/docblock `:609`, `removeStage:653`), `CostRuleVocabulary` (`:82`, `:98-105`), `ItemCostRuleService` (`:186-188`, `:435-464`) e `ItemCostCodes` (**18** constantes de `code`), para decidir o destino da segunda metade de §5.6.6; nenhum arquivo de código foi escrito |
 | **NÃO executado nesta rodada** | Nenhum build, suíte, migration, seed, commit, push ou deploy. Nenhuma alteração de `backend/`, `frontend/`, migration ou dependência |
-| Estado | **AGUARDANDO HOMOLOGAÇÃO DO GERENTE (R5)** — `D-B1-01`…`D-B1-09` **aprovadas** e já incorporadas; `D-B1-10`, `D-B1-11` e `D-B1-12` (§15.2) seguem **pendentes** e **não** bloqueiam F1–F4 (§10.3). As decisões `D02`…`D05` desta revisão estão **fechadas** sem dependência do Gerente (são fidelidade ao código); a **F4** e qualquer trabalho de frontend (FE-02) continuam parados até a homologação **e** a autorização específica da fase (§10.3) |
+| Estado | **AGUARDANDO HOMOLOGAÇÃO DO GERENTE (R6.2)** — `D-B1-01`…`D-B1-09` **aprovadas**; `D-B1-10`, `D-B1-11` e `D-B1-12` (§15.2) seguem **pendentes** e **não** bloqueiam F1–F4 (§10.3). As decisões `D-0`…`D-9` estão **incorporadas** (§17.4) **integralmente**: o único ponto que a R6 devolveu ao Gerente como **`R6-S01`** (código do `404` de **referência** não resolvida na escrita, §15.2/§18) foi **encerrado na R6.1** com `configuration.reference_not_found` (§17.5), sem pendência de contrato remanescente. A **F4-HTTP** continua **não iniciada** e a F4 só começa com a homologação desta revisão **e** a autorização específica da fase (§10.3). A **F4** e qualquer trabalho de frontend (FE-02) continuam parados até a homologação **e** a autorização específica da fase (§10.3). **[R6.2]** A dimensão contratual que a **F4-HTTP** havia declarado como **desvio** (`P01` do relatório `GRAF-COM-B1-F4-HTTP-02`: “insumo **usado pela versão**”) está **encerrada no contrato**: §5.6.6 passa a ter **matriz por `effect_type`** (§17.6) e a entrega **já a cumpre** — a única obrigação aberta é **um teste** (`T-RL-15`, §13.4), sem alteração de código, e o comentário `[LIMITE DECLARADO]` de `ItemCostRuleService:424-429` fica registrado em `P-B1-17` (§18) para correção textual na F4 |
 
 ### 0.1 Descoberta de código (CodeGraph)
 
@@ -112,7 +112,10 @@ Todo parágrafo com carga técnica relevante é marcado:
 | **R2** | 4-nov-2026 | Correção documental final: gate de implementação, dependências por fase, sequência e hashes (SPEC GRAF-COM-B1-ARQ-04) | (a) **C1** — gate único de implementação em **§10.3**, referenciado por §0, §14.3, §15.2, §15.5, §15.6, §19 e §21, eliminando a afirmação de bloqueio integral (`D-B1-10…12` **não** bloqueiam F1–F4); (b) **C2** — dependências por fase revistas em §10, §15 e §19 (F5 ← `D-B1-10`; efeito `add_stage` ← `D-B1-11`; F6 ← `D-B1-12` + política; F7 ← fases anteriores + evidências); (c) **C3** — “seis fases” corrigido para **sete fases (F1–F7)** em §10; (d) **C4** — fase única dos hashes em **§6.3.1** (implementados em **F4**, persistidos em **F5**), com §10.1, §13.4, §13.10, §16.1 e §19 alinhados e a divergência da R1 registrada em `P-B1-13`; (e) **C5** — precificação **preservada** sem nenhum parâmetro acrescentado, F6 bloqueada por `D-B1-12` + política aprovada; (f) **C6** — rastreabilidade em §0.6, §16.1, §18, §19 e §20.1 | Substituída pela R3 |
 | **R3** | 5-nov-2026 | Alinhamento ao **mecanismo R-1** de criação dos escopos de permissão do B1 (SPEC GRAF-COM-B1-F3-03) | (a) **`I-13`** — `D-B1-07` passa a prescrever criação por **migration de provisionamento** em `migrations-core` (**M-A**/**M-B**), com `commercial.pricing_policies` criado por migration própria na **F6**; (b) **`I-14`** — §9.6 sem `CoreModuleSeeder` e com M-A nascendo com `route = NULL` (não publica menu); (c) **`I-15`** — §10.1 deixa de listar `CoreModuleSeeder.php` como arquivo alterado em F2/F6; (d) **`I-16`** — mapa de impacto §14.1 troca a linha do seeder por "escopos + concessões por migration"; (e) **`I-17`** — gate de F3 (§19) exige `D-B1-07` **por migration**; (f) **§17.1** novo com a tabela de correções e o porquê técnico (`gpros:provision-core` bloqueado fora de local/development/testing e `updateOrCreate(..., ['is_active' => true])` reativando módulo desativado) | Substituída pela R4 |
 | **R4** | 5-nov-2026 | Contrato de erro para **item com mais de uma ficha técnica com versão ativa** (SPEC GRAF-COM-B1-F3-CF-02A), desbloqueio de `F3-CF-02` (`F3-CF-02-P02`) | (a) **`I-18`** — linha **16** em **§8.2** (`422 configuration.item_multiple_active_versions`, erro ancorado em `errors.catalog_item_id`) e linha correspondente em **§11.1**, com a **mesma string**, o mesmo HTTP e a mesma camada; (b) **`I-19`** — registro de que **não existe seleção automática** da versão técnica (0 fichas com versão ativa ⇒ `item_without_active_version`; 1 ⇒ derivada no servidor; 2+ ⇒ erro nomeado), por **P12**/`P3`; (c) **`I-20`** — **múltiplas fichas por item** permanecem estruturalmente possíveis (índice **não único** `technical_sheets_company_item_index`), sem migration, unicidade ou regra nova; (d) **§17.2** novo com a rastreabilidade `I-18`…`I-20`. Nenhum código anterior renomeado, nenhuma decisão reaberta, nenhuma regra de cálculo, persistência ou segurança tocada | Substituída pela R5 |
-| **R5** | 9-nov-2026 | Estabilização do contrato **HTTP** de configuração comercial (SPEC GRAF-COM-B1-R5), sobre o que já está implementado e homologado em `F3-CF-04A` e `UX-01` | (a) **`I-21`/`D02`** — §5.3 passa a mostrar o envelope **real**: medidas **planas** (`width_m`, `height_m`, `area_m2`) dentro de `data`, `choices[].catalog_item_attribute_id`, `catalog_item`/`technical_sheet` resumidos e `message` nas respostas de escrita — **não existe** objeto `measures`; (b) **`I-22`/`D03`** — `T-CF-09` sai do gate da **F3** e passa ao gate da **F4** (§13.3, §13.4, §13.10, §19), sem eliminar a cobertura (61 linhas preservadas); (c) **`I-23`/`D04`** — `GET /commercial/configurations` documentado em §5.2 como **listagem paginada** com filtros, ordenação e envelope `data`+`meta`; (d) **`I-24`/`D05`** — numeração `CB1-*` fechada: `CB1-01`…`CB1-15` = contratos (§1.2), superfície HTTP = `CB1-E01`…`CB1-E11`, `CB1-16` declarado **vago**, `CB1-17` resolvido como o endpoint de **cópia** (`CB1-E08`, F5); (e) **`I-25`** — decisão de UX registrada: a configuração é usada **dentro do processo comercial**, **sem** ponto de entrada, aba ou ação no **Catálogo** (`D-UX-01` = **b**); (f) **§17.3** novo com a tabela das cinco correções e o que a R5 **não** fez; (g) critérios de aceite **17–22** em §20.1. Nenhum identificador de contrato renumerado, nenhuma decisão reaberta, nenhuma regra de cálculo, persistência ou segurança tocada, **nenhuma linha de código alterada** | **Vigente** |
+| **R5** | 9-nov-2026 | Estabilização do contrato **HTTP** de configuração comercial (SPEC GRAF-COM-B1-R5), sobre o que já está implementado e homologado em `F3-CF-04A` e `UX-01` | (a) **`I-21`/`D02`** — §5.3 passa a mostrar o envelope **real**: medidas **planas** (`width_m`, `height_m`, `area_m2`) dentro de `data`, `choices[].catalog_item_attribute_id`, `catalog_item`/`technical_sheet` resumidos e `message` nas respostas de escrita — **não existe** objeto `measures`; (b) **`I-22`/`D03`** — `T-CF-09` sai do gate da **F3** e passa ao gate da **F4** (§13.3, §13.4, §13.10, §19), sem eliminar a cobertura (61 linhas preservadas); (c) **`I-23`/`D04`** — `GET /commercial/configurations` documentado em §5.2 como **listagem paginada** com filtros, ordenação e envelope `data`+`meta`; (d) **`I-24`/`D05`** — numeração `CB1-*` fechada: `CB1-01`…`CB1-15` = contratos (§1.2), superfície HTTP = `CB1-E01`…`CB1-E11`, `CB1-16` declarado **vago**, `CB1-17` resolvido como o endpoint de **cópia** (`CB1-E08`, F5); (e) **`I-25`** — decisão de UX registrada: a configuração é usada **dentro do processo comercial**, **sem** ponto de entrada, aba ou ação no **Catálogo** (`D-UX-01` = **b**); (f) **§17.3** novo com a tabela das cinco correções e o que a R5 **não** fez; (g) critérios de aceite **17–22** em §20.1. Nenhum identificador de contrato renumerado, nenhuma decisão reaberta, nenhuma regra de cálculo, persistência ou segurança tocada, **nenhuma linha de código alterada** | Substituída pela R6 |
+| **R6** | 10-nov-2026 | Consolidação das decisões `D-0`…`D-9` do relatório `GRAF-COM-B1-F4-HTTP-01` no contrato **HTTP** de regras de custo (`CB1-E10`) (SPEC GRAF-COM-B1-R6) | (a) **§5.6 reescrita** como contrato completo de `CB1-E10`: autoridade (`D-0`), payload com **escopo explícito** (`D-1`), `PUT` de **substituição integral** (`D-3`), `option_ids` **transacional** (`D-4`), validação de escrita × aplicabilidade de cálculo (`D-5`), `404` para referência de outra empresa (`D-6`), `is_active` fora da superfície (`D-8`), envelope `201`/`200` e **whitelist** de chaves (`D-9`); (b) **`D-2`** — `configuration.rule_not_found` (**404**, L2) entra em §8.2 e §11.1; (c) **`D-7`** — `configuration.rule_conflict` **deixa de ser erro de escrita** e passa a **erro de avaliação** (§4.6, §4.13.2, §8.2, §11.1, §11.3, §13.4, §19); (d) **`C-1`/`C-2`/`C-3`** corrigidas (§17.4): pertença de alvo na escrita, `Request` da **F4** (não da F7) e conflito × escrita; (e) `CB1-E09`/`CB1-E11` registrados como **dependência** da tela do gestor (B2) (§5.6.8, §18 `P-B1-16`); (f) matriz com **6** linhas novas `T-RL-09`…`T-RL-14` (§13.4/§13.10) e critérios de aceite **23–28** (§20.1). **Um STOP** devolvido ao Gerente (`R6-S01`): o `404` de **referência** não resolvida na escrita não tem código no catálogo homologado | Substituída pela R6.1 |
+| **R6.1** | 10-nov-2026 | Correção contratual pontual da **R6** — encerramento de `R6-S01`/`P-B1-15` (SPEC GRAF-COM-B1-R6-FIX-01) | (a) **código novo** `configuration.reference_not_found` (**404**, L2, “Referência não encontrada.”) em **§11.1**, aplicável a referência inexistente **ou** inacessível por isolamento multiempresa — `technical_sheet_version_id`, `value_material_id`, `value_resource_id`; (b) **linha 18** em **§8.2** com a mesma string, o mesmo HTTP e a mesma camada, mais a nota de **indistinguibilidade** entre inexistente e estrangeira; (c) §5.6.2/§5.6.6 deixam de citar `R6-S01` e passam a citar o código, com a distinção **alvo** (`422 rule_target_foreign`, `D-5`) × **referência** (`404 reference_not_found`, `D-6`); (d) **§8.6**, **§11.3** e **§13.10** alinhados; (e) **`T-RL-14` reescrito** para cobrir referência inexistente **e** de outra empresa exigindo resposta **indistinguível** (contagem da matriz **inalterada**: 67 linhas / 62 novos); (f) gate **§10.3**, STOP **§15.4 (14)**, **§15.2.1**, **§15.3**, **§15.5**, **§17.5** (novo), **§18** (`P-B1-15` encerrada), **§19**, **§20.1** (critérios 29–31), **§21** e anexos atualizados. **Nenhuma** decisão `D-0`…`D-9` reaberta; nenhuma alteração de código, migration, dependência ou teste | Substituída pela R6.2 |
+| **R6.2** | 10-nov-2026 | Correção pontual da **R6.1** — **matriz de validação por `effect_type`**: a distinção entre **alvo estrutural** e **insumo de valor** na escrita de `CB1-E10` (SPEC GRAF-COM-B1-F4-CF-03), resposta ao `P01` do relatório `GRAF-COM-B1-F4-HTTP-02` | (a) **§5.6.6 (linha 1552)** — a dimensão “`value_material_id`/`value_resource_id` … **usado pela versão**” é **retirada** do contrato: do **insumo de valor** a escrita exige apenas **existência na empresa** (`404 configuration.reference_not_found`, `D-6`), e a pertença à **composição** continua exigida **só** do **alvo estrutural** (`422 configuration.rule_target_foreign`, `D-5`), porque `replace_material`/`add_resource` existem para trazer insumo que a versão **ainda não usa** e `remove_resource` trata a ausência como *no-op* legítimo; (b) **matriz `R6.2`** `effect_type` × alvo exigido × insumo de valor × o que o motor faz, com os **oito** efeitos ativos + o desabilitado + o vocabulário; (c) **§17.6** novo — `R6.2-1`…`R6.2-6` e achado `A-1` (`remove_resource` sem `value_resource_id` é gravável, mas inavaliável); (d) propagação em §5.6.9, §8.2 (linha 18), §11.1, §13.4 (`T-RL-15`), §13.10 (F4 **19** / total **68**), §17.5, §18 (`P-B1-17`), §19, §20.1 (critérios 32–34), §20.2, §20.3, §21 e anexos; (e) **§0.6** — registro desta revisão (linha do histórico + parágrafo de preservação `[R6.2]`), acrescentado pela `GRAF-GIT-14-FIX-01`. **Nenhuma** decisão `D-0`…`D-9` reaberta; nenhum `code`, HTTP, camada ou `message` alterado; nenhuma linha de código, migration, teste ou `frontend/` tocada | **Vigente** |
 
 **[R1] O que a R1 preserva da R0, sem reabrir:** a alternativa **A-2**, a extensão aditiva do motor (P-01), o motor único de custo, a projeção da versão para DTO, a configuração declarativa com vocabulário fechado de efeitos, o snapshot append-only com dois hashes, as cinco migrations, a matriz de testes e a sequência de fases. A R1 **não** reescreve o documento: corrige pontos localizados e acrescenta o que faltava, registrando cada correção em §17.
 
@@ -123,6 +126,12 @@ Todo parágrafo com carga técnica relevante é marcado:
 **[R4] O que a R4 preserva da R3, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o mecanismo **R-1** da R3 (§9.6, `D-B1-07`), o escopo de precificação como **mecanismo** (§4.12/§7, sem parâmetro presumido), o vocabulário fechado de efeitos, o snapshot com dois hashes e a matriz de testes (§13, **61** linhas — a R4 **não** acrescenta caso de teste). A R4 mexe **apenas no contrato de erros**: **um** código aditivo, presente em §8.2 e §11.1 com a mesma string, os parágrafos de leitura obrigatória que o acompanham e a rastreabilidade em §17.2. Nenhum código anterior mudou de string, HTTP ou camada; nenhuma fórmula, escala, portão, migration, permissão, seeder ou regra de cálculo foi tocada.
 
 **[R5] O que a R5 preserva da R4, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09`), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o mecanismo **R-1** da R3 (§9.6, `D-B1-07`), o contrato de erro da R4 (§8.2/§11.1), o escopo de precificação como **mecanismo** (§4.12/§7, sem parâmetro presumido), o vocabulário fechado de efeitos, o snapshot com dois hashes, a matriz de testes (§13, **61** linhas) e o vocabulário de erro (§8.2, sem código novo). A R5 é **fidelidade ao código já entregue**: os quatro pontos que ela corrige (envelope de §5.3, gate de `T-CF-09`, listagem de §5.2, numeração `CB1-*`) são divergências **entre o documento e a API real**, não mudanças de requisito. Nenhum endpoint, campo, filtro, permissão, código de erro, fórmula ou fase teve o **comportamento** alterado; nenhuma decisão de produto foi tomada — a única decisão registrada (`I-25`) é a **confirmação** da decisão de UX já tomada no `UX-01`, restringindo (não ampliando) a superfície de frontend.
+
+**[R6] O que a R6 preserva da R5, sem reabrir:** todas as decisões aprovadas (`D-B1-01`…`D-B1-09` — inclusive `D-B1-05`, cujo `409` de conflito **continua valendo**, apenas no lugar correto: a **avaliação**, não a escrita), as **três decisões pendentes** (`D-B1-10`, `D-B1-11`, `D-B1-12`), o gate único de implementação (§10.3) e a sequência F1→F7, o mecanismo **R-1** (§9.6), o contrato de erro da R4, o envelope real de §5.3, a série `CB1-E01`…`CB1-E11` (§5.2), o vocabulário fechado de efeitos, o snapshot com dois hashes e o escopo de precificação como **mecanismo**. A R6 **não** altera nenhuma **string** de código existente, nenhum **HTTP** já homologado e nenhuma **camada** de código entregue: `Rule_effect_unsupported`, `rule_target_foreign`, `rule_condition_invalid`, `rule_conflict`, `rule_money_forbidden` e `rule_precedence_duplicated` continuam, em `ItemCostCodes`, com as mesmas 16 constantes de erro, os mesmos status (`STATUSES`) e as mesmas mensagens (`MESSAGES`) — a **R6.1** não muda esse número: o código que ela acrescenta é **contrato** e só vira constante na **F4** (§11.1). O que a R6 corrige é a **classificação documental** desses códigos (a que camada do fluxo cada um pertence) e o que elas **acrescentam** é contrato — §5.6 e **dois** códigos novos: `configuration.rule_not_found` (`D-2`) e `configuration.reference_not_found` (`D-6`, **R6.1**) —, sempre em cima do que o `CostRuleValidator` e o `ItemCostEffectApplier` **já fazem**. Nenhuma fórmula, escala, portão do motor, migration, permissão, seeder ou regra de cálculo foi tocada; nenhuma decisão de produto foi tomada além das que o Gerente respondeu (`D-0`…`D-9`).
+
+**[R6.1] O que a R6.1 preserva da R6, sem reabrir:** **todas** as dez decisões `D-0`…`D-9` — inclusive `D-6`, cuja *política* (`404` sem revelar existência) continua **idêntica**: o que a R6.1 acrescenta é o **código** que faltava, não a decisão —, a §5.6 como contrato completo de `CB1-E10`, `configuration.rule_not_found` (`D-2`), a reclassificação de `configuration.rule_conflict` como erro de **avaliação** (`D-7`), as erratas `C-1`/`C-2`/`C-3` (§17.4), o gate único de implementação (§10.3), a sequência F1→F7, o mecanismo **R-1** (§9.6), o envelope real de §5.3, a série `CB1-E01`…`CB1-E11`, o vocabulário fechado de efeitos, o snapshot com dois hashes e o escopo de precificação como **mecanismo**. A R6.1 é **um código novo e a sua propagação**: nenhuma string de código existente mudou de nome, HTTP ou camada; **nenhuma** linha de `backend/`, `frontend/`, migration ou teste foi tocada; nenhuma decisão de produto foi tomada além da que o Gerente deu ao responder `R6-S01` (opção **b** da `P-B1-15`, com o nome `configuration.reference_not_found`). A contagem da matriz de testes **não** muda: `T-RL-14` foi **reescrito**, não acrescentado (67 linhas / 62 testes novos, §13.10).
+
+**[R6.2] O que a R6.2 preserva da R6.1, sem reabrir:** **todas** as dez decisões `D-0`…`D-9` — em particular `D-5` (`422 configuration.rule_target_foreign` para o **alvo estrutural**) e `D-6` (`404 configuration.reference_not_found`, sem revelar existência e **indistinguível** entre referência inexistente e de outra empresa) —, `configuration.rule_not_found` (`D-2`), a reclassificação de `configuration.rule_conflict` como erro de **avaliação** (`D-7`), as erratas `C-1`/`C-2`/`C-3` (§17.4), o gate único de implementação (§10.3), a sequência F1→F7, o mecanismo **R-1** (§9.6), o envelope real de §5.3, a série `CB1-E01`…`CB1-E11`, o vocabulário fechado de efeitos, o snapshot com dois hashes e o escopo de precificação como **mecanismo**. A R6.2 é **um recorte de §5.6.6 e a sua propagação**: nenhuma string de código mudou de nome, HTTP ou camada; **nenhuma** linha de `backend/`, `frontend/`, migration ou teste foi tocada; nenhuma decisão de produto foi tomada. A matriz de testes **cresce em uma única linha** — `T-RL-15`, só na **F4** (18 → **19** na fase; 67 → **68** no total) —, porque a errata **acrescenta** um caso que a R6.1 não cobria (insumo **fora** da composição é aceito na escrita) em vez de reescrever um caso existente. `D-5` **não** foi reaberta: o que a R6.2 corrige é a **dimensão do campo** — pertença à composição é exigência do **alvo**, não do **insumo de valor** —, e `D-6` continua sendo o **único** portão do insumo de valor.
 
 ---
 
@@ -953,6 +962,8 @@ e o resultado é **verificado** ao final:
 
 **[INFERÊNCIA]** Um "último vence" por precedência funcionaria hoje e falharia silenciosamente no futuro (bastaria alguém acrescentar uma regra nova para mudar custos já orçados). O conflito explícito troca conveniência por **determinismo auditável** (P5/P8) — e `precedence` continua útil para ordenar efeitos **independentes** e para a leitura humana na tela.
 
+**[R6 / `D-7`] Onde este `409` acontece — e onde ele **não** acontece.** A tabela acima é a **avaliação**: ela roda no cálculo (`CB1-E07`, F5), sobre as regras que **casam** com a configuração concreta. O cadastro de regra (`CB1-E10`, §5.6) **nunca** responde `409 configuration.rule_conflict` — nem no `POST`, nem no `PUT`. Duas razões: (a) o cadastro não conhece o conjunto **aplicável** (depende da configuração), então checaria uma coisa e reportaria outra; (b) o gestor precisa conseguir **salvar** uma regra que conflita para depois corrigi-la — bloquear a escrita no conflito travaria a própria correção. A verificação continua sendo **uma só**, no motor (`ItemCostEffectApplier::assertNoConflict`); a R6 apenas corrige a documentação da **camada** a que ela pertence (§17.4, `C-3`).
+
 **[RECOMENDAÇÃO]** `precedence` é `unsignedSmallInteger` com `unique (company_id, catalog_item_id, technical_sheet_version_id, precedence)` — a numeração explícita evita empate e é o que a tela mostra ("regra 10 antes da regra 20").
 
 ### 4.7 Substituição de material
@@ -1102,6 +1113,8 @@ interface PricingService
 
 **[FATO]** Conflito de regras é `409` **internamente** (§4.6, D-B1-05). **[R1]** O corpo exposto ao usuário **não** pode conter código HTTP, id interno, nome de tabela/coluna, stack trace nem texto técnico — o `409` é do transporte, não da conversa.
 
+**[R6 / `D-7`] Este `409` é da **avaliação**.** Quem o produz é `ItemCostEffectApplier::assertNoConflict` (`:946`, `:965`), no cálculo — não o cadastro de regra. O `errors` vem ancorado no campo **`rules`** (o motor não elege uma regra culpada quando o conflito é entre duas) e a mensagem ao usuário segue a tabela abaixo, com o `code` legível das regras citadas no texto quando ele as conhece; o `code` de máquina é sempre `configuration.rule_conflict`.
+
 | Elemento | Permitido na mensagem | Proibido |
 | --- | --- | --- |
 | Identificação da regra | `code` legível da regra (ex.: `"Acabamento premium"`) | `item_cost_effect_rules.id = 41`, `SQLSTATE`, nome de classe |
@@ -1169,7 +1182,7 @@ interface PricingService
 | `CB1-E07` | `POST` | `/api/v1/commercial/configurations/{id}/preview` | `commercial.configurations,update` | **executa o motor** e devolve envelope + prévia | `CB1-12` |
 | `CB1-E08` | `POST` | `/api/v1/commercial/configurations/{id}/copy` | `commercial.configurations,create` | **cópia autorizada** para versão nova, com revalidação (§4.11 item 4, `D-B1-09`); entrega em **F5** (§19) | `CB1-17` |
 | `CB1-E09` | `GET` | `/api/v1/commercial/cost-rules` | `commercial.cost_rules,view` | lista regras do item/versão | `CB1-13` |
-| `CB1-E10` | `POST`/`PUT` | `/api/v1/commercial/cost-rules[/{id}]` | `commercial.cost_rules` (`create`/`update`) | cadastro de regra (gestor) | `CB1-14` |
+| `CB1-E10` | `POST`/`PUT` | `/api/v1/commercial/cost-rules[/{id}]` | `commercial.cost_rules` (`create`/`update`) | cadastro de regra (gestor) — contrato completo em **§5.6** (R6) | `CB1-14` |
 | `CB1-E11` | `PATCH` | `/api/v1/commercial/cost-rules/{id}/status` | `commercial.cost_rules,update` | ativa/inativa regra | `CB1-15` |
 
 **[FATO — R5 / `D05`] Dois namespaces de identificador, sem colisão.** A R0 usou a **mesma** série `CB1-nn` para duas coisas diferentes — **contratos/classes** (§1.2) e **endpoints HTTP** (este §5.2) — e daí saíram quatro defeitos de leitura, todos reais nesta revisão: `CB1-13`, `CB1-14` e `CB1-15` designavam ao mesmo tempo um contrato de §1.2 e uma rota daqui; `CB1-08` aparecia **duas vezes** no mesmo quadro (`/permissions` e `/options`); `CB1-16` não era definido em lugar nenhum; e `CB1-17` era citado em §4.11 sem existir neste §5.2. A R5 fecha a série **sem renumerar nenhum requisito funcional**:
@@ -1382,16 +1395,242 @@ Motivo da troca: o seeder é **ferramenta de provisionamento de desenvolvimento*
 
 **[RECOMENDAÇÃO]** `quote_item_configurations` guarda `company_id`, `catalog_item_id`, `technical_sheet_version_id`, `status`, medidas, `created_by`/`updated_by` (`TracksUserAudit`) e `archived_at`; **nenhum** campo monetário.
 
-### 5.6 CRUD de regras (gestor)
+### 5.6 `CB1-E10` — cadastro de regra de custo (gestor)
+
+**[R6] Esta subseção foi reescrita.** Até a R5 ela era uma tabela de **seis linhas**; o relatório `GRAF-COM-B1-F4-HTTP-01` mostrou que ela era a **única superfície do B1** sem contrato de entrada e saída, e que a F4 não podia começar por isso (dez lacunas `D-0`…`D-9`). A R6 consolida as dez decisões do Gerente aqui, e **somente** aqui: as demais seções receberam apenas as emendas de rastreabilidade que a consolidação exigiu (§4.6, §4.13.2, §7.4, §8.2, §8.5, §8.6, §11.1, §11.3, §13.4, §13.10, §19, §20.1, §17.4).
+
+**[FATO] O que já existe e o que não existe (medido, não presumido):**
+
+| Elemento | Estado em 10-nov-2026 | Evidência |
+| --- | --- | --- |
+| Tabela `item_cost_effect_rules` + pivot `item_cost_effect_rule_options` | **existem** (F2, migrations em `migrations-core`) | `ItemCostEffectRule` espelha **29** colunas |
+| `CostRuleValidator` (validação de domínio) | **existe**, 722 linhas, **16** códigos de erro usados, nenhum literal solto | `validate(array $payload, ?int $ignoreRuleId = null)` (`:143`) |
+| Vocabulário de efeitos/condições | **existe e é fechado** (`add_stage` reconhecido e **recusado**) | `CostRuleVocabulary`, §4.4/§4.5 |
+| Conflito (409) | **existe**, mas **na avaliação** | `ItemCostEffectApplier::assertNoConflict` (`:946`, `:965`) |
+| Escopo de permissão `commercial.cost_rules` | **existe** (migrations **M-A**/**M-B**, F3-SC) | §9.6 |
+| `ItemCostRuleController` | **não existe** | `Controllers/` de `Modules/Commercial` |
+| `StoreItemCostRuleRequest` / `UpdateItemCostRuleRequest` | **não existem** | `Requests/` de `Modules/Commercial` |
+| Rotas `cost-rules` | **não existem** (`grep -c 'cost-rules' Routes/api.php` = **0**) | `Modules/Commercial/Routes/api.php` |
+| Chamador de produção do `CostRuleValidator` | **nenhum**: só o `ItemCostRuleEvaluationTest` (16 testes) o exercita | `grep` no módulo |
+
+Por isso o escopo da **F4-HTTP** é **superfície**, não motor: nenhuma regra de validação é criada — a superfície **usa** o `CostRuleValidator` que já existe, acrescenta a **pertença por consulta** que ele deixou de propósito para a camada de cima (`D-5`) e persiste o pivot de `option_ids` (`D-4`).
+
+#### 5.6.0 Escopo do recurso
 
 | Aspecto | Regra |
 | --- | --- |
-| Escopo | regra é `(company_id, catalog_item_id, technical_sheet_version_id)` — muda com a versão (D-B1-04/D-B1-09) |
-| `POST` | valida vocabulário (§4.4/§4.5), alvo pertencente à versão, `precedence` livre |
-| `PUT` | permitido; regra **não** versionada nesta fase (histórico fica no `AuditLogService`) |
-| `PATCH /status` | `is_active = false` desliga a regra sem apagar (auditoria preservada) |
-| Duplicar ao publicar versão nova | **[RECOMENDAÇÃO]** endpoint `POST /cost-rules/copy` (`from_version_id` → `to_version_id`), explícito, sem cópia automática |
-| Sem `DELETE` | coerente com o resto do módulo (inativação) |
+| Escopo | a regra é `(company_id, catalog_item_id, technical_sheet_version_id)` — muda com a versão (`D-B1-04`/`D-B1-09`); o **escopo é imutável** depois de criado (`D-3`) |
+| `POST` | cria regra **ativa**; valida vocabulário (§4.4/§4.5), pertença por consulta (`D-5`) e `precedence` única (§5.6.2) |
+| `PUT` | **substituição integral** dos campos editáveis (`D-3`); regra **não** versionada nesta fase (histórico no `AuditLogService`) |
+| `PATCH /status` | `CB1-E11` — `is_active = false` desliga sem apagar (auditoria preservada). **Fora da F4** (§5.6.8) |
+| `GET` (lista/detalhe) | `CB1-E09` — **fora da F4** (§5.6.8) |
+| Duplicar ao publicar versão nova | **[RECOMENDAÇÃO — inalterada]** `POST /cost-rules/copy` (`from_version_id` → `to_version_id`), explícito, sem cópia automática |
+| Sem `DELETE` | coerente com o resto do módulo (inativação, nunca exclusão física) |
+
+#### 5.6.1 Autoridade de escrita (`D-0`)
+
+**[DECISÃO — `D-0`, respondida pelo Gerente em 10-nov-2026] Quem escreve a regra.**
+
+| Ator | Exigência | Efeito |
+| --- | --- | --- |
+| **Gestor humano** com `commercial.cost_rules` (`create`/`update`) | permissão de módulo (§8.5) + `company.context` | **escreve direto** (`201`/`200`), com **auditoria automática** (`TracksUserAudit` + `AuditLogService`, `origin = api`). **Nenhuma** aprovação no caminho |
+| Humano **sem** a permissão | — | `403` do `module.permission` (comportamento existente, §8.5) |
+| **Agente de IA** | ferramenta em **categoria B** (`ToolDef.category` + `AutonomyPolicy`, `GRAF-COM-01-B` R1 §5.6) | **`deny`** hoje: o mecanismo de aprovação **não existe** (`grep -rln 'approval' backend/app` = **0**) e **não** é escopo da F4 |
+| Qualquer ator | `company_id` no corpo | **ignorado** — empresa vem do `company.context` (§8.4/§8.6) |
+
+**[R6 / correção `D-0`] O que a R5 dizia e o que vale agora.** A R5 classificava “criar/editar/inativar regra” como **B** para **todo** ator (§8.5 linha 1673) e, com isso, o cadastro de regra ficava **inexequível** — não porque houvesse gate, mas porque **não existe** gate de aprovação para honrar. `D-0` separa os dois sujeitos: **A/B/C** é classificação de **ferramenta de agente**, não de usuário humano; o humano é governado por **permissão + auditoria** e o agente continua **B** — logo `deny` por omissão, até existir o mecanismo de aprovação. Consequência: a F4 implementa **só** o caminho humano.
+
+#### 5.6.2 `POST /api/v1/commercial/cost-rules` — payload (`D-1`, `D-9`)
+
+**[DECISÃO — `D-1`] O escopo vem do cliente, validado no servidor.** Diferente da configuração (§5.3, onde `technical_sheet_version_id` é **derivada** do item), a regra exige `catalog_item_id` **e** `technical_sheet_version_id` no corpo. A razão é técnica, não preferência: a configuração **pina** a versão ativa do momento, mas a regra é **por versão** — derivá-la faria toda regra cadastrada hoje apontar silenciosamente para a versão que estiver ativa **amanhã**, e o conjunto de regras de uma versão publicada mudaria sozinho (`D-B1-04`). O servidor **valida** o par em vez de adivinhar:
+
+| Verificação do escopo | Falha | Código |
+| --- | --- | --- |
+| `catalog_item_id` existe e é da empresa | item inexistente **ou** de outra empresa | `404` `configuration.item_not_found` (§8.2 linha 1 — código existente) |
+| `technical_sheet_version_id` existe, é da empresa e **é versão daquele item** | versão inexistente, de outra empresa ou de outro item | `404` `configuration.reference_not_found` (§8.2 linha 18 — **`R6-S01` encerrada na R6.1**) |
+| `status` da versão | **não** é portão de escrita: a regra pode ser preparada para uma versão que ainda não está ativa; quem decide se ela se aplica é o cálculo, contra a versão **pinada** da configuração (§5.4) | — |
+
+**Chaves aceitas (`D-9`): 29 — whitelist fechada, idêntica no `POST` e no `PUT`.** São exatamente as colunas que o `CostRuleValidator` normaliza (`COLUMNS`, 29 entradas) **menos** `company_id` e `is_active` (`D-8`), **mais** `precedence` (validada à parte, `:155`) e `option_ids` (`D-4`, que não é coluna — §5.6.4):
+
+| Grupo | Chaves | Obrigatória? |
+| --- | --- | --- |
+| Escopo | `catalog_item_id`, `technical_sheet_version_id` | **sim** (e **imutáveis** no `PUT`, §5.6.3) |
+| Identificação | `code`, `name`, `notes` | `code` e `name` **sim**; `notes` opcional |
+| Condição | `condition_type`, `catalog_item_attribute_id`, `compare_option_id`, `option_ids`, `compare_number_min`, `compare_number_max`, `compare_boolean`, `measure_field` | por `condition_type` (§4.5); `option_ids` só em `multi_select` (§5.6.4) |
+| Efeito | `effect_type`, `target_stage_id`, `target_material_link_id`, `stage_key` | por `effect_type` (§4.4) |
+| Valores do efeito | `value_material_id`, `value_resource_id`, `consumption_source`, `value_quantity`, `value_unit`, `factor_material_unit`, `factor_base_unit`, `value_minutes`, `quantity`, `is_primary`, `effect_payload` | por `effect_type` |
+| Ordem | `precedence` | **sim**, `1…65535` (`CostRuleValidator::MIN_PRECEDENCE`/`MAX_PRECEDENCE`) |
+
+| Chave **rejeitada** | Resposta | Por quê |
+| --- | --- | --- |
+| `company_id` | `422` `errors.company_id` | empresa é contexto, nunca entrada (§8.4/§8.6) |
+| `is_active` | `422` `errors.is_active` | estado é de `CB1-E11` (`D-8`, §5.6.5) |
+| `id`, `created_at`, `updated_at`, `created_by`, `updated_by`, `deleted_at`, qualquer outra | `422` `errors.<chave>` | **whitelist fechada** (`D-9`): chave desconhecida **nunca** é descartada em silêncio |
+
+**[FATO — pré-condição para tudo] `company_id` não vem do cliente, mas **entra** no payload.** O `CostRuleValidator` só confere por consulta o que depende de escopo **quando o escopo está no payload**: `assertPrecedenceAvailable` (`:566-570`) e a checagem de pertença da condição (`:33-40` do docblock) fazem `return` cedo se `company_id`, `catalog_item_id` ou `technical_sheet_version_id` estiverem ausentes. Logo a superfície **injeta** `company_id` do `company.context` no payload **antes** de chamar `validate()` — e por isso `company_id` é coluna normalizada e ao mesmo tempo **proibida no corpo**. Sem essa injeção, a unicidade de `precedence` e a pertença da condição seriam **silenciosamente não verificadas**: a regra gravaria e falharia só no cálculo. É o ponto mais fácil de errar na F4 e o `T-RL-09` (§13.4) existe para travá-lo.
+
+**[FATO — por que isto é contrato novo] `D-9`.** `CostRuleValidator::normalized()` percorre `self::COLUMNS` (`:611-625`): qualquer chave fora da lista é **descartada sem erro**. Hoje um `is_active` ou um `company_id` enviados pelo cliente sumiriam do payload e a regra nasceria com o default do banco — silêncio, que é justamente o que §4.4 proíbe. A recusa por chave desconhecida pertence à **camada 1** (§8.1, `*Request`), devolve o envelope padrão de validação do Laravel (`message` + `errors`) **sem** `code` — não é preciso código novo.
+
+**[R6 / correção `C-2`] `Request` da **F4**, não da F7.** O docblock de `CostRuleValidator::assertPrecedenceAvailable()` (`:555-557`) diz “o `Request` da **F7** torna essas três colunas obrigatórias”. F7 é **homologação**; o `Request` nasce na **F4** (§10.1). Errata em §17.4; a correção é de **comentário**, a ser feita na F4 — nenhuma linha de código muda nesta revisão.
+
+**Resposta de escrita: `201` no `POST`, `200` no `PUT` — mesmo envelope.** Segue §5.3 (a configuração de item) e não inventa forma nova: `message` **e** `data` na escrita, só `data` na leitura (§5.2). O `data` é **flat** (mesmos nomes das colunas, como em §5.3, onde `width_m`/`height_m`/`area_m2` são planos), com os objetos resumidos de escopo e a lista de opções:
+
+| Campo de `data` | Origem | Observação |
+| --- | --- | --- |
+| `id` | `item_cost_effect_rules.id` | inteiro |
+| `catalog_item` | resumo do item | `{ id, code, name, unit, unit_label, status }` — mesmo formato de §5.3 |
+| `technical_sheet` | resumo da versão | `{ id, code, name, version_id, version, version_label, version_status }` — `technical_sheet_version_id` **não** vaza como campo solto (§5.3) |
+| `code`, `name`, `notes` | colunas | `code` imutável depois do `POST` (§5.6.3) |
+| `condition_type`, `catalog_item_attribute_id`, `compare_option_id`, `compare_number_min`, `compare_number_max`, `compare_boolean`, `measure_field` | colunas | `null` quando não se aplicam à condição |
+| `options` | pivot `item_cost_effect_rule_options` | `[ { id, label } ]` — espelho de leitura de `option_ids` (`D-4`); `[]` quando não há |
+| `effect_type`, `target_stage_id`, `target_material_link_id`, `stage_key` | colunas | `null` quando não se aplicam ao efeito |
+| `value_material_id`, `value_resource_id`, `consumption_source`, `value_quantity`, `value_unit`, `factor_material_unit`, `factor_base_unit`, `value_minutes`, `quantity`, `is_primary`, `effect_payload` | colunas | decimais como **string** (`D-B1-08`); `effect_payload` como objeto |
+| `precedence` | coluna | inteiro `1…65535` |
+| `is_active` | coluna | **somente leitura** na resposta — é o que `CB1-E09`/`CB1-E11` e a tela precisam exibir (`D-8`) |
+| `created_at`, `updated_at` | carimbo | ISO-8601 |
+
+**`message`:** `"Regra de custo criada com sucesso."` (`201`) e `"Regra de custo atualizada com sucesso."` (`200`) — mesmo padrão literal da configuração (§5.3).
+
+**[DECISÃO — `D-9`] O que a resposta **não** contém:** `company_id` (é contexto, §8.4), autoria (`created_by`/`updated_by` — fica na auditoria), hash/snapshot (é da configuração, §6), cálculo e conflito (é da avaliação, §5.6.7). A tela não recalcula nada: mostra o que a API devolve.
+
+#### 5.6.3 `PUT /api/v1/commercial/cost-rules/{id}` — substituição integral (`D-3`)
+
+**[DECISÃO — `D-3`] `PUT` é substituição, não mescla — e isto é obrigatório, não estilístico.** `ItemCostEffectRule` tem **29** colunas e **23** delas são **condicionais**: o mesmo campo é obrigatório para um `condition_type`/`effect_type` e proibido para outro. Num `PUT` parcial, `null` e “ausente” são **indistinguíveis** no corpo (`{"compare_number_min": null}` × `{}`), e a regra não tem como saber se o cliente quis **limpar** um valor herdado do efeito anterior ou **preservá-lo**. Misturar as duas leituras produziria regra válida na forma e errada no significado. Regras:
+
+| Regra | Detalhe |
+| --- | --- |
+| Corpo | **conjunto completo** das chaves da whitelist (§5.6.2) que o `condition_type`/`effect_type` **de destino** exigem |
+| Campo opcional **omitido** | gravado como `null` (limpo). Omitir **nunca** significa “mantém o anterior” |
+| Campos **imutáveis** | `code`, `catalog_item_id`, `technical_sheet_version_id`: **só** o valor já persistido é aceito (eco idempotente); qualquer alteração ⇒ `422` `errors.<campo>` (camada 1, sem `code`). O escopo muda de item/versão? é **outra** regra |
+| `precedence` | **obrigatória** no corpo; a checagem de unicidade **ignora a própria regra** (`validate($payload, $ignoreRuleId)`, `:143`/`:579-581`) — sem isso, todo `PUT` colidiria consigo mesmo |
+| `is_active` | **preservado** do banco, nunca vem do corpo (`D-8`, §5.6.5) |
+| `options` (`option_ids`) | **substituição do conjunto** dentro da mesma transação (§5.6.4) |
+| Regra inexistente / de outra empresa / descartada | `404` `configuration.rule_not_found` (`D-2`, §8.2/§11.1) |
+| Versionamento | **não** nesta fase: o histórico é o `AuditLogService`; `PUT` não cria versão de regra (§5.6.0) |
+| Resposta | `200` com o `data` completo e `message`, idênticos ao `POST` (§5.6.2) |
+
+**[FATO] Por que a imutabilidade do `code` importa aqui.** O código da regra é a **chave de endereçamento** do erro: o envelope devolve `errors.rules` e o snapshot de §4.13.2 aponta a regra **pelo `code`** (`errors.rules.{code}`). Se o `PUT` pudesse renomear, um conflito apontado num diagnóstico ficaria sem âncora depois de uma edição trivial. Escopo e `code` ficam; o resto é editável.
+
+**[R6 / correção `C-3`] Conflito não é assunto do `PUT`.** A R5 sugeria `409 rule_conflict` no cadastro (§4.13.2); o código mostra que o conflito só existe na **avaliação** (§5.6.7). O `PUT` **nunca** responde `409`: respondendo, ou duplicaria a semântica do motor (duas implementações de “conflito”, P1 violado), ou impediria o gestor de corrigir uma regra que conflita hoje — que é exatamente o caso em que ele precisa salvar.
+
+#### 5.6.4 `option_ids` — o conjunto de apoio é transacional (`D-4`)
+
+**[DECISÃO — `D-4`] `option_ids` é parte do contrato de escrita e é gravado na mesma transação.** A condição `attribute_option_in` (§4.5) não cabe numa coluna: o conjunto vive em `item_cost_effect_rule_options` (M4/F2), uma linha por opção. Hoje **nenhum** caminho de produção grava essa tabela — o modelo `ItemCostEffectRuleOption` existe e o motor a lê (`ItemCostEffectApplier::conditionOptionIds`, `ItemCostRuleMatcher::with('options')`), mas o cadastro não existe. Sem esta decisão, `attribute_option_in` **não seria criável por HTTP**: o gestor escolheria a condição e ela nunca se aplicaria.
+
+| Regra | Detalhe |
+| --- | --- |
+| Nome canônico | `option_ids`: **array de inteiros**, com pelo menos 1 elemento |
+| Alias | `compare_option_ids` é aceito pelo **validador** (`:390`, `:486`) por compatibilidade com o motor; a **superfície aceita só `option_ids`** — `compare_option_ids` no corpo ⇒ `422` `errors.compare_option_ids` (whitelist de `D-9`) |
+| Obrigatório quando | `condition_type = attribute_option_in`; conjunto vazio ⇒ `422` `configuration.rule_condition_invalid` em `option_ids` (comportamento **já implementado**, `:388-394`) |
+| Proibido quando | `condition_type ≠ attribute_option_in` ⇒ `422` `configuration.rule_condition_invalid` (o validador já recusa os demais campos de condição; a superfície estende a mesma recusa a `option_ids`) |
+| Pertença | cada opção precisa ser **do atributo** (`catalog_item_attribute_id`) **e da empresa** ⇒ `422` `configuration.rule_condition_invalid` em `option_ids` (`optionBelongsTo`, `:483-500`). **Não** é `404`: a semântica de campo de condição já tem código homologado e `D-6` trata de **insumo**, não de condição (§5.6.6) |
+| Persistência | `INSERT` da regra **e** das linhas do pivot na **mesma transação**; falha em qualquer etapa ⇒ **nada** persiste (nem a regra) |
+| `PUT` | **substituição do conjunto**: apaga as linhas da regra e regrava as recebidas; `[]`/ausente ⇒ conjunto vazio (`D-3`, §5.6.3) |
+| Leitura | volta como `options: [{ id, label }]` (§5.6.2) — o `id` é o mesmo de `option_ids`, o `label` é o rótulo da opção no catálogo |
+
+**[FATO] O validador valida `option_ids` e **não** o devolve.** `normalized()` percorre apenas `self::COLUMNS` (`:611-625`) e o próprio docblock explica por quê (`:601-602`: “`option_ids` fica **fora**: o conjunto de apoio é `item_cost_effect_rule_options`, gravado em tabela própria depois da regra”). A superfície, portanto, lê `option_ids` do **payload original**, não do retorno de `validate()` — e é isso que `T-RL-11` (§13.4) precisa provar, porque um `normalized()` reusado por engano faria o gestor salvar a regra **sem** o conjunto, em silêncio.
+
+#### 5.6.5 Estado: `is_active` é de `CB1-E11`, não daqui (`D-8`)
+
+| Momento | `is_active` | Por quê |
+| --- | --- | --- |
+| `POST` | nasce **`true`** | regra criada já vale; não existe “rascunho de regra” no contrato |
+| `PUT` | **preservado** (lido do banco, nunca do corpo) | editar não liga nem desliga; ligar/desligar é `PATCH /status` (`CB1-E11`) |
+| Corpo | **rejeitado** (`422` `errors.is_active`) | `D-8`: pertence a `CB1-E11`; e o `CostRuleValidator` **normalizaria** o campo se ele chegasse (`COLUMNS` linha `:72`) |
+| Resposta | **presente**, somente leitura | a tela precisa exibir o estado (`D-8`, §5.6.2) |
+
+**[FATO] Desativar não libera `precedence`.** `assertPrecedenceAvailable` (`:571-588`) filtra por empresa, item, versão e `precedence` — **sem** filtrar `is_active`. A unicidade vale para o escopo **inteiro**, inclusive regras desligadas: uma regra inativa continua ocupando sua ordem, e a colisão é legítima — religar (`CB1-E11`) produziria duas regras na mesma ordem. Regras descartadas por *soft delete* **não** colidem (o `SoftDeletes` do model as esconde da consulta).
+
+#### 5.6.6 Escrita × cálculo: quem verifica o quê (`D-5`, `D-6`, `D-7`)
+
+**[R6 / correção `C-1`] A contradição e o que vale agora.** O §5.6 da R5 dizia “alvo pertencente à versão” na escrita; o `CostRuleValidator` faz **o contrário** de propósito — o docblock (`:32-38`) diz que a verificação de pertença do alvo é **só de forma** e que “o pertencimento real é conferido onde a composição existe, e isso é **intencional**”. As duas coisas não podem valer. `D-5` decide: **a escrita valida vínculo estrutural por consulta**; o validador continua sendo só de forma (é a camada de baixo) e a **superfície** passa a fazer a checagem que faltava. Nenhuma linha do validador muda; o docblock recebe errata na F4 (§17.4).
+
+| Verificação | Na **escrita** (`CB1-E10`, F4) | No **cálculo** (`CB1-E07`/preview, F5) |
+| --- | --- | --- |
+| `catalog_item_id` da empresa | `404 configuration.item_not_found` | não se aplica (a config pina item e versão, §5.4) |
+| `technical_sheet_version_id` da empresa **e** do item | `404 configuration.reference_not_found` (§8.2 linha 18) | não se aplica (versão vem da configuração) |
+| `target_stage_id` **existe** na versão | `422 configuration.rule_target_foreign` — **novo por `D-5`** (consulta); a forma já era do validador (`:242-269`) | `422 configuration.rule_target_foreign` se o alvo **deixou** de existir (regra gravada antes da reescrita da versão, `D-B1-04`); `:746` |
+| `target_material_link_id` **existe** na versão **e** pertence à `target_stage_id` | `422 configuration.rule_target_foreign` — **novo por `D-5`** (consulta) | idem, `:770` |
+| `catalog_item_attribute_id` do item e da empresa; `compare_option_id`/`option_ids` do atributo | `422 configuration.rule_condition_invalid` | `422 configuration.rule_condition_invalid` (`CostRuleConditionEvaluator:124/139/232`) |
+| `value_material_id` / `value_resource_id` insumo **da empresa** — **[R6.2] a exigência “usado pela versão” foi retirada do contrato** (matriz por `effect_type` abaixo) | `404 configuration.reference_not_found` (`D-6`, §8.2 linha 18) | não se aplica: o insumo é resolvido pelo projeto da versão (§5.5); insumo ausente não vira erro de regra |
+| Vocabulário de `effect_type`/`condition_type` | `422 rule_effect_unsupported` / `rule_condition_invalid` | `422 rule_effect_unsupported` (`:698`, `:914` — regra fora do contrato) |
+| Chave monetária em qualquer profundidade | `422 configuration.rule_money_forbidden` | não se aplica (já barrada na escrita) |
+| `precedence` única no item+versão | `422 configuration.rule_precedence_duplicated` (`:571-588`) | não verifica: a escrita garante a unicidade e o motor ordena por `precedence` |
+| **Conflito entre regras** | **não verifica — por decisão** (`D-7`) | `409 configuration.rule_conflict` (`:946`, `:965`) |
+| Aptidão `R-16`, `D-2`, custo zero | **não verifica** — não é assunto da regra | `422` com `calculation_blockers` (F1/`CB1-E07`) |
+
+**[DECISÃO — `D-6`] Referência de outra empresa na escrita fecha em `404`, não em `422`.** Um insumo (ou versão) de outro tenant não é um erro de **forma** do corpo: é um alvo **inexistente** do ponto de vista desta empresa — e responder `422` confirmaria a existência do id alheio (enumeração entre tenants). `404` é a mesma escolha que o módulo já faz na configuração (§8.3) e em toda leitura por id. **`R6-S01` encerrada na R6.1**: o código que faltava é **`configuration.reference_not_found`** (§11.1; §8.2 linha 18), escolhido porque `configuration.item_not_found` fala de **item** e `configuration.rule_not_found` (`D-2`) fala da **regra** — nenhum dos dois descreve “versão/insumo inexistente ou de outro tenant”. O `code` novo é usado **também** para a referência inexistente **na própria empresa**: os dois casos respondem **exatamente** o mesmo corpo — mesmo `code`, mesmo HTTP (`404`), mesma `message` (“Referência não encontrada.”) e a mesma âncora em `errors` (o campo do payload que falhou) —, de modo que a resposta **não** distingue, não enumera e não confirma existência de registro alheio. A F4 implementa a checagem **sem STOP**.
+
+**[R6.1] Alvo × referência — duas famílias de `code`, por natureza do campo.** `target_stage_id` e `target_material_link_id` são **alvo estrutural** da versão pinada: se não pertencem a ela, o erro é `422 configuration.rule_target_foreign` (`D-5`, §8.2 linha 11), porque a regra **existe** e o que está fora é o alvo. `technical_sheet_version_id`, `value_material_id` e `value_resource_id` são **referências de valor/escopo**: se não existem para esta empresa, o erro é `404 configuration.reference_not_found` (`D-6`) — a pertença ao **vínculo** da versão **não** é exigida (**[R6.2]**; a matriz por `effect_type` abaixo diz o que cada efeito exige). Nenhuma das famílias responde `422` para referência estrangeira nem `404` para alvo fora da versão: a distinção é **do campo**, não do tenant, e é o que mantém a semântica de `D-5` e `D-6` coerente entre si.
+
+**[DECISÃO — `R6.2`] Matriz de validação por `effect_type` — a única forma que o motor sustenta.** A linha de `value_material_id`/`value_resource_id` da tabela acima exigia “insumo da empresa **e usado pela versão**”. A segunda metade é **impossível de cumprir sem quebrar o contrato do motor**: `replace_material` (`ItemCostEffectApplier::replaceMaterial:328-356`) troca **só** o `material_id` do vínculo localizado — o material novo **não precisa** estar em parte alguma da versão; `add_resource` (`:589-599`) **anexa** um `CompositionResourceLink` novo, com `sourceLinkId = null`, exatamente quando o recurso **não** está na etapa; e `remove_resource` (`:628-640`) trata “recurso que não está lá” como **no-op legítimo** (`:609`: “Remover algo que não está lá é **no-op** (não é erro)”). Exigir o vínculo prévio **reprovaria o caso de uso central dos três efeitos** e tornaria `add_resource` **incriável por HTTP** — o que a entrega da F4-HTTP mediu e declarou como `P01`. A R6.2 substitui a dimensão “usado pela versão” por uma **tabela explícita por efeito**, que é a regra que o motor **de fato** aplica:
+
+| `effect_type` | Alvo estrutural (`D-5`) — **pertença à composição** | Insumo de valor (`D-6`) — **só pertença à empresa** | O que o motor faz com o insumo |
+| --- | --- | --- | --- |
+| `replace_material` | `target_material_link_id` **da versão** e **da etapa** alvo ⇒ `422 rule_target_foreign` | `value_material_id` existe na empresa ⇒ `404 reference_not_found`; **não** precisa estar na versão | troca só o `material_id` do vínculo (`:328-356`) |
+| `set_material_consumption` | `target_material_link_id` (idem) | — (o valor vem de `value_quantity`/`consumption_source`) | recalcula a quantidade consumida (`:388`) |
+| `set_material_unit` | `target_material_link_id` (idem) | — (`value_unit` + fatores) | troca unidade e fatores do vínculo (`:454`) |
+| `set_run_time` | `target_stage_id` **da versão** ⇒ `422 rule_target_foreign` | — (`value_minutes`) | ajusta o tempo de execução (`:510`) |
+| `set_setup_time` | `target_stage_id` (idem) | — (`value_minutes`) | ajusta o tempo de preparação (`:510`) |
+| `add_resource` | `target_stage_id` (idem) | `value_resource_id` existe na empresa; **o insumo novo é a razão de ser** | anexa o recurso à etapa se ausente, rebaixa o principal anterior, idempotente (`:547-604`) |
+| `remove_resource` | `target_stage_id` (idem) | `value_resource_id` existe na empresa; **ausência do vínculo não é erro** | filtra a lista de recursos; ausente ⇒ `changed = false` (`:616-641`) |
+| `remove_stage` | `target_stage_id` (idem) | — | remove a etapa (`:653`) |
+| `add_stage` | **desabilitado** (`D-B1-11`) ⇒ `422 rule_effect_unsupported` | — | `DISABLED_EFFECTS` (`CostRuleVocabulary:82`) |
+| **vocabulário** | `CostRuleVocabulary::targetOf()` (`:98-105`): os **oito** efeitos ativos exigem alvo — **nenhum** é “sem alvo” | — | o validador já recusa alvo duplo ou de outra família (`CostRuleValidator:243-269`) |
+
+**[FATO — `R6.2`] Por que a pertença à empresa continua obrigatória (e é o que `D-6` protege).** O motor resolve insumo **sempre** por `company_id` (`TechnicalSheetCostInsumoResolver`), e insumo que não entra no mapa é tratado como **custo zero**: `CostInsumoMap::referenceCost`/`hourlyCost` devolvem `null` (`:139-160`), `BcMath::of(null)` devolve `'0'` (`BcMath:31-36`) e `zeroCostBlockers` (`TechnicalSheetCostService:538-566`) emite `material.zero_cost`/`stage.resource_zero_cost` ⇒ `422 cost.blocked` no cálculo. Sem a checagem de empresa na escrita, o gestor só descobriria o id errado **quando o cálculo bloqueasse**, com mensagem de custo zero em vez de referência inválida. A checagem da escrita é, portanto, o ponto mais cedo em que o erro pode ser recusado — e é **exatamente** o que `D-6` fixa.
+
+**[INFERÊNCIA — `R6.2`] Por que a presença na composição não pode ser conferida na escrita.** Além de desmentida pelo motor, ela seria **instável**: a versão pinada pode ser **reescrita depois** do cadastro da regra (é o que `D-B1-04` já reconhece e o que `ItemCostRuleService:186-188` documenta ao **não** reconferir o alvo persistido — “o que já está persistido não é reconferido”). Uma checagem de presença no `POST` certificaria um fato que a próxima edição do rascunho pode desfazer, enquanto o motor continuaria correto (ele resolve por empresa e aplica o efeito). A presença é propriedade **da composição**, não da regra: quem a garante é o cálculo.
+
+**[DECISÃO — `D-7`] `rule_conflict` é erro de **avaliação**, nunca de escrita.** Detalhe em §5.6.7; a consequência para esta tabela é que a escrita **não** varre o conjunto de regras para procurar conflito.
+
+#### 5.6.7 Conflito: `409` na avaliação (`D-7`)
+
+**[FATO] O que o código faz.** `ItemCostEffectApplier::assertNoConflict` (`:934-969`) recebe o conjunto **aplicável** e recusa duas situações: (a) duas regras com a mesma **identidade de campo** (`conflictKey`) e **assinaturas diferentes** (`:945-948`); (b) `remove_stage` sobre uma etapa que outra regra também toca (`:964-966`). O código é `configuration.rule_conflict`, ancorado em **`rules`** — não numa regra específica — e o status é **`409`** (`ItemCostCodes::STATUSES`). É o **único** `409` do domínio de regra.
+
+| Aspecto | Regra |
+| --- | --- |
+| Onde ocorre | **avaliação** (`CB1-E07`, `F5`), sobre as regras **aplicáveis** à configuração — não sobre o cadastro |
+| Status/código | `409` `configuration.rule_conflict`, `errors.rules` com a explicação de §4.13.2 |
+| Efeito no resultado | **nenhum custo é devolvido** — nem parcial, nem total; o motor não “escolhe” a regra vencedora (`D-B1-05`) |
+| Na escrita | **nunca**: `POST`/`PUT` não devolvem `409` (ver `C-3`, §5.6.3) |
+| Consequência editorial | o gestor pode salvar regras que conflitam; o conflito aparece no **preview** com o conjunto, e ele corrige pela tela |
+| Por que a escrita não antecipa | seria uma **segunda** implementação da mesma semântica (P1) e, pior, sobre um conjunto **diferente**: a aplicabilidade depende de quais regras casam com a configuração concreta, que a escrita não conhece |
+
+**[R6] Reclassificação registrada.** A R5 tratava `rule_conflict` como erro de **escrita** (`§4.13.2` e `§11.3`), o que colocava no cadastro um diagnóstico que só a avaliação tem informação para produzir. A R6 corrige a **classificação documental** — o código, a mensagem, o status e o ponto de origem **não** mudam (§8.2/§11.1/§11.3/§19).
+
+#### 5.6.8 Dependências declaradas: `CB1-E09` e `CB1-E11` (§5.2)
+
+**[R6] A regra é operável por HTTP depois da F4 — mas não pela tela.** O `CB1-E10` cobre criar e editar. Sem **listar** (`CB1-E09`) e sem **inativar** (`CB1-E11`), a tela do gestor (B2) não tem o que exibir antes de editar e não tem como desligar uma regra — e regra que não se desliga é regra que se apaga, o que o contrato proíbe (`§5.6.0`, sem `DELETE`). Registro explícito:
+
+| Endpoint | Escopo | Estado em 10-nov-2026 | Consequência |
+| --- | --- | --- | --- |
+| `GET /api/v1/commercial/cost-rules` (+ filtros por item/versão) | `CB1-E09` | **não implementado** (`grep -c 'cost-rules'` = 0) | **B2 bloqueada**: a tela não lista regras |
+| `PATCH /api/v1/commercial/cost-rules/{id}/status` | `CB1-E11` | **não implementado** | **B2 incompleta**: sem ligar/desligar; `is_active` só muda por escrita direta no banco (proibido) |
+| `POST /api/v1/commercial/cost-rules` · `PUT /api/v1/commercial/cost-rules/{id}` | `CB1-E10` — **esta subseção** | **não implementado** (F4) | é o que a F4 entrega |
+
+Ordem recomendada, sem reabrir a sequência de fases (§19): **E10** (F4) → **E09** + **E11** → **B2**. Nenhuma das duas é pré-requisito **técnico** de E10, mas ambas são pré-requisito **funcional** da tela — e a F4 não pode ser declarada “tela pronta” por isso.
+
+#### 5.6.9 Sequência de escrita, transação e auditoria
+
+| Etapa | O que acontece | Falha ⇒ |
+| --- | --- | --- |
+| 1. autorização | `module.permission:commercial.cost_rules,create\|update` (§8.5) | `403` |
+| 2. contexto | `company_id` do `company.context` (nunca do corpo) | — |
+| 3. `*Request` | whitelist fechada (§5.6.2), tipos, campos imutáveis no `PUT` (§5.6.3) | `422` sem `code` (§8.1) |
+| 4. escopo por consulta | item / versão / alvo estrutural / insumo **da empresa** (`D-5`, `D-6`; **matriz `R6.2`** em §5.6.6) | `404 configuration.reference_not_found` para referência (`D-6`) / `422 configuration.rule_target_foreign` para alvo estrutural (`D-5`) — §5.6.6, §8.2 linhas 18 e 11 |
+| 5. `CostRuleValidator::validate()` | forma, vocabulário, chave monetária, `precedence` (`D-9`/`D-B1-08`) | `422` com `code` (§8.2) |
+| 6. transação | `INSERT`/`UPDATE` da regra **+** pivot de `option_ids` (`D-4`) | rollback total |
+| 7. auditoria | `TracksUserAudit` + `AuditLogService` (`origin = api`) | — |
+| 8. resposta | `201`/`200` com `data` + `message` (§5.6.2) | — |
+
+**[FATO] A auditoria já é automática.** `ItemCostEffectRule` usa `TracksUserAudit` e o `AuditLogService` grava com `origin = api` (B0.1); a F4 **não** escreve auditoria à mão. É o que sustenta `D-0`: o caminho humano não tem gate de aprovação porque tem **permissão + rastro**, e o rastro já existe.
+
+**[R6] O que a F4 faz e o que ela não faz.** Faz: `ItemCostRuleController` (`store`/`update`), `StoreItemCostRuleRequest`/`UpdateItemCostRuleRequest`, `ItemCostRulePresenter` (ou presenter equivalente ao de §5.3), o serviço de escrita com a transação do pivot, as checagens de pertença de `D-5`/`D-6` e as duas rotas. **Não** faz: `GET`, `PATCH /status`, `copy`, conflito, cálculo, alteração do `CostRuleValidator` além do comentário de `C-2`, e nenhuma migration.
+
+**[R6.1] O código novo é contrato; a constante entra na F4.** `ItemCostCodes` tem hoje **16** códigos (§11.1, medido no arquivo: seis deles do domínio de regra — `rule_effect_unsupported`, `rule_target_foreign`, `rule_condition_invalid`, `rule_conflict`, `rule_money_forbidden`, `rule_precedence_duplicated`). **Nem** `configuration.rule_not_found` (R6) **nem** `configuration.reference_not_found` (R6.1) existem na classe: com os dois, o catálogo de §11.1 passa a ter **18** entradas, e as duas constantes nascem na **F4**, junto com as linhas de `STATUSES` (`404`) e `MESSAGES` (“Referência não encontrada.”), **sem** tocar o `CostRuleValidator`. A F4 emite o código na etapa **4** acima — **antes** de `validate()` —, e a resposta é montada com a mensagem fixa e `errors` ancorado no **nome do campo** que falhou, sem ecoar id; é o que torna inexistente e estrangeira **indistinguíveis** (`T-RL-14`).
+
+**[R6.2] Medição posterior (10-nov-2026): as duas constantes já existem.** A **F4-HTTP-02** implementou a superfície de `CB1-E10` e a classe passou a ter **18** constantes de `code` — `RULE_NOT_FOUND` em `ItemCostCodes.php:93` e `REFERENCE_NOT_FOUND` em `:105` —, com `STATUSES`/`MESSAGES` correspondentes; `ItemCostRuleService::assertValueReferences` (`:439-463`) emite o `404` com âncora no nome do campo e sem ecoar id. O parágrafo acima permanece como **registro histórico da R6.1** (o que a F4 *deveria* fazer); o que a **R6.2** verifica é que a etapa 4 desta sequência — escopo por consulta — está implementada **conforme a matriz** de §5.6.6, e não conforme a redação anterior dela. `T-RL-14` (§13.4) segue pendente de execução, e `T-RL-15` é a linha que a R6.2 acrescenta.
 
 
 ---
@@ -1549,11 +1788,13 @@ com `422` — nunca um preço calculado por heurística, nunca `total × 1,3` co
 | --- | --- | --- |
 | criar/editar **configuração** (rascunho) | **A** | não gera compromisso; reversível; custo derivado |
 | `preview` de custo | **A** | leitura pura |
-| criar/editar **regra de custo** | **B** | muda o custo de **todos** os orçamentos futuros do item — precisa de aprovação de gestor com `payload_fingerprint` da regra |
+| criar/editar **regra de custo** | **B** para **ferramenta de agente**; **gestor humano** com `commercial.cost_rules` **não** passa por aprovação (`D-0`, §5.6.1) | a regra muda o custo de **todos** os orçamentos futuros do item: o agente precisa de aprovação de gestor com `payload_fingerprint`; o humano é contido por **permissão + auditoria** |
 | criar **snapshot** | **A** (automático no vínculo) | registro, não compromisso |
 | qualquer envio de proposta | **B** | fora do B1 (B2/B3) |
 
-**[INFERÊNCIA]** A regra de custo é o ponto mais sensível do B1: ela é dado de cadastro com efeito financeiro amplo. Classificá-la como B (e não A) é a leitura correta de DA-07 — e é o que justifica a permissão separada `commercial.cost_rules` (D-B1-07).
+**[R6 / `D-0`] A tabela acima classifica **ferramentas**, não **pessoas**.** A leitura da R5 — “criar/editar regra é B” para todo ator — tornava o cadastro **inexequível**, porque o mecanismo de aprovação **não existe** no produto (`grep -rln 'approval' backend/app` = **0**). `D-0` fixa: **B** é o teto da **ferramenta de agente** que escreve regra, e ela fica **`deny`** até haver `AutonomyPolicy` + aprovação (fora do escopo do B1); o **gestor humano** autorizado escreve **direto**, contido por `commercial.cost_rules` (D-B1-07) e pelo rastro de `AuditLogService` (`origin = api`, B0.1). Classificá-la como B **para o agente** é a leitura correta de DA-07; exigir aprovação **de si mesmo** do gestor não seria controle, seria bloqueio.
+
+**[INFERÊNCIA]** A regra de custo continua sendo o ponto mais sensível do B1: ela é dado de cadastro com efeito financeiro amplo — e é o que justifica a permissão separada `commercial.cost_rules` (D-B1-07), independentemente de quem a exerce.
 
 ### 7.5 Registro × compromisso (B-13/B-14 de `GRAF-COM-01-B`)
 
@@ -1608,10 +1849,22 @@ com `422` — nunca um preço calculado por heurística, nunca `total × 1,3` co
 | 10 | regra com `effect_type` fora do vocabulário | 422 | `configuration.rule_effect_unsupported` |
 | 11 | alvo da regra fora da versão pinada | 422 | `configuration.rule_target_foreign` |
 | 12 | condição inválida (faixa invertida, atributo inexistente) | 422 | `configuration.rule_condition_invalid` |
-| 13 | duas regras com mesmo alvo e valores diferentes | 409 | `configuration.rule_conflict` |
+| 13 | duas regras com mesmo alvo e valores diferentes — **na avaliação** (`D-7`), **nunca** no cadastro | 409 | `configuration.rule_conflict` |
 | 14 | regra com campo monetário no payload | 422 | `configuration.rule_money_forbidden` |
 | 15 | `precedence` duplicada no escopo | 422 | `configuration.rule_precedence_duplicated` |
 | 16 | **[R4]** item possui mais de uma ficha técnica com versão ativa | 422 | `configuration.item_multiple_active_versions` |
+| 17 | **[R6]** regra inexistente, de outra empresa ou descartada (leitura e escrita por `{id}`) | 404 | `configuration.rule_not_found` — **`D-2`** |
+| 18 | **[R6.1 / R6.2]** referência da regra na escrita — `technical_sheet_version_id`, `value_material_id`, `value_resource_id` — inexistente ou de outra empresa (**[R6.2]**: a alternativa “não resolvível na versão informada” **não** é exigida do insumo — matriz de §5.6.6) | 404 | `configuration.reference_not_found` — **`D-6`** (`R6-S01` encerrada) |
+
+**[R6] Notas a esta tabela — o que `D-2`, `D-5`, `D-6` e `D-7` mudaram nela.**
+
+| Nota | Efeito |
+| --- | --- |
+| **Linha 17 é nova** (`D-2`) | `configuration.not_found` fala de **Configuração**, não de regra: usá-la no `PUT /cost-rules/{id}` seria mensagem falsa. O `code` novo é **404**, camada **L2**, só de leitura e escrita **por id** — não de conflito |
+| **Linha 13 é de avaliação** (`D-7`) | pertence ao cálculo (`CB1-E07`/F5), onde o conjunto aplicável existe; o cadastro (`CB1-E10`) **não** a produz (ver §5.6.7) |
+| **Linha 11 vale nos dois lados** (`D-5`) | na escrita, pela **consulta** que a superfície faz (`D-5`); no cálculo, quando o alvo **deixou** de existir na versão (`:746`/`:770`) |
+| **As linhas 10, 12, 14 e 15 são só de escrita** | vocabulário, condição, chave monetária e `precedence` são decididos no payload; o motor não as repete (`§5.6.6`) |
+| **Referência de outra empresa na escrita** (`D-6`) | fecha em **`404`** com **`configuration.reference_not_found`** (linha 18, **R6.1**): resposta **idêntica** para referência inexistente **e** para referência de outra empresa — mesmo `code`, mesmo HTTP, mesma `message`, mesma âncora de `errors` —, sem confirmar existência de registro alheio (§11.1). `configuration.item_not_found` cobre o **item**; `configuration.rule_not_found` cobre a **regra** (`{id}`) |
 
 **[R4] Item com mais de uma ficha técnica com versão ativa — o erro é do item, não da versão.** A linha 16 fecha a lacuna que o `GRAF-COM-B1-F3-CF-02` registrou como **bloqueante** (`F3-CF-02-P02`): sem ela, a única saída para o caso seria reutilizar `configuration.item_without_active_version`, cuja mensagem é **falsa** nessa situação ("o item não possui ficha técnica com versão ativa", quando possui duas) e cuja ação corretiva sugerida — criar mais uma ficha — **pioraria** o estado.
 
@@ -1670,7 +1923,7 @@ A condição **existe** no schema e não é caso de borda:
 | criar/editar configuração | `commercial.configurations` (`create`/`update`) | **A** |
 | `preview` de custo | `commercial.configurations,update` | **A** |
 | ver regras de custo | `commercial.cost_rules,view` | leitura |
-| criar/editar/inativar regra | `commercial.cost_rules` (`create`/`update`) | **B** (aprovação de gestor com `payload_fingerprint`) |
+| criar/editar/inativar regra | `commercial.cost_rules` (`create`/`update`) | **gestor humano: escreve com permissão + auditoria** (`D-0`, §5.6.1); **ferramenta de agente: B** ⇒ `deny` sem aprovação (mecanismo inexistente) |
 | ver política de precificação | `commercial.pricing_policies,view` | leitura |
 | criar/editar/versionar política de precificação | `commercial.pricing_policies` (`create`/`update`) | **B** (muda preço de **todos** os orçamentos futuros — §4.12) |
 | calcular preço de item (diagnóstico) | `commercial.pricing_policies,view` | **A** (leitura pura, sem escrita) |
@@ -1690,7 +1943,8 @@ A condição **existe** no schema e não é caso de borda:
 | Toda consulta | `forCompany($companyId)` (convenção §2.7 do `GRAF-COM-B0`) |
 | `company_id` do cliente | **ignorado**; vem do `company.context` |
 | Insumo de outra empresa | `422 composition.reference_unresolved` — **mesma** resposta de insumo inexistente (§4.13); nada na resposta distingue os dois casos |
-| Configuração/regra de outra empresa | `404` |
+| Configuração/regra de outra empresa | `404` — `configuration.not_found` / `configuration.rule_not_found` (`D-2`); a resposta é **idêntica** à do registro inexistente |
+| Referência da regra de outra empresa | `404` — `configuration.reference_not_found` (**R6.1**, `D-6`): `technical_sheet_version_id`, `value_material_id` e `value_resource_id` estrangeiros respondem o **mesmo** corpo de uma referência inexistente, sem expor identificador nem existência |
 | Prova | `VerifiesCompanyIsolation` (`tests/Support/VerifiesCompanyIsolation.php`, B0.3) aplicado a `/commercial/configurations` e `/commercial/cost-rules` — §13.6 |
 
 
@@ -1845,6 +2099,7 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 | **F1–F4** | **Homologação desta arquitetura** (R4) **e autorização específica do Gerente para a fase**. `D-B1-10`, `D-B1-11` e `D-B1-12` **não** impedem F1–F4, desde que não alterem seus contratos |
 | **F5** | F4 verde **+ `D-B1-10` aprovada** (o snapshot precisa registrar o conjunto de regras aplicado) + autorização específica |
 | **Efeito `add_stage`** (dentro de F4) | **`D-B1-11` aprovada**. Sem ela o efeito permanece **desabilitado por configuração** (§3.5.1/§4.8) e F4 segue com os demais efeitos |
+| **[R6] `CB1-E10`** (dentro de F4) | **`R6-S01` respondida — cumprida na R6.1** (`P-B1-15` **encerrada**): o `404` de referência tem código próprio, `configuration.reference_not_found` (§8.2 linha 18 / §11.1 / §17.5), e a escrita com referência **inexistente ou de outra empresa** responde de forma **indistinguível**. Condição remanescente: a **autorização específica** da F4 (§10.3, regra 1) — nenhum outro pré-requisito de contrato pendente |
 | **F6** | **`D-B1-12` aprovada + política comercial aplicável aprovada** + autorização específica. Sem política, `PricingService` responde `422 pricing.policy_missing` (§7.3) e **nenhum** parâmetro é presumido (DA-03) |
 | **F7** | **Fases anteriores concluídas**, **evidências** produzidas (§13) **e homologação** do Gerente + autorização específica |
 
@@ -1875,11 +2130,13 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 | `configuration.choice_foreign_attribute` | 422 | L2 | O atributo não pertence ao item. |
 | `configuration.measure_missing` | 422 | L2 | Informe largura e altura: a regra {regra} consome por área. |
 | `configuration.not_found` | 404 | L2 | Configuração não encontrada. |
+| `configuration.rule_not_found` | 404 | L2 | **[R6 / `D-2`]** Regra de custo não encontrada. |
+| `configuration.reference_not_found` | 404 | L2 (escrita de regra) | **[R6.1 / `D-6`]** Referência não encontrada. |
 | `configuration.locked` | 409 | L2 | Configuração já usada por um orçamento e não pode ser alterada. |
 | `configuration.rule_effect_unsupported` | 422 | L2 | Efeito de custo não suportado: {effect_type}. |
-| `configuration.rule_target_foreign` | 422 | L2 | O alvo da regra não pertence à versão da ficha. |
+| `configuration.rule_target_foreign` | 422 | L2 (escrita e avaliação) | O alvo da regra não pertence à versão da ficha. |
 | `configuration.rule_condition_invalid` | 422 | L2 | Condição da regra inválida. |
-| `configuration.rule_conflict` | 409 | L2 | Duas regras alteram o mesmo alvo com valores diferentes. |
+| `configuration.rule_conflict` | 409 | L2 (**avaliação**) | Duas regras alteram o mesmo alvo com valores diferentes. |
 | `configuration.rule_money_forbidden` | 422 | L2 | Regra de custo não pode declarar valor monetário. |
 | `configuration.rule_precedence_duplicated` | 422 | L2 | Já existe regra com a precedência {n}. |
 | `composition.company_mismatch` | 422 | L3 | A configuração e a ficha pertencem a empresas diferentes. |
@@ -1891,6 +2148,18 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 | `pricing.policy_missing` | 422 | L2 (F6) | Política de precificação não configurada. |
 | `pricing.policy_incomplete` | 422 | L2 (F6) | Política de precificação incompleta: informe {campos}. |
 | `pricing.policy_version_invalid` | 422 | L2 (F6) | Versão de política inexistente ou inativa. |
+
+**[R6.1 / `D-6`] `configuration.reference_not_found` — aplicação, segurança e fronteira de sujeito.** O código foi acrescentado na R6.1 para encerrar `R6-S01` (§17.5). Contrato fechado:
+
+| Item | Definição |
+| --- | --- |
+| **Aplicação** | **referência** do payload de `CB1-E10` — `technical_sheet_version_id`, `value_material_id`, `value_resource_id` — **inexistente** ou **inacessível por isolamento multiempresa** (§8.6). **[R6.2]** A resolubilidade **na versão informada** vale **só** para `technical_sheet_version_id` (é escopo, §5.6.2): do **insumo de valor** (`value_material_id`/`value_resource_id`) **não** se exige que a composição daquela versão já o use — matriz de §5.6.6 —, porque `replace_material`/`add_resource` recebem insumo **novo** e `remove_resource` aceita insumo **ausente** da etapa |
+| **HTTP / camada** | `404`, camada **L2** (superfície de escrita, `POST`/`PUT` de regra); **nunca** `422` — `422` confirmaria a existência do id alheio (enumeração entre tenants) |
+| **Mensagem** | **“Referência não encontrada.”** — string fixa, sem interpolar id, campo, empresa ou causa |
+| **Segurança multiempresa** | a resposta é **idêntica** para referência inexistente **e** para referência de outra empresa: mesmo `code`, mesmo HTTP, mesma `message` e a mesma âncora em `errors` (o campo do payload que falhou, igual nos dois cenários). A resposta **não** expõe identificador, existência, contagem ou qualquer atributo de registro estrangeiro (§8.6) |
+| **Fronteira de sujeito** | vale **só** para **referência**; `configuration.rule_not_found` (`D-2`) continua sendo **exclusivamente** a própria regra de custo (leitura/escrita por `{id}`), e `configuration.item_not_found` continua sendo o **item** do escopo. Os três não se substituem |
+| **Alvo estrutural** | **não** usa este código: `target_stage_id`/`target_material_link_id` fora da versão pinada continuam `422 configuration.rule_target_foreign` (`D-5`, linha 11 de §8.2) |
+| **Estado da implementação** | **[R6.1]** era **contrato** apenas: a constante entraria em `ItemCostCodes` na **F4** (§5.6.9). **[R6.2] Medido no código (10-nov-2026):** `ItemCostCodes::REFERENCE_NOT_FOUND = 'configuration.reference_not_found'` **já existe** (`Commercial/Support/ItemCostCodes.php:105`; **18** constantes de `code` — exatamente as **18** entradas que esta seção cataloga, já realizadas no código) e é **emitido** por `ItemCostRuleService::assertValueReferences` (`:446` e `:462`). A **R6.2 não gravou nenhuma linha de código**: ela ajusta o **contrato** ao que a F4-HTTP-02 já implementa |
 
 ### 11.2 Códigos herdados (não renomeados)
 
@@ -1921,6 +2190,10 @@ Ver §6.2 (colunas completas). Append-only: sem `updated_at` significativo (não
 ```
 
 `code` é aditivo (não substitui `message`/`errors`), para não quebrar o tratamento atual do frontend.
+
+**[R6 / `D-7`] O exemplo acima é de **avaliação**, e é o único `409` do domínio de regra.** Ele sai do `preview`/cálculo (`ItemCostEffectApplier::assertNoConflict`), com `errors.rules`. O cadastro (`CB1-E10`) responde `422` (forma) ou `404` (`item_not_found`, `rule_not_found`, `reference_not_found`) — **nunca** `409`: ver §5.6.3 (`C-3`) e §5.6.7. Para o `404` de regra o corpo é o mesmo formato, com `code = configuration.rule_not_found` e `message = "Regra de custo não encontrada."` (`D-2`).
+
+**[R6.1 / `D-6`] O `404` de referência também é deste formato, e é indistinguível por construção.** `code = configuration.reference_not_found`, `message = "Referência não encontrada."` e `errors` ancorado **no campo do payload que falhou** — a mesma âncora para referência inexistente e para referência de outra empresa, o que impede inferir existência alheia pela forma do erro. Nenhum id, nem o recebido nem o esperado, aparece na resposta; a âncora é o **nome do campo**, não o valor.
 
 ---
 
@@ -2018,7 +2291,7 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | T-CF-07 | `/options` lista só itens com versão ativa | contagem |
 | T-CF-08 | `company_id` do payload é ignorado | cria na empresa do token |
 
-**[R5 / `D03`] `T-CF-09` está no gate da **F4**, não da F3.** A obrigação (`422 configuration.measure_missing`) só é **observável** quando existe uma **regra de área** aplicável — e regras nascem em F4 (§13.4). Em F3 nenhuma regra existe, logo a linha não tinha como ficar vermelha por motivo próprio: manter `T-CF-09` no gate da F3 criava um **gate impossível**. A obrigação **não** é eliminada nem o identificador renumerado: a linha migra para §13.4, continua contando **uma** linha da matriz (total de §13.10 permanece **61**) e a cobertura de geometria passou a ser exigida no gate da F4 (§19). `T-CF-01`…`T-CF-08` continuam sendo o gate da F3.
+**[R5 / `D03`] `T-CF-09` está no gate da **F4**, não da F3.** A obrigação (`422 configuration.measure_missing`) só é **observável** quando existe uma **regra de área** aplicável — e regras nascem em F4 (§13.4). Em F3 nenhuma regra existe, logo a linha não tinha como ficar vermelha por motivo próprio: manter `T-CF-09` no gate da F3 criava um **gate impossível**. A obrigação **não** é eliminada nem o identificador renumerado: a linha migra para §13.4, continua contando **uma** linha da matriz (total de §13.10 permanece **61** na R5 — **67** na R6, pelas seis linhas novas) e a cobertura de geometria passou a ser exigida no gate da F4 (§19). `T-CF-01`…`T-CF-08` continuam sendo o gate da F3.
 
 ### 13.4 F4 — regras e hashes (`composition_hash`/`cost_hash`, §6.3.1)
 
@@ -2036,8 +2309,20 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | T-HS-02 | hashes estáveis entre duas execuções | determinismo |
 | T-HS-03 | hash não inclui `calculated_at` | mudança de relógio não muda hash |
 | T-CF-09 | geometria exigida sem medida ⇒ `422` | `configuration.measure_missing` — **movido da F3 na R5 (`D03`)** |
+| T-RL-09 | **[R6]** `POST` sem `company_id` no corpo, com regra de `precedence` já existente ⇒ `422` | `rule_precedence_duplicated` — prova que a superfície **injeta** `company_id` do contexto antes de `validate()` (§5.6.2) |
+| T-RL-10 | **[R6]** `POST`/`PUT` com `is_active`, `company_id` ou chave desconhecida ⇒ `422` **sem** `code` | whitelist fechada (`D-9`/`D-8`); `errors.<chave>` presente |
+| T-RL-11 | **[R6]** `POST` de `attribute_option_in` com `option_ids` ⇒ `201` e pivot gravado; falha forçada no pivot ⇒ **regra não existe** | `D-4` + transação (rollback total) |
+| T-RL-12 | **[R6]** `PUT` que altera `code` ou o escopo ⇒ `422`; `PUT` que **omite** campo opcional ⇒ campo gravado `null` | `D-3` (imutabilidade + substituição integral) |
+| T-RL-13 | **[R6]** `PUT` de regra de outra empresa/inexistente ⇒ `404` `configuration.rule_not_found` | `D-2` (§8.2 linha 17) |
+| T-RL-14 | **[R6 / R6.1]** referências do payload **inexistentes** e **de outra empresa** — `technical_sheet_version_id`, `value_material_id`, `value_resource_id` — no `POST` e no `PUT` ⇒ `404` `configuration.reference_not_found`, com resposta **indistinguível** entre os dois cenários; alvo (`target_stage_id`/`target_material_link_id`) inexistente na versão ⇒ `422` **na escrita** | `D-6` + `D-5` (§8.2 linhas 18 e 11): mesmo `code`, mesmo HTTP, mesma `message` e mesma âncora de `errors` para referência inexistente **e** estrangeira (nenhum id na resposta); o alvo fora da versão continua `422 rule_target_foreign` |
 
-**[R5 / `D03`] `T-CF-09` é obrigação da F4.** A linha veio de §13.3 porque é aqui que a condição se torna **produzível**: sem regra de área aplicável (`effect_type` de geometria) o `422 configuration.measure_missing` não tem gatilho, e a regra só existe a partir da F4. A linha **não** foi apagada, renumerada nem duplicada: é a **mesma** asserção, agora no gate em que pode ser executada (§19, F4), e a contagem total da matriz (§13.10) permanece **61**. A cobertura de área na **execução do cálculo** continua em `T-PV-06` (F5), que verifica o uso de `area_m2` no valor, não a sua ausência.
+**[R5 / `D03`] `T-CF-09` é obrigação da F4.** A linha veio de §13.3 porque é aqui que a condição se torna **produzível**: sem regra de área aplicável (`effect_type` de geometria) o `422 configuration.measure_missing` não tem gatilho, e a regra só existe a partir da F4. A linha **não** foi apagada, renumerada nem duplicada: é a **mesma** asserção, agora no gate em que pode ser executada (§19, F4), e a contagem total da matriz (§13.10) permanece **61** — **[R6]** passou a **67** pelas seis linhas `T-RL-09`…`T-RL-14`, sem tocar esta linha. A cobertura de área na **execução do cálculo** continua em `T-PV-06` (F5), que verifica o uso de `area_m2` no valor, não a sua ausência.
+
+| T-RL-15 | **[R6.2]** cada `effect_type` aceita **insumo de valor fora da composição**: `replace_material` com `value_material_id` **não usado** pela versão ⇒ `201`/`200` e o motor troca o `material_id` do vínculo; `add_resource` com `value_resource_id` **ausente** da etapa ⇒ `201`/`200` e o recurso é **anexado** à etapa; `remove_resource` com `value_resource_id` **ausente** da etapa ⇒ `200` com `changed = false` (**não** `404`) | matriz `R6.2` de §5.6.6: o insumo de valor exige **só** pertença à **empresa** (`D-6`); pertença à **composição** é exigida **apenas** do alvo estrutural (`D-5`) |
+
+**[R6.1] `T-RL-14` foi reescrito, não acrescentado — a matriz continua com 18 linhas na F4.** A linha já existia (R6) para travar a pertença de **alvo** na escrita (`D-5`). A R6.1 a **ampliou** para cobrir também as **referências** (`D-6`), que na R6 estavam sem código: o teste agora exige que a referência **inexistente** e a referência de **outra empresa** produzam resposta **indistinguível** (`404 configuration.reference_not_found`, mesma `message`, mesma âncora de `errors`, nenhum id ecoado) e, no mesmo caso, que o **alvo** fora da versão continue fechando em `422 rule_target_foreign`. São duas famílias de `code` na mesma linha de matriz, uma asserção cada — nenhuma linha nova, nenhuma renumeração e nenhuma mudança no total de §13.10 (**67** linhas / **62** testes novos).
+
+**[R6.2] `T-RL-15` é a única linha nova desta errata, e ela também é da F4.** A matriz de §13.4 passa de 18 para **19** linhas na F4 e o total de **67** para **68** (63 testes novos + 5 regressões reexecutadas). A linha trava a **correção contratual** da R6.2: se a superfície for “consertada” para exigir o vínculo prévio — a forma de §5.6.6 na R6.1 —, os três casos do `T-RL-15` **falham**; é o controle negativo permanente da decisão, e não uma observação de prosa. Nenhuma linha anterior foi reescrita, renumerada ou dividida: `T-RL-14` continua cobrindo a **família** `404` de referência (inexistente × estrangeira, indistinguíveis) e o `T-RL-15` cobre a **liberdade** que a R6.2 restaura nos três efeitos que dependem dela.
 
 
 ### 13.5 F5 — preview e snapshot
@@ -2111,16 +2396,22 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | --- | --- |
 | F1 (T-EQ + T-PR) | 10 |
 | F3 (T-CF-01…08) — 9 até a R5 | 8 |
-| F4 (T-RL + T-HS + T-CF-09 — hashes em F4, §6.3.1) — 11 até a R5 | 12 |
+| F4 (T-RL + T-HS + T-CF-09 — hashes em F4, §6.3.1) — 12 até a R5, 18 na R6, **19 na R6.2** | 19 |
 | F5 (T-PV + T-SN) | 11 |
 | F6 (T-PZ) | 9 |
 | Isolamento (T-IS) | 6 |
 | Regressão (T-RG) | 5 (execução, não código novo) |
-| **Total de linhas da matriz** | **61** — sendo **56 testes novos** + **5 regressões reexecutadas**, mais **5 verificações de navegador** (T-HM) |
+| **Total de linhas da matriz** | **68** — sendo **63 testes novos** + **5 regressões reexecutadas**, mais **5 verificações de navegador** (T-HM) |
 
-**[R5 / `D03`] A redistribuição não muda o total:** `T-CF-09` saiu de **F3** (9 → **8**) e entrou em **F4** (11 → **12**), porque é na F4 que existe regra de área para exigir a medida. São **as mesmas 61 linhas** e os **mesmos 56 testes novos**; nenhuma linha foi apagada ou renumerada.
+**[R6] A R6 acrescenta seis linhas, e só na F4:** `T-RL-09`…`T-RL-14` (12 → **18** na F4; total 61 → **67**). Cada uma trava uma decisão que, sem teste, se perde na implementação: injeção de `company_id` no payload (`D-9`/`D-5`), whitelist fechada (`D-9`/`D-8`), pivot transacional (`D-4`), `PUT` integral e imutável (`D-3`), `404` de regra (`D-2`) e pertença de alvo na escrita (`D-5`). Nenhuma linha anterior foi apagada, renumerada ou dividida — a matriz só **cresceu**, e o crescimento é integralmente atribuível à consolidação das dez decisões (§17.4).
 
-**[INFERÊNCIA]** 56 é o piso de testes **novos**: cada linha da matriz é uma asserção obrigatória, mas um teste pode cobrir várias. Se a implementação chegar ao fim com menos casos, algum item da matriz foi pulado.
+**[R6.1] A R6.1 não altera nenhuma contagem.** `T-RL-14` foi **reescrito** para cobrir as duas famílias de `code` (`404 configuration.reference_not_found` para referência, `422 rule_target_foreign` para alvo estrutural) e continua sendo **uma** linha: F4 permanece com **18**, o total permanece **67** (62 testes novos + 5 regressões) e as 5 verificações de navegador (`T-HM`) não mudam. A soma de §13.10 é **idêntica** à da R6 (8 + 18 + 10 + 11 + 9 + 6 + 5 = **67**).
+
+**[R6.2] A R6.2 acrescenta exatamente uma linha, e só na F4.** `T-RL-15` (§13.4) trava a matriz `R6.2` de §5.6.6: F4 passa de 18 para **19**, o total de **67** para **68** (8 + 19 + 10 + 11 + 9 + 6 + 5 = **68**) e os testes novos de **62** para **63**. As demais oito linhas da F4 — incluindo `T-RL-14` — permanecem com o mesmo conteúdo e a mesma numeração.
+
+**[R5 / `D03`] A redistribuição não muda o total:** `T-CF-09` saiu de **F3** (9 → **8**) e entrou em **F4** (11 → **12**), porque é na F4 que existe regra de área para exigir a medida. São **as mesmas 61 linhas** e os **mesmos 56 testes novos** (na R5; **67** e **62** na R6); nenhuma linha foi apagada ou renumerada.
+
+**[INFERÊNCIA]** 56 é o piso de testes **novos** (**62** depois das seis linhas da R6): cada linha da matriz é uma asserção obrigatória, mas um teste pode cobrir várias. Se a implementação chegar ao fim com menos casos, algum item da matriz foi pulado.
 
 
 ---
@@ -2209,9 +2500,32 @@ O diagnóstico (§6.6) sugeriu nomes de código; esta especificação é o contr
 | **D-B1-11** | `add_stage` + modalidade de preparação da etapa criada por regra | (a) payload exige `setup_cost_mode = resource` (recomendada); (b) aceitar `setup_cost` no payload (proibida por P2); (c) remover o efeito do B1; (d) manter bloqueio permanente | efeito `add_stage` (§3.5.1) |
 | **D-B1-12** | schema mínimo da `PricingPolicy`: **quais** campos são obrigatórios e o que acontece sem eles | (a) obrigatórios, sem default, `422 pricing.policy_incomplete` (recomendada); (b) defaults de sistema (rejeitada por DA-03); (c) política única global (rejeitada: cada empresa decide) | F6 (§4.12) |
 
+#### 15.2.1 Decisões consolidadas na **R6** (`D-0`…`D-9`)
+
+A `F4-HTTP-01` parou em **STOP contratual** com **dez lacunas** abertas na superfície HTTP de `CB1-E10` (relatório `GRAF-COM-B1-F4-HTTP-01-relatorio.md` §6/§11). A R6 **fecha nove delas por consolidação** — cada resposta está escrita em §5.6 e travada por teste em §13.4 — e devolve **uma** ao Gerente (`R6-S01`), porque exige código de erro novo fora do catálogo homologado.
+
+| ID | Lacuna | Resposta adotada na R6 | Onde fica |
+| --- | --- | --- | --- |
+| **`D-0`** | categoria A/B da escrita de regra sem mecanismo de aprovação no produto | **B** é o **teto da ferramenta de agente** (fica `deny` até existir `AutonomyPolicy`); o **gestor humano** com `commercial.cost_rules` escreve **direto**, contido por permissão + auditoria | §5.6.1, §4.6, §4.13.2, §8.5, §13.4 |
+| **`D-1`** | origem de `technical_sheet_version_id` | **vem do corpo e é validado no servidor** — a regra é **por versão** (`D-B1-04`/`D-B1-09`), ao contrário da configuração (§5.3), onde a versão é derivada; derivar faria a regra apontar para a versão ativa de amanhã | §5.6.2 |
+| **`D-2`** | `404` de regra sem código no catálogo | novo `configuration.rule_not_found` (**404**, L2), só por `{id}` | §8.2 linha 17, §11.1, §13.4 (`T-RL-13`) |
+| **`D-3`** | semântica do `PUT` com 23 colunas condicionais | **`PUT` integral** (substituição completa): ausente ⇒ `null`; `code`/escopo **imutáveis** (`422`) | §5.6.3 |
+| **`D-4`** | `option_ids` fora do payload normalizado | `option_ids` lido do **payload original** e gravado no pivot **na mesma transação**; obrigatório em `attribute_option_in` (vazio/ausente ⇒ `422`); no `PUT`, o conjunto é **substituído** | §5.6.4, §13.4 (`T-RL-11`) |
+| **`D-5`** | pertença de alvo na escrita | a **superfície** confere `company_id` + pertença à versão **antes** de `validate()`; falha ⇒ `422 rule_target_foreign` | §5.6.6, §13.4 (`T-RL-14`) |
+| **`D-6`** | insumo/versão de outra empresa na escrita | **`404`** (não revela existência) com o código **`configuration.reference_not_found`** (`R6-S01` **encerrada na R6.1**) | §5.6.6, §8.2 linha 18, §11.1, §13.4 (`T-RL-14`), §17.5 |
+| **`D-7`** | `409 rule_conflict` no cadastro | o `409` é **da avaliação**; o cadastro **nunca** responde `409` | §5.6.7, §8.2, §11.1, §11.3 |
+| **`D-8`** | `is_active` é de `CB1-E11` | fora do `POST`/`PUT` (§5.6.5): chave recusada na whitelist (`D-9`) | §5.6.5, §13.4 (`T-RL-10`) |
+| **`D-9`** | campos de `data`, `201`/`200` e chaves desconhecidas | whitelist **fechada** no `*Request`; chave desconhecida ⇒ `422` **sem** `code`; `201` no `POST` com o recurso hidratado, `200` no `PUT` | §5.6.2 |
+
+**`R6-S01` — encerrada na R6.1.** Não era lacuna de engenharia: era **código de erro novo**. Fechar `D-6` em `404` exigia um `code` que o catálogo de §11.1 não tinha (`configuration.not_found` fala de **configuração**; `rule_not_found` fala de **regra**), e a R6 não inventa código fora do catálogo homologado — por isso devolveu a decisão. O Gerente respondeu criando **`configuration.reference_not_found`** (**404**, L2, “Referência não encontrada.”), que a R6.1 registra em §8.2 (linha 18) e §11.1, propaga para §5.6.6/§8.6/§11.3/§19 e trava em `T-RL-14` (§13.4). O código cobre **referência inexistente e referência de outra empresa com resposta idêntica**, e **não** se confunde com `configuration.rule_not_found` (a regra por `{id}`) nem com `configuration.rule_target_foreign` (o alvo estrutural, `D-5`). Nada no desenho da superfície mudou: só o texto de erro deixou de ser genérico. Isso **não bloqueia** F3 nem F4 — a F4 agora implementa a checagem **sem STOP**.
+
+**[R6] O que a consolidação mudou no contrato — e o que não mudou.** Mudou: a §5.6 (reescrita como contrato completo de `CB1-E10`), uma linha nova no catálogo de erros (§8.2), uma linha nova na §11.1, seis testes novos na F4 (§13.4) e três erratas de §17.4 (`C-1`/`C-2`/`C-3`). Não mudou: nenhum requisito `CB1-01`…`CB1-15`, nenhuma fórmula, nenhuma permissão nova (`commercial.cost_rules` já vinha de `D-B1-07`), nenhum código, teste ou migration, e nenhuma fase nova — `CB1-E10` continua na **F4**.
+
+**[R6.1] O que a R6.1 mudou — e o que não mudou.** Mudou: **uma** linha nova no catálogo (§8.2 linha 18 / §11.1), `configuration.reference_not_found`, que encerra `R6-S01`; a propagação em §5.6.6/§8.6/§11.3/§19; a reescrita de `T-RL-14` (§13.4) e os critérios 29–31 (§20.1). Não mudou: nenhuma das decisões `D-0`…`D-9` (todas preservadas — a `D-6` só ganhou o `code`), nenhum requisito `CB1-01`…`CB1-15`, nenhuma fórmula, nenhuma permissão, nenhuma fase, nenhuma contagem de matriz e nenhuma linha de código, teste ou migration.
+
 ### 15.3 Pendências registradas
 
-As pendências técnicas foram consolidadas no registro único de **§18** (IDs `P-B1-01`…`P-B1-13`, sendo `P-B1-13` a divergência de fase dos hashes aberta pela R2), com o mapeamento dos IDs da R0 (`B1-P01`…`B1-P06`) para rastreabilidade. Nenhuma delas bloqueia a aprovação das decisões de §15.2 — são observações, riscos residuais e dívidas herdadas; e nenhuma bloqueia **F1–F4** (§10.3).
+As pendências técnicas foram consolidadas no registro único de **§18** (IDs `P-B1-01`…`P-B1-16`, sendo `P-B1-13` a divergência de fase dos hashes aberta pela R2, `P-B1-15` **encerrada na R6.1** (`R6-S01` respondida: `configuration.reference_not_found`) e `P-B1-16` as dependências `CB1-E09`/`CB1-E11`), com o mapeamento dos IDs da R0 (`B1-P01`…`B1-P06`) para rastreabilidade. **[R6.2]** O registro passa a **dezesseis** vivas com `P-B1-17` (dívidas de código da F4: comentário desatualizado e `remove_resource` sem valor obrigatório na escrita); a contagem de **bloqueios** continua **cinco**. Nenhuma delas bloqueia a aprovação das decisões de §15.2 — são observações, riscos residuais e dívidas herdadas; e nenhuma bloqueia **F1–F4** (§10.3).
 
 ### 15.4 Condições de STOP (parar e voltar ao Gerente)
 
@@ -2230,6 +2544,9 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 | 11 | **[R2]** qualquer fase (F1–F7) iniciada sem **homologação desta revisão** e **autorização específica** do Gerente (§10.3) |
 | 12 | **[R2]** tratar `D-B1-10…12` como bloqueio de F1–F4, ou tratar F5/o efeito `add_stage`/F6 como liberados sem as decisões correspondentes (§10.3) |
 | 13 | **[R2]** mudar a fase de implementação dos hashes sem decisão do Gerente sobre `P-B1-13` (§6.3.1) |
+| 14 | **[R6.1]** qualquer escrita de regra (`POST`/`PUT`) com `code` de erro **novo** fora do catálogo homologado de §11.1 — que desde a R6.1 inclui `configuration.rule_not_found` (linha 17) e `configuration.reference_not_found` (linha 18) —, ou que responda `422` a referência de outra empresa (deve ser `404` indistinguível) |
+| 15 | **[R6]** implementar `CB1-E10` com aprovação de agente (categoria B) — o mecanismo **não existe** no produto (`D-0`) e criá-lo é outra fase |
+| 16 | **[R6.1]** usar `configuration.reference_not_found` para a **regra** em si (`{id}`) ou para o **alvo** estrutural (`D-5`) — os três sujeitos (`rule_not_found`, `reference_not_found`, `rule_target_foreign`) não se substituem (§11.1) |
 
 ### 15.5 Estado do repositório nesta entrega
 
@@ -2240,13 +2557,16 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 | Dependências novas | **nenhuma** |
 | Suítes executadas | **nenhuma** (entrega documental) |
 | Commit / push / deploy | **nenhum** |
-| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R4) |
+| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (**R6.1**) |
+| **[R6]** Código, testes, migrations, `frontend/` | **nenhum** — a R6 é documental; a §5.6 descreve a superfície, não a implementa |
+| **[R6.1]** Código, testes, migrations, `frontend/`, dependências | **nenhum** — a R6.1 acrescenta **um código de erro ao catálogo do contrato** (`configuration.reference_not_found`), não à constante `ItemCostCodes`, que só é tocada na **F4** (§5.6.9) |
+| **[R6.1]** Decisões `D-0`…`D-9` | **preservadas integralmente**, inclusive `D-6` (a política de `404` não muda; muda só o `code`) |
 
-**[FATO]** Esta entrega é **exclusivamente documental**: nenhum arquivo de `backend/` ou `frontend/` foi tocado, logo não há build, suíte ou migration a executar. A implementação do B1 **não foi iniciada**. `D-B1-01…09` estão **aprovadas** e incorporadas; **F1** depende da **homologação desta revisão (R4)** e da **autorização específica** do Gerente — e `D-B1-10`, `D-B1-11` e `D-B1-12` **não** bloqueiam F1–F4 (§10.3). O que essas decisões bloqueiam é: **F5** (`D-B1-10`), o **efeito `add_stage`** (`D-B1-11`) e **F6** (`D-B1-12`).
+**[FATO]** Esta entrega é **exclusivamente documental**: nenhum arquivo de `backend/` ou `frontend/` foi tocado, logo não há build, suíte ou migration a executar. A implementação do B1 **não foi iniciada**. `D-B1-01…09` estão **aprovadas** e incorporadas; **F1** depende da **homologação desta revisão (R6.1)** e da **autorização específica** do Gerente — e `D-B1-10`, `D-B1-11` e `D-B1-12` **não** bloqueiam F1–F4 (§10.3). O que essas decisões bloqueiam é: **F5** (`D-B1-10`), o **efeito `add_stage`** (`D-B1-11`) e **F6** (`D-B1-12`).
 
 ### 15.6 Próximo passo
 
-1. Gerente **homologa esta R4** (§10.3). A homologação fixa a **sequência** e as **dependências por fase**; ela **não** autoriza, sozinha, a execução de nenhuma fase.
+1. Gerente **homologa esta R6.1** (§10.3). A homologação fixa a **sequência** e as **dependências por fase**; ela **não** autoriza, sozinha, a execução de nenhuma fase. Com `R6-S01`/`P-B1-15` encerradas (§17.5), **não resta pendência de contrato** na superfície de `CB1-E10`: a F4 está **pronta para ser autorizada**.
 2. Autorizada **F1**, executa-se a extração do núcleo em L3 com `T-EQ-01…05` verdes e **zero** código comercial.
 3. F1 verde → **F2** (migrations), **F3** (configuração) e **F4** (regras + `T-HS-01…03`), sempre com autorização específica por fase. O **efeito `add_stage`** só entra depois de `D-B1-11`.
 4. **F5** (preview + snapshot + persistência dos hashes + `drift`) só começa após `D-B1-10` aprovada.
@@ -2337,7 +2657,7 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 
 | # | Não feito | Motivo |
 | --- | --- | --- |
-| 1 | criar `ItemCostCodes` | é artefato de código e continua apenas **especificado** em §11.1 (classe `ItemCostCodes`, sem arquivo — `F3-CF-02-P06`) |
+| 1 | criar `ItemCostCodes` | é artefato de código e continua apenas **especificado** em §11.1 (classe `ItemCostCodes`, sem arquivo — `F3-CF-02-P06`). **[R6.2] superado:** o arquivo existe (`Commercial/Support/ItemCostCodes.php`, **18** constantes de `code`), criado pela `F4-HTTP-02` |
 | 2 | alterar §5.3 (linha do campo `catalog_item_id`) | a linha continua correta para o caso de **0** versões ativas; o código novo entra pelo **§8.2**, e o §5.3 não perde validade — a especificação desta rodada limita a mudança a §8.2 + §11.1 |
 | 3 | acrescentar caso em §13.3 | a R4 é mudança de **contrato**, não de matriz: `T-CF-01…09` e a contagem de §13.10 (**61** linhas) permanecem. **`[R5]` superado apenas no gate:** `T-CF-09` passou para §13.4 (gate da F4) sem mudar a contagem — ver §17.3 (`I-22`). O caso *item com 2+ versões ativas* (o nº 3 da tabela de testes do `F3-CF-02`) **não** tem linha `T-CF` própria e deve ser acrescentado na revisão que abrir a matriz — registrar como pendência de F3-CF, não desta revisão |
 | 4 | tocar §12.3, §13.10, §19 ou §20 | nenhuma contagem ou gate é afetado por um código **aditivo** de validação de L2 |
@@ -2376,7 +2696,57 @@ As pendências técnicas foram consolidadas no registro único de **§18** (IDs 
 **[FATO — R5] Evidência usada e lacuna registrada.** A conferência desta revisão foi feita direto no código: `QuoteItemConfigurationPresenter` (campos de `data`, `choices`, `message`), `ItemConfigurationController` (`index`/`store`/`show`/`update` e envelopes), `Modules/Commercial/Routes/api.php` (permissões por rota), `ItemConfigurationIndexRequest` + `ItemConfigurationService::paginate` (filtros, `DEFAULT_PER_PAGE = 15`, `MAX_PER_PAGE = 100`, ordenação e `meta`) e `ItemConfigurationHttpTest` (asserções de `data.width_m`/`data.height_m`/`data.area_m2`). O relatório **`GRAF-COM-B1-FE-01`**, citado no `GRAF-COM-B1-UX-01`, **não existe** em `docs/reports/` (busca por nome: **0** ocorrências) — nenhuma afirmação desta revisão depende dele, e a ausência fica registrada.
 
 
-## 18. Pendências (`P-B1-01`…`P-B1-14`)
+### 17.4 [R6] Erratas da superfície de `CB1-E10` — `C-1`, `C-2` e `C-3`
+
+O relatório `GRAF-COM-B1-F4-HTTP-01` (§12) identificou **três contradições** entre o contrato (R5) e o código real. Elas **não** são defeitos de implementação: são pontos em que o documento mandava fazer o que o código deliberadamente não faz, ou citava uma decisão de forma que a implementação futura herdaria errada. Cada errata abaixo tem a decisão que a fecha — e a §5.6 já está escrita na forma corrigida.
+
+| # | Contradição (como estava na R5) | Código que a desmente | Errata na R6 | Decisão |
+| --- | --- | --- | --- | --- |
+| **`C-1`** | §5.6 mandava validar a **pertença** do alvo (`target_stage_id`, `target_material_link_id`) como se fosse dever do validador | `CostRuleValidator:32-38` **omite de propósito** (“o pertencimento real é conferido onde a composição existe”); o validador não consulta o banco | §5.6.6 atribui a checagem à **superfície**, **antes** de `validate()`, junto com a injeção de `company_id` | `D-5` |
+| **`C-2`** | o docblock do validador cita “o `Request` da **F7**” — e a §5.6 da R5 repetia o rótulo | a superfície de `CB1-E10` é da **F4** (§5.2, §19); F7 é homologação em navegador | §5.6.2 nomeia `StoreCostRuleRequest`/`UpdateCostRuleRequest` da **F4**; a citação do docblock fica registrada como **imprecisão histórica do código** (§17.3, proibição 1 preservada: não se altera comentário de código nesta revisão) | `D-9` |
+| **`C-3`** | a R5 listava `409` de conflito entre os erros que a **escrita** poderia devolver | `ItemCostEffectApplier::assertNoConflict` (`:946`/`:965`) roda na **avaliação**; `POST`/`PUT` não têm caminho para `409` | §5.6.7 declara que o cadastro **nunca** responde `409`; §4.6/§4.13.2/§8.2/§11.1/§11.3 dizem a mesma coisa | `D-7` |
+
+**[INFERÊNCIA]** As três erratas têm a mesma natureza: o documento descrevia **intenção** e o código descreve **mecanismo**. Em `C-1` a intenção era correta e o **lugar** errado; em `C-2` o lugar estava certo e o **rótulo de fase** errado; em `C-3` o mecanismo estava certo e a **camada** errada. Nenhuma delas exige tocar código — exigem que o contrato passe a descrever o que o produto faz, não o que seria elegante que fizesse.
+
+**[FATO]** Nenhuma das três altera requisito: `CB1-10` continua sendo “regras declarativas por item/versão”, o `409` continua existindo (na avaliação) e a pertença do alvo continua sendo validada (na superfície). O que muda é **onde** cada obrigação mora — e é exatamente isso que a F4 precisa saber antes de escrever a primeira linha.
+
+
+### 17.5 [R6.1] Encerramento de `R6-S01` — `configuration.reference_not_found`
+
+`R6-S01` (§15.2.1/§18) devolveu ao Gerente **um** ponto: a escrita de `CB1-E10` com referência **inexistente ou de outra empresa** (`technical_sheet_version_id`, `value_material_id`, `value_resource_id`) fechava em `404`, mas o catálogo de §11.1 **não tinha** `code` para isso — `configuration.not_found` fala de **configuração** e `configuration.rule_not_found` (`D-2`) fala da **regra**, não da referência que ela aponta. A R6 não inventou código fora do catálogo homologado; devolveu a decisão. Esta revisão a **encerra**.
+
+| # | Item | Decisão da R6.1 |
+| --- | --- | --- |
+| **`R6.1-1`** | **código novo** | `configuration.reference_not_found` — **404**, camada **L2** (escrita de regra), mensagem **“Referência não encontrada.”** (§11.1) |
+| **`R6.1-2`** | **aplicação** | `technical_sheet_version_id`, `value_material_id`, `value_resource_id` **inexistentes**, **de outra empresa** ou **não resolvíveis na versão informada** (§5.6.6) |
+| **`R6.1-3`** | **indistinguibilidade** | referência inexistente **e** referência estrangeira respondem **o mesmo corpo**: mesmo `code`, mesmo HTTP, mesma `message` e a mesma âncora em `errors` (o campo do payload). Não há id, contagem, existência nem atributo de registro alheio na resposta (§11.1/§11.3) |
+| **`R6.1-4`** | **fronteira de sujeito** | **não** substitui `configuration.rule_not_found` (`D-2`, a regra por `{id}`) nem `configuration.rule_target_foreign` (`D-5`, o alvo estrutural da versão) — §11.1 e STOP 16 (§15.4) |
+| **`R6.1-5`** | **teste que a trava** | `T-RL-14` **reescrito** (§13.4): referência inexistente **e** estrangeira sob resposta indistinguível + alvo fora da versão em `422`; uma linha, nenhuma contagem alterada |
+| **`R6.1-6`** | **rastreabilidade** | `P-B1-15` **encerrada** (§18); `R6-S01` deixa de ser pendência e passa a **histórico** da decisão; gate da F4 (§19) perde a condição `R6-S01 respondida` |
+
+**[R6.2] Recorte da aplicação de `R6.1-2`.** A expressão “não resolvíveis **na versão informada**” da linha `R6.1-2` vale **só** para `technical_sheet_version_id` (escopo da regra, §5.6.2). Para `value_material_id`/`value_resource_id` a presença na composição **não** é exigida: a exigência foi **retirada** pela R6.2 (§5.6.6, matriz por `effect_type`; §17.6). Do insumo de valor a escrita continua exigindo **existência + `company_id`** — nada mais —, e insumo ausente da etapa só é **no-op** em `remove_resource`.
+
+**[FATO]** A decisão **não** é nova em substância: `D-6` já fixava `404` **sem revelar existência**. O que faltava era o **identificador do erro** — e é exatamente isso que a R6.1 acrescenta, com o nome homologado pela resposta do Gerente. Por construção, a R6.1 **não** pode alterar comportamento: o `code` só é emitido quando a checagem de referência falha, e a checagem já estava prescrita em §5.6.6 (`D-6`). Nenhum código foi escrito — a constante entra em `ItemCostCodes` na **F4** (§5.6.9), sob `T-RL-14`.
+
+
+### 17.6 [R6.2] Matriz de validação por `effect_type` — resposta ao `P01` da F4-HTTP-02
+
+**[FATO] De onde vem a correção.** A entrega `GRAF-COM-B1-F4-HTTP-02` declarou, no §6.1 do seu relatório, o **único desvio contratual** da fase: §5.6.6 (linha 1552) prescrevia *“insumo da empresa **e usado pela versão**”* e a superfície implementou apenas “insumo **da empresa**”, porque a segunda metade tornaria `replace_material` e `add_resource` **incriáveis por HTTP**. A pendência **`P01`** daquela entrega devolveu a decisão ao contrato com três opções — **(a)** amarrar a exigência só aos efeitos que consomem insumo já vinculado, **(b)** restringi-la por `effect_type` em tabela explícita, **(c)** remover a exigência — e esta revisão **responde (b)**, com a matriz de §5.6.6.
+
+| Item | Natureza | Conteúdo |
+| --- | --- | --- |
+| **`R6.2-1`** | **decisão de contrato** | §5.6.6 linha 1552 passa a exigir do **insumo de valor** (`value_material_id`/`value_resource_id`) **apenas** a pertença à **empresa** (`404 configuration.reference_not_found`, `D-6`). A pertença à **composição** fica exigida **só** do **alvo estrutural** (`422 configuration.rule_target_foreign`, `D-5`) — é a **opção (b)** do `P01` |
+| **`R6.2-2`** | **matriz nova** | tabela `effect_type` × (alvo exigido × insumo de valor × o que o motor faz) em §5.6.6, com os **oito** efeitos ativos + o desabilitado + o vocabulário |
+| **`R6.2-3`** | **evidência no motor** | `replaceMaterial:328-356` (troca só `material_id`), `addResource:589-599` (anexa com `sourceLinkId = null`), `removeResource:628-640` (`:609`: ausência é *no-op*), `CostRuleVocabulary:82` (`add_stage` desabilitado) e `:98-105` (`targetOf` dos oito) |
+| **`R6.2-4`** | **evidência na escrita** | `ItemCostRuleService::assertValueReferences:435-464` confere **existência + `company_id`** de material e recurso, com `isNewReference:466-…` aplicando a regra do eco do `PUT` (§5.6.3) — é exatamente a matriz corrigida |
+| **`R6.2-5`** | **teste que a trava** | `T-RL-15` (§13.4): insumo **fora da composição** é aceito em `replace_material`/`add_resource` e a ausência de vínculo em `remove_resource` é *no-op* |
+| **`R6.2-6`** | **rastreabilidade** | `P01` da F4-HTTP-02 **encerrada**; `P-B1-17` (§18) registra as duas dívidas **de código** que a errata revelou (comentário desatualizado e `remove_resource` sem valor obrigatório na escrita) |
+
+**[INFERÊNCIA] Por que (b), e não (a) nem (c).** A opção (a) é **inaplicável como escrita**: nos dois efeitos que consomem insumo **já vinculado** — `set_material_consumption` e `set_material_unit` — o insumo não é nomeado por `value_material_id`, e sim pelo **vínculo** (`target_material_link_id`), que `D-5` **já** obriga a pertencer à versão **e** à etapa alvo (`CostRuleVocabulary::targetOf():98-105`, `T-RL-14`). Não há, portanto, em qual campo aplicar a exigência sem duplicar `D-5`; e `value_material_id`/`value_resource_id` só existem nos **três** efeitos que justamente precisam de insumo novo ou ausente. A opção (c) sozinha apagaria a dimensão sem dizer **o que** cada efeito aceita, e é dessa diferença que a tela do gestor (**B2**) depende para oferecer o seletor de material/recurso. A (b) mantém a dimensão de `D-6` (empresa) **e** documenta, efeito por efeito, o que o motor faz — que é a única forma de o contrato não voltar a divergir do código.
+
+**[INFERÊNCIA — achado `A-1`] `remove_resource` sem `value_resource_id`: gravável, mas inavaliável.** A matriz acima diz que a **ausência do vínculo** não é erro em `remove_resource` — o que **não** se confunde com a **ausência do campo**. Medido: `CostRuleValidator::assertEffectValues:292-341` **não** tem `case` para `EFFECT_REMOVE_RESOURCE` (o docblock `:284` declara “`remove_resource` e `remove_stage` dispensam valor: o alvo basta”), enquanto `ItemCostEffectApplier::removeResource:620-624` **exige** o campo e, sem ele, lança `invalidRule('sem value_resource_id')` ⇒ `422 configuration.rule_effect_unsupported` **na avaliação**. Como a escrita não o exige, uma regra criada por `POST` sem `value_resource_id` é **aceita no cadastro** e **recusada no cálculo** — exatamente o cenário que o próprio applier declara impossível (`:907-909`: “A validação de escrita (F4 `CostRuleValidator`) impede que a regra chegue a este ponto”). Não é divergência de §5.6.6 (a matriz continua correta), é **lacuna de validação de escrita**: fica registrada como `P-B1-17(b)` (§18), para a F4, com teste próprio. Nenhuma linha de código é tocada por esta errata.
+
+## 18. Pendências (`P-B1-01`…`P-B1-17`)
 
 Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar colisão com a numeração usada nas seções novas (`I-09`). Pendências **não bloqueiam** a aprovação das decisões de §16 — o que bloqueia está marcado na coluna "Impacto".
 
@@ -2397,8 +2767,11 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 | `P-B1-13` | **[R2]** | a R1 indicava **duas** fases para os hashes: §10 dizia **F5** (`preview` + snapshot `+ hashes`) e §13.4/§13.10/§19 contavam `T-HS-01…03` em **F4** | não bloqueia | a R2 fixou **F4** para implementar e **F5** para persistir, com critério em §6.3.1; **ratificação do Gerente** na homologação — se preferir F5, mudam apenas §6.3.1, §10 e §10.1 |
 
 | `P-B1-14` | **[R5]** | a **tela** de configuração do item não existe: o `UX-01` previa ponte no Catálogo e a R5 decidiu que o uso é **dentro do processo comercial** (§5.2.2, `I-25`) | **bloqueia o frontend da configuração** (não bloqueia B2 nem a API) | construir só **depois** de B2, consumindo `CB1-E02`/`CB1-E03`/`CB1-E04`/`CB1-E06`/`CB1-E07`/`CB1-E08`/`CB1-E11`; **nenhum** ponto de entrada no Catálogo |
+| `P-B1-15` | **[R6]** = **`R6-S01`** | **ENCERRADA na R6.1** — a escrita com referência **inexistente ou de outra empresa** (`technical_sheet_version_id`, `value_material_id`, `value_resource_id`) responde `404` `configuration.reference_not_found` (§8.2 linha 18 / §11.1 / §17.5) | **não bloqueia** (era texto de erro, não desenho) | **decisão do Gerente, aplicada**: código próprio com resposta **indistinguível** entre referência inexistente e estrangeira; `T-RL-14` reescrito (§13.4) e STOP 16 (§15.4) delimita o sujeito |
+| `P-B1-16` | **[R6]** | `CB1-E10` só é **operável pela tela** com `CB1-E09` (listagem de regras) e `CB1-E11` (ativar/inativar): sem elas o gestor cria regra e não a vê nem a desliga | não bloqueia a **F4**; **bloqueia a tela do gestor (B2)** | implementar `CB1-E09`/`CB1-E11` na própria F4 ou declarar B2 dependente delas (§5.6.8) |
+| `P-B1-17` | **[R6.2]** duas dívidas de **código** que a matriz de §5.6.6 revelou, ambas na F4: **(a)** o docblock `[LIMITE DECLARADO]` de `ItemCostRuleService:424-429` declara “§5.6.6 pede insumo **e usado pela versão** … a divergência está registrada no relatório da fase” — depois da R6.2 **não existe divergência** a declarar, e o comentário passa a descrever um contrato que não é mais o vigente; **(b)** `remove_resource` **sem** `value_resource_id` é aceito na escrita e recusado na avaliação (achado `A-1`, §17.6) | **não bloqueia** a homologação desta errata (é texto e validação de escrita, não desenho de `CB1-E10`); **bloqueia** o fechamento da conformidade da F4 | corrigir (a) como **texto** (sem comportamento): o comentário passa a citar a matriz `R6.2`; e (b) acrescentando `case EFFECT_REMOVE_RESOURCE` em `CostRuleValidator::assertEffectValues` exigindo o campo, espelhando `add_resource`. (b) traz **uma** linha nova de matriz (`T-RL-16`), levando a F4 a **20** e o total a **69** — contagem declarada aqui para não mudar por omissão |
 
-**[INFERÊNCIA]** **Cinco** pendências bloqueiam fase ou homologação — `P-B1-01` (efeito `add_stage`), `P-B1-09` (**F5**), `P-B1-11`/`P-B1-12` (**F6**) e `P-B1-07` (**F7**) — e as **nove** restantes são observações que devem sobreviver à implementação sem virar bloqueio silencioso. **[R2]** Nenhuma delas bloqueia **F1–F4** (§10.3): o bloqueio é por contrato de fase, não integral. **[R5]** `P-B1-14` é a única acrescentada nesta revisão e restringe **interface**, não contrato: a API de F3 já está entregue e testada.
+**[INFERÊNCIA]** **Cinco** pendências bloqueiam fase ou homologação — `P-B1-01` (efeito `add_stage`), `P-B1-09` (**F5**), `P-B1-11`/`P-B1-12` (**F6**) e `P-B1-07` (**F7**) — e as **onze** restantes são observações que devem sobreviver à implementação sem virar bloqueio silencioso. **[R2]** Nenhuma delas bloqueia **F1–F4** (§10.3): o bloqueio é por contrato de fase, não integral. **[R5]** `P-B1-14` é a única acrescentada nesta revisão e restringe **interface**, não contrato: a API de F3 já está entregue e testada. **[R6]** As duas acrescentadas na R6 são delegações explícitas ao Gerente e **não** ampliam o bloqueio de F3/F4: `P-B1-16` é dependência de **tela** (`CB1-E09`/`CB1-E11`), não de contrato — a §5.6 foi escrita para ser implementável **sem** elas. **[R6.1]** `P-B1-15` (`R6-S01`) está **encerrada**: o Gerente respondeu com código próprio (`configuration.reference_not_found`), a resposta foi propagada (§5.6.6/§8.2/§8.6/§11.1/§11.3/§13.4/§19) e **não resta** pendência de contrato na superfície de `CB1-E10` — o registro passa a ter **quinze** pendências vivas (`P-B1-01`…`P-B1-14`, `P-B1-16`), com `P-B1-15` mantida na lista apenas para rastreabilidade histórica. **[R6.2]** `P-B1-17` é acrescentada e o registro passa a **dezesseis** pendências vivas (`P-B1-01`…`P-B1-14`, `P-B1-16`, `P-B1-17`); a contagem de **bloqueios** não muda — continuam **cinco** —, porque as duas dívidas de `P-B1-17` são de texto e de validação de escrita, não de desenho do contrato.
 
 ## 19. Sequência de implementação
 
@@ -2409,12 +2782,18 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 | **F1** | núcleo aritmético compartilhado em L3 + `TechnicalSheetCostComposition` | **homologação desta R4** + **autorização específica** do Gerente (§10.3) | T-EQ-01…05 **verdes** + regressão T-RG sem asserção alterada; **zero** código comercial |
 | **F2** | migrations de L2 (`commercial_*`) em `migrations-core` | F1 verde + **autorização específica** | `php artisan migrate` limpo + `down()` testado |
 | **F3** | configuração do item (serviços, requests, rotas, permissões) | F2 verde + **autorização específica** | `T-CF-01`…`T-CF-08` + testes de permissão; `D-B1-07` por **migration de provisionamento** (mecanismo **R-1**), **não** por `CoreModuleSeeder` |
-| **F4** | regras declarativas + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) | F3 verde + **autorização específica**; `D-B1-11` **apenas** para o efeito `add_stage` | T-RL + T-HS + **`T-CF-09`** (R5); `409` de conflito (§4.13.2) |
+| **F4** | regras declarativas + **núcleo de hash** (`composition_hash`/`cost_hash`, §6.3.1) + **superfície HTTP de `CB1-E10`** (`D-0`…`D-9`, §5.6) | F3 verde + **autorização específica**; `D-B1-11` **apenas** para o efeito `add_stage`; *(a condição `R6-S01` respondida foi **cumprida na R6.1** — `configuration.reference_not_found`, §17.5)* | T-RL + T-HS + **`T-CF-09`** (R5) + **`T-RL-09`…`T-RL-14`** (R6/R6.1, com `T-RL-14` cobrindo `404 reference_not_found` **e** `422 rule_target_foreign`); `409` de conflito **só na avaliação** (§4.13.2) |
 | **F5** | preview e snapshot de custo (**persistência dos hashes** + `drift`) | F4 verde + **autorização específica** + **`D-B1-10` aprovada** | T-PV + T-SN; `copy` com revalidação |
 | **F6** | **mecanismo** de precificação | **`D-B1-12` aprovada + política comercial aplicável aprovada** + **autorização específica** | T-PZ-01…09; nenhum literal monetário no serviço |
 | **F7** | homologação em navegador | **fases anteriores concluídas + evidências + homologação** + `P-B1-07` (`E-01`) + **autorização específica** | T-HM (5 verificações) + suíte completa verde |
 
 **[FATO]** Nenhuma fase pode inverter a ordem: F1 é a prova que autoriza as demais (se a equivalência falhar, todo o resto herda o erro). **[R2]** F1–F4 não dependem de nenhuma decisão pendente; **F5** depende de `D-B1-10`, o **efeito `add_stage`** depende de `D-B1-11` e **F6** depende de `D-B1-12` + política aprovada — logo F5, F6 e F7 podem ficar pendentes sem travar F1–F4 (§10.3).
+
+**[R6] O que a R6 acrescentou à F4.** A F4 passa a entregar, na mesma fase, a **superfície HTTP de `CB1-E10`** (`POST`/`PUT /api/v1/commercial/cost-rules[/{id}]`, §5.6) — não é fase nova nem escopo novo: `CB1-E10` sempre foi da F4 (§5.2); o que faltava era o **contrato** de como escrevê-la. O gate pedia **`R6-S01` respondida** (`P-B1-15`), que a R6 registrou como condição de **contrato de erro**, não de desenho. `CB1-E09` (listagem) e `CB1-E11` (ativar/inativar) **não** entram na F4 por esta revisão — ficam em `P-B1-16`, como dependência declarada da **tela** (B2).
+
+**[R6.1] A condição de contrato da F4 está cumprida.** O Gerente respondeu `R6-S01` com **`configuration.reference_not_found`** (**404**, L2, §11.1; registro em §17.5), e a R6.1 propagou a decisão para §5.6.6, §8.2 (linha 18), §8.6, §11.3 e §13.4. Para a F4 isso significa **uma** obrigação nova de implementação — emitir o `code` na checagem de referência e **não** distinguir referência inexistente de referência estrangeira (`D-6`) —, travada por `T-RL-14`. Nada mais muda na fase: nenhum requisito novo, nenhum endpoint novo, nenhuma permissão nova, nenhuma migration nova além das já previstas em F2. A F4 **continua dependendo de autorização específica** do Gerente (§10.3); o que deixou de existir é a pendência de contrato que a R6 havia devolvido.
+
+**[R6.2] A superfície já foi entregue; a F4 não ganha requisito novo.** A `F4-HTTP-02` implementou `POST`/`PUT /api/v1/commercial/cost-rules[/{id}]` com `T-RL-09`…`T-RL-14` verdes e deixou **um** desvio declarado (`P01`, §17.6). A R6.2 o encerra **no contrato**, sem alterar código: do lado da F4 restam (i) `T-RL-15` (§13.4), que trava a matriz de §5.6.6, e (ii) as duas dívidas de `P-B1-17` (§18) — comentário desatualizado em `ItemCostRuleService:424-429` e `remove_resource` sem valor obrigatório na escrita. Nenhum endpoint, permissão, migration ou decisão `D-0`…`D-9` é acrescentado; `CB1-E09`/`CB1-E11` continuam fora da fase (`P-B1-16`).
 
 ## 20. Critérios de aceite
 
@@ -2428,7 +2807,7 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 | 4 | `reference_unresolved` aparece em catálogo, seção de uniformidade, matriz e testes | §4.13.1, §11.1, §13.6 |
 | 5 | `waste_percent` descrito como **aplicado**, com evidência de código | §4.3.1 (citação `:448-450`) |
 | 6 | `add_stage` tem efeito **desabilitado** declarado e lacuna registrada | §3.5.1, §4.8, §18 (`P-B1-01`) |
-| 7 | matriz de testes fecha em **61** linhas (56 novos + 5 regressões) | soma de §13.10 |
+| 7 | matriz de testes fecha em **61** linhas (56 novos + 5 regressões) — **[R6]** passou a **67** (62 novos + 5 regressões), ver critério 24 | soma de §13.10 |
 | 8 | pendências em **registro único**, com mapeamento dos IDs da R0 | §18 |
 | 9 | sequência F1→F7 com gate de saída e pré-requisito por fase | §19 |
 | 10 | consistência com `GRAF-COM-B1-DIAG-01` (arquivos, DTOs, contagens de teste, códigos) | conferência item a item |
@@ -2441,15 +2820,46 @@ Registro único. Os IDs da R0 (`B1-P01…B1-P06`) foram remapeados para evitar c
 | **17** | **[R5]** o envelope de configuração de §5.3 bate **campo a campo** com o `QuoteItemConfigurationPresenter` (medidas planas em `data`, `catalog_item_attribute_id`, sem objeto `measures` e sem `attribute_id`) | conferência §5.3 × presenter × asserções de `ItemConfigurationHttpTest`; `grep` por `measures`/`attribute_id` em §5.3 = **0** |
 | **18** | **[R5]** os **onze** endpoints de §5.2 têm série própria (`CB1-E01`…`CB1-E11`) e **cada** um o rótulo histórico correspondente; `CB1-16` está **vago** e `CB1-17` resolve para `CB1-E08` | tabela de §5.2 (11 linhas + coluna “Rótulo histórico”) + §1.2 (`D05`) + §4.11 item 4 |
 | **19** | **[R5]** `GET /commercial/configurations` está documentado com filtros, paginação, ordenação, envelope e escopo de empresa iguais aos do código | §5.2.1 × `ItemConfigurationController@index`/`ItemConfigurationIndexRequest`/`ItemConfigurationService::paginate` |
-| **20** | **[R5]** `T-CF-09` é cobrado **no gate da F4** e **não** no da F3, sem alterar o total da matriz (**61**) nem a contagem de testes novos (**56**) | §13.3, §13.4, §13.10, §19; soma de §13.10 = 8 + 12 + 10 + 11 + 9 + 6 + 5 = **61** |
+| **20** | **[R5]** `T-CF-09` é cobrado **no gate da F4** e **não** no da F3, sem alterar o total da matriz (**61** na R5; **67** na R6 — critério 24) nem a contagem de testes novos (**56** na R5; **62** na R6) | §13.3, §13.4, §13.10, §19; soma de §13.10 = 8 + 18 + 10 + 11 + 9 + 6 + 5 = **67** |
 | **21** | **[R5]** o uso da configuração está decidido **dentro do processo comercial**, com proibição explícita de ponto de entrada no Catálogo, e o frontend da configuração registrado como pendência (`P-B1-14`) | §5.2.2 + §18 (`P-B1-14`) + §17.3 (`I-25`) |
 | **22** | **[R5]** nenhuma alteração funcional foi introduzida: nenhum requisito `CB1-01…CB1-15` mudou de significado, nenhum código/migration/teste foi tocado | §17.3 (tabela “o que a R5 não fez”) + status Git da entrega |
+| **23** | **[R6]** `CB1-E10` tem **contrato completo** em §5.6: escopo, autoridade, payload/whitelist, `PUT` integral, transação do pivot, `is_active` fora da superfície, escrita × cálculo, ausência de `409` no cadastro, dependências e sequência | §5.6 (§5.6.0…§5.6.9) — conferência de que **cada** das dez lacunas `D-0`…`D-9` aparece resolvida ou devolvida ao Gerente |
+| **24** | **[R6]** as nove lacunas fechadas têm **teste que as trava**; a décima (`D-6`) está registrada como STOP com o desenho preservado — **[R6.1] a décima também passou a ter teste**, porque o código que faltava foi criado (`configuration.reference_not_found`) | §13.4 (`T-RL-09`…`T-RL-14`) + §15.2.1 + §17.5 |
+| **25** | **[R6]** `configuration.rule_not_found` (**404**) está no catálogo e na §11.1 e **não** se confunde com `configuration.not_found` (configuração ≠ regra) | §8.2 linha 17 + §11.1 + `T-RL-13` |
+| **26** | **[R6]** `configuration.rule_conflict` aparece **exclusivamente** como erro de **avaliação** — nenhuma seção vigente afirma que o cadastro responde `409` | `grep` por `rule_conflict` nas §4.6, §4.13.2, §5.6.7, §8.2, §11.1, §11.3, §19; conferência com `ItemCostEffectApplier::assertNoConflict` |
+| **27** | **[R6]** as três contradições do relatório `F4-HTTP-01` estão corrigidas, cada uma com a **decisão de contrato** correspondente | §17.4 (`C-1` → §5.6.6/`D-5`; `C-2` → §17.4; `C-3` → §5.6.7/`D-7`) |
+| **28** | **[R6]** nenhuma fase mudou de lugar, nenhuma permissão nova foi criada e o TOTAL de testes só **cresceu** (61 → 67), com as seis linhas novas integralmente na F4 | §19 (F4) + §13.4/§13.10 + §8.5 (`commercial.cost_rules` já vinha de `D-B1-07`) |
+| **29** | **[R6.1]** `configuration.reference_not_found` está em **§11.1** com HTTP `404`, camada **L2** e a mensagem exata **“Referência não encontrada.”**, e em **§8.2 linha 18** com a **mesma string** e o **mesmo HTTP** (`404`) — a camada L2 é declarada em §11.1, única fonte do catálogo | `grep -n 'reference_not_found'` → §0, §5.6.6, §8.2, §8.6, §11.1, §11.3, §13.4, §17.5, §18, §19, §20.1, §21; conferência de string/HTTP entre §8.2 e §11.1 |
+| **30** | **[R6.1]** referência **inexistente** e referência de **outra empresa** produzem resposta **indistinguível** (mesmo `code`, mesmo HTTP, mesma `message`, mesma âncora em `errors`, nenhum id ecoado) e o `code` **não** é usado para a regra por `{id}` nem para o alvo estrutural | §5.6.6 (`D-6`) + §11.1 (tabela de aplicação/fronteira) + §11.3 + `T-RL-14` (§13.4) + STOP 16 (§15.4) |
+| **31** | **[R6.1]** `R6-S01`/`P-B1-15` estão **encerradas** e a matriz de testes **não** mudou de contagem (`T-RL-14` reescrito: 67 linhas / 62 testes novos / 18 na F4) | §17.5 + §18 (`P-B1-15`) + §13.4/§13.10 + §19 (F4) |
+| **32** | **[R6.2]** §5.6.6 **não** exige mais do insumo de valor (`value_material_id`/`value_resource_id`) que ele seja “**usado pela versão**”: a linha 1552 foi reescrita, a matriz por `effect_type` cobre os **oito** efeitos ativos + `add_stage` desabilitado + o vocabulário, e cada linha cita o trecho do motor que a sustenta | §5.6.6 (tabela + `[DECISÃO — R6.2]` + `[FATO]`/`[INFERÊNCIA]`) + §17.6 (`R6.2-1`…`R6.2-4`); `grep -c 'usado pela versão'` → **9** ocorrências, **todas** citando-a como **retirada/histórica** (cabeçalho, §5.6.6, §17.6, `P-B1-17`); **nenhuma** célula de contrato a prescreve |
+| **33** | **[R6.2]** a correção **não reabre** `D-0`…`D-9` e **não** muda `code`, HTTP, camada, `message` nem âncora de `errors`: `D-6` continua `404 configuration.reference_not_found` e `D-5` continua `422 configuration.rule_target_foreign`; §8.2 linha 18 e §11.1 foram ajustadas na **mesma** direção | §5.6.6 + §8.2 (linha 18) + §11.1 (aplicação/estado) + §17.6 (`R6.2-1`) + §20.3 |
+| **34** | **[R6.2]** a errata **não** altera comportamento: `git status --porcelain backend` não muda, `T-RL-15` é a **única** linha nova de matriz (F4 18 → **19**, total 67 → **68**) e `P-B1-17` é a **única** pendência nova (quinze → **dezesseis** vivas, **cinco** bloqueios inalterados) | §13.4/§13.10 + §18 + §21 + `git status` da fase (§20.3) |
 
 ### 20.2 Aceite da **implementação** (quando as fases rodarem)
 
-O aceite da implementação **não** é uma opinião: é a matriz de §13 executada — **61 linhas**, sendo 56 testes novos e 5 regressões reexecutadas **sem alterar asserção** (`D-B1-02`), mais 5 verificações de navegador (`T-HM`). Se uma linha for removida para "ficar verde", o aceite falha por definição (§15.4 STOP 2/3).
+O aceite da implementação **não** é uma opinião: é a matriz de §13 executada — **68 linhas** (61 até a R5 + as seis `T-RL-09`…`T-RL-14` da R6 + `T-RL-15` da R6.2), sendo 63 testes novos e 5 regressões reexecutadas **sem alterar asserção** (`D-B1-02`), mais 5 verificações de navegador (`T-HM`). Se uma linha for removida para "ficar verde", o aceite falha por definição (§15.4 STOP 2/3).
+
+### 20.3 Aceite documental da **R6.2** — o que foi **medido**, não afirmado
+
+| # | Verificação | Medição | Resultado |
+| --- | --- | --- | --- |
+| **1** | nenhum arquivo de **código** tocado | `git status --porcelain backend` | **9** entradas, **todas herdadas** de `GRAF-COM-B1-F4-HTTP-02`: `M` em `Routes/api.php`, `Support/ItemCostCodes.php` e `tests/Feature/ItemConfigurationServiceTest.php`; `??` em `Controllers/ItemCostRuleController.php`, `Presenters/ItemCostRulePresenter.php`, `Requests/StoreItemCostRuleRequest.php`, `Requests/UpdateItemCostRuleRequest.php`, `Services/ItemCostRuleService.php` e `tests/Feature/ItemCostRuleHttpTest.php`. **Zero** criadas ou alteradas por esta revisão |
+| **2** | nenhum arquivo de **frontend** tocado | `git status --porcelain frontend` | **18** entradas, **todas herdadas** (fichas técnicas R13 F2/F3 e super-agent) |
+| **3** | único arquivo de produto alterado | `git status --porcelain docs/reports` | `M docs/reports/GRAF-COM-B1-ARQ-02.md` (esta errata) + o relatório **novo** da fase |
+| **4** | o motor **exige** o insumo onde a matriz diz que exige | leitura de `ItemCostEffectApplier` | `replace_material` `:332-335`; `add_resource` `:551-554` (campo) e `:589-599` (anexa com `sourceLinkId = null`); `remove_resource` `:620-624`; `add_stage` fora do vocabulário ativo (`CostRuleVocabulary:82`) |
+| **5** | a escrita **não** exige presença na composição | `ItemCostRuleService:435-464` | confere `Material::where('company_id', …)` e `ProductiveResource::where('company_id', …)` para o **insumo de valor**; a pertença à composição só é checada para o **alvo estrutural** (`:400-434`, `D-5`) |
+| **6** | “usado pela versão” deixou de ser exigência | `grep -c 'usado pela versão'` | **9** ocorrências, **todas** citando-a como retirada/histórica (cabeçalho, §5.6.6 com a marca de retirada, §17.6 e `P-B1-17`); **nenhuma** célula de contrato a prescreve |
+| **7** | contagens internas coerentes entre si | `grep -n 'T-RL-15'` e `'P-B1-17'` | `T-RL-15` aparece em §13.4, §13.10, §17.6 e §20.1; `P-B1-17` em §18, §17.6 e §20.1; **F4 = 19**, **total = 68**, **dezesseis** pendências vivas em **todos** os pontos que os citam — nenhum ponto ficou com a contagem anterior |
+| **8** | nada foi executado | suítes, `php -l`, `tsc`, `next build`, migration, banco | **não houve** (§21): nenhum artefato executável mudou, logo não havia o que validar além da leitura do contrato contra o código, registrada nas linhas 4–6 acima |
+
+**[FATO]** `HEAD` = `544200d` (`refactor(commercial): isolate cost rules from technical engine (GRAF-GIT-12)`), branch `main`. A revisão **não** fez commit, push nem deploy, e não há artefato de evidência a versionar além dos dois arquivos de `docs/reports/` citados na linha 3.
+
+
 
 ## 21. Declaração de ausência de implementação
+
+Esta revisão é **exclusivamente documental** e não implementa nada: corrige, no contrato, uma exigência de §5.6.6 que a superfície HTTP já entrega de **outro** modo. Nenhum endpoint, campo, tabela, permissão, `code`, HTTP, mensagem, fórmula, portão ou fase nasce da **R6.2**; o que existe é **texto** — a linha 1552 reescrita, a matriz por `effect_type`, o registro de §17.6, a pendência `P-B1-17` e o aceite documental de §20.3. O motor (`ItemCostEffectApplier`), o validador de escrita (`CostRuleValidator`), o serviço HTTP (`ItemCostRuleService`) e o vocabulário (`CostRuleVocabulary`) foram **lidos**, não alterados.
 
 | Item | Estado |
 | --- | --- |
@@ -2459,9 +2869,13 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | Seeder, rota, permissão ou model criado | **nenhum** |
 | Build, suíte ou roteiro executado | **nenhum** (entrega documental) |
 | Commit, push ou deploy | **nenhum** |
-| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (R5) |
+| Arquivo entregue | `docs/reports/GRAF-COM-B1-ARQ-02.md` (**R6.2**) + `docs/reports/GRAF-COM-B1-ARQ-02-R6.2-relatorio.md` (**relatório da R6.2**) |
 
-**[FATO]** Esta revisão é **exclusivamente documental**: altera um único arquivo Markdown. Nada de `backend/` ou `frontend/` foi tocado, portanto não existe build, suíte, migration ou homologação a executar — e nada do que já estava verde pode ter regredido por causa dela. A implementação do **B1 não foi iniciada**; **F1** só começa após a homologação desta R4 **e** a autorização específica do Gerente, e as dependências de **F5** (`D-B1-10`), do efeito `add_stage` (`D-B1-11`) e de **F6** (`D-B1-12` + política aprovada) estão em §10.3 — **não** há bloqueio integral da implementação.
+**[FATO]** Esta revisão é **exclusivamente documental**: altera um único arquivo Markdown. Nada de `backend/` ou `frontend/` foi tocado, portanto não existe build, suíte, migration ou homologação a executar — e nada do que já estava verde pode ter regredido por causa dela. A implementação do **B1 não foi iniciada**; **F1** só começa após a homologação desta **R6.1** **e** a autorização específica do Gerente, e as dependências de **F5** (`D-B1-10`), do efeito `add_stage` (`D-B1-11`) e de **F6** (`D-B1-12` + política aprovada) estão em §10.3 — **não** há bloqueio integral da implementação.
+
+**[FATO — R6.1]** A R6.1 acrescenta **um** código ao catálogo de L2 (`configuration.reference_not_found`, §11.1) e **uma** linha à validação de §8.2 (linha 18), com a **mesma string**, o mesmo HTTP (`404`) e a mesma camada (L2) nos dois pontos. Nenhum código de §11.1/§11.2 foi renomeado ou removido; `configuration.item_not_found`, `configuration.rule_not_found` (`D-2`) e `configuration.rule_target_foreign` (`D-5`) permanecem intactos e com o mesmo sujeito. Nenhuma decisão de §15.2/§16 foi reaberta e nenhuma contagem de §13.10 mudou (`T-RL-14` reescrito, não acrescentado). O que **fica** para a **F4**, sem bloquear esta revisão nem a homologação: (a) criar a constante em `ItemCostCodes` (§5.6.9) e emiti-la na checagem de referência, com resposta **idêntica** para inexistente e estrangeira; (b) executar `T-RL-14` na forma reescrita (§13.4); (c) manter `CB1-E09`/`CB1-E11` fora da fase, como dependência de tela (`P-B1-16`).
+
+**[FATO — R6.2]** A R6.2 **não** acrescenta código ao catálogo nem linha à validação: remove de §5.6.6 a exigência de que o insumo de valor seja “usado pela versão”, substituindo-a pela **matriz por `effect_type`** (§5.6.6) e pela resposta formal ao `P01` da F4-HTTP-02 (§17.6). O que ela **deixa** para a F4, sem bloquear a homologação desta errata: (i) executar `T-RL-15` (§13.4), a única linha nova de matriz; (ii) as duas dívidas de `P-B1-17` (§18) — comentário `[LIMITE DECLARADO]` desatualizado em `ItemCostRuleService:424-429` e `remove_resource` aceito na escrita **sem** `value_resource_id` e recusado na avaliação (achado `A-1`), cuja correção acrescenta `T-RL-16` (F4 20 / total 69). `P-B1-15`/`R6-S01` **permanecem encerradas** e nenhuma decisão `D-0`…`D-9` é reaberta.
 
 **[FATO — R3]** A R3 registra que as migrations **M-A**/**M-B** e o runbook operacional existem **fora** deste documento (entregues em `GRAF-COM-B1-F3` e `GRAF-COM-B1-F3-SC`); citá-los aqui **não** transfere implementação para esta especificação: o único arquivo desta revisão continua sendo este `.md`.
 
@@ -2481,6 +2895,7 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | `GRAF-COM-B0` (B0.1, B0.2, B0.3) | `origin` na auditoria, convenções de módulo, harness de isolamento |
 | `GRAF-COM-02` | padrão de rotas, permissões, presenters e requests do Comercial |
 | `GRAF-UX-03` (DP-01) | não acrescentar item de menu sem decisão |
+| `GRAF-COM-B1-F4-HTTP-02` (`P01`) | superfície de `CB1-E10` entregue; desvio declarado em §5.6.6 **encerrado** pela R6.2 (§17.6) — a matriz passa a descrever o que a fase já faz |
 
 ## Anexo B — Índice de seções
 
@@ -2502,13 +2917,13 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | 14 | Impacto e riscos |
 | 15 | Registro de decisões e encerramento |
 | 16 | Matriz de decisões (`D-B1-01`…`D-B1-12`) |
-| 17 | Inconsistências da R0 corrigidas (`I-01`…`I-12`) — e, nas revisões seguintes, `I-13`…`I-17` ([R3] §17.1), `I-18`…`I-20` ([R4] §17.2) e `I-21`…`I-25` ([R5] §17.3) |
-| 18 | Pendências (`P-B1-01`…`P-B1-14`) |
+| 17 | Inconsistências da R0 corrigidas (`I-01`…`I-12`) — e, nas revisões seguintes, `I-13`…`I-17` ([R3] §17.1), `I-18`…`I-20` ([R4] §17.2), `I-21`…`I-25` ([R5] §17.3), `C-1`…`C-3` ([R6] §17.4), `R6.1-1`…`R6.1-6` ([R6.1] §17.5) e `R6.2-1`…`R6.2-6` ([R6.2] §17.6) |
+| 18 | Pendências (`P-B1-01`…`P-B1-17`) |
 | 19 | Sequência de implementação (F1…F7) |
 | 20 | Critérios de aceite (revisão × implementação) |
 | 21 | Declaração de ausência de implementação |
 
-### Anexo B.1 — Subseções [R1]/[R2]/[R5] acrescentadas ou reescritas
+### Anexo B.1 — Subseções [R1]/[R2]/[R5]/[R6]/[R6.1]/[R6.2] acrescentadas ou reescritas
 
 | Subseção | Natureza |
 | --- | --- |
@@ -2530,4 +2945,19 @@ O aceite da implementação **não** é uma opinião: é a matriz de §13 execut
 | **§5.3** | **[R5]** reescrita do envelope real de configuração (`D02`) |
 | **§13.3 / §13.4 / §13.10 / §19** | **[R5]** `T-CF-09` no gate da **F4**, não da F3 (`D03`) |
 | **§17.3** | **[R5]** rastreabilidade `I-21`…`I-25` e o que a revisão **não** fez |
+| **§5.6** (+ §5.6.0…§5.6.9) | **[R6]** reescrita como contrato completo de `CB1-E10` — autoridade (`D-0`), payload e whitelist (`D-1`/`D-9`), `PUT` integral (`D-3`), pivot transacional (`D-4`), estado (`D-8`), escrita × cálculo (`D-5`/`D-6`/`D-7`), dependências e sequência |
+| **§15.2.1** | **[R6]** consolidação das dez decisões `D-0`…`D-9` e registro do STOP `R6-S01` |
+| **§17.4** | **[R6]** erratas `C-1`/`C-2`/`C-3` (pertença de alvo na escrita, `Request` da F4, conflito × escrita) |
+| **§8.2 / §11.1 / §13.4 / §20.1** | **[R6]** `configuration.rule_not_found` (404), `T-RL-09`…`T-RL-14` e critérios 23–28 |
+| **§11.1** | **[R6.1]** `configuration.reference_not_found` (**404**, L2) + tabela de aplicação, segurança multiempresa e fronteira de sujeito |
+| **§8.2 (linha 18) / §8.6 / §11.3** | **[R6.1]** propagação do `404` de referência com resposta **indistinguível** entre inexistente e estrangeira |
+| **§5.6.6** | **[R6.1]** `D-6` deixa de citar `R6-S01` e passa a citar o código; novo recorte **alvo** (`422 rule_target_foreign`) × **referência** (`404 reference_not_found`) |
+| **§13.4 / §13.10** | **[R6.1]** `T-RL-14` **reescrito** (referência inexistente **e** estrangeira), com contagem **inalterada** (18 na F4 / 67 no total — contagem vigente após a R6.2: **19** na F4 / **68** no total, com `T-RL-15`) |
+| **§17.5** | **[R6.1]** encerramento de `R6-S01` — `R6.1-1`…`R6.1-6` |
+| **§10.3 / §15.4 / §18 / §19 / §20.1 / §21** | **[R6.1]** gate sem `R6-S01` pendente, STOP 14 reescrito + STOP 16 novo, `P-B1-15` encerrada, critérios 29–31 |
+| **§5.6.6** | **[R6.2]** retirada da exigência “insumo **usado pela versão**” + matriz `effect_type` × alvo exigido × insumo de valor × o que o motor faz (`R6.2-1`/`R6.2-2`) |
+| **§5.6.9 / §8.2 (linha 18) / §11.1** | **[R6.2]** propagação na **mesma** direção da matriz: nota de medição (constantes já existentes, **18** `code`) e catálogo sem exigência de presença na composição |
+| **§13.4 / §13.10 / §19 / §20.2** | **[R6.2]** `T-RL-15` nova (F4 **19** / total **68**) e `[R6.2]` no gate da F4 |
+| **§17.6** | **[R6.2]** resposta formal ao `P01` da F4-HTTP-02 — `R6.2-1`…`R6.2-6` + achado `A-1` (`remove_resource` sem valor na escrita) |
+| **§18 / §20.1 / §20.3 / §21** | **[R6.2]** `P-B1-17` nova (dezesseis vivas), critérios 32–34, aceite **documental** medido e declaração de ausência atualizada |
 
