@@ -1,0 +1,84 @@
+There were 2 failures:
+
+1) Tests\Feature\ItemCostRulePrecedenceConflictTest::test_t_rl_17_post_precedence_race_is_translated_and_rolled_back
+Expected response status code [422] but received 500.
+Failed asserting that 500 is identical to 422.
+
+The following exception occurred during the last request:
+
+Stack trace:
+#10 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(130): Illuminate\Database\Eloquent\Model->save()
+#14 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(127): Illuminate\Support\Facades\Facade::__callStatic('transaction', Array)
+#15 /var/www/html/app/Modules/Commercial/Controllers/ItemCostRuleController.php(60): App\Modules\Commercial\Services\ItemCostRuleService->create(53245, Array, 47273, Object(App\Modules\Commercial\Requests\StoreItemCostRuleRequest))
+#21 /var/www/html/app/Http/Middleware/EnsureModulePermission.php(47): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#23 /var/www/html/app/Http/Middleware/EnsurePasswordChanged.php(16): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#25 /var/www/html/app/Modules/Auth/Middleware/CompanyContext.php(54): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#27 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#40 /var/www/html/app/Http/Middleware/SecurityHeaders.php(13): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 /var/www/html/app/Http/Middleware/ForceHttps.php(19): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#68 /var/www/html/tests/Feature/ItemCostRulePrecedenceConflictTest.php(112): Illuminate\Foundation\Testing\TestCase->postJson('/api/v1/commerc...', Array)
+#78 {main}
+
+Stack trace:
+#8 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(130): Illuminate\Database\Eloquent\Model->save()
+#12 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(127): Illuminate\Support\Facades\Facade::__callStatic('transaction', Array)
+#13 /var/www/html/app/Modules/Commercial/Controllers/ItemCostRuleController.php(60): App\Modules\Commercial\Services\ItemCostRuleService->create(53245, Array, 47273, Object(App\Modules\Commercial\Requests\StoreItemCostRuleRequest))
+#19 /var/www/html/app/Http/Middleware/EnsureModulePermission.php(47): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#21 /var/www/html/app/Http/Middleware/EnsurePasswordChanged.php(16): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#23 /var/www/html/app/Modules/Auth/Middleware/CompanyContext.php(54): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#25 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#38 /var/www/html/app/Http/Middleware/SecurityHeaders.php(13): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#40 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 /var/www/html/app/Http/Middleware/ForceHttps.php(19): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#66 /var/www/html/tests/Feature/ItemCostRulePrecedenceConflictTest.php(112): Illuminate\Foundation\Testing\TestCase->postJson('/api/v1/commerc...', Array)
+#76 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '53245-18439-21398-7' for key 'item_cost_effect_rules.item_cost_effect_rules_company_item_version_precedence_unique' (Connection: mysql, SQL: insert into `item_cost_effect_rules` (`is_active`, `company_id`, `catalog_item_id`, `technical_sheet_version_id`, `code`, `name`, `condition_type`, `catalog_item_attribute_id`, `compare_option_id`, `compare_number_min`, `compare_number_max`, `compare_boolean`, `measure_field`, `effect_type`, `target_stage_id`, `target_material_link_id`, `stage_key`, `value_material_id`, `value_resource_id`, `consumption_source`, `value_quantity`, `value_unit`, `factor_material_unit`, `factor_base_unit`, `value_minutes`, `quantity`, `is_primary`, `effect_payload`, `notes`, `precedence`, `created_by`, `updated_by`, `updated_at`, `created_at`) values (1, 53245, 18439, 21398, REGRA-6AF340F2A903B, Regra do cenário de corrida, always, ?, ?, ?, ?, ?, ?, set_run_time, 11248, ?, ?, ?, ?, ?, ?, ?, ?, ?, 2.5000, ?, ?, ?, ?, 7, 47273, 47273, 2026-11-10 16:06:10, 2026-11-10 16:06:10))
+
+/var/www/html/tests/Feature/ItemCostRulePrecedenceConflictTest.php:116
+
+2) Tests\Feature\ItemCostRulePrecedenceConflictTest::test_t_rl_18_put_precedence_race_keeps_rule_and_option_set_intact
+Expected response status code [422] but received 500.
+Failed asserting that 500 is identical to 422.
+
+The following exception occurred during the last request:
+
+Stack trace:
+#9 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(203): Illuminate\Database\Eloquent\Model->save()
+#13 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(201): Illuminate\Support\Facades\Facade::__callStatic('transaction', Array)
+#14 /var/www/html/app/Modules/Commercial/Controllers/ItemCostRuleController.php(82): App\Modules\Commercial\Services\ItemCostRuleService->update(53247, 2197, Array, 47274, Object(App\Modules\Commercial\Requests\UpdateItemCostRuleRequest))
+#20 /var/www/html/app/Http/Middleware/EnsureModulePermission.php(47): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 /var/www/html/app/Http/Middleware/EnsurePasswordChanged.php(16): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 /var/www/html/app/Modules/Auth/Middleware/CompanyContext.php(54): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 /var/www/html/app/Http/Middleware/SecurityHeaders.php(13): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#41 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#43 /var/www/html/app/Http/Middleware/ForceHttps.php(19): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#67 /var/www/html/tests/Feature/ItemCostRulePrecedenceConflictTest.php(187): Illuminate\Foundation\Testing\TestCase->putJson('/api/v1/commerc...', Array)
+#77 {main}
+
+Stack trace:
+#7 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(203): Illuminate\Database\Eloquent\Model->save()
+#11 /var/www/html/app/Modules/Commercial/Services/ItemCostRuleService.php(201): Illuminate\Support\Facades\Facade::__callStatic('transaction', Array)
+#12 /var/www/html/app/Modules/Commercial/Controllers/ItemCostRuleController.php(82): App\Modules\Commercial\Services\ItemCostRuleService->update(53247, 2197, Array, 47274, Object(App\Modules\Commercial\Requests\UpdateItemCostRuleRequest))
+#18 /var/www/html/app/Http/Middleware/EnsureModulePermission.php(47): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 /var/www/html/app/Http/Middleware/EnsurePasswordChanged.php(16): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 /var/www/html/app/Modules/Auth/Middleware/CompanyContext.php(54): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 /var/www/html/app/Http/Middleware/SecurityHeaders.php(13): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#41 /var/www/html/app/Http/Middleware/ForceHttps.php(19): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#65 /var/www/html/tests/Feature/ItemCostRulePrecedenceConflictTest.php(187): Illuminate\Foundation\Testing\TestCase->putJson('/api/v1/commerc...', Array)
+#75 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '53247-18440-21399-42' for key 'item_cost_effect_rules.item_cost_effect_rules_company_item_version_precedence_unique' (Connection: mysql, SQL: update `item_cost_effect_rules` set `precedence` = 42, `item_cost_effect_rules`.`updated_at` = 2026-11-10 16:06:10 where `id` = 2197)
+
+/var/www/html/tests/Feature/ItemCostRulePrecedenceConflictTest.php:197
+
+FAILURES!
+Tests: 3, Assertions: 15, Failures: 2.

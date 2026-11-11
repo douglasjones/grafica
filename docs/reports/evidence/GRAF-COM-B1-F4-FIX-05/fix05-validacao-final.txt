@@ -1,0 +1,9 @@
+== lint (php -l) ==
+No syntax errors detected in app/Modules/Commercial/Services/ItemCostRuleService.php
+No syntax errors detected in tests/Feature/ItemCostRulePrecedenceConflictTest.php
+
+== direcionado: ItemCostRulePrecedenceConflictTest ==
+OK (3 tests, 37 assertions)
+
+== combinada: ItemCostRuleHttpTest + ItemCostRuleEvaluationTest + ItemCostRulePrecedenceConflictTest ==
+OK (31 tests, 485 assertions)

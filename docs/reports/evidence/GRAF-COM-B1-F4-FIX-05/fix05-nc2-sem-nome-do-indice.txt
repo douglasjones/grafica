@@ -1,0 +1,10 @@
+There was 1 failure:
+
+1) Tests\Feature\ItemCostRulePrecedenceConflictTest::test_t_rl_19_unrelated_integrity_violation_is_not_masked
+Integridade fora do escopo do fix segue como erro do servidor (P04-F01).
+Failed asserting that 422 is equal to 500 or is greater than 500.
+
+/var/www/html/tests/Feature/ItemCostRulePrecedenceConflictTest.php:269
+
+FAILURES!
+Tests: 3, Assertions: 33, Failures: 1.
