@@ -1,0 +1,39 @@
+  ambiente de desenvolvimento: parado (exclusao mutua DEV x TESTE verificada)
+[1m== 1/5 infraestrutura: MySQL 8.0 exclusivo de testes ==[0m
+ Container gpros_grafica_tests_mysql Starting 
+ Container gpros_grafica_tests_mysql Started 
+ Container gpros_grafica_tests_mysql Waiting 
+ Container gpros_grafica_tests_mysql Healthy 
+status=running health=healthy image=mysql:8.0 id=8fae69c6be9032ece79a8d3741998c704b8eea1eff34e57004c2609d7bd2abd7
+[1m== provas de isolamento (SPEC §5.6, §5.7) ==[0m
+  portas publicadas: nenhuma (docker port vazio; PortBindings={})
+  redes do MySQL de testes: [gpros_grafica_tests_network ]
+  rede gpros_grafica_tests_network: internal=true | membros=[gpros_grafica_tests_mysql ]
+  containers persistentes na rede de testes: nenhum
+  volume exclusivo: gpros_grafica_tests_mysql_data (label=gpros-grafica-tests)
+  gpros_grafica_backend: status=
+ausente | redes=[] (nenhuma alteracao feita)
+[1m== 2/5 migrations oficiais (database/migrations-core) no banco de testes ==[0m
+migrate        EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/migrate.log
+migrate-status EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/migrate-status.log
+[1m== 3/5 provisionamento oficial do Core ==[0m
+provision      EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/provision.log
+[1m== 4/5 verificacoes fail-closed do ambiente ==[0m
+checks         EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/checks.log
+  info - tabelas=59 | tabelas contract%=0
+  info - modulos=26 | modulos ativos=26 | modulos contract%=0
+[1m== 5/5 suite completa (execucao serial) ==[0m
+unit     EXIT=0 DURATION=2s OK (36 tests, 479 assertions) 
+feature  EXIT=0 DURATION=29s OK (511 tests, 9043 assertions) 
+full     EXIT=0 DURATION=29s OK (547 tests, 9522 assertions) 
+[1m== provas de isolamento (SPEC §5.6, §5.7) ==[0m
+  portas publicadas: nenhuma (docker port vazio; PortBindings={})
+  redes do MySQL de testes: [gpros_grafica_tests_network ]
+  rede gpros_grafica_tests_network: internal=true | membros=[gpros_grafica_tests_mysql ]
+  containers persistentes na rede de testes: nenhum
+  volume exclusivo: gpros_grafica_tests_mysql_data (label=gpros-grafica-tests)
+  gpros_grafica_backend: status=
+ausente | redes=[] (nenhuma alteracao feita)
+[1m== resultado ==[0m
+steps_failed=0 suite_exit=0 suites_ran=1
+evidencias: /private/tmp/gpros-inf-p1/out

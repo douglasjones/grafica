@@ -1,0 +1,38 @@
+=== containers antes (docker ps -a, gpros) ===
+gpros_grafica_dev_nginx	nginx:alpine	Exited (0) 5 hours ago
+gpros_grafica_dev_redis	redis:7-alpine	Exited (0) 5 hours ago
+gpros_grafica_tests_mysql	mysql:8.0	Exited (137) 3 seconds ago
+gpros_grafica_dev_worker	gpros-grafica-dev-backend:local	Exited (0) 5 hours ago
+gpros_grafica_dev_scheduler	gpros-grafica-dev-backend:local	Exited (137) 5 hours ago
+gpros_grafica_dev_backend	gpros-grafica-dev-backend:local	Exited (0) 5 hours ago
+gpros_grafica_dev_frontend	gpros-grafica-dev-frontend:local	Exited (137) 5 hours ago
+gpros_grafica_dev_mysql	mysql:8.0	Exited (137) 5 hours ago
+gpros_nginx	a9ae6f6d078d	Exited (0) 2 months ago
+gpros_scheduler	gpros-crm-base-scheduler	Exited (137) 2 months ago
+gpros_backend	gpros-crm-base-backend	Exited (0) 2 months ago
+gpros_worker	gpros-crm-base-worker	Exited (0) 2 months ago
+gpros_redis	ff02b58f971e	Exited (0) 2 months ago
+gpros_mysql	mysql:8.0	Exited (137) 2 months ago
+gpros_frontend	gpros-crm-base-frontend	Exited (137) 2 months ago
+=== volumes gpros ===
+gpros-crm-base_db_data
+gpros-crm-base_gpros_frontend_next
+gpros-crm-base_gpros_frontend_node_modules
+gpros-crm-base_gpros_mysql_data
+gpros_api_nfse-main_mysql_data
+gpros_grafica_dev_backend_cache
+gpros_grafica_dev_backend_vendor
+gpros_grafica_dev_frontend_next
+gpros_grafica_dev_frontend_node_modules
+gpros_grafica_dev_mysql_data
+gpros_grafica_tests_mysql_data
+gpros_hub_api_gpros_hub_api_logs
+gpros_hub_api_mysql_data
+=== redes gpros ===
+gpros-app-ponto-web_default
+gpros-crm-base_default
+gpros-crm-base_gpros_network
+gpros_api_nfse-main_gpros-network
+gpros_grafica_dev_network
+gpros_grafica_tests_network
+gpros_hub_api_default

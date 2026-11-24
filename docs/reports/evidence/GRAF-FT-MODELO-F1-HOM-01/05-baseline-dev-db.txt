@@ -1,0 +1,25 @@
+servidor	8.0.46	| banco	gpros_grafica_dev	| charset	utf8mb4	utf8mb4_0900_ai_ci
+tabelas_totais	53
+tabelas_production_model	0
+migrations	109	batch_max	22
+--- dependencias declaradas pela migration (existem?) ---
+companies	InnoDB	utf8mb4_unicode_ci
+materials	InnoDB	utf8mb4_unicode_ci
+productive_operations	InnoDB	utf8mb4_unicode_ci
+productive_processes	InnoDB	utf8mb4_unicode_ci
+productive_resources	InnoDB	utf8mb4_unicode_ci
+users	InnoDB	utf8mb4_unicode_ci
+--- contagens de linhas (baseline de preservacao) ---
+companies	1
+users	1
+groups	4
+productive_processes	11
+productive_operations	9
+productive_resources	3
+materials	5
+technical_sheets	11
+technical_sheet_versions	13
+audit_log	210
+--- nomes de indice existentes com mais de 60 caracteres (limite MySQL 64) ---
+12
+--- tabelas cujo nome comeca com production_model (deve ser vazio) ---

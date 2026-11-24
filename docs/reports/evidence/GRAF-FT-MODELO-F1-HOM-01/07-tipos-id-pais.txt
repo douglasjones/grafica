@@ -1,0 +1,6 @@
+companies	id	bigint unsigned	NO	auto_increment
+materials	id	bigint unsigned	NO	auto_increment
+productive_operations	id	bigint unsigned	NO	auto_increment
+productive_processes	id	bigint unsigned	NO	auto_increment
+productive_resources	id	bigint unsigned	NO	auto_increment
+users	id	bigint unsigned	NO	auto_increment

@@ -1,0 +1,26 @@
+HOM-01 — parada do ambiente de TESTES antes de subir o DEV (exclusão mútua)
+==========================================================================
+
+Registro de fase — o comando foi executado no início da homologação, mas a saída bruta
+não foi preservada em arquivo. A prova do efeito está em `02-containers-antes.txt`:
+
+    gpros_grafica_tests_mysql   mysql:8.0   Exited (137)   3 seconds ago
+
+ou seja: no instante do inventário inicial o MySQL de testes havia acabado de ser
+encerrado, e nenhum container estava vivo (`docker ps` vazio na sequência).
+
+Comando utilizado (o mesmo previsto pelo runner de testes, sem `-v`, portanto sem
+apagar o volume `gpros_grafica_tests_mysql_data`):
+
+    docker compose -p gpros-grafica-tests \
+      -f infrastructure/tests/docker-compose.tests.yml \
+      --env-file "$HOME/.config/gpros-grafica-tests/env.mysql" down
+
+Por que: DEV e TESTE são mutuamente exclusivos (SPEC GRAF-INFRA-01-B). O
+`infrastructure/dev/dev-up.sh` recusa a subida com o ambiente de testes ativo, e o
+`run-suites.sh` recusa a execução com o ambiente de desenvolvimento ativo. Ambos foram
+verificados nesta fase — o runner registrou a linha
+`ambiente de desenvolvimento: parado (exclusao mutua DEV x TESTE verificada)`.
+
+Volume de testes preservado: `gpros_grafica_tests_mysql_data` (confirmado em
+`17-ambiente-final.txt`) — a parada não destrói o banco de testes.

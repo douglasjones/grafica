@@ -1,0 +1,113 @@
+
+  Migration name .............................................. Batch / Status  
+  2026_04_22_160000_create_companies_table ........................... [1] Ran  
+  2026_04_22_160001_create_users_table ............................... [1] Ran  
+  2026_04_22_160002_create_user_company_access_table ................. [1] Ran  
+  2026_04_22_160003_create_groups_table .............................. [1] Ran  
+  2026_04_22_160004_create_modules_table ............................. [1] Ran  
+  2026_04_22_160005_create_group_module_permissions_table ............ [1] Ran  
+  2026_04_22_160006_create_audit_log_table ........................... [1] Ran  
+  2026_04_22_160009_create_clients_table ............................. [1] Ran  
+  2026_04_22_160010_create_client_addresses_table .................... [1] Ran  
+  2026_04_22_160011_create_client_contacts_table ..................... [1] Ran  
+  2026_04_22_160014_create_roles_table ............................... [1] Ran  
+  2026_04_22_160015_create_contracts_table ........................... [1] Ran  
+  2026_04_22_160017_create_contract_services_table ................... [1] Ran  
+  2026_04_23_202022_create_personal_access_tokens_table .............. [1] Ran  
+  2026_04_23_210000_alter_modules_add_hierarchy_and_roles ............ [1] Ran  
+  2026_04_27_120000_add_company_id_to_personal_access_tokens_table ... [1] Ran  
+  2026_04_27_130000_add_is_default_to_user_company_access_table ...... [1] Ran  
+  2026_04_27_140000_create_available_services_table .................. [1] Ran  
+  2026_04_27_140100_create_company_module_settings_table ............. [1] Ran  
+  2026_04_27_210000_alter_companies_add_settings_fields .............. [1] Ran  
+  2026_04_28_120000_add_is_required_to_available_services_table ...... [1] Ran  
+  2026_04_28_150000_add_security_columns_to_audit_log_table .......... [1] Ran  
+  2026_04_28_151000_create_cache_tables .............................. [1] Ran  
+  2026_04_28_160000_create_company_documents_table ................... [1] Ran  
+  2026_04_28_170000_add_profile_fields_to_companies_table ............ [1] Ran  
+  2026_05_02_143500_create_plans_table ............................... [1] Ran  
+  2026_05_02_151000_normalize_companies_plan_status_and_main_document  [1] Ran  
+  2026_05_04_180000_add_must_change_password_to_users_table .......... [1] Ran  
+  2026_05_06_110500_add_celular_to_users_table ....................... [1] Ran  
+  2026_05_06_140000_add_permission_hierarchy_fields_to_modules_table . [1] Ran  
+  2026_05_06_140100_create_group_templates_tables .................... [1] Ran  
+  2026_05_06_150000_add_group_template_id_to_groups_table ............ [1] Ran  
+  2026_05_07_170000_create_client_segments_table ..................... [1] Ran  
+  2026_05_07_170010_create_client_groups_table ....................... [1] Ran  
+  2026_05_07_170020_alter_clients_table_for_commercial_module ........ [1] Ran  
+  2026_05_07_170030_alter_client_addresses_table_for_commercial_module  [1] Ran  
+  2026_05_07_170040_alter_client_contacts_table_for_commercial_module  [1] Ran  
+  2026_05_11_000001_alter_clients_table_v2 ........................... [1] Ran  
+  2026_05_11_000002_create_client_proposals_table .................... [1] Ran  
+  2026_05_11_000003_create_client_proposal_items_table ............... [1] Ran  
+  2026_05_12_000001_fix_client_unique_indexes ........................ [1] Ran  
+  2026_05_12_151000_create_services_table ............................ [1] Ran  
+  2026_05_12_151100_add_service_id_to_client_proposal_items_table .... [1] Ran  
+  2026_05_12_160000_update_client_proposals_for_cl9 .................. [1] Ran  
+  2026_06_08_185558_add_parent_and_status_to_client_proposals ........ [1] Ran  
+  2026_07_10_170000_add_closed_at_to_client_proposals ................ [1] Ran  
+  2026_07_10_182000_add_client_links_to_contracts_table .............. [1] Ran  
+  2026_07_10_193000_expand_contract_services_for_client_contracts .... [1] Ran  
+  2026_07_10_194000_add_contract_category_and_linked_company_to_contracts  [1] Ran  
+  2026_07_15_000001_align_clients_commercial_flow .................... [1] Ran  
+  2026_07_15_000002_create_client_occurrences_table .................. [1] Ran  
+  2026_08_14_120000_expand_contracts_for_work_site_contracts ......... [1] Ran  
+  2026_08_14_120100_expand_contract_services_for_work_site_contracts . [1] Ran  
+  2026_08_14_130000_make_role_id_nullable_on_contract_services ....... [1] Ran  
+  2026_08_14_131000_make_unit_and_total_value_nullable_on_contract_services  [1] Ran  
+  2026_09_04_120000_normalize_contract_status_case ................... [1] Ran  
+  2026_09_04_130000_add_closing_fields_to_contracts_table ............ [1] Ran  
+  2026_10_12_000001_create_core_infrastructure_tables ................ [1] Ran  
+  2026_10_12_162929_create_commercial_demands_table .................. [1] Ran  
+  2026_10_14_172439_remove_contracts_legacy_domain ................... [1] Ran  
+  2026_10_16_100000_sanitize_graphics_business_domains ............... [1] Ran  
+  2026_10_20_120000_create_customers_table ........................... [1] Ran  
+  2026_10_20_120100_create_customer_addresses_table .................. [1] Ran  
+  2026_10_20_120200_create_customer_contacts_table ................... [1] Ran  
+  2026_10_20_120300_align_commercial_navigation_menu ................. [1] Ran  
+  2026_10_20_140000_create_catalog_categories_table .................. [1] Ran  
+  2026_10_20_140100_create_catalog_items_table ....................... [1] Ran  
+  2026_10_20_140200_create_catalog_item_attributes_table ............. [1] Ran  
+  2026_10_20_140300_create_catalog_attribute_options_table ........... [1] Ran  
+  2026_10_20_140400_provision_commercial_catalog_navigation .......... [1] Ran  
+  2026_10_20_150000_add_value_type_to_catalog_item_attributes ........ [1] Ran  
+  2026_10_20_150100_hide_commercial_categories_from_navigation ....... [1] Ran  
+  2026_10_20_160000_create_material_categories_table ................. [1] Ran  
+  2026_10_20_160100_create_materials_table ........................... [1] Ran  
+  2026_10_20_160200_create_material_cost_history_table ............... [1] Ran  
+  2026_10_20_160300_provision_productive_materials_navigation ........ [1] Ran  
+  2026_10_20_170000_create_productive_resources_table ................ [1] Ran  
+  2026_10_20_170100_create_productive_resource_cost_history_table .... [1] Ran  
+  2026_10_20_170200_provision_productive_resources_navigation ........ [1] Ran  
+  2026_10_20_180000_add_capacity_and_setup_cost_to_productive_resources  [1] Ran  
+  2026_10_20_180100_add_fixed_setup_cost_to_productive_resource_cost_history  [1] Ran  
+  2026_10_20_190000_create_productive_process_categories_table ....... [1] Ran  
+  2026_10_20_190100_create_productive_processes_table ................ [1] Ran  
+  2026_10_20_190200_create_productive_operations_table ............... [1] Ran  
+  2026_10_20_190300_create_productive_operation_resources_table ...... [1] Ran  
+  2026_10_20_190400_create_productive_operation_materials_table ...... [1] Ran  
+  2026_10_20_190500_provision_productive_processes_navigation ........ [1] Ran  
+  2026_10_21_100000_create_technical_sheets_table .................... [1] Ran  
+  2026_10_21_100100_create_technical_sheet_versions_table ............ [1] Ran  
+  2026_10_21_100200_create_technical_sheet_stages_table .............. [1] Ran  
+  2026_10_21_100300_create_technical_sheet_stage_resources_table ..... [1] Ran  
+  2026_10_21_100400_create_technical_sheet_stage_materials_table ..... [1] Ran  
+  2026_10_21_100500_create_technical_sheet_variables_table ........... [1] Ran  
+  2026_10_21_100600_provision_technical_sheets_navigation ............ [1] Ran  
+  2026_10_21_152812_reorder_productive_technical_sheets_navigation ... [1] Ran  
+  2026_10_26_120000_add_setup_cost_mode_to_technical_sheet_stages .... [1] Ran  
+  2026_11_04_120000_provision_commercial_cost_scopes_navigation ...... [2] Ran  
+  2026_11_04_120100_provision_commercial_cost_rules_permissions ...... [2] Ran  
+  2026_11_05_120000_create_quote_item_configurations_table ........... [2] Ran  
+  2026_11_05_120100_create_quote_item_configuration_choices_table .... [2] Ran  
+  2026_11_05_120200_create_item_cost_effect_rules_table .............. [2] Ran  
+  2026_11_05_120300_create_item_cost_effect_rule_options_table ....... [2] Ran  
+  2026_11_05_120400_create_quote_item_cost_snapshots_table ........... [2] Ran  
+  2026_11_11_120000_create_pricing_policies_table .................... [2] Ran  
+  2026_11_11_120100_create_pricing_policy_versions_table ............. [2] Ran  
+  2026_11_11_120100_provision_commercial_pricing_policies_permission . [2] Ran  
+  2026_11_11_120200_create_pricing_policy_item_markups_table ......... [2] Ran  
+  2026_11_11_120300_create_quote_item_price_snapshots_table .......... [2] Ran  
+  2026_11_20_120000_provision_commercial_pricing_scope ............... [3] Ran  
+  2026_11_24_100000_create_production_models_tables .................. [4] Ran  
+

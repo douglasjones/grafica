@@ -1,0 +1,3 @@
+# migrate:status no banco gpros_grafica_tests (24/11/2026) — linha da migration dos modelos
+# Comando: php artisan migrate:status --no-ansi (runner efemero, APP_ENV=testing)
+  2026_11_24_100000_create_production_models_tables .................. [4] Ran  

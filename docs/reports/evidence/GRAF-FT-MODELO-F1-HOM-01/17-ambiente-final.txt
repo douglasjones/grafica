@@ -1,0 +1,25 @@
+=== containers vivos (deve ser 0) ===
+       0
+=== containers gpros_grafica existentes (devem ser 0: devolvido ao estado inicial; volumes abaixo) ===
+       0
+=== volumes gpros_grafica_* preservados ===
+gpros_grafica_dev_backend_cache
+gpros_grafica_dev_backend_vendor
+gpros_grafica_dev_frontend_next
+gpros_grafica_dev_frontend_node_modules
+gpros_grafica_dev_mysql_data
+gpros_grafica_tests_mysql_data
+=== redes gpros_grafica_* ===
+(nenhuma rede ativa)
+=== git: arquivos rastreados modificados (M) ===
+44
+=== git: untracked (??) ===
+318
+=== nota: 317 no baseline + este relatorio (a pasta de evidencias ja era 1 entrada nao rastreada) ===
+=== HEAD ===
+20e2c6bfea7acaf5685a3459e8d8f780c025f40c
+=== diff M vs baseline ===
+IDENTICO ao baseline (nenhum arquivo rastreado alterado nesta fase)
+=== containers legados de OUTROS produtos (nao tocados) ===
+gpros_nginx, gpros_scheduler, gpros_backend, gpros_worker, gpros_redis, gpros_mysql, gpros_frontend
+(sem o prefixo gpros_grafica_ — parados ha ~2 meses, estado inalterado)

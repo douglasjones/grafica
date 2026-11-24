@@ -1,0 +1,8 @@
+migrate        EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/migrate.log
+migrate-status EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/migrate-status.log
+provision      EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/provision.log
+checks         EXIT=0 LOG=/private/tmp/gpros-inf-p1/out/checks.log
+unit     EXIT=0 DURATION=2s OK (36 tests, 479 assertions) 
+feature  EXIT=0 DURATION=29s OK (511 tests, 9043 assertions) 
+full     EXIT=0 DURATION=29s OK (547 tests, 9522 assertions) 
+steps_failed=0 suite_exit=0 suites_ran=1

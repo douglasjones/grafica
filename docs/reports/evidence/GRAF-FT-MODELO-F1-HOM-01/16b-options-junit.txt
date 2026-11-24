@@ -1,0 +1,10 @@
+=== HOM-01 — prova por teste (JUnit) dos 2 casos de GET /options ===
+comando: docker run ... ./vendor/bin/phpunit --filter test_options --log-junit ...
+
+<testcase name="test_options_lists_only_published_models_with_contract_envelope" classname="Tests.Feature.ProductionModelsModuleTest" assertions="14" time="0.550009"/>
+<testcase name="test_options_requires_view_permission" classname="Tests.Feature.ProductionModelsModuleTest" assertions="4" time="0.084542"/>
+
+<testsuites>
+<testsuite name="Tests\Feature\ProductionModelsModuleTest" tests="2" assertions="18" errors="0" failures="0" skipped="0" time="0.634551">
+
+resultado: OK (2 tests, 18 assertions) — 14 + 4

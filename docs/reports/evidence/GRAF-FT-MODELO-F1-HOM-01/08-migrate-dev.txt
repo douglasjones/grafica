@@ -1,0 +1,9 @@
+
+   INFO  Running migrations.  
+
+  2026_11_24_100000_create_production_models_tables .................. 1s DONE
+
+  2026_11_11_120300_create_quote_item_price_snapshots_table ......... [21] Ran  
+  2026_11_20_120000_provision_commercial_pricing_scope .............. [22] Ran  
+  2026_11_24_100000_create_production_models_tables ................. [23] Ran  
+

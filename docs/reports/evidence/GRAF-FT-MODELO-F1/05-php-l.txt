@@ -1,0 +1,7 @@
+No syntax errors detected in app/Modules/ProductionModels/Controllers/ProductionModelController.php
+No syntax errors detected in app/Modules/ProductionModels/Requests/StoreProductionModelRequest.php
+No syntax errors detected in app/Modules/ProductionModels/Requests/UpdateProductionModelRevisionRequest.php
+No syntax errors detected in app/Modules/ProductionModels/Services/ProductionModelService.php
+No syntax errors detected in app/Modules/ProductionModels/Routes/api.php
+No syntax errors detected in database/migrations-core/2026_11_24_100000_create_production_models_tables.php
+No syntax errors detected in tests/Feature/ProductionModelsModuleTest.php

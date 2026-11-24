@@ -1,0 +1,36 @@
+HOM-01 — leitura do item 6 do dump 09 (nomes de constraint acima de 60 caracteres)
+==============================================================================
+
+O item 6 de `09-integridade-seis-tabelas.txt` foi escrito como "deve ser 0" e devolveu
+**2**. Os dois nomes são:
+
+    production_model_stage_resources_productive_resource_id_foreign     63
+    production_model_variables_production_model_revision_id_foreign    63
+
+Análise
+-------
+
+1. Limite do MySQL 8.0/InnoDB para identificador de schema (tabela, coluna, índice e
+   constraint): **64 caracteres**. Os dois nomes têm **63** — estão dentro do limite.
+2. Prova de que foram aceitos sem truncamento nem renomeação:
+   - item 5 do dump 09 lista os **19** índices/FKs criados, com esses dois nomes íntegros
+     (`production_model_stage_resources_productive_resource_id_foreign` e
+     `production_model_variables_production_model_revision_id_foreign`);
+   - item 3 do dump 09 lista as **19** FKs com o alvo real (`productive_resources.id` e
+     `production_model_revisions.id`), logo a FK existe e aponta para a tabela certa;
+   - a migration terminou `DONE` em 1s sem erro (`08-migrate-dev.txt`).
+3. A regra do Laravel gera `<tabela>_<coluna>_foreign` de forma determinística a partir dos
+   nomes atuais, então o comprimento é estável — não é aleatório. A margem restante é de
+   **1 caractere**.
+
+Conclusão
+---------
+
+**Não é divergência de schema e não bloqueia a homologação.** O item 6 do dump 09 deve ser
+lido como "2 nomes acima de 60 caracteres", não como violação: o critério correto é o limite
+de 64 do MySQL, e não um corte arbitrário em 60.
+
+Risco remanescente (registrado como pendência do relatório, não como defeito): qualquer
+renomeação futura de tabela ou de coluna nessas duas tabelas (`production_model_stage_resources`,
+`production_model_variables`) estoura o limite de 64 caracteres na geração automática do nome
+da FK — nesse dia a migration precisará de nome explícito (`->foreign(..., 'nome_curto')`).

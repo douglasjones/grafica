@@ -1,0 +1,9 @@
+  ambiente de desenvolvimento: parado (exclusao mutua DEV x TESTE verificada)
+[1m== 5/5 suite completa (execucao serial) ==[0m
+unit     EXIT=0 DURATION=6s OK (36 tests, 479 assertions) 
+feature  EXIT=0 DURATION=58s OK (509 tests, 9025 assertions) 
+full     EXIT=0 DURATION=53s OK (545 tests, 9504 assertions) 
+[1m== resultado ==[0m
+steps_failed=0 suite_exit=0 suites_ran=1
+evidencias: /private/tmp/gpros-inf-p1/out
+EXIT=0

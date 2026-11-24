@@ -1,0 +1,27 @@
+== 1. sem token (o portão de autenticação deve responder 401) ==
+GET    /production-models                               -> 401
+POST   /production-models                               -> 401
+POST   /production-models/from-technical-sheet          -> 401
+GET    /production-models/options                       -> 401
+GET    /production-models/permissions                   -> 401
+GET    /production-models/1                             -> 401
+PUT    /production-models/1                             -> 401
+DELETE /production-models/1                             -> 401
+PUT    /production-models/1/revisions/1                 -> 401
+
+== 2. login real (POST /auth/login) ==
+login -> 200
+token: presente (não impresso)
+
+== 3. leituras autenticadas ==
+GET /production-models -> 200 | meta.total = 0 | data = []
+GET /production-models/options -> 200 | chaves = ['data'] | itens = 0
+GET /production-models/permissions -> 200 | data = {'view': True, 'create': True, 'update': True, 'delete': False}
+GET /production-models/999999 -> 404 | mensagem = Modelo produtivo não encontrado.
+GET /production-models/from-technical-sheet -> 405
+
+== 4. escrita recusada por contrato, sem tocar em dados ==
+POST /production-models (payload inválido) -> 422 | erros = ['application_scope', 'code', 'name', 'productive_process_id', 'revision', 'revision.base_quantity', 'revision.base_unit', 'revision.stages', 'revision.variables']
+
+== 5. contagem final (nenhuma escrita de negócio) ==
+GET /production-models -> 200 | meta.total = 0
