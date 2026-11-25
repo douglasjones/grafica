@@ -1,0 +1,14 @@
+# As 5 classes pre-existentes que escrevem modules.order = 6 (todas em DatabaseTransactions)
+# GRAF-FT-MODELO-F2-CONC-01 — rodadas com a linha oficial em order=1
+data: 2026-11-25 12:03:02
+
+order ANTES: order=1
+
+"} 
+....                         102 / 102 (100%)
+
+Time: 00:17.532, Memory: 52.50 MB
+
+OK (102 tests, 1648 assertions)
+EXIT=0
+order DEPOIS: order=1

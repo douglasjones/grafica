@@ -1,0 +1,16 @@
+# NC-F2-09 — estado limpo das rotas
+d6593adb640648ab26f600297733f89a4fb70cffda7bfa057093922c4a6ce05d  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Routes/api.php
+No syntax errors detected in /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Routes/api.php
+aplicando NC-F2-09
+  api.php: 3 mutação(ões)
+  api.php: 6 mutação(ões)
+  api.php: 1 mutação(ões)
+rotas_com_view=15
+exit_mutado=1
+Tests: 30, Assertions: 625, Failures: 1.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_rotas_exigem_a_habilidade_do_contrato
+# NC-F2-09 — restauração
+d6593adb640648ab26f600297733f89a4fb70cffda7bfa057093922c4a6ce05d  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Routes/api.php
+diff RT vazio
+exit_revertido=0
+OK (30 tests, 657 assertions)

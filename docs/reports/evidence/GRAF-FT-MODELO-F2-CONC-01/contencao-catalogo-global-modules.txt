@@ -1,0 +1,26 @@
+# Validacao final da arvore + contencao do catalogo global (mesma janela)
+# GRAF-FT-MODELO-F2-CONC-01 — banco gpros_grafica_tests (dev nao consultado)
+data: 2026-11-25 12:03:59
+
+## ANTES da classe
+order=1
+companies=1
+models_MOD-CONC=0
+revisions_MOD-CONC=0
+audit_production_model=0
+
+## CLASSE (phpunit --filter ProductionModelsConcurrencyTest, evidencias regravadas em F2_CONC_EVIDENCE_DIR)
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:04.013, Memory: 50.50 MB
+
+OK (3 tests, 213 assertions)
+EXIT=0
+
+## DEPOIS da classe
+order=1
+companies=1
+models_MOD-CONC=0
+revisions_MOD-CONC=0
+audit_production_model=0

@@ -1,0 +1,5 @@
+tconc-01 EXIT=0 
+tconc-02 EXIT=0 OK (1 test, 111 assertions)
+tconc-03 EXIT=0 OK (1 test, 42 assertions)
+classe EXIT=0 OK (3 tests, 241 assertions)
+OK (1 test, 60 assertions)

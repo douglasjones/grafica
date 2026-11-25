@@ -62,7 +62,22 @@ class ProductionModelService
     }
 
     /**
+     * Mensagem única de "arquivado é histórico" — usada por toda escrita
+     * (`PUT` do cabeçalho, `PUT` do conteúdo, transições da F2 e exclusão).
+     */
+    public const ARCHIVED_LOCKED_MESSAGE = 'Modelo arquivado não pode ser alterado. Ele é histórico.';
+
+    public const ARCHIVED_DELETE_MESSAGE = 'Modelo arquivado não pode ser excluído. Ele é histórico.';
+
+    public const IN_REVIEW_DELETE_MESSAGE = 'Modelo com revisão em análise não pode ser excluído. Devolva a revisão para rascunho antes.';
+
+    /**
      * `GET /production-models` — listagem paginada, sem conteúdo.
+     *
+     * `pending_review_count` é contado no banco (subconsulta do `withCount`) e não
+     * em memória: a listagem precisa distinguir "tem rascunho" de "está em
+     * análise" sem carregar revisão nenhuma, e a F2 introduz justamente o estado
+     * que a F1 não tinha.
      *
      * @param  array<string, mixed>  $filters
      */
@@ -72,6 +87,10 @@ class ProductionModelService
             ->forCompany($companyId)
             ->with('process:id,company_id,code,name,status')
             ->withCount('revisions')
+            ->withCount([
+                'revisions as pending_review_count' => fn (Builder $relation) => $relation
+                    ->where('status', ProductionModelRevision::STATUS_IN_REVIEW),
+            ])
             ->with(['workingRevision' => fn (HasOne $relation) => $relation->withCount('stages')]);
 
         $this->applySearch($query, $filters['search'] ?? $filters['q'] ?? null);
@@ -99,17 +118,19 @@ class ProductionModelService
     }
 
     /**
-     * `GET /production-models/options` — **só** modelo com publicação.
+     * `GET /production-models/options` — **só** modelo publicado e vigente.
      *
      * O contrato é explícito (§5.5): o seletor da F4 escolhe um roteiro
-     * publicado; rascunho não é modelo aplicável. Na F1 a lista é sempre vazia,
-     * porque publicar é F2.
+     * publicado; rascunho não é modelo aplicável. A F2 acrescenta o segundo
+     * filtro: **suspenso também não** — suspender é justamente dizer "não use
+     * este roteiro agora", e oferecê-lo no seletor anularia a decisão.
      */
     public function options(int $companyId): Collection
     {
         return ProductionModel::query()
             ->forCompany($companyId)
             ->whereNotNull('published_revision_id')
+            ->where('status', ProductionModel::STATUS_PUBLISHED)
             ->with(['publishedRevision' => fn (BelongsTo $relation) => $relation->withCount('stages')])
             ->orderBy('name')
             ->orderBy('code')
@@ -235,6 +256,10 @@ class ProductionModelService
                 abort(404, 'Modelo produtivo não encontrado.');
             }
 
+            if ($locked->isArchived()) {
+                abort(409, self::ARCHIVED_LOCKED_MESSAGE);
+            }
+
             $locked->fill([
                 'code' => trim((string) $payload['code']),
                 'name' => trim((string) $payload['name']),
@@ -282,6 +307,12 @@ class ProductionModelService
 
             if ($model === null) {
                 abort(404, 'Modelo produtivo não encontrado.');
+            }
+
+            // Arquivado é histórico também no conteúdo: a revisão pode estar em
+            // rascunho e ainda assim o modelo não aceita escrita (§2.6).
+            if ($model->isArchived()) {
+                abort(409, self::ARCHIVED_LOCKED_MESSAGE);
             }
 
             $revision = ProductionModelRevision::query()
@@ -356,13 +387,29 @@ class ProductionModelService
                 abort(404, 'Modelo produtivo não encontrado.');
             }
 
+            if ($model->isArchived()) {
+                abort(409, self::ARCHIVED_DELETE_MESSAGE);
+            }
+
             if ($model->published_revision_id !== null) {
                 abort(409, 'Modelo com revisão publicada não pode ser excluído. Use o arquivamento.');
+            }
+
+            // Análise em curso é trabalho de alguém (F2 §2.4): excluir o modelo
+            // apagaria a submissão pela retaguarda do fluxo de aprovação.
+            $inReview = ProductionModelRevision::query()
+                ->where('production_model_id', $model->id)
+                ->where('status', ProductionModelRevision::STATUS_IN_REVIEW)
+                ->exists();
+
+            if ($inReview) {
+                abort(409, self::IN_REVIEW_DELETE_MESSAGE);
             }
 
             $hasPublished = ProductionModelRevision::query()
                 ->where('production_model_id', $model->id)
                 ->where('status', '!=', ProductionModelRevision::STATUS_DRAFT)
+                ->where('status', '!=', ProductionModelRevision::STATUS_IN_REVIEW)
                 ->exists();
 
             if ($hasPublished) {

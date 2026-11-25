@@ -1,0 +1,52 @@
+# T-CONC-02 — distribuição de desfechos em 5 repetições (gerado dos logs)
+
+Spec: GRAF-FT-MODELO-F2-CONC-01 · caso: `T-CONC-02` (`T-F2-19` / `F2-E-07`, par de ordem)
+Comando (uma execução por repetição):
+
+    ./vendor/bin/phpunit \
+      --filter 'ProductionModelsConcurrencyTest::test_publicacao_e_abertura_da_proxima_revisao_concorrentes_nas_duas_ordens'
+
+Cada repetição roda as DUAS ordens de disparo (`publicacao-primeiro` e `abertura-primeiro`),
+com 10 corridas observadas no total. Fonte: `tconc-02-reps/rep{1..5}.log` (phpunit) e
+`tconc-02-reps/rep{1..5}.json` (runtime evidence gravada pelo próprio teste).
+
+## Resultado por repetição
+
+    REP1  OK (1 test, 125 assertions)
+      publicacao-primeiro: publish=200 open=409 opened_after_publish=false revs=[1, 2]
+      abertura-primeiro:   publish=200 open=201 opened_after_publish=true  revs=[1, 2, 3]
+    REP2  OK (1 test, 111 assertions)
+      publicacao-primeiro: publish=200 open=409 opened_after_publish=false revs=[1, 2]
+      abertura-primeiro:   publish=200 open=409 opened_after_publish=false revs=[1, 2]
+    REP3  OK (1 test, 125 assertions)
+      publicacao-primeiro: publish=200 open=409 opened_after_publish=false revs=[1, 2]
+      abertura-primeiro:   publish=200 open=201 opened_after_publish=true  revs=[1, 2, 3]
+    REP4  OK (1 test, 111 assertions)
+      publicacao-primeiro: publish=200 open=409 opened_after_publish=false revs=[1, 2]
+      abertura-primeiro:   publish=200 open=409 opened_after_publish=false revs=[1, 2]
+    REP5  OK (1 test, 125 assertions)
+      publicacao-primeiro: publish=200 open=201 opened_after_publish=true  revs=[1, 2, 3]
+      abertura-primeiro:   publish=200 open=409 opened_after_publish=false revs=[1, 2]
+
+## Agregado (10 corridas)
+
+| Desfecho da abertura | Corridas | Ocorrências | Asserções do caso |
+|---|---|---|---|
+| `201` — revisão aberta depois da publicação | 3 | REP1/abertura-primeiro, REP3/abertura-primeiro, REP5/publicacao-primeiro | 125 |
+| `409` — recusada ("já existe revisão em análise") | 7 | as demais | 111 |
+
+`publish = 200` nas 10 corridas (nenhuma publicação recusada); `revs = [1, 2, 3]` exatamente
+quando a abertura venceu com `201`, e `[1, 2]` quando foi recusada com `409`.
+
+## Leitura
+
+1. O desfecho **não é função da ordem de disparo**: `201` apareceu em `abertura-primeiro`
+   (REP1, REP3) e em `publicacao-primeiro` (REP5); `409` apareceu nas duas ordens também.
+   Esperado — a corrida é real e quem chega primeiro à trava é o agendador, não o rótulo.
+2. As duas ramificações do caso foram **efetivamente exercitadas**: 125 asserções nas
+   repetições com `opened_after_publish = true` (além da sequência de números de revisão e da
+   auditoria de abertura) e 111 nas recusadas. A alternância dos contadores é a assinatura de
+   que o caso não ficou preso num único caminho.
+3. No caminho recusado a mensagem é a de §5.6 do contrato — *"Já existe uma revisão deste
+   modelo em análise."* — e o delta de auditoria de `production_model.revision_created` é
+   `0`, o que o próprio caso assere.

@@ -1,0 +1,6 @@
+No syntax errors detected in tests/Feature/ProductionModelsWorkflowTest.php
+No syntax errors detected in app/Modules/ProductionModels/Services/ProductionModelPublicationService.php
+No syntax errors detected in app/Modules/ProductionModels/Services/ProductionModelService.php
+No syntax errors detected in app/Modules/ProductionModels/Support/ProductionModelContentHasher.php
+No syntax errors detected in app/Modules/ProductionModels/Exceptions/IntegrityBlockedException.php
+No syntax errors detected in app/Modules/ProductionModels/Routes/api.php

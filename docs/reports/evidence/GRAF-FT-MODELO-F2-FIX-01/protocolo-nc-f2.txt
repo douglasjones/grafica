@@ -1,0 +1,335 @@
+##### protocolo-nc-f2.sh (NC-F2-01..09)
+#!/bin/bash
+# Protocolo dos 8 controles negativos NC-F2-01..08 (rodada FIX-01).
+# muta → roda (log da falha) → restaura → prova shasum/diff → roda de novo (verde)
+set -uo pipefail
+REPO=/Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica
+BE=$REPO/backend
+OUT=$REPO/docs/reports/evidence/GRAF-FT-MODELO-F2-FIX-01
+mkdir -p "$OUT"
+SVC=$BE/app/Modules/ProductionModels/Services/ProductionModelPublicationService.php
+MVD=$BE/app/Modules/ProductionModels/Services/ProductionModelService.php
+HAS=$BE/app/Modules/ProductionModels/Support/ProductionModelContentHasher.php
+BACKUP=/tmp/ncf2-backup
+rm -rf "$BACKUP"; mkdir -p "$BACKUP"
+cp "$SVC" "$MVD" "$HAS" "$BACKUP"/
+
+{
+  echo "# shasum antes (estado limpo)"
+  shasum -a 256 "$SVC" "$MVD" "$HAS"
+} | tee "$OUT/nc-f2-sha-antes.txt"
+
+run_tests() {
+  docker run --rm --network gpros_grafica_tests_network \
+    --env-file "$HOME/.config/gpros-grafica-tests/runner.env" -e APP_ENV=testing \
+    -v "$REPO/backend":/var/www/html -v "$REPO/frontend":/var/www/frontend:ro \
+    -v "$REPO/infrastructure/tests/checks":/var/www/checks:ro \
+    -v "$HOME/.config/gpros-grafica-tests/credentials":/run/gpros-creds \
+    -w /var/www/html gpros-grafica-runtime:local \
+    php vendor/bin/phpunit tests/Feature/ProductionModelsWorkflowTest.php --colors=never
+}
+
+for nc in 01 02 03 04 05 06 07 08; do
+  echo "===== NC-F2-$nc: mutando"
+  python3 /tmp/ncf2.py "$nc" || { echo "NC-F2-$nc MUTACAO_FALHOU"; continue; }
+
+  run_tests > "$OUT/nc-f2-$nc-mutado.log" 2>&1
+  echo "NC-F2-$nc exit_mutado=$?"
+  grep -E "^(OK|Tests:|FAILURES|ERRORS)" "$OUT/nc-f2-$nc-mutado.log" | tail -3
+  grep -E "^[0-9]+\) " "$OUT/nc-f2-$nc-mutado.log" | head -6
+
+  cp "$BACKUP/ProductionModelPublicationService.php" "$SVC"
+  cp "$BACKUP/ProductionModelService.php" "$MVD"
+  cp "$BACKUP/ProductionModelContentHasher.php" "$HAS"
+
+  {
+    echo "# NC-F2-$nc — restauração"
+    shasum -a 256 "$SVC" "$MVD" "$HAS"
+    diff "$BACKUP/ProductionModelPublicationService.php" "$SVC" && echo "diff SVC vazio"
+    diff "$BACKUP/ProductionModelService.php" "$MVD" && echo "diff MVD vazio"
+    diff "$BACKUP/ProductionModelContentHasher.php" "$HAS" && echo "diff HAS vazio"
+  } > "$OUT/nc-f2-$nc-restauracao.txt" 2>&1
+  grep -c "vazio" "$OUT/nc-f2-$nc-restauracao.txt" | sed "s/^/NC-F2-$nc diffs_vazios=/"
+
+  run_tests > "$OUT/nc-f2-$nc-revertido.log" 2>&1
+  echo "NC-F2-$nc exit_revertido=$?"
+  grep -E "^(OK|Tests:)" "$OUT/nc-f2-$nc-revertido.log" | tail -2
+done
+
+echo "# shasum depois (após o ciclo completo)"
+shasum -a 256 "$SVC" "$MVD" "$HAS" | tee "$OUT/nc-f2-sha-depois.txt"
+echo "FIM"
+
+##### protocolo-nc-f2-09.sh (rotas)
+#!/bin/bash
+# NC-F2-09 — matriz de habilidades de §2.10 (rotas) achatada em `view`.
+set -uo pipefail
+REPO=/Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica
+OUT=$REPO/docs/reports/evidence/GRAF-FT-MODELO-F2-FIX-01
+RT=$REPO/backend/app/Modules/ProductionModels/Routes/api.php
+BK=/tmp/ncf2-backup
+mkdir -p "$BK" "$OUT"
+cp "$RT" "$BK/ProductionModelsRoutesApi.php"
+
+run_tests() {
+  docker run --rm --network gpros_grafica_tests_network \
+    --env-file "$HOME/.config/gpros-grafica-tests/runner.env" -e APP_ENV=testing \
+    -v "$REPO/backend":/var/www/html -v "$REPO/frontend":/var/www/frontend:ro \
+    -v "$REPO/infrastructure/tests/checks":/var/www/checks:ro \
+    -v "$HOME/.config/gpros-grafica-tests/credentials":/run/gpros-creds \
+    -w /var/www/html gpros-grafica-runtime:local \
+    php vendor/bin/phpunit tests/Feature/ProductionModelsWorkflowTest.php --colors=never
+}
+
+{
+  echo '# NC-F2-09 — estado limpo das rotas'
+  shasum -a 256 "$RT"
+  php -l "$RT"
+} | tee "$OUT/nc-f2-09-sha-antes.txt"
+
+python3 /tmp/ncf2.py 09 || exit 1
+grep -c "technical_sheets,view" "$RT" | sed 's/^/rotas_com_view=/'
+
+run_tests > "$OUT/nc-f2-09-mutado.log" 2>&1
+echo "exit_mutado=$?"
+grep -E "^Tests: " "$OUT/nc-f2-09-mutado.log"
+grep -E "^[0-9]+\) " "$OUT/nc-f2-09-mutado.log" | head -6
+
+cp "$BK/ProductionModelsRoutesApi.php" "$RT"
+{
+  echo '# NC-F2-09 — restauração'
+  shasum -a 256 "$RT"
+  diff "$BK/ProductionModelsRoutesApi.php" "$RT" && echo 'diff RT vazio'
+} | tee "$OUT/nc-f2-09-restauracao.txt"
+
+run_tests > "$OUT/nc-f2-09-revertido.log" 2>&1
+echo "exit_revertido=$?"
+grep -E '^OK' "$OUT/nc-f2-09-revertido.log"
+
+##### protocolo-nc-f2-c.sh (NC do contrato: c1/c7/c8)
+#!/bin/bash
+# NC-F2-01/07/08 do contrato (§7.3) — variantes literais, além das já executadas.
+set -uo pipefail
+REPO=/Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica
+OUT=$REPO/docs/reports/evidence/GRAF-FT-MODELO-F2-FIX-01
+SVC=$REPO/backend/app/Modules/ProductionModels/Services/ProductionModelPublicationService.php
+MVD=$REPO/backend/app/Modules/ProductionModels/Services/ProductionModelService.php
+HAS=$REPO/backend/app/Modules/ProductionModels/Support/ProductionModelContentHasher.php
+BK=/tmp/ncf2-backup
+mkdir -p "$BK" "$OUT"
+cp "$SVC" "$MVD" "$HAS" "$BK"/
+
+run_tests() {
+  docker run --rm --network gpros_grafica_tests_network \
+    --env-file "$HOME/.config/gpros-grafica-tests/runner.env" -e APP_ENV=testing \
+    -v "$REPO/backend":/var/www/html -v "$REPO/frontend":/var/www/frontend:ro \
+    -v "$REPO/infrastructure/tests/checks":/var/www/checks:ro \
+    -v "$HOME/.config/gpros-grafica-tests/credentials":/run/gpros-creds \
+    -w /var/www/html gpros-grafica-runtime:local \
+    php vendor/bin/phpunit tests/Feature/ProductionModelsWorkflowTest.php --colors=never
+}
+
+for nc in c1 c7 c8; do
+  echo "===== NC-F2-$nc (contrato)"
+  python3 /tmp/ncf2.py "$nc" || { echo "NC-F2-$nc MUTACAO_FALHOU"; continue; }
+  run_tests > "$OUT/nc-f2-$nc-mutado.log" 2>&1
+  echo "exit_mutado=$?"
+  grep -E "^(OK|Tests: |FAILURES|ERRORS)" "$OUT/nc-f2-$nc-mutado.log" | tail -3
+  grep -E "^[0-9]+\) " "$OUT/nc-f2-$nc-mutado.log" | head -8
+
+  cp "$BK/ProductionModelPublicationService.php" "$SVC"
+  cp "$BK/ProductionModelService.php" "$MVD"
+  cp "$BK/ProductionModelContentHasher.php" "$HAS"
+  {
+    echo "# NC-F2-$nc — restauração"
+    shasum -a 256 "$SVC" "$MVD" "$HAS"
+    diff "$BK/ProductionModelPublicationService.php" "$SVC" && echo 'diff SVC vazio'
+    diff "$BK/ProductionModelService.php" "$MVD" && echo 'diff MVD vazio'
+    diff "$BK/ProductionModelContentHasher.php" "$HAS" && echo 'diff HAS vazio'
+  } > "$OUT/nc-f2-$nc-restauracao.txt" 2>&1
+  grep -c 'vazio' "$OUT/nc-f2-$nc-restauracao.txt" | sed "s/^/NC-F2-$nc diffs_vazios=/"
+
+  run_tests > "$OUT/nc-f2-$nc-revertido.log" 2>&1
+  echo "exit_revertido=$?"
+  grep -E '^OK' "$OUT/nc-f2-$nc-revertido.log"
+done
+
+##### mutacoes-ncf2.py (aplicador de mutacao)
+#!/usr/bin/env python3
+"""Aplica a mutação de um controle negativo NC-F2-0x (rodada FIX-01).
+
+Uso: python3 /tmp/ncf2.py 01
+Nunca escreve duas vezes no mesmo arquivo: cada NC é aplicado sobre o estado
+limpo e revertido pelo script de orquestração (/tmp/nc-f2.sh).
+"""
+import sys
+import pathlib
+
+ROOT = pathlib.Path('/Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels')
+SVC = ROOT / 'Services' / 'ProductionModelPublicationService.php'
+MVD = ROOT / 'Services' / 'ProductionModelService.php'
+HAS = ROOT / 'Support' / 'ProductionModelContentHasher.php'
+
+SEGREGATION = """            // Segregação de funções (§5.6): quem pediu a análise não decide.
+            if ($revision->submitted_by === null || (int) $revision->submitted_by === (int) $userId) {
+                throw new AuthorizationException(self::SEGREGATION_MESSAGE);
+            }"""
+
+def patch(path, old, new, expect=1):
+    text = path.read_text()
+    total = text.count(old)
+    if total != expect:
+        raise SystemExit(f'anchor {total}x (esperado {expect}) em {path.name}:\n{old[:120]}')
+    path.write_text(text.replace(old, new))
+    print(f'  {path.name}: {total} mutação(ões)')
+
+def nc01():
+    """Translada colisão de vaga neutralizada + pré-checagem de rascunho neutralizada."""
+    patch(SVC, """        if ((string) ($exception->errorInfo[0] ?? '') !== '23000') {
+            throw $exception;
+        }
+
+        if ($this->revisionCount($model, ProductionModelRevision::STATUS_DRAFT) > 0) {
+            abort(409, self::DRAFT_REVISION_EXISTS_MESSAGE);
+        }
+
+        if ($this->revisionCount($model, ProductionModelRevision::STATUS_IN_REVIEW) > 0) {
+            abort(409, self::REVISION_IN_REVIEW_MESSAGE);
+        }
+
+        abort(409, self::DRAFT_REVISION_EXISTS_MESSAGE);
+    }""", """        throw $exception;
+    }""")
+    patch(SVC, """            if ($this->revisionCount($model, ProductionModelRevision::STATUS_DRAFT) > 0) {
+                abort(409, self::DRAFT_REVISION_EXISTS_MESSAGE);
+            }
+""", """            if (false) {
+                abort(409, self::DRAFT_REVISION_EXISTS_MESSAGE);
+            }
+""")
+
+def nc02():
+    """Reavaliação de integridade no publish neutralizada."""
+    patch(SVC, """            $blockers = $this->integrity->evaluate($model, $revision);
+
+            if ($blockers !== []) {
+                throw new IntegrityBlockedException($blockers);
+            }
+
+            $previous = ProductionModelRevision::query()""",
+          """            $blockers = [];
+
+            $previous = ProductionModelRevision::query()""")
+
+def nc03():
+    """Segregação desligada no publish."""
+    patch(SVC, SEGREGATION, """            // Segregação de funções (§5.6): quem pediu a análise não decide.
+            if (false) {
+                throw new AuthorizationException(self::SEGREGATION_MESSAGE);
+            }""")
+
+def nc04():
+    """matches() sempre verdadeiro."""
+    patch(HAS, """        $stored = $revision->content_hash;
+
+        if (!is_string($stored) || $stored === '') {
+            return false;
+        }
+
+        return hash_equals($stored, $this->hash($model, $revision));""",
+          """        return true;""")
+
+def nc05():
+    """superadmin tratado como isento da segregação no publish."""
+    patch(SVC, SEGREGATION, """            // Segregação de funções (§5.6): quem pediu a análise não decide.
+            $isentaSuperadmin = (\\App\\Modules\\Auth\\Models\\User::query()
+                ->whereKey($userId)
+                ->value('role') ?? '') === 'superadmin';
+
+            if (! $isentaSuperadmin
+                && ($revision->submitted_by === null || (int) $revision->submitted_by === (int) $userId)) {
+                throw new AuthorizationException(self::SEGREGATION_MESSAGE);
+            }""")
+
+def nc06():
+    """Guarda de arquivado removida de todas as escritas (publicação e modelo)."""
+    for path in (SVC, MVD):
+        patch(path, 'if ($model->isArchived()) {', 'if (false) {', expect=path.read_text().count('if ($model->isArchived()) {'))
+    patch(MVD, 'if ($locked->isArchived()) {', 'if (false) {')
+
+def nc07():
+    """Numeração da revisão sem o +1 (max → reaproveita o número)."""
+    patch(SVC, """                ->max('revision_number') + 1;""", """                ->max('revision_number');""")
+
+def nc08():
+    """content_hash derivado do corpo HTTP em vez do conteúdo persistido."""
+    patch(SVC, """            $hash = $this->hasher->store($model, $revision);""",
+          """            $hash = hash('sha256', (string) json_encode($request->all()));
+
+            $revision->forceFill(['content_hash' => $hash])->save();""")
+
+def nc09():
+    """Matriz de habilidades de §2.10 achatada: toda rota passa a exigir `view`."""
+    routes = ROOT / 'Routes' / 'api.php'
+    for token in (",create');", ",update');", ",delete');"):
+        patch(routes, token, ",view');", expect=routes.read_text().count(token))
+
+def c1():
+    """NC-F2-01 do contrato (§7.3): `publish()` sem `lockForUpdate` no modelo."""
+    patch(SVC, """            $model = $this->lockModel($companyId, $modelId);
+
+            if ($model->isArchived()) {
+                abort(409, self::ARCHIVED_READONLY_MESSAGE);
+            }
+
+            $revision = $this->lockRevision($companyId, $model, $revisionId);
+
+            if (! $revision->isInReview()) {
+                abort(409, self::NOT_IN_REVIEW_MESSAGE);
+            }
+
+            // Valores anteriores capturados **antes** das escritas: `save()`""",
+          """            $model = ProductionModel::query()
+                ->forCompany($companyId)
+                ->whereKey($modelId)
+                ->firstOrFail();
+
+            if ($model->isArchived()) {
+                abort(409, self::ARCHIVED_READONLY_MESSAGE);
+            }
+
+            $revision = $this->lockRevision($companyId, $model, $revisionId);
+
+            if (! $revision->isInReview()) {
+                abort(409, self::NOT_IN_REVIEW_MESSAGE);
+            }
+
+            // Valores anteriores capturados **antes** das escritas: `save()`""")
+
+def c7():
+    """NC-F2-07 do contrato (§7.3): `reject()` não devolve a vaga (`draft_guard`)."""
+    patch(SVC, """                $revision->forceFill([
+                    'status' => ProductionModelRevision::STATUS_DRAFT,
+                    'draft_guard' => 1,""",
+          """                $revision->forceFill([
+                    'status' => ProductionModelRevision::STATUS_DRAFT,
+                    'draft_guard' => null,""")
+
+def c8():
+    """NC-F2-08 do contrato (§7.3): `id` da revisão entra na canonicalização do hash."""
+    patch(HAS, """            'revision' => [
+                'base_quantity' => $this->decimal($revision->base_quantity, 4),""",
+          """            'revision' => [
+                'id' => (int) $revision->id,
+                'base_quantity' => $this->decimal($revision->base_quantity, 4),""")
+
+MUTATIONS = {
+    '01': nc01, '02': nc02, '03': nc03, '04': nc04,
+    '05': nc05, '06': nc06, '07': nc07, '08': nc08, '09': nc09,
+    'c1': c1, 'c7': c7, 'c8': c8,
+}
+
+if __name__ == '__main__':
+    key = sys.argv[1]
+    print(f'aplicando NC-F2-{key}')
+    MUTATIONS[key]()

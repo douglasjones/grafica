@@ -1,0 +1,44 @@
+[
+    {
+        "spec": "GRAF-FT-MODELO-F2-CONC-01",
+        "case": "T-CONC-03",
+        "recorded_at": "2026-11-25T15:03:58+00:00",
+        "test_class": "Tests\\Feature\\ProductionModelsConcurrencyTest",
+        "php": "8.3.33",
+        "holder": {
+            "connection_id": 13840,
+            "isolation": "REPEATABLE-READ"
+        },
+        "lock_acquired_at": 1795619037.225179,
+        "released_at": 1795619038.780595,
+        "blocked": {
+            "publish-revisor": true
+        },
+        "children": {
+            "publish-revisor": {
+                "label": "publish-revisor",
+                "pid": 13,
+                "status": 200,
+                "message": "Revisão publicada com sucesso.",
+                "connection_id": 13842,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795619037.264916,
+                "finished_at": 1795619038.830126,
+                "elapsed_ms": 1590.464,
+                "waited_after_release_ms": 49.531,
+                "fatal": null
+            }
+        },
+        "extra": {
+            "samples": 64,
+            "model_lock_code": 3572,
+            "model_lock_codes_distinct": [
+                3572
+            ],
+            "revisions_lock_code": null,
+            "revisions_lock_samples": [],
+            "probe_connection_id": 13841,
+            "publish_status": 200
+        }
+    }
+]

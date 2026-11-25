@@ -1,0 +1,36 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+F......                                                             7 / 7 (100%)
+
+Time: 00:00.829, Memory: 52.50 MB
+
+There was 1 failure:
+
+1) Tests\Feature\ProductiveMenuIntegrationTest::test_core_module_seeder_provisions_productive_group_with_navigable_children
+DP-01 (GRAF-UX-03 §3.2): a ficha técnica abre o agrupador produtivo.
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'productive.technical_sheets',
+-    1 => 'productive.materials',
+-    2 => 'productive.material_categories',
+-    3 => 'productive.resources',
+-    4 => 'productive.processes',
+-    5 => 'productive.operations',
++    0 => 'productive.materials',
++    1 => 'productive.material_categories',
++    2 => 'productive.resources',
++    3 => 'productive.processes',
++    4 => 'productive.operations',
++    5 => 'productive.technical_sheets',
+ ]
+
+/var/www/html/tests/Feature/ProductiveMenuIntegrationTest.php:56
+
+FAILURES!
+Tests: 7, Assertions: 43, Failures: 1.

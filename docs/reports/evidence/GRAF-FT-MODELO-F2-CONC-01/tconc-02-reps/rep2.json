@@ -1,0 +1,124 @@
+[
+    {
+        "spec": "GRAF-FT-MODELO-F2-CONC-01",
+        "case": "T-CONC-02",
+        "recorded_at": "2026-11-25T14:20:17+00:00",
+        "test_class": "Tests\\Feature\\ProductionModelsConcurrencyTest",
+        "php": "8.3.33",
+        "holder": {
+            "connection_id": 9871,
+            "isolation": "REPEATABLE-READ"
+        },
+        "lock_acquired_at": 1795616417.52585,
+        "released_at": 1795616417.592193,
+        "blocked": {
+            "publicacao-primeiro-publish": true,
+            "publicacao-primeiro-open": true
+        },
+        "children": {
+            "publicacao-primeiro-publish": {
+                "label": "publicacao-primeiro-publish",
+                "pid": 7,
+                "status": 200,
+                "message": "Revisão publicada com sucesso.",
+                "connection_id": 9873,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616417.587229,
+                "finished_at": 1795616417.78419,
+                "elapsed_ms": 239.668,
+                "waited_after_release_ms": 191.997,
+                "fatal": null
+            },
+            "publicacao-primeiro-open": {
+                "label": "publicacao-primeiro-open",
+                "pid": 8,
+                "status": 409,
+                "message": "Já existe uma revisão deste modelo em análise.",
+                "connection_id": 9872,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616417.587298,
+                "finished_at": 1795616417.758307,
+                "elapsed_ms": 213.871,
+                "waited_after_release_ms": 166.114,
+                "fatal": null
+            }
+        },
+        "extra": {
+            "order": "publicacao-primeiro",
+            "opened_after_publish": false,
+            "publish_status": 200,
+            "open_status": 409,
+            "open_message": "Já existe uma revisão deste modelo em análise.",
+            "source_revision_number": null,
+            "source_revision_id": null,
+            "revision_numbers": [
+                1,
+                2
+            ],
+            "audit_published_before": 1,
+            "audit_published_after": 2,
+            "audit_revision_created_rows": 0
+        }
+    },
+    {
+        "spec": "GRAF-FT-MODELO-F2-CONC-01",
+        "case": "T-CONC-02",
+        "recorded_at": "2026-11-25T14:20:18+00:00",
+        "test_class": "Tests\\Feature\\ProductionModelsConcurrencyTest",
+        "php": "8.3.33",
+        "holder": {
+            "connection_id": 9871,
+            "isolation": "REPEATABLE-READ"
+        },
+        "lock_acquired_at": 1795616417.871938,
+        "released_at": 1795616417.926563,
+        "blocked": {
+            "abertura-primeiro-open": true,
+            "abertura-primeiro-publish": true
+        },
+        "children": {
+            "abertura-primeiro-open": {
+                "label": "abertura-primeiro-open",
+                "pid": 9,
+                "status": 409,
+                "message": "Já existe uma revisão deste modelo em análise.",
+                "connection_id": 9874,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616417.922506,
+                "finished_at": 1795616418.102009,
+                "elapsed_ms": 221.151,
+                "waited_after_release_ms": 175.446,
+                "fatal": null
+            },
+            "abertura-primeiro-publish": {
+                "label": "abertura-primeiro-publish",
+                "pid": 10,
+                "status": 200,
+                "message": "Revisão publicada com sucesso.",
+                "connection_id": 9875,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616417.922404,
+                "finished_at": 1795616418.129585,
+                "elapsed_ms": 248.757,
+                "waited_after_release_ms": 203.022,
+                "fatal": null
+            }
+        },
+        "extra": {
+            "order": "abertura-primeiro",
+            "opened_after_publish": false,
+            "publish_status": 200,
+            "open_status": 409,
+            "open_message": "Já existe uma revisão deste modelo em análise.",
+            "source_revision_number": null,
+            "source_revision_id": null,
+            "revision_numbers": [
+                1,
+                2
+            ],
+            "audit_published_before": 1,
+            "audit_published_after": 2,
+            "audit_revision_created_rows": 0
+        }
+    }
+]

@@ -132,4 +132,30 @@ class ProductionModel extends Model
         return $this->published_revision_id !== null
             || $this->status === self::STATUS_PUBLISHED;
     }
+
+    /**
+     * SPEC GRAF-FT-MODELO-F2 §2.6 — suspenso é estado **de situação**, não
+     * "tem revisão publicada": um modelo suspenso continua com
+     * `published_revision_id` preenchido (é o que está em vigor, apenas
+     * interrompido). Por isso a comparação direta de `status`, e não
+     * `! isPublished()`.
+     */
+    public function isSuspended(): bool
+    {
+        return $this->status === self::STATUS_SUSPENDED;
+    }
+
+    /**
+     * Arquivado é terminal: nenhuma revisão avança, nenhum campo muda e o
+     * modelo não é excluído (`F2` só arquiva; exclusão é da F1 e é recusada).
+     */
+    public function isArchived(): bool
+    {
+        return $this->status === self::STATUS_ARCHIVED;
+    }
+
+    public function isDraft(): bool
+    {
+        return $this->status === self::STATUS_DRAFT;
+    }
 }

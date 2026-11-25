@@ -30,6 +30,16 @@ class ProductionModelRevision extends Model
 
     public const STATUS_DRAFT = 'draft';
 
+    /**
+     * SPEC GRAF-FT-MODELO-F2 §2.1 — revisão enviada para análise.
+     *
+     * Estado **não editável**: com a revisão em análise o conteúdo está
+     * congelado, e o `PUT` da F1 já a recusa por `isDraft()`. A vaga única de
+     * análise não é do índice de guarda (esse protege a publicada):
+     * `ProductionModelPublicationService` a garante com trava de linha e `409`.
+     */
+    public const STATUS_IN_REVIEW = 'in_review';
+
     public const STATUS_PUBLISHED = 'published';
 
     public const STATUS_ARCHIVED = 'archived';
@@ -39,6 +49,7 @@ class ProductionModelRevision extends Model
      */
     public const STATUSES = [
         self::STATUS_DRAFT,
+        self::STATUS_IN_REVIEW,
         self::STATUS_PUBLISHED,
         self::STATUS_ARCHIVED,
     ];
@@ -48,6 +59,7 @@ class ProductionModelRevision extends Model
      */
     public const STATUS_LABELS = [
         self::STATUS_DRAFT => 'Rascunho',
+        self::STATUS_IN_REVIEW => 'Em análise',
         self::STATUS_PUBLISHED => 'Publicada',
         self::STATUS_ARCHIVED => 'Arquivada',
     ];
@@ -102,6 +114,16 @@ class ProductionModelRevision extends Model
     public function isDraft(): bool
     {
         return $this->status === self::STATUS_DRAFT;
+    }
+
+    public function isInReview(): bool
+    {
+        return $this->status === self::STATUS_IN_REVIEW;
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->status === self::STATUS_PUBLISHED;
     }
 
     public function model(): BelongsTo

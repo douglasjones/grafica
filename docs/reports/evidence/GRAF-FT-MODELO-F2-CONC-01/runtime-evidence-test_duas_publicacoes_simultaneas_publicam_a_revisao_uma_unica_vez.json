@@ -1,0 +1,60 @@
+[
+    {
+        "spec": "GRAF-FT-MODELO-F2-CONC-01",
+        "case": "T-CONC-01",
+        "recorded_at": "2026-11-25T15:03:56+00:00",
+        "test_class": "Tests\\Feature\\ProductionModelsConcurrencyTest",
+        "php": "8.3.33",
+        "holder": {
+            "connection_id": 13832,
+            "isolation": "REPEATABLE-READ"
+        },
+        "lock_acquired_at": 1795619035.713283,
+        "released_at": 1795619035.79446,
+        "blocked": {
+            "publish-revisor-1": true,
+            "publish-revisor-2": true
+        },
+        "children": {
+            "publish-revisor-1": {
+                "label": "publish-revisor-1",
+                "pid": 7,
+                "status": 409,
+                "message": "Somente revisão em análise pode ser publicada ou devolvida para rascunho.",
+                "connection_id": 13833,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795619035.790212,
+                "finished_at": 1795619036.072824,
+                "elapsed_ms": 330.425,
+                "waited_after_release_ms": 278.364,
+                "fatal": null
+            },
+            "publish-revisor-2": {
+                "label": "publish-revisor-2",
+                "pid": 8,
+                "status": 200,
+                "message": "Revisão publicada com sucesso.",
+                "connection_id": 13834,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795619035.791093,
+                "finished_at": 1795619036.081571,
+                "elapsed_ms": 339.213,
+                "waited_after_release_ms": 287.111,
+                "fatal": null
+            }
+        },
+        "extra": {
+            "winner": "publish-revisor-2",
+            "loser": "publish-revisor-1",
+            "loser_status": 409,
+            "loser_message": "Somente revisão em análise pode ser publicada ou devolvida para rascunho.",
+            "published_revisions": 1,
+            "archived_revisions": 1,
+            "draft_revisions": 0,
+            "published_guard_rows": 1,
+            "audit_published_before": 1,
+            "audit_published_after": 2,
+            "audit_published_winner_user_id": 35421
+        }
+    }
+]

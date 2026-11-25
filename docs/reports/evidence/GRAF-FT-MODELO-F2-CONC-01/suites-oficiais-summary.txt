@@ -1,0 +1,4 @@
+unit     EXIT=0 DURATION=4s OK (36 tests, 479 assertions) 
+feature  EXIT=0 DURATION=44s OK (544 tests, 9959 assertions) 
+full     EXIT=0 DURATION=48s OK (580 tests, 10452 assertions) 
+steps_failed=0 suite_exit=0 suites_ran=1

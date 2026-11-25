@@ -1,0 +1,109 @@
+# shasum antes (estado limpo)
+5d2f4646780216f874fe77dc28351983c6816f698bf1a8f104fc7d6797dd6641  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Services/ProductionModelPublicationService.php
+6274f26f792b1911cc995d5690ae7e6296164614dc651bfcdb3e284945181fa8  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Services/ProductionModelService.php
+0e0185a54f08fad5711a7bb771fa51e5812c9d9b473d27968917c7781aa27cc6  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Support/ProductionModelContentHasher.php
+===== NC-F2-01: mutando
+aplicando NC-F2-01
+  ProductionModelPublicationService.php: 1 mutação(ões)
+  ProductionModelPublicationService.php: 1 mutação(ões)
+NC-F2-01 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 608, Failures: 3.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_segundo_rascunho_responde_409_e_nao_500
+2) Tests\Feature\ProductionModelsWorkflowTest::test_publish_e_abertura_de_revisao_nao_geram_deadlock
+3) Tests\Feature\ProductionModelsWorkflowTest::test_segunda_chamada_dos_comandos_nao_reescreve_estado
+NC-F2-01 diffs_vazios=3
+NC-F2-01 exit_revertido=0
+OK (30 tests, 657 assertions)
+===== NC-F2-02: mutando
+aplicando NC-F2-02
+  ProductionModelPublicationService.php: 1 mutação(ões)
+NC-F2-02 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 649, Failures: 1.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_publish_bloqueado_por_integridade_nao_escreve
+NC-F2-02 diffs_vazios=3
+NC-F2-02 exit_revertido=0
+OK (30 tests, 657 assertions)
+===== NC-F2-03: mutando
+aplicando NC-F2-03
+  ProductionModelPublicationService.php: 1 mutação(ões)
+NC-F2-03 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 640, Failures: 2.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_publish_do_proprio_autor_responde_403
+2) Tests\Feature\ProductionModelsWorkflowTest::test_segregacao_nao_isenta_superadmin
+NC-F2-03 diffs_vazios=3
+NC-F2-03 exit_revertido=0
+OK (30 tests, 657 assertions)
+===== NC-F2-04: mutando
+aplicando NC-F2-04
+  ProductionModelContentHasher.php: 1 mutação(ões)
+NC-F2-04 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 648, Failures: 2.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_publish_detecta_conteudo_alterado
+2) Tests\Feature\ProductionModelsWorkflowTest::test_hash_e_estavel_e_sensivel_a_alteracao_de_conteudo
+NC-F2-04 diffs_vazios=3
+NC-F2-04 exit_revertido=0
+OK (30 tests, 657 assertions)
+===== NC-F2-05: mutando
+aplicando NC-F2-05
+  ProductionModelPublicationService.php: 1 mutação(ões)
+NC-F2-05 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 646, Failures: 1.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_segregacao_nao_isenta_superadmin
+NC-F2-05 diffs_vazios=3
+NC-F2-05 exit_revertido=0
+OK (30 tests, 657 assertions)
+===== NC-F2-06: mutando
+aplicando NC-F2-06
+  ProductionModelPublicationService.php: 5 mutação(ões)
+  ProductionModelService.php: 2 mutação(ões)
+  ProductionModelService.php: 1 mutação(ões)
+NC-F2-06 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 616, Failures: 4.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_nova_revisao_em_modelo_arquivado_responde_409
+2) Tests\Feature\ProductionModelsWorkflowTest::test_status_transitions_guard_suspend_resume_and_archive
+3) Tests\Feature\ProductionModelsWorkflowTest::test_modelo_arquivado_bloqueia_todas_as_escritas
+4) Tests\Feature\ProductionModelsWorkflowTest::test_segunda_chamada_dos_comandos_nao_reescreve_estado
+NC-F2-06 diffs_vazios=3
+NC-F2-06 exit_revertido=0
+OK (30 tests, 657 assertions)
+===== NC-F2-07: mutando
+aplicando NC-F2-07
+  ProductionModelPublicationService.php: 1 mutação(ões)
+NC-F2-07 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 267, Failures: 24.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_nova_revisao_clona_conteudo_da_publicada
+2) Tests\Feature\ProductionModelsWorkflowTest::test_nova_revisao_exige_revisao_publicada
+3) Tests\Feature\ProductionModelsWorkflowTest::test_segundo_rascunho_responde_409_e_nao_500
+4) Tests\Feature\ProductionModelsWorkflowTest::test_next_revision_rejects_when_review_is_pending
+5) Tests\Feature\ProductionModelsWorkflowTest::test_submit_move_para_in_review_e_grava_hash
+6) Tests\Feature\ProductionModelsWorkflowTest::test_submit_bloqueado_por_integridade_lista_os_codigos
+NC-F2-07 diffs_vazios=3
+NC-F2-07 exit_revertido=0
+OK (30 tests, 657 assertions)
+===== NC-F2-08: mutando
+aplicando NC-F2-08
+  ProductionModelPublicationService.php: 1 mutação(ões)
+NC-F2-08 exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 97, Failures: 30.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_nova_revisao_clona_conteudo_da_publicada
+2) Tests\Feature\ProductionModelsWorkflowTest::test_nova_revisao_exige_revisao_publicada
+3) Tests\Feature\ProductionModelsWorkflowTest::test_segundo_rascunho_responde_409_e_nao_500
+4) Tests\Feature\ProductionModelsWorkflowTest::test_next_revision_rejects_when_review_is_pending
+5) Tests\Feature\ProductionModelsWorkflowTest::test_nova_revisao_em_modelo_arquivado_responde_409
+6) Tests\Feature\ProductionModelsWorkflowTest::test_submit_move_para_in_review_e_grava_hash
+NC-F2-08 diffs_vazios=3
+NC-F2-08 exit_revertido=0
+OK (30 tests, 657 assertions)
+# shasum depois (após o ciclo completo)
+5d2f4646780216f874fe77dc28351983c6816f698bf1a8f104fc7d6797dd6641  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Services/ProductionModelPublicationService.php
+6274f26f792b1911cc995d5690ae7e6296164614dc651bfcdb3e284945181fa8  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Services/ProductionModelService.php
+0e0185a54f08fad5711a7bb771fa51e5812c9d9b473d27968917c7781aa27cc6  /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/backend/app/Modules/ProductionModels/Support/ProductionModelContentHasher.php
+FIM

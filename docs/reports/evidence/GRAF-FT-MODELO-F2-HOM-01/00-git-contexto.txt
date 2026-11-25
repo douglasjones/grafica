@@ -1,0 +1,19 @@
+# contexto git — coleta em 25/11/2026
+
+HEAD: d9b03b15a7041e91d41e094c377058c401588728
+branch: main
+entradas em git status: 368
+
+## status do modulo e do teste
+ M backend/app/Modules/ProductionModels/Controllers/ProductionModelController.php
+ M backend/app/Modules/ProductionModels/Models/ProductionModel.php
+ M backend/app/Modules/ProductionModels/Models/ProductionModelRevision.php
+ M backend/app/Modules/ProductionModels/Presenters/ProductionModelPresenter.php
+ M backend/app/Modules/ProductionModels/Routes/api.php
+ M backend/app/Modules/ProductionModels/Services/ProductionModelService.php
+?? backend/app/Modules/ProductionModels/Exceptions/
+?? backend/app/Modules/ProductionModels/Requests/ChangeProductionModelStatusRequest.php
+?? backend/app/Modules/ProductionModels/Requests/RejectProductionModelRevisionRequest.php
+?? backend/app/Modules/ProductionModels/Services/ProductionModelPublicationService.php
+?? backend/app/Modules/ProductionModels/Support/
+?? backend/tests/Feature/ProductionModelsWorkflowTest.php

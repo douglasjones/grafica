@@ -1,0 +1,125 @@
+[
+    {
+        "spec": "GRAF-FT-MODELO-F2-CONC-01",
+        "case": "T-CONC-02",
+        "recorded_at": "2026-11-25T14:20:15+00:00",
+        "test_class": "Tests\\Feature\\ProductionModelsConcurrencyTest",
+        "php": "8.3.33",
+        "holder": {
+            "connection_id": 9866,
+            "isolation": "REPEATABLE-READ"
+        },
+        "lock_acquired_at": 1795616415.382997,
+        "released_at": 1795616415.451799,
+        "blocked": {
+            "publicacao-primeiro-publish": true,
+            "publicacao-primeiro-open": true
+        },
+        "children": {
+            "publicacao-primeiro-publish": {
+                "label": "publicacao-primeiro-publish",
+                "pid": 7,
+                "status": 200,
+                "message": "Revisão publicada com sucesso.",
+                "connection_id": 9867,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616415.445167,
+                "finished_at": 1795616415.6524,
+                "elapsed_ms": 251.625,
+                "waited_after_release_ms": 200.601,
+                "fatal": null
+            },
+            "publicacao-primeiro-open": {
+                "label": "publicacao-primeiro-open",
+                "pid": 8,
+                "status": 409,
+                "message": "Já existe uma revisão deste modelo em análise.",
+                "connection_id": 9868,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616415.448269,
+                "finished_at": 1795616415.62485,
+                "elapsed_ms": 224.105,
+                "waited_after_release_ms": 173.051,
+                "fatal": null
+            }
+        },
+        "extra": {
+            "order": "publicacao-primeiro",
+            "opened_after_publish": false,
+            "publish_status": 200,
+            "open_status": 409,
+            "open_message": "Já existe uma revisão deste modelo em análise.",
+            "source_revision_number": null,
+            "source_revision_id": null,
+            "revision_numbers": [
+                1,
+                2
+            ],
+            "audit_published_before": 1,
+            "audit_published_after": 2,
+            "audit_revision_created_rows": 0
+        }
+    },
+    {
+        "spec": "GRAF-FT-MODELO-F2-CONC-01",
+        "case": "T-CONC-02",
+        "recorded_at": "2026-11-25T14:20:16+00:00",
+        "test_class": "Tests\\Feature\\ProductionModelsConcurrencyTest",
+        "php": "8.3.33",
+        "holder": {
+            "connection_id": 9866,
+            "isolation": "REPEATABLE-READ"
+        },
+        "lock_acquired_at": 1795616415.738257,
+        "released_at": 1795616415.801177,
+        "blocked": {
+            "abertura-primeiro-open": true,
+            "abertura-primeiro-publish": true
+        },
+        "children": {
+            "abertura-primeiro-open": {
+                "label": "abertura-primeiro-open",
+                "pid": 9,
+                "status": 201,
+                "message": "Nova revisão aberta em rascunho.",
+                "connection_id": 9870,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616415.798912,
+                "finished_at": 1795616416.000024,
+                "elapsed_ms": 248.784,
+                "waited_after_release_ms": 198.847,
+                "fatal": null
+            },
+            "abertura-primeiro-publish": {
+                "label": "abertura-primeiro-publish",
+                "pid": 10,
+                "status": 200,
+                "message": "Revisão publicada com sucesso.",
+                "connection_id": 9869,
+                "isolation": "REPEATABLE-READ",
+                "booted_at": 1795616415.790802,
+                "finished_at": 1795616415.985578,
+                "elapsed_ms": 238.361,
+                "waited_after_release_ms": 184.401,
+                "fatal": null
+            }
+        },
+        "extra": {
+            "order": "abertura-primeiro",
+            "opened_after_publish": true,
+            "publish_status": 200,
+            "open_status": 201,
+            "open_message": "Nova revisão aberta em rascunho.",
+            "source_revision_number": 2,
+            "source_revision_id": 5273,
+            "revision_numbers": [
+                1,
+                2,
+                3
+            ],
+            "audit_published_before": 1,
+            "audit_published_after": 2,
+            "audit_revision_created_rows": 1
+        }
+    }
+]

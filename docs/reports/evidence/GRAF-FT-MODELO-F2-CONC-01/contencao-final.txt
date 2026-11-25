@@ -1,0 +1,28 @@
+# Contenção final da fase GRAF-FT-MODELO-F2-CONC-01
+data: 2026-11-25 11:33:18
+
+## servico de producao
+5d2f4646780216f874fe77dc28351983c6816f698bf1a8f104fc7d6797dd6641  backend/app/Modules/ProductionModels/Services/ProductionModelPublicationService.php
+lockForUpdate(): 3
+ocorrencias NC-F2-01: 0
+git diff --stat:
+
+# ATENCAO (conferido no fechamento): o servico esta `untracked` nesta arvore
+# (`?? backend/app/Modules/ProductionModels/Services/ProductionModelPublicationService.php`),
+# porque o modulo ProductionModels ainda nao foi commitado. Logo `git diff` sai vazio
+# por ausencia de base, NAO por ausencia de alteracao. A prova de identidade e' o
+# SHA-256 acima (5d2f4646...6641), registrado como baseline no dossie do NC-F2-01.
+
+## teste novo
+?? backend/tests/Feature/ProductionModelsConcurrencyTest.php
+    1646 backend/tests/Feature/ProductionModelsConcurrencyTest.php
+?? backend/tests/Support/ProductionModelsConcurrencyWorker.php
+     134 backend/tests/Support/ProductionModelsConcurrencyWorker.php
+
+## contagem de entradas nao commitadas em backend/
+      75    (28 modificados + 47 nao rastreados; 73 herdados + 2 arquivos desta fase)
+
+## banco de testes (reconferido no fechamento, somente leitura)
+modules.order productive.technical_sheets = 1 (level 3 / parent 1)
+companies = 1 ; production_models = 0 ; production_model_revisions = 0
+audit_log = 0 (total) ; audit_log production_model.* = 0

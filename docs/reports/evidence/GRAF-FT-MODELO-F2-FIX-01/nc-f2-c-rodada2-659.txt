@@ -1,0 +1,28 @@
+===== NC-F2-c1 (contrato)
+aplicando NC-F2-c1
+  ProductionModelPublicationService.php: 1 mutação(ões)
+exit_mutado=0
+OK (30 tests, 659 assertions)
+NC-F2-c1 diffs_vazios=3
+exit_revertido=0
+OK (30 tests, 659 assertions)
+===== NC-F2-c7 (contrato)
+aplicando NC-F2-c7
+  ProductionModelPublicationService.php: 1 mutação(ões)
+exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 649, Failures: 1.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_reject_devolve_para_rascunho
+NC-F2-c7 diffs_vazios=3
+exit_revertido=0
+OK (30 tests, 659 assertions)
+===== NC-F2-c8 (contrato)
+aplicando NC-F2-c8
+  ProductionModelContentHasher.php: 1 mutação(ões)
+exit_mutado=1
+FAILURES!
+Tests: 30, Assertions: 649, Failures: 1.
+1) Tests\Feature\ProductionModelsWorkflowTest::test_hash_e_estavel_e_sensivel_a_alteracao_de_conteudo
+NC-F2-c8 diffs_vazios=3
+exit_revertido=0
+OK (30 tests, 659 assertions)

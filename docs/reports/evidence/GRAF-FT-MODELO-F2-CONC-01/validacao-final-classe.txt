@@ -1,0 +1,24 @@
+# Validacao final da arvore — classe de concorrencia (GRAF-FT-MODELO-F2-CONC-01)
+data: 2026-11-25 11:48:55
+
+comando:
+  docker run --rm --network gpros_grafica_tests_network \
+    --env-file ~/.config/gpros-grafica-tests/runner.env -e APP_ENV=testing \
+    -e F2_CONC_EVIDENCE_DIR=/var/www/evidence \
+    -v "$REPO/backend":/var/www/html \
+    -v "$EV":/var/www/evidence \
+    -v ~/.config/gpros-grafica-tests/credentials:/run/gpros-creds \
+    -w /var/www/html gpros-grafica-runtime:local \
+    ./vendor/bin/phpunit --filter ProductionModelsConcurrencyTest
+
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:04.108, Memory: 50.50 MB
+
+OK (3 tests, 227 assertions)
+EXIT=0

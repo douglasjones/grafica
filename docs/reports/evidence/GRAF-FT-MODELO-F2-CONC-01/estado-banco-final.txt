@@ -1,0 +1,27 @@
+# Estado do banco de testes ao final da fase (somente leitura)
+# GRAF-FT-MODELO-F2-CONC-01 — consultas em gpros_grafica_tests_mysql (`-N -B`)
+# Nenhuma consulta foi feita no banco de DESENVOLVIMENTO.
+#
+# Nomes conferidos no schema real: a tabela de auditoria e' `audit_log` (singular),
+# e as "vagas unicas" NAO sao tabela: sao as colunas `draft_guard`/`published_guard`
+# de `production_model_revisions`, com indice unico por modelo.
+
+modules.order productive.technical_sheets = 1
+modules.level/parent                  = 3 / 1
+companies                             = 1
+empresas "Concorr%"                   = 0
+modelos "MOD-CONC-%"                  = 0
+producao: production_models           = 0
+producao: production_model_revisions  = 0
+linhas com draft_guard/published_guard preenchidos = 0
+audit_log (total)                     = 0
+audit_log production_model.*          = 0
+
+# Leitura: a fase nao deixou residuo no banco de testes — nem empresa, nem modelo,
+# nem revisao, nem linha de auditoria. A unica escrita que sobrevive e' a coluna
+# `modules.order` de `productive.technical_sheets`, reparada no §7.4 do relatorio e
+# agora em `1`, exatamente como o provisionamento oficial define
+# (CoreModuleSeeder: ['Fichas tecnicas', 'productive.technical_sheets', 1, ...]).
+# `productive.operations` segue em `6` porque esse e' o valor oficial do seeder —
+# nao e' residuo da fase.
+

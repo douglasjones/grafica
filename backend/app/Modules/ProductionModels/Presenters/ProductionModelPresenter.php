@@ -20,6 +20,13 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
  * para o cliente não duplicar dicionário; `company_id`, `created_by` e
  * `updated_by` não são expostos.
  *
+ * **Exceção deliberada (§2.11, errata aprovada sobre a F1):** os ids de
+ * **pessoa das transições editoriais** — `suspended_by`, `archived_by`,
+ * `submitted_by`, `published_by` — **são** expostos, em `null`-ou-`int`. O
+ * contrato da F2 os nomeia no `GET` e nas respostas de transição porque a tela
+ * precisa dizer *quem* suspendeu/arquivou/enviou/publicou; são ids de auditoria
+ * de estado, não `created_by`/`updated_by` de linha.
+ *
  * **Nada é calculado aqui.** A F1 não tem custo, não tem aptidão e não deriva
  * `status` de conteúdo (§5.10): o presenter só organiza o que está gravado. A
  * única derivação é `setup_cost_mode`, **normalizada** na leitura (`C-10`) —
@@ -72,9 +79,17 @@ class ProductionModelPresenter
             'published_revision_id' => $model->published_revision_id !== null
                 ? (int) $model->published_revision_id
                 : null,
+            // §2.11 — a tela mostra "publicado na revisão N" sem varrer a lista:
+            // o número vem da revisão já carregada (`publishedRevision`, ou a
+            // lista de revisões do `GET /{id}`), nunca de consulta extra.
+            'published_revision_number' => $this->publishedRevisionNumber($model),
             'working_revision_id' => $this->workingRevisionId($model),
+            'in_review_revision_id' => $this->inReviewRevisionId($model),
             'suspended_at' => $model->suspended_at?->toIso8601String(),
+            // §2.10 — quem suspendeu/arquivou, em `null`-ou-`int` (errata aprovada).
+            'suspended_by' => $model->suspended_by !== null ? (int) $model->suspended_by : null,
             'archived_at' => $model->archived_at?->toIso8601String(),
+            'archived_by' => $model->archived_by !== null ? (int) $model->archived_by : null,
             'revisions_count' => count($revisions),
             'revisions' => $revisions,
             'created_at' => $model->created_at?->toIso8601String(),
@@ -83,13 +98,24 @@ class ProductionModelPresenter
     }
 
     /**
-     * Revisão isolada, no mesmo shape do `GET` — resposta do `PUT` de conteúdo.
+     * Revisão isolada, no mesmo shape do `GET` — resposta do `PUT` de conteúdo e
+     * das transições que devolvem a revisão (``/submit``).
      *
+     * `$integrity` é **aditivo** (§2.8, errata aprovada): o envio responde com o
+     * resultado do portão que acabou de aprovar (`ready` + lista vazia), para a
+     * tela confirmar que o conteúdo foi aceito. Quando `null`, a chave **não**
+     * aparece — `PUT` e `store` não avaliam integridade e não devem sugerir que
+     * avaliaram.
+     *
+     * @param  array{ready: bool, blockers: array<int, mixed>}|null  $integrity
      * @return array<string, mixed>
      */
-    public function revisionEnvelope(ProductionModel $model, ProductionModelRevision $revision): array
-    {
-        return [
+    public function revisionEnvelope(
+        ProductionModel $model,
+        ProductionModelRevision $revision,
+        ?array $integrity = null
+    ): array {
+        $envelope = [
             'model' => [
                 'id' => (int) $model->id,
                 'code' => $model->code,
@@ -99,6 +125,12 @@ class ProductionModelPresenter
             ],
             'revision' => $this->revision($revision),
         ];
+
+        if ($integrity !== null) {
+            $envelope['integrity'] = $integrity;
+        }
+
+        return $envelope;
     }
 
     /**
@@ -122,6 +154,13 @@ class ProductionModelPresenter
             'revisions_count' => isset($model->revisions_count)
                 ? (int) $model->revisions_count
                 : ($model->relationLoaded('revisions') ? $model->revisions->count() : 1),
+            // F2 §2.1 — a listagem precisa distinguir "tem rascunho" de "tem
+            // revisão em análise": os dois impedem abrir revisão nova, mas só o
+            // segundo espera decisão de outra pessoa.
+            'pending_review_count' => isset($model->pending_review_count)
+                ? (int) $model->pending_review_count
+                : 0,
+            'has_pending_review' => isset($model->pending_review_count) && (int) $model->pending_review_count > 0,
             'working_revision' => $revision === null ? null : [
                 'id' => (int) $revision->id,
                 'revision_number' => (int) $revision->revision_number,
@@ -192,6 +231,58 @@ class ProductionModelPresenter
         return $revision !== null ? (int) $revision->id : null;
     }
 
+    /**
+     * Número da revisão publicada (§2.11) — derivado do que já veio carregado.
+     *
+     * `publishedRevision` é carregada seletivamente em `find()`/`options()` (só
+     * `id`, `production_model_id`, `revision_number`, `status`); quando não está,
+     * a lista de revisões do `GET /{id}` responde. Modelo nunca publicado devolve
+     * `null` — e não `0`, porque "sem publicação" não é "revisão zero".
+     */
+    private function publishedRevisionNumber(ProductionModel $model): ?int
+    {
+        $publishedId = $model->published_revision_id;
+
+        if ($publishedId === null) {
+            return null;
+        }
+
+        $publishedId = (int) $publishedId;
+
+        if ($model->relationLoaded('publishedRevision') && $model->publishedRevision !== null) {
+            return (int) $model->publishedRevision->revision_number;
+        }
+
+        if ($model->relationLoaded('revisions')) {
+            $revision = $model->revisions->firstWhere('id', $publishedId);
+
+            if ($revision !== null) {
+                return (int) $revision->revision_number;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Revisão em análise — a que `publish`/`reject` vão tratar.
+     *
+     * Derivada das revisões já carregadas no `GET /{id}` (nunca de consulta
+     * extra): a tela precisa do id para chamar a ação sem varrer a lista, e a
+     * vaga é única por modelo (o serviço garante).
+     */
+    private function inReviewRevisionId(ProductionModel $model): ?int
+    {
+        if (! $model->relationLoaded('revisions')) {
+            return null;
+        }
+
+        $revision = $model->revisions
+            ->firstWhere('status', ProductionModelRevision::STATUS_IN_REVIEW);
+
+        return $revision !== null ? (int) $revision->id : null;
+    }
+
     private function loadedWorkingRevision(ProductionModel $model): ?ProductionModelRevision
     {
         if ($model->relationLoaded('workingRevision')) {
@@ -246,7 +337,23 @@ class ProductionModelPresenter
                 : null,
             'source_missing' => $revision->source_technical_sheet_id !== null
                 && ! $revision->relationLoaded('sourceSheet'),
+            // F2 §2.1/§5.3 — estado editorial com a prova de conteúdo. `null` em
+            // `submitted_at`/`submitted_by` é "nunca enviada" (ou devolvida para
+            // rascunho), não "enviada sem data": o envio grava os dois e a
+            // devolução limpa os dois. `content_hash` **sobrevive à devolução**
+            // (§2.5, `I-R6`): a prova é do conteúdo que foi julgado, e só o
+            // próximo envio a regrava (`F2-E-06`).
+            'is_in_review' => $revision->isInReview(),
+            'is_published' => $revision->isPublished(),
+            'submitted_at' => $revision->submitted_at?->toIso8601String(),
+            // §2.8 — quem enviou, em `null`-ou-`int` (errata aprovada): a tela
+            // precisa explicar por que o próprio autor não pode publicar/devolver
+            // antes de tentar (`403` de segregação, decidido no servidor).
+            'submitted_by' => $revision->submitted_by !== null ? (int) $revision->submitted_by : null,
+            'content_hash' => $revision->content_hash,
+            'has_content_hash' => is_string($revision->content_hash) && $revision->content_hash !== '',
             'published_at' => $revision->published_at?->toIso8601String(),
+            'published_by' => $revision->published_by !== null ? (int) $revision->published_by : null,
             'stages' => $stages,
             'variables' => $variables,
             'stages_count' => count($stages),
