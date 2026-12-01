@@ -7,7 +7,7 @@
 | **Base da série** | `f36cbb8` (= `main`) |
 | **Natureza** | Somente documentação e artefatos de evidência. **Nenhum** código de produto, migration, seeder, dependência ou `frontend/` foi alterado. **Nenhuma** suíte de testes e **nenhuma** migration foi executada. |
 | **Veredito** | **CONCLUÍDO** — 7 redações aplicadas, varredura de segredos em **0 achados** no novo HEAD, os 2 commits da branch refeitos a partir de `f36cbb8` e `main`/`origin/main` intocadas. |
-| **Commit final da branch** | `d1f5a7f` (cadeia `f36cbb8` ← `5df184e` ← `f23b00d` ← `d1f5a7f`) |
+| **Commit da higiene** | `d1f5a7f` — redações + `.gitignore` + relatórios (cadeia `f36cbb8` ← `5df184e` ← `f23b00d` ← `d1f5a7f`) |
 
 ---
 
@@ -97,9 +97,9 @@ não o via. Ambos foram tratados nesta tarefa (ver §3).
 Idem para o 1º commit reescrito (`seg-higiene-scan-depois-commit1.txt`).
 
 Prova complementar, por busca literal da parte **não mascarada** de cada segredo (ids e meio da
-senha) em todos os commits da nova linhagem — `f5deff3`, `f23b00d`, `5df184e`, `f36cbb8`:
-**nenhuma ocorrência**. Nos commits antigos (`e83279f`, `69a129c`) as mesmas buscas retornam 1
-ocorrência por arquivo, documentando o estado anterior.
+senha) em todos os commits da nova linhagem — `a117c76`, `d1f5a7f`, `f23b00d`, `5df184e`,
+`f36cbb8`: **nenhuma ocorrência**. Nos commits antigos (`e83279f`, `69a129c`) as mesmas buscas
+retornam 1 ocorrência por arquivo, documentando o estado anterior.
 
 Saída final sobre o HEAD publicado (`seg-higiene-scan-final.txt`): `arquivos_com_achado=0
 achados=0`, exit 0, com 2.236 arquivos versionados e 1.750 efetivamente varridos.
@@ -344,5 +344,21 @@ id `32787`, meio da senha e fragmento percent-encoded — **ausentes** nos três
 
 Estado local após tudo: `git status --porcelain` **vazio** (os `.sql`/`.tsv` de evidência passaram
 a ser ignorados pelas regras novas, não aparecem nem como `??`).
+
+**Pontas após o fechamento:** depois do `force-push` a branch recebeu apenas commits de
+**documentação** (`38b7d02` — §11; `a117c76` — correção do alcance das regras de ignore; e o
+commit que introduz este parágrafo), todos por *fast-forward*, sem novo `force-push` e sem tocar
+em nada além deste relatório. Por isso a ponta não é fixada aqui — a verificação final é:
+
+```
+git ls-remote origin refs/heads/main refs/heads/backup/comercial-2026-11-30
+```
+
+| Ref | Hash | Situação |
+| --- | --- | --- |
+| `backup/comercial-2026-11-30` | = `origin/backup/comercial-2026-11-30` (conferido) | só recebeu commits de documentação desde o `force-push` |
+| `main` | `f36cbb848186bdc257ee969bff7e29ab1555d57b` | **inalterada** do início ao fim |
+| `origin/main` | `f2af7b155a34e6e81ced118adf7394024200e632` | **inalterada** do início ao fim |
+
 
 
