@@ -115,6 +115,86 @@ final class QuoteItemMeasureResolver
     }
 
     /**
+     * Medida **congelada** de um snapshot (§6.4 — `drift`; TAREFA 7 `A-01`).
+     *
+     * Responde com a geometria que o snapshot **gravou**, sem consultar a
+     * configuração e **sem fallback**: bloco sem medida continua "sem medida"
+     * (`null`), nunca a medida vigente da configuração.
+     *
+     * ## Por que o `drift` não pode reler a configuração
+     *
+     * O `drift` responde a **uma** pergunta: *a execução congelada, refeita
+     * hoje, dá o mesmo número?* Trocar a medida congelada pela vigente
+     * inverteria o sujeito da pergunta. A configuração é compartilhável e
+     * mutável (`ItemConfigurationService` aceita editar `width_m`/`height_m`):
+     * uma configuração que passou de `0,9000` para `1,5000` de largura descreve
+     * **outra** execução, não um desvio da que foi congelada — e o snapshot
+     * continua sendo a verdade do orçamento (§6.1). Reler a configuração aqui
+     * faria o `drift` acusar mudança de ficha/material/regra que não houve, e
+     * esconderia a única pergunta que ele deve responder.
+     *
+     * O mesmo raciocínio vale para a **linha**: a medida declarada nela já está
+     * dentro de `measures` (com `source = line`), e a coluna
+     * `quote_items.width_m` também é mutável. Reler a linha reintroduziria a
+     * segunda verdade que o snapshot existe para evitar.
+     *
+     * ## Snapshot legado (gravado antes de `source`)
+     *
+     * O bloco antigo tem `width_m`/`height_m`/`area_m2` e **não** tem `source`;
+     * ele continua válido — a medida é lida do mesmo jeito e a procedência é a
+     * única que sabia existir quando ele nasceu (`configuration`, ver
+     * `T-LM-07` / `QuotePresenter::measureSource()`), nunca inferida do valor.
+     *
+     * ## `area_m2` é derivada, não copiada
+     *
+     * A área sai de largura × altura pela mesma aritmética do resto da classe
+     * (`D-B1-08`: nenhum `float` e nenhuma segunda conta). Copiar a área
+     * congelada seria aceitar duas verdades para a mesma grandeza no mesmo par,
+     * e a área congelada nunca diverge da derivada — as duas nascem de
+     * {@see QuoteItemMeasureResolver::forConfiguration()}.
+     *
+     * @param  array<string, mixed>|null  $measures  bloco `measures` do snapshot
+     * @return array{width_m: ?string, height_m: ?string, area_m2: ?string, source: string}
+     */
+    public function forSnapshot(?array $measures): array
+    {
+        $width = self::snapshotMeasure($measures, CostRuleVocabulary::MEASURE_WIDTH);
+        $height = self::snapshotMeasure($measures, CostRuleVocabulary::MEASURE_HEIGHT);
+
+        $source = $measures['source'] ?? self::SOURCE_CONFIGURATION;
+
+        if (! is_string($source) || ! in_array($source, self::SOURCES, true)) {
+            // Bloco legado ou com procedência fora do vocabulário: a leitura é a
+            // mesma do agregado (`QuotePresenter`), que publica `configuration`
+            // para o que foi gravado antes de `source` existir.
+            $source = self::SOURCE_CONFIGURATION;
+        }
+
+        return $this->measures($width, $height) + ['source' => $source];
+    }
+
+    /**
+     * Uma medida do bloco congelado, normalizada para o contrato decimal.
+     *
+     * A normalização (`bcadd` em 4 casas) é defensiva: o escritor grava strings
+     * já normalizadas e o `cast` de volta é `array`, então o caso normal é
+     * identidade. Um bloco legado com `0.9` numérico continua sendo lido como
+     * `0.9000` — e nunca como área nova, porque a área só é derivada do par.
+     *
+     * @param  array<string, mixed>|null  $measures
+     */
+    private static function snapshotMeasure(?array $measures, string $key): ?string
+    {
+        $value = $measures[$key] ?? null;
+
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        return bcadd(trim((string) $value), '0', CostRuleVocabulary::MEASURE_SCALE);
+    }
+
+    /**
      * Medida declarada **na linha** do payload, normalizada para o contrato
      * decimal — o único ponto que traduz o corpo do pedido em medida.
      *

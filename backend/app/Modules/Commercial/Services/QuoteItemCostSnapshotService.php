@@ -161,6 +161,20 @@ final class QuoteItemCostSnapshotService
      * `current_*` nulos e marca os dois desvios, porque "não é mais calculável"
      * não é "nada mudou" — é justamente o caso em que B2/B3 precisa decidir.
      *
+     * ## A medida vem do snapshot, não da configuração (TAREFA 7 `A-01`)
+     *
+     * A execução de hoje é refeita com o bloco `measures` **congelado** (via
+     * {@see CompositionAssembler::traceFromSnapshot()}), não com a medida vigente
+     * da configuração nem com `quote_items.width_m`. As duas são mutáveis:
+     * editá-las descreve outra execução, e o snapshot é a verdade do orçamento
+     * (§6.1). Sem essa correção, mudar a medida da configuração — que é
+     * compartilhável entre linhas — invertia o veredito de um snapshot que
+     * ninguém tocou, que é exatamente o defeito que este método existe para não
+     * produzir.
+     *
+     * Snapshot legado (bloco sem `source`) continua válido; bloco **sem**
+     * medida é lido como "sem medida", e não como "herde a de hoje".
+     *
      * @return array{
      *     composition_changed: bool,
      *     cost_changed: bool,
@@ -185,11 +199,13 @@ final class QuoteItemCostSnapshotService
         }
 
         // Mesma quantidade do snapshot por padrão: comparar estruturas e custos
-        // de quantidades diferentes produziria drift falso.
-        $trace = $this->assembler->trace(
+        // de quantidades diferentes produziria drift falso. A geometria segue a
+        // mesma regra — a do snapshot, e não a de hoje.
+        $trace = $this->assembler->traceFromSnapshot(
             $companyId,
             $configuration,
-            $quantity ?? (string) $snapshot->quantity
+            $quantity ?? (string) $snapshot->quantity,
+            $snapshot->measures
         );
 
         $currentCompositionHash = $trace['composition'] instanceof TechnicalSheetCostComposition

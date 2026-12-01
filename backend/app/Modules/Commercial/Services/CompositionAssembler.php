@@ -107,19 +107,102 @@ final class CompositionAssembler
         ?string $lineWidth = null,
         ?string $lineHeight = null
     ): array {
-        $version = $this->pinnedVersion($companyId, $configuration);
-
         // Task 5 / Pacote 1A — a medida é resolvida **uma vez** (`linha >
         // configuração > ausente`) e é ela que alimenta o resto do rastro: as
         // condições por medida, o consumo por área (`ItemCostEffectApplier`) e o
         // `measures` congelado no snapshot. Uma segunda resolução em qualquer
         // ponto abaixo seria a segunda verdade da mesma geometria.
-        $measures = $this->measureResolver->forConfiguration($configuration, $lineWidth, $lineHeight);
+        return $this->traceWithMeasures(
+            $companyId,
+            $configuration,
+            $quantity,
+            $this->measureResolver->forConfiguration($configuration, $lineWidth, $lineHeight)
+        );
+    }
+
+    /**
+     * Rastro de uma medida **congelada** — `drift` (§6.4; TAREFA 7 `A-01`).
+     *
+     * O `drift` refaz a execução com a geometria que o snapshot gravou, não com
+     * a vigente: configuração e linha são mutáveis, e trocá-las faria o desvio
+     * apontar para a ficha/material/regra errada (a razão está em
+     * {@see QuoteItemMeasureResolver::forSnapshot()}).
+     *
+     * Fora a origem da medida, o caminho é **o mesmo** de `trace()` — mesma
+     * versão pinada, mesmos portões de L3, mesmas regras e mesma aritmética —,
+     * senão os dois números não seriam comparáveis e o `drift` acusaria
+     * diferença de estrutura que só existe no caminho.
+     *
+     * @param  array<string, mixed>|null  $frozenMeasures  `quote_item_cost_snapshots.measures`
+     * @return array{
+     *     ready: bool,
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     result: array<string, mixed>|null,
+     *     composition: TechnicalSheetCostComposition|null,
+     *     applied: AppliedCostComposition|null,
+     *     insumos: CostInsumoMap,
+     *     version: TechnicalSheetVersion,
+     *     measures: array{width_m: ?string, height_m: ?string, area_m2: ?string, source: string}
+     * }
+     *
+     * @throws \Illuminate\Validation\ValidationException quantidade não positiva
+     * @throws \App\Modules\Commercial\Support\ItemConfigurationException regra inválida (§4.6)
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException ficha ou versão de outra empresa
+     */
+    public function traceFromSnapshot(
+        int $companyId,
+        QuoteItemConfiguration $configuration,
+        mixed $quantity,
+        ?array $frozenMeasures
+    ): array {
+        return $this->traceWithMeasures(
+            $companyId,
+            $configuration,
+            $quantity,
+            $this->measureResolver->forSnapshot($frozenMeasures)
+        );
+    }
+
+    /**
+     * Corpo único do rastro: porta de `trace()`/`traceFromSnapshot()`.
+     *
+     * A medida chega **resolvida** porque a origem dela é a única diferença
+     * entre os dois chamadores (`linha > configuração > ausente` na execução de
+     * hoje, `measures` do snapshot no `drift`); todo o resto — versão pinada,
+     * portões de L3, regras, efeitos, insumos e envelope — é obrigatoriamente
+     * idêntico, e é o que torna `drift` uma comparação honesta.
+     *
+     * @param  array{width_m: ?string, height_m: ?string, area_m2: ?string, source: string}  $measures
+     * @return array{
+     *     ready: bool,
+     *     status: string,
+     *     blockers: array<int, array{code: string, message: string, path: string}>,
+     *     result: array<string, mixed>|null,
+     *     composition: TechnicalSheetCostComposition|null,
+     *     applied: AppliedCostComposition|null,
+     *     insumos: CostInsumoMap,
+     *     version: TechnicalSheetVersion,
+     *     measures: array{width_m: ?string, height_m: ?string, area_m2: ?string, source: string}
+     * }
+     *
+     * @throws \Illuminate\Validation\ValidationException quantidade não positiva
+     * @throws \App\Modules\Commercial\Support\ItemConfigurationException regra inválida (§4.6)
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException ficha ou versão de outra empresa
+     */
+    private function traceWithMeasures(
+        int $companyId,
+        QuoteItemConfiguration $configuration,
+        mixed $quantity,
+        array $measures
+    ): array {
+        $version = $this->pinnedVersion($companyId, $configuration);
 
         // §4.5: condição por atributo e por medida só decide com dado real — as
-        // escolhas vêm da configuração e as medidas da resolução acima, nunca de
-        // default.
+        // escolhas vêm da configuração e as medidas da resolução de quem chamou,
+        // nunca de default.
         $context = CostRuleConditionEvaluator::contextFromConfiguration($configuration, $measures);
+
 
         // §4.11 passos 1-5 em L3 (quantidade → D-5 → R-16 → projeção): nenhum
         // portão é reimplementado aqui.
