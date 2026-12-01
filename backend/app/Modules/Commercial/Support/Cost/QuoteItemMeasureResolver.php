@@ -2,6 +2,7 @@
 
 namespace App\Modules\Commercial\Support\Cost;
 
+use App\Modules\Commercial\Models\QuoteItemConfiguration;
 use App\Modules\Commercial\Presenters\QuoteItemConfigurationPresenter;
 use App\Modules\Commercial\Support\CostRuleVocabulary;
 use App\Modules\Commercial\Support\ItemConfigurationException;
@@ -36,6 +37,124 @@ use App\Modules\Commercial\Support\ItemCostCodes;
  */
 final class QuoteItemMeasureResolver
 {
+    /** A medida veio da **linha** do orçamento (declaração explícita do item). */
+    public const SOURCE_LINE = 'line';
+
+    /** A medida veio da **configuração** do item (comportamento histórico). */
+    public const SOURCE_CONFIGURATION = 'configuration';
+
+    /** Não há medida declarada em lugar nenhum — a geometria é ausente. */
+    public const SOURCE_NONE = 'none';
+
+    /** Lista fechada de {@see QuoteItemMeasureResolver::forConfiguration()}. */
+    public const SOURCES = [
+        self::SOURCE_LINE,
+        self::SOURCE_CONFIGURATION,
+        self::SOURCE_NONE,
+    ];
+
+    /**
+     * Medida **efetiva** do item: `linha > configuração > ausente`.
+     *
+     * ## Por que a linha vence
+     *
+     * A configuração é compartilhável: a mesma configuração pode descrever duas
+     * linhas do mesmo orçamento. Quando o preço depende da área (regra de custo
+     * com `measure_field`, `CB1-13`), prender a geometria só à configuração
+     * obrigava o operador a criar uma configuração nova para cada tamanho — e
+     * duas linhas da mesma configuração não podiam ter números diferentes. A
+     * linha passa a poder declarar a medida, e o declarado na linha vence.
+     *
+     * ## `source` diz **de onde** veio a geometria
+     *
+     * A procedência é congelada junto com a medida (`quote_item_cost_snapshots.measures`)
+     * para que o número continue auditável depois: um snapshot com
+     * `source = line` não dependia da configuração, e um com
+     * `source = configuration` acompanha o que a configuração declarava naquele
+     * momento.
+     *
+     * A origem é decidida pela **declaração**, não pelo valor derivado:
+     *
+     * - `line`          → a linha declarou o par (a escrita exige par completo,
+     *                     `StoreQuoteItemRequest`; medida pela metade não entra);
+     * - `configuration` → pelo menos uma das duas medidas existe na configuração
+     *                     (configuração parcial continua sendo declaração dela —
+     *                     `area_m2` é que fica `null`);
+     * - `none`          → ninguém declarou nada.
+     *
+     * ## Puro, como o resto da classe
+     *
+     * Recebe a configuração **já carregada** e as duas medidas da linha como
+     * strings (ou `null`): nenhuma consulta, nenhuma escrita e nenhum acesso a
+     * atributo que dispare *lazy load*.
+     *
+     * @param  string|null  $lineWidth  `quote_items.width_m` (medida da linha)
+     * @param  string|null  $lineHeight  `quote_items.height_m` (medida da linha)
+     * @return array{width_m: ?string, height_m: ?string, area_m2: ?string, source: string}
+     */
+    public function forConfiguration(
+        QuoteItemConfiguration $configuration,
+        ?string $lineWidth = null,
+        ?string $lineHeight = null
+    ): array {
+        $configuredWidth = $configuration->width_m !== null ? (string) $configuration->width_m : null;
+        $configuredHeight = $configuration->height_m !== null ? (string) $configuration->height_m : null;
+
+        $width = $lineWidth ?? $configuredWidth;
+        $height = $lineHeight ?? $configuredHeight;
+
+        if ($lineWidth !== null && $lineHeight !== null) {
+            $source = self::SOURCE_LINE;
+        } elseif ($configuredWidth !== null || $configuredHeight !== null) {
+            $source = self::SOURCE_CONFIGURATION;
+        } else {
+            $source = self::SOURCE_NONE;
+        }
+
+        return $this->measures($width, $height) + ['source' => $source];
+    }
+
+    /**
+     * Medida declarada **na linha** do payload, normalizada para o contrato
+     * decimal — o único ponto que traduz o corpo do pedido em medida.
+     *
+     * Três estados continuam distintos, e precisam continuar:
+     *
+     * - **ausente** ou `null` → `null`, a linha herda a medida da configuração
+     *   (comportamento histórico, e o que mantém os hashes dos orçamentos já
+     *   gravados byte a byte iguais);
+     * - **string decimal** → normalizada em 4 casas (`1.5` → `1.5000`,
+     *   `0.9000` continua `0.9000`), exatamente como a configuração faz em
+     *   `ItemConfigurationService::measure()`: o snapshot congelaria `1.5` e a
+     *   coluna `decimal(10,4)` leria `1.5000` — duas grafias do mesmo número no
+     *   mesmo registro é o começo de uma segunda verdade;
+     * - **par incompleto** nunca chega aqui: `StoreQuoteItemRequest` recusa com
+     *   `422` de validação (`required_with`), então não existe linha com largura
+     *   sem altura.
+     *
+     * Zero e negativo também não chegam (`gt:0`): a coluna aceitaria, mas a área
+     * não — e área zero afirmaria uma geometria que ninguém declarou. Aqui a
+     * conversão é `bcadd` (D-B1-08: nenhum `float` toca medida), sem arredondar
+     * o que a validação já recusou.
+     *
+     * Estático e puro de propósito: a prévia (`QuoteItemPreviewService`) e a
+     * escrita (`QuoteService`) normalizam o **mesmo** corpo, e duas cópias da
+     * regra divergiriam na primeira correção — a prévia prometeria um número e a
+     * escrita gravaria outro.
+     *
+     * @param  array<string, mixed>  $data  payload já validado
+     */
+    public static function lineMeasure(array $data, string $key): ?string
+    {
+        $value = $data[$key] ?? null;
+
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        return bcadd(trim((string) $value), '0', CostRuleVocabulary::MEASURE_SCALE);
+    }
+
     /**
      * Medidas da configuração, na forma do contrato (`null` explícito).
      *
