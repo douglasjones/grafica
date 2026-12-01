@@ -197,9 +197,33 @@ Efeito medido com `git check-ignore -v`:
 - `docs/reports/evidence/GRAF-COM-B1-FE-02-FIX-01/fix01-tokens-da-sessao.tsv` → ignorado por
   `.gitignore:127`.
 
-Nenhum arquivo foi removido do disco: as regras apenas impedem o versionamento. Os `.sql` e o
-`.tsv` **nunca** estiveram em nenhum commit (apareciam como `??`, não rastreados) — logo não
-houve necessidade de reescrever história por causa deles.
+Nenhum arquivo foi removido do disco: as regras apenas impedem o versionamento.
+
+Conjunto efetivamente alcançado pelas regras novas (medido com
+`git status --ignored`): **7 arquivos** — os 6 dumps `.sql` de
+`GRAF-BASE-04.R13-F4.2` (`r13f42-snapshot`, `r13f42b-b2b-inventory`,
+`r13f42b-b2b-inventory2`, `r13f42b-b2b-verificacao`, `r13f42b-b3-inventory`,
+`r13f42b-snapshot`) e o `GRAF-COM-B1-FE-02-FIX-01/fix01-tokens-da-sessao.tsv`
+(o único que traz `personal_access_tokens.id`, inclusive o `3845`). Todos
+estavam como `??` — **nunca** entraram em nenhum commit, logo não houve
+necessidade de reescrever história por causa deles.
+
+Ressalva importante (as regras **não** desversionam nada): alguns `.sql`/`.tsv`
+já estavam versionados antes desta tarefa e continuam versionados —
+
+| Arquivo | Situação | Credencial? |
+| --- | --- | --- |
+| `docs/reports/evidence/GRAF-COM-B1-F3-SC-R11/snapshot.sql` | herdado de `main` (`f36cbb8`) | não (SELECT de permissões) |
+| `docs/reports/evidence/GRAF-COM-B1-F3-SC/impacto-duplas-herdadas.sql` | herdado de `main` (`f36cbb8`) | não (SELECT somente-leitura) |
+| `GRAF-COM-B1-FE-02-FIX-01/fix01-dev-after.tsv` | 1º commit da branch | não (contagem de `audit_log`; 0 sequências ≥40 caracteres, 0 hash bcrypt) |
+| `GRAF-COM-B1-FE-02-FIX-01/fix01-linhas-antes-da-limpeza.tsv` | 1º commit da branch | não (ids de regra; nenhum valor longo) |
+| `GRAF-COM-B1-FE-02-FIX-01/fix01-linhas-persistidas.tsv` | 1º commit da branch | não (dump de `item_cost_effect_rules`, 3 linhas) |
+
+Esses 5 arquivos foram conferidos um a um: nenhum contém token, senha, hash ou
+sequência longa que possa ser credencial (a varredura `R1`–`R5` também não acusa
+nada neles). Ficaram como estão porque remover arquivo já versionado seria
+alterar conteúdo herdado de `main`/do backup — fora do escopo desta tarefa.
+
 
 Versionados nesta tarefa:
 
@@ -273,6 +297,7 @@ nenhuma automação que lia esses artefatos; (3) só então encerrar o assunto.
 | `SEG-P03` | Roteiros de QA continuam gravando a resposta crua do `POST /auth/login` | correção estrutural recomendada: mascarar `token`/`password` **na gravação**, não na revisão |
 | `SEG-P04` | A varredura cobre arquivos de texto versionados, não prints (`.png`) | capturas de telas autenticadas podem conter dados de sessão |
 | `SEG-P05` | Regras novas do `.gitignore` validadas só neste clone | conferir `git check-ignore` após um `clone` limpo |
+| `SEG-P06` | 5 `.sql`/`.tsv` já versionados seguem versionados (2 herdados de `main`, 3 do 1º commit da branch) | nenhum tem credencial (conferido em §5); se a política passar a exigir **zero** dumps versionados, remover em tarefa própria, com `git rm --cached` e decisão sobre o histórico |
 
 ---
 
