@@ -4,6 +4,7 @@ namespace App\Modules\Commercial\Presenters;
 
 use App\Modules\Commercial\Models\Quote;
 use App\Modules\Commercial\Models\QuoteItem;
+use App\Modules\Commercial\Support\Cost\QuoteItemMeasureResolver;
 
 /**
  * GRAF-COM-B2-ORC-01 — contrato de resposta do **orçamento em rascunho**.
@@ -53,9 +54,15 @@ use App\Modules\Commercial\Models\QuoteItem;
  *
  * Ficam **fora** da linha: `company_id` (contexto), `quote_id` (é o recurso
  * pai), `created_by`/`updated_by` (auditoria) e todo o conteúdo interno dos
- * snapshots (`insumos`, `applied_rules`, `substitutions`, `measures`,
- * `blockers`, `result`, `policy_hash`) — são a prova do número e continuam
- * publicados pelo `CostSnapshotPresenter`, no seu próprio contrato.
+ * snapshots (`insumos`, `applied_rules`, `substitutions`, `blockers`, `result`,
+ * `policy_hash`) — são a prova do número e continuam publicados pelo
+ * `CostSnapshotPresenter`, no seu próprio contrato.
+ *
+ * Exceção deliberada desde a Task 5 / Pacote 1A: do bloco `measures` publicado
+ * ficam **somente** a medida efetiva já congelada (`width_m`, `height_m`,
+ * `area_m2`) e a procedência (`measure_source`). É o mínimo que a tela precisa
+ * para explicar de qual geometria o número saiu, e são valores que o motor já
+ * usou — nenhum é recalculado aqui. O resto de `measures` continua interno.
  */
 class QuotePresenter
 {
@@ -117,12 +124,29 @@ class QuotePresenter
      * de dado, não estado possível). Por isso a leitura usa `?->` apenas como
      * defesa de tipo, sem inventar valor substituto.
      *
+     * ## Medida efetiva (Task 5 / Pacote 1A)
+     *
+     * `width_m`, `height_m` e `area_m2` são publicados a partir do **snapshot de
+     * custo** (`measures`), isto é, da medida que o motor realmente usou — não da
+     * coluna `quote_items.width_m`, que é só a declaração da linha. Publicar a
+     * declaração no lugar do efetivo faria a tela mostrar uma geometria que o
+     * número talvez não tenha usado (linha sem medida herdando a configuração).
+     *
+     * `measure_source` diz de onde a geometria veio (`line`/`configuration`/
+     * `none`). Snapshots gravados **antes** desta fase não têm `source`: eles só
+     * podiam ser resolvidos pela configuração (a medida de linha não existia),
+     * então a leitura devolve `configuration` — sem inferir nada do valor.
+     *
      * @return array<string, mixed>
      */
     public function itemToArray(QuoteItem $item): array
     {
         $cost = $item->costSnapshot;
         $price = $item->priceSnapshot;
+
+        // `measures` é JSON livre no banco (append-only, gravado por versões
+        // diferentes do produto): a leitura é defensiva e nunca presume chave.
+        $measures = is_array($cost?->measures) ? $cost->measures : [];
 
         return [
             'id' => (int) $item->id,
@@ -131,6 +155,10 @@ class QuotePresenter
             'quote_item_cost_snapshot_id' => (int) $item->quote_item_cost_snapshot_id,
             'quote_item_price_snapshot_id' => (int) $item->quote_item_price_snapshot_id,
             'quantity' => $cost === null ? null : (string) $cost->quantity,
+            'width_m' => $measures['width_m'] ?? null,
+            'height_m' => $measures['height_m'] ?? null,
+            'area_m2' => $measures['area_m2'] ?? null,
+            'measure_source' => $measures['source'] ?? QuoteItemMeasureResolver::SOURCE_CONFIGURATION,
             'cost_hash' => $cost?->cost_hash,
             'price_hash' => (string) $price?->price_hash,
             'pricing_policy_version_id' => $price?->pricing_policy_version_id === null

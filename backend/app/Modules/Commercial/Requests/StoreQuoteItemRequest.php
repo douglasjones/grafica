@@ -7,12 +7,29 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * GRAF-COM-B2-ORC-01 — inclusão de **item** no orçamento em rascunho.
  *
- * O corpo é **fechado** em quatro chaves:
+ * O corpo é **fechado** em seis chaves (as quatro originais mais a medida
+ * opcional da linha, Task 5 / Pacote 1A):
  *
  * ```json
  * { "quote_item_configuration_id": 7, "catalog_item_id": 3,
- *   "quantity": "1000", "pricing_policy_version_id": 2 }
+ *   "quantity": "1000", "pricing_policy_version_id": 2,
+ *   "width_m": "0.9000", "height_m": "1.2000" }
  * ```
+ *
+ * ## Medida da linha (`width_m`/`height_m`) — opcional, e **em par**
+ *
+ * A medida **declarada na linha** vence a da configuração
+ * (`QuoteItemMeasureResolver::forConfiguration()`: `linha > configuração >
+ * ausente`). Por isso ela é validada aqui, no mesmo vocabulário da configuração
+ * (`regex` de 4 casas + `gt:0`), e por isso as duas chaves são **ambas ou
+ * nenhuma**: aceitar só a largura produziria uma medida meio declarada, meio
+ * herdada, e a área derivada — que é a quantidade consumida pela regra de custo
+ * por área — deixaria de ter uma origem única legível no snapshot.
+ *
+ * O par **não** exige configuração sem medida: declarar as duas na linha sobre
+ * uma configuração que já tem medida é legítimo (é a mesma configuração
+ * reaproveitada em outro tamanho). Ausência das duas chaves mantém exatamente o
+ * comportamento anterior (medida da configuração, ou ausência).
  *
  * `pricing_policy_version_id` é opcional no **corpo**, mas obrigatória na
  * **conta**: sem ela a precificação recusa `422 pricing.policy_missing`
@@ -38,12 +55,14 @@ use Illuminate\Foundation\Http\FormRequest;
  */
 class StoreQuoteItemRequest extends FormRequest
 {
-    /** As quatro chaves aceitas. */
+    /** As seis chaves aceitas. */
     public const ACCEPTED_KEYS = [
         'quote_item_configuration_id',
         'catalog_item_id',
         'quantity',
         'pricing_policy_version_id',
+        'width_m',
+        'height_m',
     ];
 
     /**
@@ -71,6 +90,19 @@ class StoreQuoteItemRequest extends FormRequest
 
     private const QUANTITY_MESSAGE = 'A quantidade deve ser um número decimal com até 4 casas (ex.: 1000 ou 250.5).';
 
+    /**
+     * Medida em metros, no **mesmo** vocabulário da configuração
+     * (`StoreQuoteItemConfigurationRequest::MEASURE_PATTERN`): até 6 dígitos
+     * inteiros e até 4 casas, sem separador de milhar e sem notação científica.
+     *
+     * A escala é a da coluna (`decimal(10,4)`) e a da área derivada, o que mantém
+     * medida de linha e de configuração indistinguíveis depois de resolvidas.
+     */
+    public const MEASURE_PATTERN = '/^\d{1,6}(\.\d{1,4})?$/';
+
+    /** Recusa do par incompleto — a medida vale para o item inteiro. */
+    private const MEASURE_PAIR_MESSAGE = 'Informe largura e altura juntas, ou nenhuma das duas: a medida declarada vale para o item inteiro.';
+
     public function authorize(): bool
     {
         return true;
@@ -83,6 +115,12 @@ class StoreQuoteItemRequest extends FormRequest
             'catalog_item_id' => ['required', 'integer', 'min:1'],
             'quantity' => ['required', 'numeric', 'gt:0', 'regex:/^\d{1,10}(\.\d{1,4})?$/'],
             'pricing_policy_version_id' => ['nullable', 'integer', 'min:1'],
+            // `nullable` porque a medida da linha é opcional; `required_with`
+            // porque o par é indivisível (largura sem altura — ou o contrário —
+            // não é medida); `gt:0` porque zero não é medida (a ausência é
+            // `null`, nunca `0`).
+            'width_m' => ['nullable', 'required_with:height_m', 'numeric', 'regex:' . self::MEASURE_PATTERN, 'gt:0'],
+            'height_m' => ['nullable', 'required_with:width_m', 'numeric', 'regex:' . self::MEASURE_PATTERN, 'gt:0'],
         ];
     }
 
@@ -101,6 +139,14 @@ class StoreQuoteItemRequest extends FormRequest
             'quantity.regex' => self::QUANTITY_MESSAGE,
             'pricing_policy_version_id.integer' => 'A versão da política deve ser identificada por um número inteiro.',
             'pricing_policy_version_id.min' => 'A versão da política informada é inválida.',
+            'width_m.numeric' => 'A largura deve ser um número.',
+            'width_m.required_with' => self::MEASURE_PAIR_MESSAGE,
+            'width_m.gt' => 'A largura deve ser maior que zero.',
+            'width_m.regex' => 'Informe a largura como decimal com até 4 casas e sem separador de milhar (ex.: 0.9000).',
+            'height_m.numeric' => 'A altura deve ser um número.',
+            'height_m.required_with' => self::MEASURE_PAIR_MESSAGE,
+            'height_m.gt' => 'A altura deve ser maior que zero.',
+            'height_m.regex' => 'Informe a altura como decimal com até 4 casas e sem separador de milhar (ex.: 1.2000).',
         ];
     }
 

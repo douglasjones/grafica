@@ -33,6 +33,12 @@ use Tests\TestCase;
  * contrato na linha (`cost_created_at`, `cost_calculated_at`,
  * `price_calculated_at`) está refletido em `ITEM_KEYS`.
  *
+ * Task 5 / Pacote 1A acrescenta à linha quatro campos de **medida efetiva**
+ * (`width_m`, `height_m`, `area_m2`, `measure_source`), sempre lidos do
+ * snapshot de custo congelado. Também refletido em `ITEM_KEYS`; os números dos
+ * casos existentes não mudam, porque as configurações daqui não têm medida
+ * declarada e o motor não depende dela para calcular.
+ *
  * O caminho é o de **produção** e só ele: login real, token Sanctum,
  * `CompanyContext`, `module.permission:commercial.quotes,create|view`,
  * controller fino, `QuoteService` e, por baixo, os dois serviços donos do
@@ -87,7 +93,7 @@ class QuoteHttpTest extends TestCase
         'items',
     ];
 
-    /** Os dezessete campos da linha, na ordem do presenter. */
+    /** Os vinte e um campos da linha, na ordem do presenter. */
     private const ITEM_KEYS = [
         'id',
         'catalog_item_id',
@@ -95,6 +101,12 @@ class QuoteHttpTest extends TestCase
         'quote_item_cost_snapshot_id',
         'quote_item_price_snapshot_id',
         'quantity',
+        // Task 5 / Pacote 1A: medida efetiva congelada no snapshot de custo e a
+        // procedência dela (`line`/`configuration`/`none`). Aditivo.
+        'width_m',
+        'height_m',
+        'area_m2',
+        'measure_source',
         'cost_hash',
         'price_hash',
         'pricing_policy_version_id',

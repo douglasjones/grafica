@@ -4,6 +4,7 @@ namespace App\Modules\Commercial\Services;
 
 use App\Modules\Commercial\Models\PricingPolicyVersion;
 use App\Modules\Commercial\Models\QuoteItemCostSnapshot;
+use App\Modules\Commercial\Support\Cost\QuoteItemMeasureResolver;
 use App\Modules\Commercial\Support\Pricing\PricingCodes;
 use App\Modules\Commercial\Support\Pricing\PricingException;
 use App\Modules\Commercial\Support\Pricing\PricingMechanism;
@@ -78,8 +79,10 @@ final class QuoteItemPreviewService
      * Custo e preço que a inclusão produziria — sem persistir.
      *
      * @param  array<string, mixed>  $data  `quote_item_configuration_id`,
-     *                                      `catalog_item_id`, `quantity` e
+     *                                      `catalog_item_id`, `quantity`,
      *                                      `pricing_policy_version_id` (opcional)
+     *                                      e `width_m`/`height_m` (opcionais,
+     *                                      Task 5 / Pacote 1A)
      * @return array<string, mixed> envelope da prévia (ver o docblock da classe)
      *
      * @throws \App\Modules\Commercial\Support\ItemConfigurationException
@@ -97,7 +100,19 @@ final class QuoteItemPreviewService
             (int) $data['catalog_item_id']
         );
 
-        $trace = $this->assembler->trace($companyId, $configuration, $data['quantity']);
+        // Task 5 / Pacote 1A — a prévia passa a medida da linha pelo **mesmo**
+        // rastro da escrita (`CompositionAssembler::trace`), então o que a tela
+        // mostra antes de gravar é exatamente o que `QuoteService::addItem`
+        // congelaria: mesma resolução `linha > configuração > ausente`, mesmas
+        // regras por medida, mesmo `measures`. Uma prévia que ignorasse a medida
+        // da linha prometeria um número e gravaria outro.
+        $trace = $this->assembler->trace(
+            $companyId,
+            $configuration,
+            $data['quantity'],
+            QuoteItemMeasureResolver::lineMeasure($data, 'width_m'),
+            QuoteItemMeasureResolver::lineMeasure($data, 'height_m')
+        );
 
         /** @var array<string, mixed>|null $result */
         $result = is_array($trace['result']) ? $trace['result'] : null;
@@ -117,6 +132,11 @@ final class QuoteItemPreviewService
                 'total' => $result['totals']['total'] ?? null,
                 'unit_cost' => $result['totals']['unit_cost'] ?? null,
                 'calculated_at' => $result['calculated_at'] ?? null,
+                // A medida **efetiva** com a procedência — o mesmo bloco que o
+                // snapshot grava e que o `QuotePresenter` publica na leitura da
+                // linha. Publicado também quando o custo está bloqueado: a
+                // geometria que o motor tentou usar é diagnóstico, não resultado.
+                'measures' => $trace['measures'],
             ],
             'price' => null,
         ];
@@ -178,6 +198,9 @@ final class QuoteItemPreviewService
             'composition_hash' => (string) $result['composition_hash'],
             'cost_hash' => $result['cost_hash'] ?? null,
             'blockers' => [],
+            // A mesma medida efetiva que o snapshot persistido congelaria
+            // (Task 5 / Pacote 1A): prévia e escrita não podem divergir aqui.
+            'measures' => $trace['measures'],
             'result' => $result,
         ]);
 
