@@ -7,6 +7,7 @@
 | **Base da série** | `f36cbb8` (= `main`) |
 | **Natureza** | Somente documentação e artefatos de evidência. **Nenhum** código de produto, migration, seeder, dependência ou `frontend/` foi alterado. **Nenhuma** suíte de testes e **nenhuma** migration foi executada. |
 | **Veredito** | **CONCLUÍDO** — 7 redações aplicadas, varredura de segredos em **0 achados** no novo HEAD, os 2 commits da branch refeitos a partir de `f36cbb8` e `main`/`origin/main` intocadas. |
+| **Commit final da branch** | `d1f5a7f` (cadeia `f36cbb8` ← `5df184e` ← `f23b00d` ← `d1f5a7f`) |
 
 ---
 
@@ -287,4 +288,36 @@ nenhuma automação que lia esses artefatos; (3) só então encerrar o assunto.
   datas; a única diferença de conteúdo são as 7 redações.
 - `main` (`f36cbb8`) e `origin/main` (`f2af7b1`) **não** foram tocadas.
 - Os valores dos segredos **não** aparecem neste relatório nem em nenhum arquivo versionado.
+
+---
+
+## 11. Verificação pós-push (o que está no remoto agora)
+
+Push executado com lease explícita no valor antigo
+(`--force-with-lease=backup/comercial-2026-11-30:e83279f3a9…`):
+
+```
+To https://github.com/douglasjones/grafica.git
+ + e83279f...d1f5a7f backup/comercial-2026-11-30 -> backup/comercial-2026-11-30 (forced update)
+```
+
+| Ref | Antes do push | Depois do push |
+| --- | --- | --- |
+| `refs/heads/backup/comercial-2026-11-30` | `e83279f3a9…` | **`d1f5a7fc0d…`** |
+| `refs/heads/main` | `f2af7b155a…` | **`f2af7b155a…` (inalterada)** |
+
+Varredura feita **sobre o ref do remoto** (`origin/backup/comercial-2026-11-30`, após `fetch`):
+
+```
+revisao=origin/backup/comercial-2026-11-30
+arquivos_versionados=2237 varridos=1751 binarios_ignorados=0 grandes_ignorados=0
+arquivos_com_achado=0 achados=0
+```
+
+Três agulhas conferidas diretamente no remoto (`git grep -F -l … origin/backup/…`):
+id `32787`, meio da senha e fragmento percent-encoded — **ausentes** nos três casos.
+
+Estado local após tudo: `git status --porcelain` **vazio** (os `.sql`/`.tsv` de evidência passaram
+a ser ignorados pelas regras novas, não aparecem nem como `??`).
+
 
