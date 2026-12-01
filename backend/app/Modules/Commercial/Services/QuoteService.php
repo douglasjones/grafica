@@ -5,6 +5,7 @@ namespace App\Modules\Commercial\Services;
 use App\Modules\Commercial\Models\Customer;
 use App\Modules\Commercial\Models\Quote;
 use App\Modules\Commercial\Models\QuoteItem;
+use App\Modules\Commercial\Support\Cost\QuoteItemMeasureResolver;
 use App\Modules\Commercial\Support\Quote\QuoteCodes;
 use App\Modules\Commercial\Support\Quote\QuoteException;
 use App\Modules\Commercial\Support\Quote\QuoteItemSourceGate;
@@ -210,8 +211,11 @@ class QuoteService
      * antes do preço porque a precificação só aceita custo persistido.
      *
      * @param  array<string, mixed>  $data  `quote_item_configuration_id`,
-     *                                      `catalog_item_id`, `quantity` e
+     *                                      `catalog_item_id`, `quantity`,
      *                                      `pricing_policy_version_id` (opcional)
+     *                                      e `width_m`/`height_m` (opcionais,
+     *                                      Task 5 / Pacote 1A — medem a
+     *                                      **linha** e vencem a configuração)
      * @return array{quote: Quote, item: QuoteItem}
      *
      * @throws QuoteException orçamento inexistente/estrangeiro (404) ou fora de
@@ -253,7 +257,10 @@ class QuoteService
                 (int) $configuration->id,
                 $data['quantity'],
                 $userId,
-                $request
+                $request,
+                null,
+                QuoteItemMeasureResolver::lineMeasure($data, 'width_m'),
+                QuoteItemMeasureResolver::lineMeasure($data, 'height_m')
             );
 
             $price = $this->priceSnapshots->freeze(
@@ -271,6 +278,12 @@ class QuoteService
                 'quote_item_configuration_id' => (int) $configuration->id,
                 'quote_item_cost_snapshot_id' => (int) $cost->id,
                 'quote_item_price_snapshot_id' => (int) $price->id,
+                // Task 5 / Pacote 1A — só o que a linha **declarou**. `null` é
+                // "não declarou" e a linha herda a medida da configuração; nunca
+                // copiamos o valor efetivo para cá, senão a coluna passaria a
+                // ser uma segunda verdade do que o snapshot já congelou.
+                'width_m' => QuoteItemMeasureResolver::lineMeasure($data, 'width_m'),
+                'height_m' => QuoteItemMeasureResolver::lineMeasure($data, 'height_m'),
                 'created_by' => $userId,
                 'updated_by' => $userId,
             ]);

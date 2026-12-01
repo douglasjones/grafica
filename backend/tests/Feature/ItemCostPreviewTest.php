@@ -6,6 +6,7 @@ use App\Modules\Commercial\Models\ItemCostEffectRule;
 use App\Modules\Commercial\Models\QuoteItemConfiguration;
 use App\Modules\Commercial\Models\QuoteItemCostSnapshot;
 use App\Modules\Commercial\Support\CostRuleVocabulary;
+use App\Modules\Commercial\Support\Cost\QuoteItemMeasureResolver;
 use App\Modules\Commercial\Support\ItemCostCodes;
 use App\Modules\Materials\Models\Material;
 use App\Modules\TechnicalSheets\Services\TechnicalSheetCostService;
@@ -97,10 +98,13 @@ class ItemCostPreviewTest extends TestCase
         $this->assertSame((int) $fixture['version']->id, $composition['technical_sheet_version_id']);
         $this->assertSame([], $composition['applied_rules']);
         $this->assertSame([], $composition['substitutions']);
-        $this->assertSame([
+        // `measures` ganhou `source` no Pacote 1A (medida da linha > configuração
+        // > nenhuma — `QuoteItemMeasureResolver`).
+        $this->assertEquals([
             'width_m' => '0.9000',
             'height_m' => '0.5000',
             'area_m2' => '0.4500',
+            'source' => QuoteItemMeasureResolver::SOURCE_CONFIGURATION,
         ], $composition['measures']);
 
         // Paridade com L3: mesma conta pela rota da ficha (§5.4).

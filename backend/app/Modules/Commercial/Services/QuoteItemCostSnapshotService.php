@@ -81,7 +81,20 @@ final class QuoteItemCostSnapshotService
     /**
      * Grava um snapshot append-only da configuração para a quantidade `Q`.
      *
+     * ## Medida da linha (Task 5 / Pacote 1A)
+     *
+     * `$lineWidth`/`$lineHeight` são a medida declarada **na linha do orçamento**
+     * (`quote_items.width_m`/`height_m`). Quando informados, vencem a medida da
+     * configuração na resolução `linha > configuração > ausente`
+     * ({@see QuoteItemMeasureResolver::forConfiguration()}), e o `source`
+     * congelado em `measures` diz que a geometria veio da linha. O snapshot
+     * **solto** — congelamento pela configuração
+     * (`POST /configurations/{id}/snapshots`, `drift`) — continua chamando sem
+     * eles e mantém exatamente o comportamento anterior.
+     *
      * @param  int|null  $supersedesId  correção explícita: aponta o snapshot anterior (§6.5)
+     * @param  string|null  $lineWidth  medida da linha; `null` = herda a configuração
+     * @param  string|null  $lineHeight  medida da linha; `null` = herda a configuração
      *
      * @throws \App\Modules\Commercial\Support\ItemConfigurationException configuração de outra empresa (404)
      * @throws CostSnapshotRefused versão não ativa (409), R-16 sem composição (422) ou cadeia já fechada (409)
@@ -93,7 +106,9 @@ final class QuoteItemCostSnapshotService
         mixed $quantity,
         ?int $userId = null,
         ?Request $request = null,
-        ?int $supersedesId = null
+        ?int $supersedesId = null,
+        ?string $lineWidth = null,
+        ?string $lineHeight = null
     ): QuoteItemCostSnapshot {
         $configuration = $this->configurations->find($companyId, $configurationId);
 
@@ -103,13 +118,15 @@ final class QuoteItemCostSnapshotService
             $quantity,
             $userId,
             $request,
-            $supersedesId
+            $supersedesId,
+            $lineWidth,
+            $lineHeight
         ): QuoteItemCostSnapshot {
             $previous = $supersedesId !== null
                 ? $this->resolveSuperseded($companyId, $configuration, $supersedesId)
                 : null;
 
-            $trace = $this->assembler->trace($companyId, $configuration, $quantity);
+            $trace = $this->assembler->trace($companyId, $configuration, $quantity, $lineWidth, $lineHeight);
 
             $snapshot = $this->persist($companyId, $configuration, $quantity, $trace, $userId, $previous);
 
@@ -289,6 +306,13 @@ final class QuoteItemCostSnapshotService
             // relatório — a origem do consumo (`fixed`/`area`) é dado da regra e
             // não sobrevive à composição (F1) nem ao rastro de F4; reconstruí-la
             // aqui exigiria reler as regras e criaria segunda verdade.
+            //
+            // Task 5 / Pacote 1A: o bloco leva **também** `source` (a
+            // procedência da geometria, `line`/`configuration`/`none`), decidida
+            // por `QuoteItemMeasureResolver::forConfiguration()` e não inferida
+            // aqui. É o único acréscimo ao bloco, e ele não se confunde com
+            // `consumption_source`: aqui se registra **de onde veio a medida**,
+            // não como o insumo foi consumido.
             'measures' => $trace['measures'],
             'insumos' => $this->insumoRows($composition, $trace['insumos']),
             'blockers' => array_values($trace['blockers']),

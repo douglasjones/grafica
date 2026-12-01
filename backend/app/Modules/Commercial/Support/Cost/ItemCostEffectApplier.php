@@ -82,7 +82,8 @@ final class ItemCostEffectApplier
      * (`T-HS-01`) sem cópia defensiva extra.
      *
      * @param  array<int, ItemCostEffectRule>  $rules  regras ativas e com condição satisfeita
-     * @param  array<string, mixed>  $context  medidas da configuração (`width_m`/`height_m`), para `consumption_source = area`
+     * @param  array<string, mixed>  $context  medida **efetiva** (`width_m`/`height_m`, já resolvida por
+     *                                         `linha > configuração > ausente`), para `consumption_source = area`
      *
      * @throws ItemConfigurationException `409` conflito; `422` efeito não suportado / alvo fora da versão / medida ausente
      */

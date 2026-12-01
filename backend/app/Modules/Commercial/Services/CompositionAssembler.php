@@ -90,20 +90,36 @@ final class CompositionAssembler
      *     applied: AppliedCostComposition|null,
      *     insumos: CostInsumoMap,
      *     version: TechnicalSheetVersion,
-     *     measures: array{width_m: ?string, height_m: ?string, area_m2: ?string}
+     *     measures: array{width_m: ?string, height_m: ?string, area_m2: ?string, source: string}
      * }
+     *
+     * @param  string|null  $lineWidth  `quote_items.width_m` — medida declarada **na linha** (Task 5 / Pacote 1A)
+     * @param  string|null  $lineHeight  `quote_items.height_m`
      *
      * @throws \Illuminate\Validation\ValidationException quantidade não positiva
      * @throws \App\Modules\Commercial\Support\ItemConfigurationException regra inválida (§4.6)
      * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException ficha ou versão de outra empresa
      */
-    public function trace(int $companyId, QuoteItemConfiguration $configuration, mixed $quantity): array
-    {
+    public function trace(
+        int $companyId,
+        QuoteItemConfiguration $configuration,
+        mixed $quantity,
+        ?string $lineWidth = null,
+        ?string $lineHeight = null
+    ): array {
         $version = $this->pinnedVersion($companyId, $configuration);
 
+        // Task 5 / Pacote 1A — a medida é resolvida **uma vez** (`linha >
+        // configuração > ausente`) e é ela que alimenta o resto do rastro: as
+        // condições por medida, o consumo por área (`ItemCostEffectApplier`) e o
+        // `measures` congelado no snapshot. Uma segunda resolução em qualquer
+        // ponto abaixo seria a segunda verdade da mesma geometria.
+        $measures = $this->measureResolver->forConfiguration($configuration, $lineWidth, $lineHeight);
+
         // §4.5: condição por atributo e por medida só decide com dado real — as
-        // escolhas e as medidas vêm da configuração, nunca de default.
-        $context = CostRuleConditionEvaluator::contextFromConfiguration($configuration);
+        // escolhas vêm da configuração e as medidas da resolução acima, nunca de
+        // default.
+        $context = CostRuleConditionEvaluator::contextFromConfiguration($configuration, $measures);
 
         // §4.11 passos 1-5 em L3 (quantidade → D-5 → R-16 → projeção): nenhum
         // portão é reimplementado aqui.
@@ -147,10 +163,7 @@ final class CompositionAssembler
 
         return $trace + [
             'version' => $version,
-            'measures' => $this->measureResolver->measures(
-                $configuration->width_m !== null ? (string) $configuration->width_m : null,
-                $configuration->height_m !== null ? (string) $configuration->height_m : null,
-            ),
+            'measures' => $measures,
         ];
     }
 

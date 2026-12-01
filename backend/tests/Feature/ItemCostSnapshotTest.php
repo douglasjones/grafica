@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Modules\Commercial\Models\QuoteItemCostSnapshot;
 use App\Modules\Commercial\Services\QuoteItemCostSnapshotService;
 use App\Modules\Commercial\Support\Cost\CostSnapshotRefused;
+use App\Modules\Commercial\Support\Cost\QuoteItemMeasureResolver;
 use App\Modules\Commercial\Support\CostRuleVocabulary;
 use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
 use App\Modules\TechnicalSheets\Services\TechnicalSheetCostService;
@@ -76,10 +77,14 @@ class ItemCostSnapshotTest extends TestCase
         // Registro do que a execução usou (§6.2 / D-B1-10 opção a).
         $this->assertSame([], $snapshot->applied_rules);
         $this->assertSame([], $snapshot->substitutions);
-        $this->assertSame([
+        // `measures` ganhou `source` no Pacote 1A (medida da linha > configuração
+        // > nenhuma — `QuoteItemMeasureResolver`). `assertEquals` porque o MySQL
+        // normaliza a ordem das chaves de coluna JSON.
+        $this->assertEquals([
             'width_m' => '0.9000',
             'height_m' => '0.5000',
             'area_m2' => '0.4500',
+            'source' => QuoteItemMeasureResolver::SOURCE_CONFIGURATION,
         ], $snapshot->measures);
         $this->assertSame([], $snapshot->blockers);
 

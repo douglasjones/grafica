@@ -72,10 +72,24 @@ final class CostRuleConditionEvaluator
      * forma explícita se as medidas não vierem — o custo de uma leitura
      * silenciosa aqui seria uma regra de área decidindo sobre medida `null`.
      *
+     * ## Medida efetiva (Task 5 / Pacote 1A)
+     *
+     * Quando `$effectiveMeasures` é informado — o resultado de
+     * {@see QuoteItemMeasureResolver::forConfiguration()}, isto é,
+     * `linha > configuração > ausente` —, **é ele** que alimenta
+     * `width_m`/`height_m`. Sem o parâmetro o contexto é o histórico: as medidas
+     * da própria configuração. O parâmetro entra opcional de propósito, para que
+     * todo chamador que ainda raciocina por configuração
+     * (`CompositionAssembler::applyCostRules`) continue com a leitura anterior,
+     * sem medida de linha nenhuma.
+     *
+     * @param  array{width_m?: ?string, height_m?: ?string}|null  $effectiveMeasures
      * @return array{choices: array<int, array{option_id: ?int, value_number: ?string, value_boolean: ?bool}>, width_m: ?string, height_m: ?string}
      */
-    public static function contextFromConfiguration(QuoteItemConfiguration $configuration): array
-    {
+    public static function contextFromConfiguration(
+        QuoteItemConfiguration $configuration,
+        ?array $effectiveMeasures = null
+    ): array {
         $choices = [];
 
         $loaded = $configuration->relationLoaded('choices') ? $configuration->choices : collect();
@@ -91,10 +105,18 @@ final class CostRuleConditionEvaluator
             ];
         }
 
+        $width = $effectiveMeasures !== null
+            ? ($effectiveMeasures['width_m'] ?? null)
+            : ($configuration->width_m !== null ? (string) $configuration->width_m : null);
+
+        $height = $effectiveMeasures !== null
+            ? ($effectiveMeasures['height_m'] ?? null)
+            : ($configuration->height_m !== null ? (string) $configuration->height_m : null);
+
         return [
             'choices' => $choices,
-            'width_m' => $configuration->width_m !== null ? (string) $configuration->width_m : null,
-            'height_m' => $configuration->height_m !== null ? (string) $configuration->height_m : null,
+            'width_m' => $width,
+            'height_m' => $height,
         ];
     }
 
