@@ -1,0 +1,3 @@
+revisao=HEAD
+arquivos_versionados=2236 varridos=1750 binarios_ignorados=0 grandes_ignorados=0
+arquivos_com_achado=0 achados=0

@@ -1,0 +1,20 @@
+revisao=e83279f
+arquivos_versionados=2228 varridos=1742 binarios_ignorados=0 grandes_ignorados=0
+ACHADO R1-sanctum-token docs/reports/evidence/GRAF-COM-B1-FE-01-HOM-02/hom02-qa-r1.json:1203 (len=53)
+ACHADO R1-sanctum-token docs/reports/evidence/GRAF-COM-B1-FE-01-HOM-02/hom02-qa-r2.json:1176 (len=53)
+ACHADO R1-sanctum-token docs/reports/evidence/GRAF-COM-B1-FE-01-HOM-02/hom02-qa.json:1266 (len=53)
+ACHADO R1-sanctum-token docs/reports/evidence/GRAF-COM-B1-FUNC-01/smoke.txt:2 (len=54)
+ACHADO R4-senha-em-evidencia docs/reports/evidence/GRAF-COM-B1-HOM-B1-FLUXO-01/hom-b1-fluxo.json:108 (len=37)
+ACHADO R5-credencial-em-url docs/reports/evidence/GRAF-COM-B1-UX-ACEITE-01/uxaceite01-qa.json:194 (len=46)
+ACHADO R1-sanctum-token docs/reports/evidence/GRAF-COM-B2-ORC-02-HOM-01/hom01-qa.json:226 (len=53)
+regra R1-sanctum-token: 5
+regra R4-senha-em-evidencia: 1
+regra R5-credencial-em-url: 1
+arquivos_com_achado=7 achados=7
+ARQUIVO docs/reports/evidence/GRAF-COM-B1-FE-01-HOM-02/hom02-qa-r1.json
+ARQUIVO docs/reports/evidence/GRAF-COM-B1-FE-01-HOM-02/hom02-qa-r2.json
+ARQUIVO docs/reports/evidence/GRAF-COM-B1-FE-01-HOM-02/hom02-qa.json
+ARQUIVO docs/reports/evidence/GRAF-COM-B1-FUNC-01/smoke.txt
+ARQUIVO docs/reports/evidence/GRAF-COM-B1-HOM-B1-FLUXO-01/hom-b1-fluxo.json
+ARQUIVO docs/reports/evidence/GRAF-COM-B1-UX-ACEITE-01/uxaceite01-qa.json
+ARQUIVO docs/reports/evidence/GRAF-COM-B2-ORC-02-HOM-01/hom01-qa.json

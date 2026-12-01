@@ -114,3 +114,14 @@ id_ed25519*
 /__pycache__/
 .pytest_cache/
 Thumbs.db
+
+# ============================================================================
+# TAREFA 4 — Higiene de segurança (bloco aditivo)
+# Nenhum arquivo foi removido do disco: apenas regras de versionamento.
+# ============================================================================
+
+# --- Dumps SQL de evidência (levantamentos de banco que podem conter sessão/token) ---
+docs/reports/evidence/**/*.sql
+
+# --- Exportações de tokens de sessão para conferência manual ---
+*tokens*.tsv

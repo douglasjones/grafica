@@ -1,0 +1,3 @@
+revisao=f23b00d
+arquivos_versionados=2228 varridos=1742 binarios_ignorados=0 grandes_ignorados=0
+arquivos_com_achado=0 achados=0

@@ -1,0 +1,3 @@
+revisao=5df184e
+arquivos_versionados=2134 varridos=1706 binarios_ignorados=0 grandes_ignorados=0
+arquivos_com_achado=0 achados=0
