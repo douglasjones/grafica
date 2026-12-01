@@ -1,0 +1,783 @@
+{
+  "spec": "GRAF-IA-DEMO-02",
+  "ranAt": "2026-10-27T14:14:42.120Z",
+  "baseUrl": "http://localhost:8090",
+  "route": "/fichas-tecnicas",
+  "viewport": "1600x1000",
+  "loginMs": 8815,
+  "verifications": {
+    "total": 10,
+    "passed": 10
+  },
+  "assertions": {
+    "total": 80,
+    "passed": 80
+  },
+  "expectations": {
+    "q1": {
+      "status": 200,
+      "total": 8,
+      "codes": [
+        "HML-R13F42-MOA",
+        "HML-R13F42-MOB",
+        "HML-R13F42-MOC"
+      ],
+      "text": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+      "source": "GET /technical-sheets?status=active&per_page=100 · 8 registro(s)"
+    },
+    "q2": {
+      "searchStatus": 200,
+      "searchTotal": 1,
+      "sheetId": 32,
+      "sheetCode": "HML04B-LUM-407447",
+      "activeVersionId": 37,
+      "activeVersionNumber": 1,
+      "costStatus": 200,
+      "totals": {
+        "materials": "468.1800",
+        "time": "721.5000",
+        "setup": "180.0000",
+        "setup_stage": "180.0000",
+        "setup_resource": "0.0000",
+        "outsourced": "0.0000",
+        "total": "1369.6800",
+        "unit_cost": "456.560000"
+      },
+      "quantity": "3.0000",
+      "baseQuantity": "1.0000",
+      "baseUnit": "unit",
+      "text": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+      "source": "ficha 32 · versão 37 (nº 1) · Q=3 · lote base 1 unit"
+    },
+    "q4": {
+      "searchStatus": 200,
+      "searchTotal": 1,
+      "id": 3,
+      "code": "HML04B-ACM",
+      "name": "Placa ACM 3mm (04.B)",
+      "referenceCost": "187.4500",
+      "unitLabel": "Metro quadrado (m²)",
+      "text": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+      "source": "material 3 · HML04B-ACM"
+    },
+    "ambiguous": {
+      "status": 200,
+      "matched": 5,
+      "codes": [
+        "HML04B-DIG-407447",
+        "HML04B-407447",
+        "HML04B-ADE-407447",
+        "HML04B-ACM-407447",
+        "HML04B-LUM-407447"
+      ],
+      "text": "Encontrei 5 fichas para \"407447\": HML04B-DIG-407447 (Impressao digital — cartao de visita 4/4 407447), HML04B-407447 (Ficha homologacao 04.B 407447) e HML04B-ADE-407447 (Adesivacao veicular completa 407447). Qual delas você quer?",
+      "source": "GET /technical-sheets?q=407447 · 5 resultado(s)"
+    },
+    "notFound": {
+      "text": "Não encontrei ficha técnica para \"ZZZNAOEXISTE\". Diga o código ou o nome do produto.",
+      "source": "GET /technical-sheets?q=ZZZNAOEXISTE · 0 resultado(s)"
+    },
+    "outOfScope": {
+      "question": "Qual a previsão do tempo em São Paulo amanhã?",
+      "text": "Não tenho esse dado no sistema. Posso mostrar as fichas técnicas ativas, o custo de uma ficha por lote e o custo de um material."
+    },
+    "outOfRange": {
+      "question": "Qual o custo de 100 lotes da ficha LUM?",
+      "text": "Consigo calcular de 1 a 99 lotes por pergunta. Quantos lotes você quer?"
+    },
+    "missingTerm": {
+      "question": "Qual o custo da ficha?",
+      "text": "Qual ficha você quer consultar? Diga o código ou o nome do produto, como LUM."
+    }
+  },
+  "counters": {
+    "apiRequests": 24,
+    "apiErrors": 0,
+    "consoleErrors": 0,
+    "unsafeMethods": 1,
+    "unsafeLogin": 1,
+    "resourceOrigins": [
+      "http://localhost:8090",
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com"
+    ]
+  },
+  "failedAssertions": [],
+  "checks": {
+    "V1": {
+      "title": "Entrada global abre o painel com o conteúdo declarado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "entrada global presente no cabeçalho",
+          "ok": true,
+          "actual": {
+            "label": "Super AgenteEm breve"
+          },
+          "expected": null
+        },
+        {
+          "label": "painel montado",
+          "ok": true,
+          "actual": {
+            "opened": true,
+            "openAttempts": 1
+          },
+          "expected": null
+        },
+        {
+          "label": "contexto do painel é global",
+          "ok": true,
+          "actual": "global",
+          "expected": null
+        },
+        {
+          "label": "título é o Super Agente",
+          "ok": true,
+          "actual": "Super Agente",
+          "expected": null
+        },
+        {
+          "label": "selo Demonstração",
+          "ok": true,
+          "actual": "DEMONSTRAÇÃO",
+          "expected": null
+        },
+        {
+          "label": "rota do contexto é a rota atual",
+          "ok": true,
+          "actual": "Global · /fichas-tecnicas",
+          "expected": "Global · /fichas-tecnicas"
+        },
+        {
+          "label": "lead descreve as três consultas reais",
+          "ok": true,
+          "actual": "Eu falo e ouço em português do Brasil e respondo com os dados do próprio sistema: fichas técnicas ativas, custo estimado de uma ficha por lote e custo de um material.",
+          "expected": null
+        },
+        {
+          "label": "saudação do assistente",
+          "ok": true,
+          "actual": "Pergunte em voz alta ou por texto. Sei listar as fichas técnicas ativas, calcular o custo de uma ficha por lote e informar o custo de um material.",
+          "expected": null
+        },
+        {
+          "label": "estado inicial pronto para ouvir",
+          "ok": true,
+          "actual": "ready / Pronto para ouvir",
+          "expected": null
+        },
+        {
+          "label": "três perguntas de exemplo",
+          "ok": true,
+          "actual": [
+            "Quais fichas técnicas estão ativas?",
+            "Qual o custo de 3 lotes da ficha LUM?",
+            "Quanto custa o metro quadrado da placa ACM?"
+          ],
+          "expected": null
+        },
+        {
+          "label": "reconhecimento de voz disponível",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "síntese de voz disponível",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "microfone habilitado, sem aviso de indisponibilidade",
+          "ok": true,
+          "actual": {
+            "disabled": false,
+            "notice": ""
+          },
+          "expected": null
+        },
+        {
+          "label": "nota de consulta somente leitura",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "foco já dentro do painel",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "V2": {
+      "title": "Q1 — lista as fichas técnicas ativas com o total real",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "texto igual ao derivado da API",
+          "ok": true,
+          "actual": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+          "expected": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC."
+        },
+        {
+          "label": "intenção sheets.list",
+          "ok": true,
+          "actual": "sheets.list",
+          "expected": null
+        },
+        {
+          "label": "situação answered",
+          "ok": true,
+          "actual": "answered",
+          "expected": null
+        },
+        {
+          "label": "rodapé de origem com o total real",
+          "ok": true,
+          "actual": "GET /technical-sheets?status=active&per_page=100 · 8 registro(s)",
+          "expected": "GET /technical-sheets?status=active&per_page=100 · 8 registro(s)"
+        },
+        {
+          "label": "pergunta registrada como foi clicada",
+          "ok": true,
+          "actual": "Quais fichas técnicas estão ativas?",
+          "expected": null
+        },
+        {
+          "label": "fala idêntica ao texto exibido, em pt-BR",
+          "ok": true,
+          "actual": {
+            "text": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+            "lang": "pt-BR",
+            "voice": "Eddy (Portuguese (Brazil))"
+          },
+          "expected": null
+        },
+        {
+          "label": "uma única chamada, só de leitura, ao recurso certo",
+          "ok": true,
+          "actual": [
+            "/technical-sheets?status=active&per_page=100"
+          ],
+          "expected": null
+        },
+        {
+          "label": "campo de pergunta limpo e liberado",
+          "ok": true,
+          "actual": {
+            "readOnly": false,
+            "userTexts": 1
+          },
+          "expected": null
+        }
+      ]
+    },
+    "V3": {
+      "title": "Q2 — custo de 3 lotes da ficha LUM pela versão ativa",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "custo calculado pelo motor (status 200 na expectativa)",
+          "ok": true,
+          "actual": {
+            "status": 200,
+            "totals": {
+              "materials": "468.1800",
+              "time": "721.5000",
+              "setup": "180.0000",
+              "setup_stage": "180.0000",
+              "setup_resource": "0.0000",
+              "outsourced": "0.0000",
+              "total": "1369.6800",
+              "unit_cost": "456.560000"
+            }
+          },
+          "expected": null
+        },
+        {
+          "label": "texto igual ao derivado da API",
+          "ok": true,
+          "actual": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+          "expected": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote."
+        },
+        {
+          "label": "intenção sheets.cost",
+          "ok": true,
+          "actual": "sheets.cost",
+          "expected": null
+        },
+        {
+          "label": "situação answered",
+          "ok": true,
+          "actual": "answered",
+          "expected": null
+        },
+        {
+          "label": "rodapé de origem com ficha, versão, quantidade e lote base",
+          "ok": true,
+          "actual": "ficha 32 · versão 37 (nº 1) · Q=3 · lote base 1 unit",
+          "expected": "ficha 32 · versão 37 (nº 1) · Q=3 · lote base 1 unit"
+        },
+        {
+          "label": "fala idêntica ao texto exibido, em pt-BR",
+          "ok": true,
+          "actual": {
+            "text": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+            "lang": "pt-BR",
+            "voice": "Eddy (Portuguese (Brazil))"
+          },
+          "expected": null
+        },
+        {
+          "label": "três chamadas só de leitura: busca, detalhe e custo da versão ativa",
+          "ok": true,
+          "actual": [
+            "/technical-sheets?q=LUM&per_page=100",
+            "/technical-sheets/32",
+            "/technical-sheets/32/versions/37/cost?quantity=3"
+          ],
+          "expected": [
+            "/technical-sheets?q=LUM&per_page=100",
+            "/technical-sheets/32",
+            "/technical-sheets/32/versions/37/cost?quantity=3"
+          ]
+        }
+      ]
+    },
+    "V4": {
+      "title": "Q4 — custo de referência do material ACM",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "material encontrado na busca real",
+          "ok": true,
+          "actual": {
+            "status": 200,
+            "id": 3,
+            "code": "HML04B-ACM"
+          },
+          "expected": null
+        },
+        {
+          "label": "texto igual ao derivado da API",
+          "ok": true,
+          "actual": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+          "expected": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²)."
+        },
+        {
+          "label": "intenção materials.cost",
+          "ok": true,
+          "actual": "materials.cost",
+          "expected": null
+        },
+        {
+          "label": "situação answered",
+          "ok": true,
+          "actual": "answered",
+          "expected": null
+        },
+        {
+          "label": "rodapé de origem com id e código do material",
+          "ok": true,
+          "actual": "material 3 · HML04B-ACM",
+          "expected": "material 3 · HML04B-ACM"
+        },
+        {
+          "label": "fala idêntica ao texto exibido, em pt-BR",
+          "ok": true,
+          "actual": {
+            "text": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+            "lang": "pt-BR",
+            "voice": "Eddy (Portuguese (Brazil))"
+          },
+          "expected": null
+        },
+        {
+          "label": "uma única chamada, ao recurso de materiais (nenhuma ficha)",
+          "ok": true,
+          "actual": [
+            "/materials?search=ACM&per_page=50"
+          ],
+          "expected": null
+        }
+      ]
+    },
+    "V5": {
+      "title": "Termo com várias fichas pede refinamento e não consulta custo",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "a busca real devolve mais de uma ficha com o mesmo peso",
+          "ok": true,
+          "actual": {
+            "matched": 5,
+            "codes": [
+              "HML04B-DIG-407447",
+              "HML04B-407447",
+              "HML04B-ADE-407447",
+              "HML04B-ACM-407447",
+              "HML04B-LUM-407447"
+            ]
+          },
+          "expected": null
+        },
+        {
+          "label": "texto igual ao derivado da API (até três fichas, sem escolher)",
+          "ok": true,
+          "actual": "Encontrei 5 fichas para \"407447\": HML04B-DIG-407447 (Impressao digital — cartao de visita 4/4 407447), HML04B-407447 (Ficha homologacao 04.B 407447) e HML04B-ADE-407447 (Adesivacao veicular completa 407447). Qual delas você quer?",
+          "expected": "Encontrei 5 fichas para \"407447\": HML04B-DIG-407447 (Impressao digital — cartao de visita 4/4 407447), HML04B-407447 (Ficha homologacao 04.B 407447) e HML04B-ADE-407447 (Adesivacao veicular completa 407447). Qual delas você quer?"
+        },
+        {
+          "label": "situação needs_refinement",
+          "ok": true,
+          "actual": "needs_refinement",
+          "expected": null
+        },
+        {
+          "label": "rodapé de origem com o termo e a contagem",
+          "ok": true,
+          "actual": "GET /technical-sheets?q=407447 · 5 resultado(s)",
+          "expected": "GET /technical-sheets?q=407447 · 5 resultado(s)"
+        },
+        {
+          "label": "nenhuma consulta de custo foi feita",
+          "ok": true,
+          "actual": [
+            "/technical-sheets?q=407447&per_page=100"
+          ],
+          "expected": null
+        },
+        {
+          "label": "uma única chamada de busca",
+          "ok": true,
+          "actual": [
+            "/technical-sheets?q=407447&per_page=100"
+          ],
+          "expected": null
+        }
+      ]
+    },
+    "V6": {
+      "title": "Termo inexistente recebe recusa honesta com a origem da busca",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "texto igual ao derivado da API",
+          "ok": true,
+          "actual": "Não encontrei ficha técnica para \"ZZZNAOEXISTE\". Diga o código ou o nome do produto.",
+          "expected": "Não encontrei ficha técnica para \"ZZZNAOEXISTE\". Diga o código ou o nome do produto."
+        },
+        {
+          "label": "situação not_found",
+          "ok": true,
+          "actual": "not_found",
+          "expected": null
+        },
+        {
+          "label": "rodapé de origem mostra 0 resultado(s)",
+          "ok": true,
+          "actual": "GET /technical-sheets?q=ZZZNAOEXISTE · 0 resultado(s)",
+          "expected": "GET /technical-sheets?q=ZZZNAOEXISTE · 0 resultado(s)"
+        },
+        {
+          "label": "nenhuma chamada de custo",
+          "ok": true,
+          "actual": [
+            "/technical-sheets?q=ZZZNAOEXISTE&per_page=100"
+          ],
+          "expected": null
+        }
+      ]
+    },
+    "V7": {
+      "title": "Guardas locais respondem sem consultar a API",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "as três respostas chegaram",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "pergunta fora do escopo devolve a lista do que eu sei fazer",
+          "ok": true,
+          "actual": "Não tenho esse dado no sistema. Posso mostrar as fichas técnicas ativas, o custo de uma ficha por lote e o custo de um material.",
+          "expected": "Não tenho esse dado no sistema. Posso mostrar as fichas técnicas ativas, o custo de uma ficha por lote e o custo de um material."
+        },
+        {
+          "label": "fora do escopo: situação unsupported e sem rodapé de origem",
+          "ok": true,
+          "actual": {
+            "status": "unsupported",
+            "intent": "unknown",
+            "source": ""
+          },
+          "expected": null
+        },
+        {
+          "label": "quantidade acima do limite pede repetição",
+          "ok": true,
+          "actual": "Consigo calcular de 1 a 99 lotes por pergunta. Quantos lotes você quer?",
+          "expected": "Consigo calcular de 1 a 99 lotes por pergunta. Quantos lotes você quer?"
+        },
+        {
+          "label": "ficha sem termo pede o código ou o nome",
+          "ok": true,
+          "actual": "Qual ficha você quer consultar? Diga o código ou o nome do produto, como LUM.",
+          "expected": "Qual ficha você quer consultar? Diga o código ou o nome do produto, como LUM."
+        },
+        {
+          "label": "nenhuma requisição de API nas três guardas",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        }
+      ]
+    },
+    "V8": {
+      "title": "Respostas faladas em pt-BR com leitura interrompível",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "as respostas de Q1, Q2 e Q4 foram faladas",
+          "ok": true,
+          "actual": [
+            "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+            "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+            "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²)."
+          ],
+          "expected": null
+        },
+        {
+          "label": "o que é falado é igual ao que é exibido",
+          "ok": true,
+          "actual": [
+            "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+            "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+            "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²)."
+          ],
+          "expected": [
+            "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+            "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+            "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²)."
+          ]
+        },
+        {
+          "label": "todas as falas em pt-BR",
+          "ok": true,
+          "actual": [
+            "pt-BR",
+            "pt-BR",
+            "pt-BR"
+          ],
+          "expected": null
+        },
+        {
+          "label": "estado \"Respondendo em voz alta…\" com botão de parar",
+          "ok": true,
+          "actual": {
+            "state": "responding",
+            "stopVisible": true
+          },
+          "expected": null
+        },
+        {
+          "label": "parar a leitura devolve o estado pronto",
+          "ok": true,
+          "actual": {
+            "stoppedToReady": true,
+            "state": "ready"
+          },
+          "expected": null
+        },
+        {
+          "label": "o cancelamento da fala foi contabilizado pelo navegador",
+          "ok": true,
+          "actual": {
+            "before": 17,
+            "after": 19
+          },
+          "expected": null
+        },
+        {
+          "label": "nenhum erro de síntese exibido",
+          "ok": true,
+          "actual": "",
+          "expected": null
+        }
+      ]
+    },
+    "V9": {
+      "title": "Microfone responde sem travar o assistente",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "botão do microfone habilitado antes do clique",
+          "ok": true,
+          "actual": false,
+          "expected": null
+        },
+        {
+          "label": "clique no microfone resolve em ouvir ou avisar",
+          "ok": true,
+          "actual": {
+            "resolved": true,
+            "listening": false,
+            "error": "O navegador bloqueou o microfone. Autorize o acesso ao microfone e tente de novo, ou digite a pergunta."
+          },
+          "expected": null
+        },
+        {
+          "label": "se ouviu, o botão passou a \"Parar de ouvir\"",
+          "ok": true,
+          "actual": {
+            "listening": false,
+            "label": "Falar a pergunta"
+          },
+          "expected": null
+        },
+        {
+          "label": "se não pôde ouvir, a mensagem é honesta e em português",
+          "ok": true,
+          "actual": "O navegador bloqueou o microfone. Autorize o acesso ao microfone e tente de novo, ou digite a pergunta.",
+          "expected": null
+        },
+        {
+          "label": "estado final pronto para ouvir (nunca preso em \"Ouvindo…\")",
+          "ok": true,
+          "actual": "ready",
+          "expected": null
+        },
+        {
+          "label": "o microfone não disparou nenhuma consulta",
+          "ok": true,
+          "actual": 0,
+          "expected": null
+        },
+        {
+          "label": "assistente continua respondendo por texto depois do microfone",
+          "ok": true,
+          "actual": "Qual ficha você quer consultar? Diga o código ou o nome do produto, como LUM.",
+          "expected": "Qual ficha você quer consultar? Diga o código ou o nome do produto, como LUM."
+        }
+      ]
+    },
+    "V10": {
+      "title": "Rodada somente leitura, sem erros e com o painel fechando limpo",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel fechado e assistente desmontado",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "único método não seguro foi o login da tela",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "login feito uma vez pela tela",
+          "ok": true,
+          "actual": [
+            {
+              "step": "login",
+              "method": "POST",
+              "url": "http://localhost:8090/api/v1/auth/login"
+            }
+          ],
+          "expected": null
+        },
+        {
+          "label": "nenhuma resposta de API com erro",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "nenhum erro no console",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "todas as chamadas de API no próprio sistema",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "recursos externos limitados às fontes web já usadas pelo layout",
+          "ok": true,
+          "actual": [
+            "http://localhost:8090",
+            "https://fonts.googleapis.com",
+            "https://fonts.gstatic.com"
+          ],
+          "expected": [
+            "http://localhost:8090",
+            "https://fonts.googleapis.com",
+            "https://fonts.gstatic.com"
+          ]
+        },
+        {
+          "label": "nenhuma origem de terceiros fora das fontes web",
+          "ok": true,
+          "actual": [],
+          "expected": [
+            "http://localhost:8090",
+            "https://fonts.googleapis.com",
+            "https://fonts.gstatic.com"
+          ]
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-painel-aberto.png",
+    "02-q1-lista-ativas.png",
+    "03-q2-custo-3-lotes.png",
+    "04-q4-custo-material.png",
+    "05-ambiguidade-407447.png",
+    "06-nao-encontrado.png",
+    "07-guardas-locais.png",
+    "08-leitura-interrompida.png",
+    "09-microfone.png"
+  ]
+}

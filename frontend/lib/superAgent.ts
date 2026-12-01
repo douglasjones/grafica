@@ -17,8 +17,15 @@ export type SuperAgentContext = {
 /** Nome público do recurso. */
 export const SUPER_AGENT_NAME = 'Super Agente'
 
-/** Indicador de disponibilidade exibido na entrada e no painel. */
-export const SUPER_AGENT_STATUS_LABEL = 'Em breve'
+/**
+ * Indicador de disponibilidade exibido na entrada e no painel.
+ *
+ * GRAF-IA-DEMO-04: era `Em breve`, rótulo legado de quando o assistente ainda
+ * não respondia (o painel já responde desde o GRAF-IA-DEMO-02). O gatilho,
+ * global e contextual, passa a anunciar o mesmo que o painel: demonstração
+ * controlada em funcionamento.
+ */
+export const SUPER_AGENT_STATUS_LABEL = 'Demonstração'
 
 /** Identificador do diálogo usado por `aria-controls` no gatilho. */
 export const SUPER_AGENT_PANEL_ID = 'super-agent-panel'

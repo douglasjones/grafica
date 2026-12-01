@@ -1,0 +1,478 @@
+{
+  "spec": "GRAF-IA-DEMO-04A",
+  "startedAt": "2026-10-27T16:29:57.045Z",
+  "finishedAt": "2026-10-27T16:30:39.130Z",
+  "baseUrl": "http://localhost:8090",
+  "route": "/fichas-tecnicas",
+  "viewport": "1600x1000",
+  "expect": {
+    "activeTotal": 8,
+    "lum": {
+      "id": 32,
+      "code": "HML04B-LUM-407447",
+      "name": "Letreiro luminoso em LED 407447",
+      "activeVersionId": 37,
+      "costStatus3": 200,
+      "total3": "1369.6800",
+      "costStatus2": 200,
+      "total2": "913.1200"
+    },
+    "literal": {
+      "lmu": 0,
+      "mll": 0,
+      "number": 0
+    },
+    "material": {
+      "id": 3,
+      "code": "HML04B-ACM",
+      "referenceCost": "187.4500"
+    }
+  },
+  "totals": {
+    "checks": 6,
+    "passed": 6,
+    "failed": 0,
+    "assertions": 40,
+    "failedAssertions": 0
+  },
+  "requests": 30,
+  "voice": {
+    "label": "Voz: Luciana (pt-BR)",
+    "quality": "preferred",
+    "ptBrVoices": [
+      {
+        "name": "Eddy (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Flo (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Grandma (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Grandpa (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Luciana",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Reed (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Rocko (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Sandy (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Shelley (Portuguese (Brazil))",
+        "lang": "pt-BR"
+      },
+      {
+        "name": "Google português do Brasil",
+        "lang": "pt-BR"
+      }
+    ]
+  },
+  "speech": {
+    "utterances": 7,
+    "started": 7,
+    "ended": 0,
+    "cancels": 13,
+    "reads": 24,
+    "errors": [
+      "interrupted",
+      "interrupted",
+      "interrupted",
+      "interrupted",
+      "interrupted",
+      "interrupted",
+      "interrupted"
+    ]
+  },
+  "writes": [
+    {
+      "step": "login-1",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login"
+    }
+  ],
+  "consoleErrors": [],
+  "apiErrors": [],
+  "checks": {
+    "V1": {
+      "title": "primeira fala em pt-BR, voz brasileira escolhida e `start` real do navegador",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel aberto pela entrada global",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Chrome expõe voz pt-BR nesta máquina",
+          "ok": true,
+          "actual": "Eddy (Portuguese (Brazil)) (pt-BR), Flo (Portuguese (Brazil)) (pt-BR), Grandma (Portuguese (Brazil)) (pt-BR), Grandpa (Portuguese (Brazil)) (pt-BR), Luciana (pt-BR), Reed (Portuguese (Brazil)) (pt-BR), Rocko (Portuguese (Brazil)) (pt-BR), Sandy (Portuguese (Brazil)) (pt-BR), Shelley (Portuguese (Brazil)) (pt-BR), Google português do Brasil (pt-BR)",
+          "expected": "pelo menos 1"
+        },
+        {
+          "label": "painel anuncia qualidade de voz brasileira (não \"none\")",
+          "ok": true,
+          "actual": "preferred",
+          "expected": "preferred | brazilian"
+        },
+        {
+          "label": "pergunta Q1 respondida pela API real",
+          "ok": true,
+          "actual": {
+            "replied": true,
+            "status": "answered",
+            "total": 8
+          },
+          "expected": {
+            "replied": true,
+            "status": "answered",
+            "total": 8
+          }
+        },
+        {
+          "label": "utterance enviada com lang pt-BR",
+          "ok": true,
+          "actual": "pt-BR",
+          "expected": "pt-BR"
+        },
+        {
+          "label": "voz brasileira resolvida antes de falar (o defeito era voz nula)",
+          "ok": true,
+          "actual": {
+            "voice": "Luciana",
+            "voiceLang": "pt-BR"
+          },
+          "expected": "voz pt-BR"
+        },
+        {
+          "label": "navegador disparou `start` (a fala realmente começou)",
+          "ok": true,
+          "actual": 1793118606300,
+          "expected": "timestamp de start"
+        },
+        {
+          "label": "painel voltou a pronto sozinho (fim pelo `end` ou pelo vigia de fim)",
+          "ok": true,
+          "actual": {
+            "state": "ready",
+            "utterances": 1,
+            "endEvents": 0
+          },
+          "expected": "ready"
+        },
+        {
+          "label": "nenhum erro de síntese",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "V2": {
+      "title": "lista de vozes vazia na primeira leitura: a voz é resolvida na hora da fala",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "produto perguntou `getVoices()` e recebeu lista vazia",
+          "ok": true,
+          "actual": 2,
+          "expected": "> 0"
+        },
+        {
+          "label": "resposta de custo veio do motor real",
+          "ok": true,
+          "actual": {
+            "status": "answered",
+            "esperado": "R$ 1.369,68"
+          },
+          "expected": {
+            "status": "answered",
+            "esperado": "R$ 1.369,68"
+          }
+        },
+        {
+          "label": "fala só saiu depois do `voiceschanged` (esperou em vez de falar sem voz)",
+          "ok": true,
+          "actual": {
+            "armedAt": 1793118617605,
+            "releasedAt": 1793118619626,
+            "speakAt": 1793118619627
+          },
+          "expected": "speak ≥ voiceschanged"
+        },
+        {
+          "label": "mesmo assim escolheu voz brasileira (antes: voz nula → inglês)",
+          "ok": true,
+          "actual": {
+            "voice": "Luciana",
+            "voiceLang": "pt-BR"
+          },
+          "expected": "voz pt-BR"
+        },
+        {
+          "label": "lang da utterance continua pt-BR",
+          "ok": true,
+          "actual": "pt-BR",
+          "expected": "pt-BR"
+        },
+        {
+          "label": "`start` real disparado (fala não ficou presa)",
+          "ok": true,
+          "actual": 1793118619660,
+          "expected": "timestamp de start"
+        }
+      ]
+    },
+    "V3": {
+      "title": "cancelar a leitura e perguntar de novo: a nova fala inicia (antes ficava presa)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "a resposta do material estava sendo lida quando o roteiro cancelou",
+          "ok": true,
+          "actual": {
+            "started": true,
+            "state": "responding"
+          },
+          "expected": {
+            "started": true,
+            "state": "responding"
+          }
+        },
+        {
+          "label": "\"Parar leitura\" devolveu o painel a pronto",
+          "ok": true,
+          "actual": "ready",
+          "expected": "ready"
+        },
+        {
+          "label": "o cancelamento passou pelo `speechSynthesis.cancel()`",
+          "ok": true,
+          "actual": 6,
+          "expected": "≥ 1"
+        },
+        {
+          "label": "a nova pergunta foi respondida",
+          "ok": true,
+          "actual": "answered",
+          "expected": "answered"
+        },
+        {
+          "label": "a nova utterance saiu só depois do dreno da fila",
+          "ok": true,
+          "actual": {
+            "drainMs": 648,
+            "speakAt": 1793118622703,
+            "lastCancelAt": 1793118622055
+          },
+          "expected": "speak ≥ cancel"
+        },
+        {
+          "label": "o navegador disparou `start` na nova fala (defeito: aceita e sem start)",
+          "ok": true,
+          "actual": 1793118622711,
+          "expected": "timestamp de start"
+        },
+        {
+          "label": "voz brasileira e lang pt-BR preservados após o cancelamento",
+          "ok": true,
+          "actual": {
+            "lang": "pt-BR",
+            "voice": "Luciana"
+          },
+          "expected": {
+            "lang": "pt-BR",
+            "voice": "voz pt-BR"
+          }
+        },
+        {
+          "label": "painel volta a pronto sozinho ao terminar a fala",
+          "ok": true,
+          "actual": "ready",
+          "expected": "ready"
+        }
+      ]
+    },
+    "V4": {
+      "title": "a busca literal por \"lmu\" devolve 0 e o assistente chega ao LUM anunciando a interpretação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "API real: `/technical-sheets?q=lmu` devolve zero",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "a mesma busca foi feita pelo painel (nada foi inventado no cliente)",
+          "ok": true,
+          "actual": [
+            "/technical-sheets?q=lmu&per_page=100"
+          ],
+          "expected": "≥ 1 requisição ?q=lmu"
+        },
+        {
+          "label": "resposta começa anunciando a interpretação",
+          "ok": true,
+          "actual": "Interpretei \"lmu\" como HML04B-LUM-407447 (Letreiro luminoso em LED 407447). A ficha HML04B-LUM-407447, versão 1, custa R",
+          "expected": "Interpretei \"lmu\" como HML04B-LUM-407447 (…). …"
+        },
+        {
+          "label": "custo é o da versão ativa do LUM (motor real, 3 lotes)",
+          "ok": true,
+          "actual": {
+            "status": "answered",
+            "total": "R$ 1.369,68"
+          },
+          "expected": {
+            "status": "answered",
+            "total": "R$ 1.369,68"
+          }
+        },
+        {
+          "label": "rastreabilidade cita interpretação e código casado",
+          "ok": true,
+          "actual": "ficha 32 · versão 37 (nº 1) · Q=3 · lote base 1 unit · interpretação \"lmu\" → HML04B-LUM-407447",
+          "expected": "interpretação \"lmu\" → HML04B-LUM-407447"
+        },
+        {
+          "label": "a fala também começa pela interpretação (quem ouve sabe o que foi entendido)",
+          "ok": true,
+          "actual": "Interpretei lmu como HML04B LUM 407447 (Letreiro luminoso em LED 407447). A ficha HML04B L",
+          "expected": "Interpretei lmu … HML04B-LUM-407447 … (texto de fala normalizado)"
+        },
+        {
+          "label": "interpretação foi falada em pt-BR e iniciou",
+          "ok": true,
+          "actual": {
+            "started": true,
+            "lang": "pt-BR"
+          },
+          "expected": {
+            "started": true,
+            "lang": "pt-BR"
+          }
+        }
+      ]
+    },
+    "V5": {
+      "title": "\"mll\" chega ao LUM; número ditado sozinho não é reparado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "API real: `/technical-sheets?q=mll` devolve zero",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "\"mll\" é interpretado como o código do LUM (e não como o prefixo `hml`)",
+          "ok": true,
+          "actual": "Interpretei \"mll\" como HML04B-LUM-407447 (Letreiro luminoso em LED 407447). A ficha HML04B-LUM-407447, versão 1, custa R",
+          "expected": "Interpretei \"mll\" como HML04B-LUM-407447 (…). …"
+        },
+        {
+          "label": "custo de 2 lotes é o do motor real",
+          "ok": true,
+          "actual": {
+            "status": "answered",
+            "total": "R$ 913,12"
+          },
+          "expected": {
+            "status": "answered",
+            "total": "R$ 913,12"
+          }
+        },
+        {
+          "label": "API real: `/technical-sheets?q=555999` devolve zero",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "número ditado sozinho continua pedindo o código (sem chute)",
+          "ok": true,
+          "actual": {
+            "status": "not_found",
+            "text": "Não encontrei ficha técnica para \"555999\". Diga o código ou o nome do produto."
+          },
+          "expected": {
+            "status": "not_found",
+            "text": "não encontrei ficha para \"555999\""
+          }
+        }
+      ]
+    },
+    "R1": {
+      "title": "rodada só de leitura: nenhuma escrita de negócio",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "única requisição não segura é o login",
+          "ok": true,
+          "actual": [
+            "POST http://localhost:8090/api/v1/auth/login"
+          ],
+          "expected": [
+            "POST http://localhost:8090/api/v1/auth/login"
+          ]
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "nenhuma resposta de API com erro",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "nenhum erro de síntese além dos cancelamentos que o roteiro pediu",
+          "ok": true,
+          "actual": [
+            "interrupted",
+            "interrupted",
+            "interrupted",
+            "interrupted",
+            "interrupted",
+            "interrupted",
+            "interrupted"
+          ],
+          "expected": "somente \"interrupted\" (cancelamentos do roteiro)"
+        },
+        {
+          "label": "painel terminou em pronto",
+          "ok": true,
+          "actual": "ready",
+          "expected": "ready"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-primeira-fala-ptbr.png",
+    "02-vozes-tardias.png",
+    "03-cancelar-e-falar.png",
+    "04-lmu-interpretado.png",
+    "05-mll-interpretado.png",
+    "06-rodada-final.png"
+  ]
+}

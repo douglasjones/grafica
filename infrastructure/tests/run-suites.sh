@@ -154,6 +154,55 @@ assert_scope() {
   case "$SECRETS_DIR" in
     "$REPO_ROOT"/*) fail "diretorio de segredos dentro do repositorio: $SECRETS_DIR" ;;
   esac
+
+  # Exclusao mutua DEV x TESTE (SPEC GRAF-INFRA-01-B). O `teardown` fica de
+  # fora: ele remove apenas os recursos do proprio TESTE e precisa continuar
+  # disponivel mesmo com o DEV no ar.
+  if [[ "$MODE" != "teardown" ]]; then
+    assert_dev_environment_stopped
+  fi
+}
+
+# ------------------------------- exclusao mutua DEV x TESTE (GRAF-INFRA-01-B)
+# DEV e TESTE nunca rodam ao mesmo tempo. Esta recusa APENAS ABORTA: nenhum
+# container do DEV e parado, reiniciado ou alterado, e nenhum recurso de banco,
+# volume ou rede e tocado — a deteccao usa somente `docker ps` (leitura).
+DEV_COMPOSE_PROJECT="gpros-grafica-dev"
+DEV_CONTAINER_PREFIX="gpros_grafica_dev_"
+
+# Ambiente de DESENVOLVIMENTO ativo? Duas provas independentes:
+#   1. label automatica do Compose v2 do projeto `gpros-grafica-dev`;
+#   2. prefixo de nomes `gpros_grafica_dev_` (cobre subida sem `-p`).
+dev_environment_running() {
+  local running
+
+  running="$(docker ps --quiet \
+    --filter "label=com.docker.compose.project=$DEV_COMPOSE_PROJECT" 2>/dev/null || true)"
+  if [[ -n "$running" ]]; then
+    return 0
+  fi
+
+  running="$(docker ps --quiet \
+    --filter "name=^/${DEV_CONTAINER_PREFIX}" 2>/dev/null || true)"
+  if [[ -n "$running" ]]; then
+    return 0
+  fi
+
+  return 1
+}
+
+assert_dev_environment_stopped() {
+  # Fail-closed: sem docker nao ha como provar que o DEV esta parado.
+  require_cmd docker
+
+  if dev_environment_running; then
+    local names
+    names="$(docker ps --filter "name=^/${DEV_CONTAINER_PREFIX}" \
+      --format '{{.Names}}' 2>/dev/null | tr '\n' ' ' || true)"
+    fail "ambiente de DESENVOLVIMENTO ativo (${names:-projeto $DEV_COMPOSE_PROJECT}): DEV e TESTE sao MUTUAMENTE EXCLUSIVOS (GRAF-INFRA-01-B). Nada foi parado. Encerre o DEV conscientemente (docker compose -p $DEV_COMPOSE_PROJECT stop) e repita."
+  fi
+
+  info "ambiente de desenvolvimento: parado (exclusao mutua DEV x TESTE verificada)"
 }
 
 # ------------------------------------------------------------------- credenciais

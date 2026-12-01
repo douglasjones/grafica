@@ -6,7 +6,17 @@
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:super-agent": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/superAgentDemo.test.mjs tests/superAgentVoice.test.mjs",
+    "test:item-configuration": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/itemConfiguration.test.mjs",
+    "test:item-cost-rule": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/itemCostRule.test.mjs",
+    "test:item-configuration-preview": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/itemConfigurationPreview.test.mjs",
+    "test:item-configuration-copy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/itemConfigurationCopy.test.mjs",
+    "test:pricing-policy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/pricingPolicy.test.mjs",
+    "test:pricing-policy-detail": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/pricingPolicyDetail.test.mjs",
+    "test:pricing-policy-create": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/pricingPolicyCreate.test.mjs",
+    "test:pricing-policy-version": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/pricingPolicyVersion.test.mjs",
+    "test:commercial-quote": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/commercialQuote.test.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

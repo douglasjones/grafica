@@ -449,11 +449,14 @@ class CoreContractStructureTest extends TestCase
             );
         }
 
-        // A cadeia oficial do provisionamento (RESUMO: `gpros:provision-core`) mantém a
-        // ordem de dependência — agora sob a responsabilidade de `CoreProvisionSeeder`.
-        $coreSeeder = $this->source('database/seeders/CoreProvisionSeeder.php');
-        preg_match_all('/([A-Za-z_][A-Za-z0-9_]*)::class/', $coreSeeder, $coreMatches);
-        $coreSeeders = $coreMatches[1];
+        // A cadeia oficial do provisionamento mantém a ordem de dependência.
+        // G-2 / ERR-01 `DG-01`: a cadeia do catálogo foi extraída para
+        // `InstanceCatalogSeeder` (porta única compartilhada por
+        // `gpros:provision-core` e `gpros:provision-instance`), e
+        // `CoreProvisionSeeder` passou a chamá-la em vez de repetir as camadas.
+        $instanceCatalogSeeder = $this->source('database/seeders/InstanceCatalogSeeder.php');
+        preg_match_all('/([A-Za-z_][A-Za-z0-9_]*)::class/', $instanceCatalogSeeder, $catalogMatches);
+        $catalogSeeders = $catalogMatches[1];
 
         $coreOrder = [
             'PlanSeeder',
@@ -464,8 +467,8 @@ class CoreContractStructureTest extends TestCase
 
         $previousPosition = -1;
         foreach ($coreOrder as $seeder) {
-            $position = array_search($seeder, $coreSeeders, true);
-            $this->assertNotFalse($position, "Core seeder must remain in CoreProvisionSeeder: {$seeder}");
+            $position = array_search($seeder, $catalogSeeders, true);
+            $this->assertNotFalse($position, "Catalog seeder must remain in InstanceCatalogSeeder: {$seeder}");
             $this->assertGreaterThan($previousPosition, $position, "Unexpected dependency order for {$seeder}");
             $this->assertFileExists(
                 $this->backendPath('database/seeders/' . $seeder . '.php'),
@@ -473,6 +476,12 @@ class CoreContractStructureTest extends TestCase
             );
             $previousPosition = $position;
         }
+
+        $this->assertStringContainsString(
+            'InstanceCatalogSeeder::class',
+            $this->source('database/seeders/CoreProvisionSeeder.php'),
+            'CoreProvisionSeeder deve consumir a cadeia única do catálogo (G-2 / DG-01)'
+        );
 
         foreach (['CoreModuleSeeder', 'CoreAvailableServicesSeeder', 'CoreProvisionSeeder'] as $coreSeederFile) {
             $this->assertFileExists(

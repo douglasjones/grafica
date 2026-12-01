@@ -72,6 +72,12 @@ class BusinessDomainLegacyRemovalTest extends TestCase
         'commercial.configurations',
         'commercial.cost_rules',
         'commercial.customers',
+        // GRAF-COM-B1 F6-B (M-C): escopo da política de precificação, sem rota.
+        // GRAF-COM-B2 DEV-07 (R9): escopo da formação de preço, sem rota.
+        'commercial.pricing',
+        'commercial.pricing_policies',
+        // GRAF-COM-B2-ORC-01: escopo do orçamento em rascunho, sem rota.
+        'commercial.quotes',
         'cpanel',
         'dashboard',
         'global-settings',

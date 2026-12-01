@@ -1,0 +1,309 @@
+{
+  "generatedAt": "2026-10-27T18:00:36.861Z",
+  "api": "http://localhost:8090/api/v1",
+  "catalog": [
+    {
+      "id": 181,
+      "code": "HML-R13F42-MOA",
+      "status": "active",
+      "activeVersion": 211
+    },
+    {
+      "id": 182,
+      "code": "HML-R13F42-MOB",
+      "status": "active",
+      "activeVersion": 212
+    },
+    {
+      "id": 183,
+      "code": "HML-R13F42-MOC",
+      "status": "active",
+      "activeVersion": 213
+    },
+    {
+      "id": 30,
+      "code": "HML04B-DIG-407447",
+      "status": "active",
+      "activeVersion": 44
+    },
+    {
+      "id": 28,
+      "code": "HML04B-407447",
+      "status": "active",
+      "activeVersion": 43
+    },
+    {
+      "id": 33,
+      "code": "HML04B-ADE-407447",
+      "status": "active",
+      "activeVersion": 38
+    },
+    {
+      "id": 31,
+      "code": "HML04B-ACM-407447",
+      "status": "active",
+      "activeVersion": 36
+    },
+    {
+      "id": 32,
+      "code": "HML04B-LUM-407447",
+      "status": "active",
+      "activeVersion": 37
+    }
+  ],
+  "expectations": {
+    "lumTotal3": "R$ 1.369,68",
+    "lumTotal2": "R$ 913,12",
+    "acmTotal3": "R$ 908,34",
+    "material": "R$ 187,45"
+  },
+  "replies": [
+    {
+      "question": "Quais fichas técnicas estão ativas?",
+      "status": "answered",
+      "intent": "sheets.list",
+      "text": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+      "source": "GET /technical-sheets?status=active&per_page=100 · 8 registro(s)"
+    },
+    {
+      "question": "Qual o custo de 3 lotes da ficha mu?",
+      "status": "needs_refinement",
+      "intent": "sheets.cost",
+      "text": "Não tenho certeza de qual ficha é \"mu\". Pelo que foi ditado, poderia ser HML04B-LUM-407447 (Letreiro luminoso em LED 407447). Repita o código completo ou o nome do produto — eu não calculo custo sem ter certeza da ficha.",
+      "source": "GET /technical-sheets?q=mu · 1 resultado(s) · identificação incerta (fragment)"
+    },
+    {
+      "question": "Qual o custo de 3 lotes da ficha lum?",
+      "status": "answered",
+      "intent": "sheets.cost",
+      "text": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+      "source": "ficha 32 · versão 37 (nº 1) · Q=3 · lote base 1 unit"
+    },
+    {
+      "question": "Qual o custo de 2 lotes da ficha lmu?",
+      "status": "answered",
+      "intent": "sheets.cost",
+      "text": "Interpretei \"lmu\" como HML04B-LUM-407447 (Letreiro luminoso em LED 407447). A ficha HML04B-LUM-407447, versão 1, custa R$ 913,12 para 2 lotes — R$ 456,56 por lote.",
+      "source": "ficha 32 · versão 37 (nº 1) · Q=2 · lote base 1 unit · interpretação \"lmu\" → HML04B-LUM-407447"
+    },
+    {
+      "question": "Qual o custo de 2 lotes da ficha mll?",
+      "status": "answered",
+      "intent": "sheets.cost",
+      "text": "Interpretei \"mll\" como HML04B-LUM-407447 (Letreiro luminoso em LED 407447). A ficha HML04B-LUM-407447, versão 1, custa R$ 913,12 para 2 lotes — R$ 456,56 por lote.",
+      "source": "ficha 32 · versão 37 (nº 1) · Q=2 · lote base 1 unit · interpretação \"mll\" → HML04B-LUM-407447"
+    },
+    {
+      "question": "Qual o custo de 3 lotes da ficha acm?",
+      "status": "answered",
+      "intent": "sheets.cost",
+      "text": "A ficha HML04B-ACM-407447, versão 1, custa R$ 908,34 para 3 lotes — R$ 302,78 por lote.",
+      "source": "ficha 31 · versão 36 (nº 1) · Q=3 · lote base 1 square_meter"
+    },
+    {
+      "question": "Qual o custo de 2 lotes da ficha r13f42?",
+      "status": "needs_refinement",
+      "intent": "sheets.cost",
+      "text": "Encontrei 3 fichas para \"r13f42\": HML-R13F42-MOA (HML R13-F4.2 — MO-A custo da etapa), HML-R13F42-MOB (HML R13-F4.2 — MO-B custo dos recursos) e HML-R13F42-MOC (HML R13-F4.2 — MO-C etapa + recursos). Qual delas você quer?",
+      "source": "GET /technical-sheets?q=r13f42 · 3 resultado(s)"
+    },
+    {
+      "question": "Qual o custo de 2 lotes da ficha 555999?",
+      "status": "not_found",
+      "intent": "sheets.cost",
+      "text": "Não encontrei ficha técnica para \"555999\". Diga o código ou o nome do produto.",
+      "source": "GET /technical-sheets?q=555999 · 0 resultado(s)"
+    },
+    {
+      "question": "Qual o custo do material ACM?",
+      "status": "answered",
+      "intent": "materials.cost",
+      "text": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+      "source": "material 3 · HML04B-ACM"
+    }
+  ],
+  "agentRequests": [
+    {
+      "method": "POST",
+      "path": "/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?status=active&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?status=active&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?q=mu&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?status=active&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?q=lum&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32/versions/37/cost?quantity=3"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?q=lmu&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?status=active&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32/versions/37/cost?quantity=2"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?q=mll&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?status=active&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32/versions/37/cost?quantity=2"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?q=acm&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/31"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/31/versions/36/cost?quantity=3"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?q=r13f42&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?q=555999&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?status=active&per_page=100"
+    },
+    {
+      "method": "GET",
+      "path": "/materials?search=ACM&per_page=50"
+    },
+    {
+      "method": "GET",
+      "path": "/materials?search=ACM&per_page=50"
+    }
+  ],
+  "probeRequests": [
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32/versions/37/cost?quantity=3"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/32/versions/37/cost?quantity=2"
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/31/versions/36/cost?quantity=3"
+    }
+  ],
+  "results": [
+    {
+      "check": "A1 · acervo real carregado pela mesma dep do painel",
+      "ok": true,
+      "detail": "8 ativa(s) · LUM=HML04B-LUM-407447 v37 · ACM=HML04B-ACM-407447 v36"
+    },
+    {
+      "check": "P1 · Q1 (listar fichas ativas) responde com o total da API",
+      "ok": true,
+      "detail": "status=answered · \"São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.\""
+    },
+    {
+      "check": "P2 · \"mu\" pergunta em vez de responder (e nunca cita o ACM)",
+      "ok": true,
+      "detail": "status=needs_refinement · temR$=false · citaACM=false"
+    },
+    {
+      "check": "P2b · a pista de \"mu\" é o LUM (continência), com pedido de código explícito",
+      "ok": true,
+      "detail": "Não tenho certeza de qual ficha é \"mu\". Pelo que foi ditado, poderia ser HML04B-LUM-407447 (Letreiro luminoso em LED 407447). Repita o código completo ou o nome do produto — eu não calculo custo sem ter certeza da ficha."
+    },
+    {
+      "check": "P3 · \"lum\" (3 lotes) responde o total da API, sem aviso de interpretação",
+      "ok": true,
+      "detail": "API=R$ 1.369,68 · status=answered · \"A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.\""
+    },
+    {
+      "check": "P4 · \"lmu\" (2 lotes) chega ao LUM anunciando a interpretação",
+      "ok": true,
+      "detail": "API=R$ 913,12 · status=answered · \"Interpretei \"lmu\" como HML04B-LUM-407447 (Letreiro luminoso em LED 407447). A ficha HML04B-LUM-407447, versão 1, custa R$ 913,12 para 2 lotes — R$ 456,56 por lote.\""
+    },
+    {
+      "check": "P5 · \"mll\" (2 lotes) chega ao mesmo LUM com o mesmo total",
+      "ok": true,
+      "detail": "status=answered · \"Interpretei \"mll\" como HML04B-LUM-407447 (Letreiro luminoso em LED 407447). A ficha HML04B-LUM-407447, versão 1, custa R$ 913,12 para 2 lotes — R$ 456,56 por lote.\""
+    },
+    {
+      "check": "P6 · \"acm\" (3 lotes) responde o ACM com o total da API",
+      "ok": true,
+      "detail": "API=R$ 908,34 · status=answered · \"A ficha HML04B-ACM-407447, versão 1, custa R$ 908,34 para 3 lotes — R$ 302,78 por lote.\""
+    },
+    {
+      "check": "P7 · \"r13f42\" pergunta qual das três ativas (rascunho fora da pergunta)",
+      "ok": true,
+      "detail": "status=needs_refinement · \"Encontrei 3 fichas para \"r13f42\": HML-R13F42-MOA (HML R13-F4.2 — MO-A custo da etapa), HML-R13F42-MOB (HML R13-F4.2 — MO-B custo dos recursos) e HML-R13F42-MOC (HML R13-F4.2 — MO-C etapa + recursos). Qual delas você quer?\""
+    },
+    {
+      "check": "P8 · \"555999\" não inventa ficha nem custo",
+      "ok": true,
+      "detail": "status=not_found · \"Não encontrei ficha técnica para \"555999\". Diga o código ou o nome do produto.\""
+    },
+    {
+      "check": "P9 · Q4 (custo de material) responde o custo de referência da API",
+      "ok": true,
+      "detail": "API=R$ 187,45 · status=answered · \"Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).\""
+    },
+    {
+      "check": "R1 · só GET no núcleo do agente (a única escrita do roteiro é o login)",
+      "ok": true,
+      "detail": "não seguros: []"
+    },
+    {
+      "check": "R2 · as três perguntas incertas não chamaram o motor de custo",
+      "ok": true,
+      "detail": "4 chamada(s) /cost para 4 respostas com número (lum, lmu, mll, acm)"
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+  }
+}

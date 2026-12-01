@@ -30,16 +30,34 @@ class CoreAvailableServicesSeeder extends Seeder
      */
     private const SERVICES = [];
 
+    /**
+     * Catálogo declarado — usado pelo planejamento do `--dry-run`
+     * (`App\Support\Provisioning\InstanceCatalogProvisioner`).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function catalog(): array
+    {
+        return self::SERVICES;
+    }
+
+    /**
+     * Provisionamento **insert-only** (G-2 / ERR-01 §3 `I-1`): serviço existente
+     * não é reescrito nem reativado; apenas ausentes são inseridos.
+     */
     public function run(): void
     {
         foreach (self::SERVICES as $service) {
-            DB::table('available_services')->updateOrInsert(
-                ['slug' => $service['slug']],
-                array_merge($service, [
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ])
-            );
+            $exists = DB::table('available_services')->where('slug', $service['slug'])->exists();
+
+            if ($exists) {
+                continue;
+            }
+
+            DB::table('available_services')->insert(array_merge($service, [
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]));
         }
     }
 }

@@ -207,6 +207,90 @@ class CoreModuleSeeder extends Seeder
         ],
     ];
 
+    /**
+     * Catálogo de módulos (níveis 1–2) declarado por este seeder.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function catalogModules(): array
+    {
+        return self::MODULES;
+    }
+
+    /**
+     * Catálogo de funcionalidades (nível 3) declarado por este seeder, por pai.
+     *
+     * @return array<string, array<int, array{0: string, 1: string, 2: int, 3: string|null}>>
+     */
+    public static function catalogFunctionalities(): array
+    {
+        return self::FUNCTIONALITIES;
+    }
+
+    /**
+     * Todos os slugs provisionados por este seeder (módulos + funcionalidades),
+     * na ordem de criação — pais antes dos filhos.
+     *
+     * Usado como **critério de integridade** do provisionamento de instância
+     * (`App\Support\Provisioning\InstanceCatalogProvisioner`): ao final da
+     * execução, todo slug desta lista precisa existir em `modules`.
+     *
+     * @return array<int, string>
+     */
+    public static function moduleSlugs(): array
+    {
+        $slugs = [];
+
+        foreach (self::MODULES as $module) {
+            $slugs[] = $module['slug'];
+        }
+
+        foreach (self::FUNCTIONALITIES as $items) {
+            foreach ($items as [, $slug]) {
+                $slugs[] = $slug;
+            }
+        }
+
+        return $slugs;
+    }
+
+    /**
+     * Slugs que nascem permissionáveis (`is_permissionable = true`), na ordem do
+     * catálogo. A exclusão do Cpainel é regra de template
+     * (`CoreProvisionSeeder::CPANEL_SLUGS`), não do catálogo.
+     *
+     * @return array<int, string>
+     */
+    public static function permissionableSlugs(): array
+    {
+        $slugs = [];
+
+        foreach (self::MODULES as $module) {
+            if ($module['permissionable'] === true) {
+                $slugs[] = $module['slug'];
+            }
+        }
+
+        foreach (self::FUNCTIONALITIES as $items) {
+            foreach ($items as [, $slug]) {
+                $slugs[] = $slug;
+            }
+        }
+
+        return $slugs;
+    }
+
+    /**
+     * Provisionamento **insert-only** (G-2 / ERR-01 §3 `I-1`):
+     *
+     * - módulo ausente é criado com os atributos do catálogo;
+     * - módulo existente **não** é reescrito e **nunca** é reativado
+     *   (`is_active` é decisão da operação, não do provisionamento);
+     * - nenhuma linha é apagada ou desativada.
+     *
+     * Antes desta correção o seeder usava `updateOrCreate()`, que reescrevia
+     * nome/pai/rota/ordem e forçava `is_active = true` a cada execução.
+     */
     public function run(): void
     {
         $ids = [];
@@ -214,7 +298,7 @@ class CoreModuleSeeder extends Seeder
         foreach (self::MODULES as $module) {
             $parentId = $module['parent'] !== null ? ($ids[$module['parent']] ?? null) : null;
 
-            $model = Module::query()->updateOrCreate(
+            $model = Module::query()->firstOrCreate(
                 ['slug' => $module['slug']],
                 [
                     'name' => $module['name'],
@@ -238,7 +322,7 @@ class CoreModuleSeeder extends Seeder
             }
 
             foreach ($items as [$name, $slug, $order, $route]) {
-                Module::query()->updateOrCreate(
+                Module::query()->firstOrCreate(
                     ['slug' => $slug],
                     [
                         'name' => $name,

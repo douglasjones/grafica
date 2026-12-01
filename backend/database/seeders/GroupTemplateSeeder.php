@@ -9,25 +9,56 @@ use Illuminate\Database\Seeder;
 
 class GroupTemplateSeeder extends Seeder
 {
+    /**
+     * Templates de perfil do núcleo, na ordem de criação.
+     *
+     * `permissions = 'all'` significa "todas as funcionalidades ativas e
+     * permissionáveis, exceto as exclusivas do Cpainel".
+     *
+     * @var array<int, array{name: string, slug: string, description: string, permissions: string|array<string, array<string, bool>>}>
+     */
+    private const TEMPLATES = [
+        [
+            'name' => 'Admin',
+            'slug' => 'admin',
+            'description' => 'Acesso administrativo completo para a empresa.',
+            'permissions' => 'all',
+        ],
+        [
+            'name' => 'Colaborador',
+            'slug' => 'colaborador',
+            'description' => 'Perfil base sem acesso administrativo.',
+            'permissions' => [],
+        ],
+    ];
+
+    /**
+     * Catálogo declarado — usado pelo planejamento do `--dry-run`
+     * (`App\Support\Provisioning\InstanceCatalogProvisioner`).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function catalog(): array
+    {
+        return self::TEMPLATES;
+    }
+
+    /**
+     * Provisionamento **insert-only** (G-2 / ERR-01 §3 `I-1`…`I-3`):
+     *
+     * - template ausente é criado; template existente não é reescrito nem
+     *   reativado;
+     * - permissão de template ausente é criada com acesso completo; permissão
+     *   existente **não** é reescrita (revogação feita na operação prevalece);
+     * - **nada** é apagado.
+     *
+     * Antes desta correção o seeder apagava todas as permissões do template
+     * (`... ->delete()`) e recriava, o que desfazia ajustes feitos na operação.
+     */
     public function run(): void
     {
-        $templates = [
-            [
-                'name' => 'Admin',
-                'slug' => 'admin',
-                'description' => 'Acesso administrativo completo para a empresa.',
-                'permissions' => 'all',
-            ],
-            [
-                'name' => 'Colaborador',
-                'slug' => 'colaborador',
-                'description' => 'Perfil base sem acesso administrativo.',
-                'permissions' => [],
-            ],
-        ];
-
-        foreach ($templates as $templateData) {
-            $template = GroupTemplate::query()->updateOrCreate(
+        foreach (self::TEMPLATES as $templateData) {
+            $template = GroupTemplate::query()->firstOrCreate(
                 ['slug' => $templateData['slug']],
                 [
                     'name' => $templateData['name'],
@@ -35,8 +66,6 @@ class GroupTemplateSeeder extends Seeder
                     'is_active' => true,
                 ]
             );
-
-            GroupTemplatePermission::query()->where('group_template_id', $template->id)->delete();
 
             $permissions = $templateData['permissions'];
             if ($permissions === 'all') {
@@ -50,8 +79,6 @@ class GroupTemplateSeeder extends Seeder
                         ->pluck('slug')
                         ->all()
                 );
-            } elseif (is_callable($permissions)) {
-                $permissions = $permissions();
             }
 
             foreach ($permissions as $slug => $flags) {
@@ -60,7 +87,7 @@ class GroupTemplateSeeder extends Seeder
                     continue;
                 }
 
-                GroupTemplatePermission::query()->updateOrCreate(
+                GroupTemplatePermission::query()->firstOrCreate(
                     [
                         'group_template_id' => $template->id,
                         'module_id' => $moduleId,

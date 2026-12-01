@@ -34,9 +34,10 @@ use RuntimeException;
  * `gpros:provision-core`, gerada com aleatoriedade criptográfica e gravada fora
  * do repositório.
  *
- * Idempotente: todo registro é resolvido por chave natural (slug, CNPJ, e-mail,
- * grupo+módulo, empresa+serviço, usuário+empresa) com `updateOrCreate`. Rodar
- * duas vezes não duplica e não apaga dados.
+ * Idempotente e **insert-only** no catálogo estrutural: todo registro é
+ * resolvido por chave natural (slug, CNPJ, e-mail, grupo+módulo, empresa+serviço,
+ * usuário+empresa). Rodar duas vezes não duplica e não apaga dados; concessão
+ * revogada **não** é ressuscitada (ERR-01 §`C-07` / `DG-03(b)`).
  */
 class CoreProvisionSeeder extends Seeder
 {
@@ -79,11 +80,15 @@ class CoreProvisionSeeder extends Seeder
 
     public function run(): void
     {
-        // 1) Configuração do núcleo — reuso dos seeders existentes onde aplicável.
-        $this->call(PlanSeeder::class);
-        $this->call(CoreModuleSeeder::class);
-        $this->call(CoreAvailableServicesSeeder::class);
-        $this->call(GroupTemplateSeeder::class);
+        // 1) Configuração do núcleo — cadeia única do catálogo institucional.
+        //
+        // G-2 / ERR-01 `DG-01`: `CoreProvisionSeeder` (desenvolvimento) e
+        // `gpros:provision-instance` (instância institucional) compartilham
+        // `InstanceCatalogSeeder` — mesmas camadas, mesma ordem, mesma semântica
+        // insert-only. Não reintroduza chamadas diretas aos seeders de catálogo
+        // aqui: a cadeia é única para que as invariantes `I-1`…`I-3` valham nos
+        // dois caminhos.
+        $this->call(InstanceCatalogSeeder::class);
 
         $company = $this->provisionCompany();
         $group = $this->provisionGroup($company);
@@ -242,17 +247,32 @@ class CoreProvisionSeeder extends Seeder
             ->get();
 
         foreach ($modules as $module) {
-            GroupModulePermission::withTrashed()->updateOrCreate(
-                ['group_id' => $group->id, 'module_id' => $module->id],
-                [
-                    'company_id' => $company->id,
-                    'can_view' => true,
-                    'can_create' => true,
-                    'can_update' => true,
-                    'can_delete' => true,
-                    'deleted_at' => null,
-                ]
-            );
+            // ERR-01 §C-07 / `DG-03(b)` / `I-3`: provisionamento **nunca**
+            // ressuscita concessão revogada nem reescreve concessão existente.
+            // A consulta inclui as linhas *trashed* de propósito: a chave única
+            // `uq_group_module_permissions_group_module` é (grupo, módulo) — sem
+            // esse filtro, a inserção de um par revogado colidiria com a linha
+            // revogada. Antes desta correção o caminho era
+            // `withTrashed()->updateOrCreate(['deleted_at' => null])`, que
+            // revertia toda revogação feita em Perfis/API.
+            $existing = GroupModulePermission::withTrashed()
+                ->where('group_id', $group->id)
+                ->where('module_id', $module->id)
+                ->first();
+
+            if ($existing !== null) {
+                continue;
+            }
+
+            GroupModulePermission::create([
+                'company_id' => $company->id,
+                'group_id' => $group->id,
+                'module_id' => $module->id,
+                'can_view' => true,
+                'can_create' => true,
+                'can_update' => true,
+                'can_delete' => true,
+            ]);
         }
     }
 }

@@ -33,6 +33,8 @@ Nenhuma alteração foi feita no projeto `gpros-crm-base`, no Compose legado ou 
 | Commits / push / deploy | **nenhum** |
 | Credenciais expostas neste relatório | **0** (nenhuma senha reproduzida) |
 
+**[ERRATA ERR-01 — C-05 — 2026-11-16]** Os números de **contrato** do catálogo são: **11** slugs criados por `migrate` · **22** slugs do `CoreModuleSeeder` (9 módulos + 13 funcionalidades) · **25** no núcleo completo · **25** slugs únicos nos dois caminhos juntos (**11 ∪ 22**, interseção **8** — `D-09`). O valor **21** da tabela acima é **medição histórica** desta rodada (anterior às migrations de `productive`, de 2026-10-20) e **não** é critério de aceite; **16** é medição de `group_module_permissions` de **um** grupo e **não** é número de contrato (`DG-09`). Critério de aceite verificável: `docs/reports/GRAF-COM-B1-F7-H2-D3-ERR-01-errata-contratual.md` §7 (`T-PI-01`). A linha medida **não** foi reescrita de propósito: medição se preserva, norma se acrescenta. **R1 (2026-11-16, fase `G2-VAL-01`):** o literal da **união** foi corrigido de **22** para **25** (`11 + 22 − 8`, interseção **8** — `D-09`), valor medido em schema isolado (`migrate` cria 11 · seeder declara 22 · só-migration 3 · só-seeder 14) e idêntico ao catálogo congelado por `T-SC-08`; nenhuma exigência mudou — ver `GRAF-COM-B1-F7-H2-D3-ERR-01-errata-contratual.md` §0.3 e §5.5.
+
 ## 2. Método, instrumentos e contingência CodeGraph
 
 ### 2.1 CodeGraph — indisponível (contingência registrada, AGENTS.md)

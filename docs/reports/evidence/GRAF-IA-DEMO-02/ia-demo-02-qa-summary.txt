@@ -1,0 +1,20 @@
+GRAF-IA-DEMO-02 · QA em navegador real · 2026-10-27T14:14:42.120Z
+viewport 1600x1000 · http://localhost:8090/fichas-tecnicas · login em 8815 ms
+
+APROVADO V1 — Entrada global abre o painel com o conteúdo declarado
+APROVADO V2 — Q1 — lista as fichas técnicas ativas com o total real
+APROVADO V3 — Q2 — custo de 3 lotes da ficha LUM pela versão ativa
+APROVADO V4 — Q4 — custo de referência do material ACM
+APROVADO V5 — Termo com várias fichas pede refinamento e não consulta custo
+APROVADO V6 — Termo inexistente recebe recusa honesta com a origem da busca
+APROVADO V7 — Guardas locais respondem sem consultar a API
+APROVADO V8 — Respostas faladas em pt-BR com leitura interrompível
+APROVADO V9 — Microfone responde sem travar o assistente
+APROVADO V10 — Rodada somente leitura, sem erros e com o painel fechando limpo
+
+Verificações: 10/10
+Asserções: 80/80
+Chamadas de API: 24 · erros de API: 0 · erros de console: 0
+Métodos não seguros: 1 (login: 1)
+Origens de recurso: ["http://localhost:8090","https://fonts.googleapis.com","https://fonts.gstatic.com"]
+Capturas: 01-painel-aberto.png, 02-q1-lista-ativas.png, 03-q2-custo-3-lotes.png, 04-q4-custo-material.png, 05-ambiguidade-407447.png, 06-nao-encontrado.png, 07-guardas-locais.png, 08-leitura-interrompida.png, 09-microfone.png

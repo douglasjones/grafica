@@ -98,7 +98,20 @@ Para encurtar os comandos, defina (o caminho do `--env-file` fica fora do reposi
 export DC="docker compose -p gpros-grafica-dev -f infrastructure/dev/docker-compose.dev.yml --env-file $HOME/.config/gpros-grafica-core/dev/env.dev"
 ```
 
-**Subir (ativar):** `$DC up -d`
+**Subir (ativar) — caminho PADRONIZADO (SPEC GRAF-INFRA-01-B):**
+
+```bash
+infrastructure/dev/dev-up.sh            # equivale a `$DC up -d`
+infrastructure/dev/dev-up.sh --build    # argumentos extras vao para `up`
+```
+
+DEV e TESTE são **mutuamente exclusivos**. Antes de subir, o script verifica se o
+ambiente de testes (`gpros-grafica-tests` / `gpros_grafica_tests_mysql`) está ativo
+e, se estiver, **recusa** a subida **sem parar nenhum container**; o caminho inverso
+(DEV no ar) é recusado por `infrastructure/tests/run-suites.sh`. Use
+`GPROS_DEV_ENV_FILE` para apontar outro env-file. O comando direto `$DC up -d`
+continua válido para inspeção, mas **não** aplica a recusa — use o script.
+
 **Estado:** `$DC ps`
 **Logs:** `$DC logs -f nginx backend frontend`
 **Validar a configuração sem subir nada:** `$DC config`

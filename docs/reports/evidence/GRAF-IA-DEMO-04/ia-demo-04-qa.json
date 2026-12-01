@@ -1,0 +1,1180 @@
+{
+  "suite": "GRAF-IA-DEMO-04",
+  "generatedAt": "2026-10-27T15:24:02.949Z",
+  "baseUrl": "http://localhost:8090",
+  "route": "/fichas-tecnicas",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "loginMs": 11477,
+  "label": {
+    "expected": "Demonstração",
+    "legacy": "Em breve"
+  },
+  "voice": {
+    "simulatedForMacOS": true,
+    "browserVoices": 208,
+    "expectedBest": {
+      "name": "Luciana",
+      "lang": "pt-BR",
+      "localService": true,
+      "score": 155
+    },
+    "firstBrazilianBeforeFix": {
+      "name": "Eddy",
+      "lang": "pt-BR",
+      "localService": true
+    },
+    "panel": "Voz: Luciana (pt-BR)",
+    "ranking": [
+      {
+        "name": "Luciana",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": 155
+      },
+      {
+        "name": "Google português do Brasil",
+        "lang": "pt-BR",
+        "localService": false,
+        "score": 149
+      },
+      {
+        "name": "Joana",
+        "lang": "pt-PT",
+        "localService": true,
+        "score": 5
+      },
+      {
+        "name": "Joana",
+        "lang": "pt-PT",
+        "localService": true,
+        "score": 5
+      },
+      {
+        "name": "Eddy",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Flo",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Grandma",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Grandpa",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Reed",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Rocko",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Sandy",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Shelley",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Eddy (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Flo (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Grandma (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Grandpa (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Reed (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Rocko (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Sandy (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      },
+      {
+        "name": "Shelley (Portuguese (Brazil))",
+        "lang": "pt-BR",
+        "localService": true,
+        "score": -145
+      }
+    ]
+  },
+  "questions": {
+    "q1": {
+      "question": "Quais fichas técnicas estão ativas?",
+      "displayed": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+      "spoken": "São 8 fichas técnicas ativas. As três primeiras são HML R13F42 MOA, HML R13F42 MOB e HML R13F42 MOC."
+    },
+    "q2": {
+      "question": "Qual o custo de 3 lotes da ficha LUM?",
+      "displayed": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+      "spoken": "A ficha HML04B LUM 407447, versão 1, custa mil trezentos e sessenta e nove reais e sessenta e oito centavos para 3 lotes, quatrocentos e cinquenta e seis reais e cinquenta e seis centavos por lote.",
+      "moneyInWords": "mil trezentos e sessenta e nove reais e sessenta e oito centavos"
+    },
+    "q4": {
+      "question": "Quanto custa o metro quadrado da placa ACM?",
+      "displayed": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+      "spoken": "Placa ACM 3mm está a cento e oitenta e sete reais e quarenta e cinco centavos por Metro quadrado.",
+      "moneyInWords": "cento e oitenta e sete reais e quarenta e cinco centavos"
+    }
+  },
+  "expectation": {
+    "q1": {
+      "status": 200,
+      "total": 8,
+      "codes": [
+        "HML-R13F42-MOA",
+        "HML-R13F42-MOB",
+        "HML-R13F42-MOC"
+      ],
+      "source": "GET /technical-sheets?status=active&per_page=100 · 8 registro(s)"
+    },
+    "q2": {
+      "searchStatus": 200,
+      "searchTotal": 1,
+      "sheetId": 32,
+      "sheetCode": "HML04B-LUM-407447",
+      "activeVersionId": 37,
+      "costStatus": 200,
+      "totals": {
+        "materials": "468.1800",
+        "time": "721.5000",
+        "setup": "180.0000",
+        "setup_stage": "180.0000",
+        "setup_resource": "0.0000",
+        "outsourced": "0.0000",
+        "total": "1369.6800",
+        "unit_cost": "456.560000"
+      },
+      "quantity": "3.0000",
+      "baseQuantity": "1.0000",
+      "baseUnit": "unit"
+    },
+    "q4": {
+      "searchStatus": 200,
+      "searchTotal": 1,
+      "id": 3,
+      "code": "HML04B-ACM",
+      "name": "Placa ACM 3mm (04.B)",
+      "referenceCost": "187.4500",
+      "unitLabel": "Metro quadrado (m²)"
+    }
+  },
+  "api": {
+    "requests": 20,
+    "insecure": [
+      {
+        "step": "login-1",
+        "method": "POST",
+        "url": "http://localhost:8090/api/v1/auth/login"
+      }
+    ],
+    "unexpectedWrites": [],
+    "errors": [],
+    "paths": [
+      "GET /api/v1/auth/me",
+      "GET /api/v1/health",
+      "GET /api/v1/materials",
+      "GET /api/v1/me/modules",
+      "GET /api/v1/technical-sheets",
+      "GET /api/v1/technical-sheets/32",
+      "GET /api/v1/technical-sheets/32/versions/37/cost",
+      "GET /api/v1/technical-sheets/options",
+      "GET /api/v1/technical-sheets/permissions",
+      "POST /api/v1/auth/login"
+    ]
+  },
+  "consoleErrors": [],
+  "speech": {
+    "speakCalls": 4,
+    "cancels": 7,
+    "utterances": [
+      {
+        "text": "São 8 fichas técnicas ativas. As três primeiras são HML R13F42 MOA, HML R13F42 MOB e HML R13F42 MOC.",
+        "lang": "pt-BR",
+        "voice": "Luciana",
+        "voiceLang": "pt-BR",
+        "held": true
+      },
+      {
+        "text": "A ficha HML04B LUM 407447, versão 1, custa mil trezentos e sessenta e nove reais e sessenta e oito centavos para 3 lotes, quatrocentos e cinquenta e seis reais e cinquenta e seis centavos por lote.",
+        "lang": "pt-BR",
+        "voice": "Luciana",
+        "voiceLang": "pt-BR",
+        "held": true
+      },
+      {
+        "text": "Placa ACM 3mm está a cento e oitenta e sete reais e quarenta e cinco centavos por Metro quadrado.",
+        "lang": "pt-BR",
+        "voice": "Luciana",
+        "voiceLang": "pt-BR",
+        "held": true
+      },
+      {
+        "text": "São 8 fichas técnicas ativas. As três primeiras são HML R13F42 MOA, HML R13F42 MOB e HML R13F42 MOC.",
+        "lang": "pt-BR",
+        "voice": "Luciana",
+        "voiceLang": "pt-BR",
+        "held": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "key": "V1",
+      "title": "entrada do agente anuncia \"Demonstração\" nas duas origens",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "entrada global presente",
+          "ok": true,
+          "actual": "global",
+          "expected": "global"
+        },
+        {
+          "label": "selo da entrada global é \"Demonstração\"",
+          "ok": true,
+          "actual": "Demonstração",
+          "expected": "Demonstração"
+        },
+        {
+          "label": "title da entrada global anuncia a demonstração",
+          "ok": true,
+          "actual": "Super Agente — Demonstração",
+          "expected": "Super Agente — Demonstração"
+        },
+        {
+          "label": "entrada contextual da página presente",
+          "ok": true,
+          "actual": "contextual",
+          "expected": "contextual"
+        },
+        {
+          "label": "selo da entrada contextual é \"Demonstração\"",
+          "ok": true,
+          "actual": "Demonstração",
+          "expected": "Demonstração"
+        },
+        {
+          "label": "title da entrada contextual anuncia a demonstração",
+          "ok": true,
+          "actual": "Super Agente — Demonstração",
+          "expected": "Super Agente — Demonstração"
+        },
+        {
+          "label": "selo é exibido em caixa alta pelo CSS, com o mesmo rótulo intrínseco",
+          "ok": true,
+          "actual": [
+            "DEMONSTRAÇÃO",
+            "DEMONSTRAÇÃO"
+          ],
+          "expected": [
+            "DEMONSTRAÇÃO",
+            "DEMONSTRAÇÃO"
+          ]
+        },
+        {
+          "label": "nenhum \"Em breve\" no DOM da tela",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "nenhum \"Em breve\" no texto visível",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "key": "V2",
+      "title": "painel abre com a melhor voz portuguesa, não a primeira da lista",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel abriu com campo, exemplos e etiqueta de voz",
+          "ok": true,
+          "actual": {
+            "open": true,
+            "exemplos": 3,
+            "mensagens": 1
+          },
+          "expected": {
+            "open": true,
+            "exemplos": 3,
+            "mensagens": 1
+          }
+        },
+        {
+          "label": "lista de vozes traz as de novidade do macOS (Eddy, Flo, Grandma…)",
+          "ok": true,
+          "actual": [
+            "Eddy",
+            "Flo",
+            "Grandma",
+            "Grandpa",
+            "Reed",
+            "Rocko",
+            "Sandy",
+            "Shelley",
+            "Albert",
+            "Bad News",
+            "Bahh",
+            "Bells",
+            "Boing",
+            "Bubbles",
+            "Cellos",
+            "Eddy (English (United States))",
+            "Eddy (English (United Kingdom))",
+            "Eddy (Chinese (China mainland))",
+            "Eddy (Chinese (Taiwan))",
+            "Eddy (German (Germany))",
+            "Eddy (Spanish (Spain))",
+            "Eddy (Spanish (Mexico))",
+            "Eddy (Finnish (Finland))",
+            "Eddy (French (Canada))",
+            "Eddy (French (France))",
+            "Eddy (Italian (Italy))",
+            "Eddy (Japanese (Japan))",
+            "Eddy (Korean (South Korea))",
+            "Eddy (Portuguese (Brazil))",
+            "Flo (English (United States))",
+            "Flo (English (United Kingdom))",
+            "Flo (Chinese (China mainland))",
+            "Flo (Chinese (Taiwan))",
+            "Flo (German (Germany))",
+            "Flo (Spanish (Spain))",
+            "Flo (Spanish (Mexico))",
+            "Flo (Finnish (Finland))",
+            "Flo (French (Canada))",
+            "Flo (French (France))",
+            "Flo (Italian (Italy))",
+            "Flo (Japanese (Japan))",
+            "Flo (Korean (South Korea))",
+            "Flo (Portuguese (Brazil))",
+            "Good News",
+            "Grandma (English (United States))",
+            "Grandma (English (United Kingdom))",
+            "Grandma (Chinese (China mainland))",
+            "Grandma (Chinese (Taiwan))",
+            "Grandma (German (Germany))",
+            "Grandma (Spanish (Spain))",
+            "Grandma (Spanish (Mexico))",
+            "Grandma (Finnish (Finland))",
+            "Grandma (French (Canada))",
+            "Grandma (French (France))",
+            "Grandma (Italian (Italy))",
+            "Grandma (Japanese (Japan))",
+            "Grandma (Korean (South Korea))",
+            "Grandma (Portuguese (Brazil))",
+            "Grandpa (English (United States))",
+            "Grandpa (English (United Kingdom))",
+            "Grandpa (Chinese (China mainland))",
+            "Grandpa (Chinese (Taiwan))",
+            "Grandpa (German (Germany))",
+            "Grandpa (Spanish (Spain))",
+            "Grandpa (Spanish (Mexico))",
+            "Grandpa (Finnish (Finland))",
+            "Grandpa (French (Canada))",
+            "Grandpa (French (France))",
+            "Grandpa (Italian (Italy))",
+            "Grandpa (Japanese (Japan))",
+            "Grandpa (Korean (South Korea))",
+            "Grandpa (Portuguese (Brazil))",
+            "Jester",
+            "Junior",
+            "Kathy",
+            "Organ",
+            "Ralph",
+            "Reed (English (United States))",
+            "Reed (English (United Kingdom))",
+            "Reed (Chinese (China mainland))",
+            "Reed (Chinese (Taiwan))",
+            "Reed (German (Germany))",
+            "Reed (Spanish (Spain))",
+            "Reed (Spanish (Mexico))",
+            "Reed (Finnish (Finland))",
+            "Reed (French (Canada))",
+            "Reed (Italian (Italy))",
+            "Reed (Japanese (Japan))",
+            "Reed (Korean (South Korea))",
+            "Reed (Portuguese (Brazil))",
+            "Rocko (English (United States))",
+            "Rocko (English (United Kingdom))",
+            "Rocko (Chinese (China mainland))",
+            "Rocko (Chinese (Taiwan))",
+            "Rocko (German (Germany))",
+            "Rocko (Spanish (Spain))",
+            "Rocko (Spanish (Mexico))",
+            "Rocko (Finnish (Finland))",
+            "Rocko (French (Canada))",
+            "Rocko (French (France))",
+            "Rocko (Italian (Italy))",
+            "Rocko (Japanese (Japan))",
+            "Rocko (Korean (South Korea))",
+            "Rocko (Portuguese (Brazil))",
+            "Sandy (English (United States))",
+            "Sandy (English (United Kingdom))",
+            "Sandy (Chinese (China mainland))",
+            "Sandy (Chinese (Taiwan))",
+            "Sandy (German (Germany))",
+            "Sandy (Spanish (Spain))",
+            "Sandy (Spanish (Mexico))",
+            "Sandy (Finnish (Finland))",
+            "Sandy (French (Canada))",
+            "Sandy (French (France))",
+            "Sandy (Italian (Italy))",
+            "Sandy (Japanese (Japan))",
+            "Sandy (Korean (South Korea))",
+            "Sandy (Portuguese (Brazil))",
+            "Shelley (English (United States))",
+            "Shelley (English (United Kingdom))",
+            "Shelley (Chinese (China mainland))",
+            "Shelley (Chinese (Taiwan))",
+            "Shelley (German (Germany))",
+            "Shelley (Spanish (Spain))",
+            "Shelley (Spanish (Mexico))",
+            "Shelley (Finnish (Finland))",
+            "Shelley (French (Canada))",
+            "Shelley (French (France))",
+            "Shelley (Italian (Italy))",
+            "Shelley (Japanese (Japan))",
+            "Shelley (Korean (South Korea))",
+            "Shelley (Portuguese (Brazil))",
+            "Superstar",
+            "Trinoids",
+            "Whisper",
+            "Wobble",
+            "Zarvox"
+          ],
+          "expected": [
+            "Eddy",
+            "Flo",
+            "Grandma",
+            "Grandpa",
+            "Reed",
+            "Rocko",
+            "Sandy",
+            "Shelley"
+          ]
+        },
+        {
+          "label": "a primeira pt-BR da lista é uma voz de novidade (critério antigo)",
+          "ok": true,
+          "actual": "Eddy",
+          "expected": "voz de novidade (ex.: Eddy)"
+        },
+        {
+          "label": "lista simulada do macOS põe as novidades na frente e uma voz pt-PT no fim (chamariz)",
+          "ok": true,
+          "actual": [
+            "Eddy",
+            "Flo",
+            "Grandma",
+            "Grandpa",
+            "Reed",
+            "Rocko",
+            "Sandy",
+            "Shelley",
+            "Joana"
+          ],
+          "expected": "novidades do macOS primeiro e a voz pt-PT por último"
+        },
+        {
+          "label": "melhor voz do ranking não é de novidade nem pt-PT de outra variante",
+          "ok": true,
+          "actual": {
+            "name": "Luciana",
+            "lang": "pt-BR"
+          },
+          "expected": "pt-BR de qualidade (melhor voz real disponível: Luciana)"
+        },
+        {
+          "label": "melhor voz do ranking é voz real do navegador (a lista simulada nunca vence)",
+          "ok": true,
+          "actual": {
+            "escolhida": "Luciana",
+            "simuladas": [
+              "Eddy",
+              "Flo",
+              "Grandma",
+              "Grandpa",
+              "Reed",
+              "Rocko",
+              "Sandy",
+              "Shelley",
+              "Joana"
+            ]
+          },
+          "expected": "voz real fora da lista simulada"
+        },
+        {
+          "label": "painel anuncia a voz escolhida como a melhor do ranking",
+          "ok": true,
+          "actual": "Voz: Luciana (pt-BR)",
+          "expected": "Voz: Luciana (pt-BR)"
+        },
+        {
+          "label": "painel não anuncia voz de novidade",
+          "ok": true,
+          "actual": "Voz: Luciana (pt-BR)",
+          "expected": "voz de qualidade"
+        },
+        {
+          "label": "navegador reconhecido como apto a falar (sem aviso de indisponibilidade)",
+          "ok": true,
+          "actual": {
+            "synthesis": true,
+            "aviso": ""
+          },
+          "expected": {
+            "synthesis": true,
+            "aviso": ""
+          }
+        },
+        {
+          "label": "nenhuma fala disparada antes da primeira pergunta",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "key": "V3",
+      "title": "\"Quais fichas técnicas estão ativas?\" — resposta falada sem números crus",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "resposta traz o total real de fichas ativas (8)",
+          "ok": true,
+          "actual": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+          "expected": "contém 8"
+        },
+        {
+          "label": "resposta cita o código real da primeira ficha (HML-R13F42-MOA)",
+          "ok": true,
+          "actual": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+          "expected": "HML-R13F42-MOA"
+        },
+        {
+          "label": "pergunta enviada aparece no log",
+          "ok": true,
+          "actual": "Quais fichas técnicas estão ativas?",
+          "expected": "Quais fichas técnicas estão ativas?"
+        },
+        {
+          "label": "resposta do assistente concluída (com origem declarada)",
+          "ok": true,
+          "actual": {
+            "role": "assistant",
+            "status": "answered",
+            "origem": "GET /technical-sheets?status=active&per_page=100 · 8 registro(s)"
+          },
+          "expected": "assistant com status e origem"
+        },
+        {
+          "label": "painel anuncia \"Respondendo em voz alta\" com botão de parar",
+          "ok": true,
+          "actual": {
+            "state": "responding",
+            "parar": true
+          },
+          "expected": {
+            "state": "responding",
+            "parar": true
+          }
+        },
+        {
+          "label": "exatamente uma fala entregue nesta pergunta",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "voz escolhida é a melhor do ranking",
+          "ok": true,
+          "actual": "Luciana",
+          "expected": "Luciana"
+        },
+        {
+          "label": "voz escolhida não é de novidade",
+          "ok": true,
+          "actual": "Luciana",
+          "expected": "voz de qualidade"
+        },
+        {
+          "label": "idioma da fala é pt-BR",
+          "ok": true,
+          "actual": {
+            "voiceLang": "pt-BR",
+            "lang": "pt-BR"
+          },
+          "expected": "pt-BR"
+        },
+        {
+          "label": "texto falado é a versão preparada do texto exibido",
+          "ok": true,
+          "actual": "São 8 fichas técnicas ativas. As três primeiras são HML R13F42 MOA, HML R13F42 MOB e HML R13F42 MOC.",
+          "expected": "São 8 fichas técnicas ativas. As três primeiras são HML R13F42 MOA, HML R13F42 MOB e HML R13F42 MOC."
+        },
+        {
+          "label": "texto falado sem símbolo de dinheiro, ponto de milhar e travessão",
+          "ok": true,
+          "actual": "São 8 fichas técnicas ativas. As três primeiras são HML R13F42 MOA, HML R13F42 MOB e HML R13F42 MOC.",
+          "expected": "sem R$, sem 1.000, sem travessão"
+        },
+        {
+          "label": "texto exibido preserva o dado original (HML-R13F42-MOA)",
+          "ok": true,
+          "actual": "São 8 fichas técnicas ativas. As três primeiras são HML-R13F42-MOA, HML-R13F42-MOB e HML-R13F42-MOC.",
+          "expected": "HML-R13F42-MOA"
+        },
+        {
+          "label": "sem valor monetário nesta resposta",
+          "ok": true,
+          "actual": "São 8 fichas técnicas ativas. As três primeiras são HML R13F42 MOA, HML R13F42 MOB e HML R13F42 MOC.",
+          "expected": "sem dinheiro"
+        },
+        {
+          "label": "sem erro de fala na interface",
+          "ok": true,
+          "actual": {
+            "interface": "",
+            "driver": null
+          },
+          "expected": {
+            "interface": "",
+            "driver": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "V4",
+      "title": "\"Qual o custo de 3 lotes da ficha LUM?\" — valor em reais por extenso na fala",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "motor de custo respondeu 200 para LUM (ficha 32)",
+          "ok": true,
+          "actual": {
+            "status": 200,
+            "ficha": 32
+          },
+          "expected": {
+            "status": 200,
+            "ficha": 32
+          }
+        },
+        {
+          "label": "texto exibido traz o total real (R$ 1.369,68)",
+          "ok": true,
+          "actual": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+          "expected": "R$ 1.369,68"
+        },
+        {
+          "label": "texto exibido cita a quantidade pedida e o custo por lote",
+          "ok": true,
+          "actual": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+          "expected": "3 lotes · R$ 456,56"
+        },
+        {
+          "label": "nenhum \"R$\" sobrou na fala",
+          "ok": true,
+          "actual": "A ficha HML04B LUM 407447, versão 1, custa mil trezentos e sessenta e nove reais e sessenta e oito centavos para 3 lotes, quatrocentos e cinquenta e seis reais e cinquenta e seis centavos por lote.",
+          "expected": "sem R$"
+        },
+        {
+          "label": "fala anterior foi interrompida antes desta (uma fala por vez)",
+          "ok": true,
+          "actual": {
+            "antes": 1,
+            "depois": 2
+          },
+          "expected": "cancelamentos aumentam"
+        },
+        {
+          "label": "pergunta enviada aparece no log",
+          "ok": true,
+          "actual": "Qual o custo de 3 lotes da ficha LUM?",
+          "expected": "Qual o custo de 3 lotes da ficha LUM?"
+        },
+        {
+          "label": "resposta do assistente concluída (com origem declarada)",
+          "ok": true,
+          "actual": {
+            "role": "assistant",
+            "status": "answered",
+            "origem": "ficha 32 · versão 37 (nº 1) · Q=3 · lote base 1 unit"
+          },
+          "expected": "assistant com status e origem"
+        },
+        {
+          "label": "painel anuncia \"Respondendo em voz alta\" com botão de parar",
+          "ok": true,
+          "actual": {
+            "state": "responding",
+            "parar": true
+          },
+          "expected": {
+            "state": "responding",
+            "parar": true
+          }
+        },
+        {
+          "label": "exatamente uma fala entregue nesta pergunta",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "voz escolhida é a melhor do ranking",
+          "ok": true,
+          "actual": "Luciana",
+          "expected": "Luciana"
+        },
+        {
+          "label": "voz escolhida não é de novidade",
+          "ok": true,
+          "actual": "Luciana",
+          "expected": "voz de qualidade"
+        },
+        {
+          "label": "idioma da fala é pt-BR",
+          "ok": true,
+          "actual": {
+            "voiceLang": "pt-BR",
+            "lang": "pt-BR"
+          },
+          "expected": "pt-BR"
+        },
+        {
+          "label": "texto falado é a versão preparada do texto exibido",
+          "ok": true,
+          "actual": "A ficha HML04B LUM 407447, versão 1, custa mil trezentos e sessenta e nove reais e sessenta e oito centavos para 3 lotes, quatrocentos e cinquenta e seis reais e cinquenta e seis centavos por lote.",
+          "expected": "A ficha HML04B LUM 407447, versão 1, custa mil trezentos e sessenta e nove reais e sessenta e oito centavos para 3 lotes, quatrocentos e cinquenta e seis reais e cinquenta e seis centavos por lote."
+        },
+        {
+          "label": "texto falado sem símbolo de dinheiro, ponto de milhar e travessão",
+          "ok": true,
+          "actual": "A ficha HML04B LUM 407447, versão 1, custa mil trezentos e sessenta e nove reais e sessenta e oito centavos para 3 lotes, quatrocentos e cinquenta e seis reais e cinquenta e seis centavos por lote.",
+          "expected": "sem R$, sem 1.000, sem travessão"
+        },
+        {
+          "label": "texto exibido preserva o dado original (R$ 1.369,68)",
+          "ok": true,
+          "actual": "A ficha HML04B-LUM-407447, versão 1, custa R$ 1.369,68 para 3 lotes — R$ 456,56 por lote.",
+          "expected": "R$ 1.369,68"
+        },
+        {
+          "label": "valor por extenso presente na fala (\"mil trezentos e sessenta e nove reais e sessenta e oito centavos\")",
+          "ok": true,
+          "actual": "A ficha HML04B LUM 407447, versão 1, custa mil trezentos e sessenta e nove reais e sessenta e oito centavos para 3 lotes, quatrocentos e cinquenta e seis reais e cinquenta e seis centavos por lote.",
+          "expected": "mil trezentos e sessenta e nove reais e sessenta e oito centavos"
+        },
+        {
+          "label": "sem erro de fala na interface",
+          "ok": true,
+          "actual": {
+            "interface": "",
+            "driver": null
+          },
+          "expected": {
+            "interface": "",
+            "driver": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "V5",
+      "title": "\"Quanto custa o metro quadrado da placa ACM?\" — dinheiro e unidade sem símbolo na fala",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "material real encontrado no acervo (HML04B-ACM)",
+          "ok": true,
+          "actual": {
+            "id": 3,
+            "status": 200
+          },
+          "expected": "material com id"
+        },
+        {
+          "label": "texto exibido traz o custo de referência real",
+          "ok": true,
+          "actual": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+          "expected": "R$ 187,45"
+        },
+        {
+          "label": "texto exibido cita a unidade de cobrança",
+          "ok": true,
+          "actual": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+          "expected": "Metro quadrado (m²)"
+        },
+        {
+          "label": "fala sem parêntese de abreviação",
+          "ok": true,
+          "actual": "Placa ACM 3mm está a cento e oitenta e sete reais e quarenta e cinco centavos por Metro quadrado.",
+          "expected": "sem (un), (m²), (kg)"
+        },
+        {
+          "label": "pergunta enviada aparece no log",
+          "ok": true,
+          "actual": "Quanto custa o metro quadrado da placa ACM?",
+          "expected": "Quanto custa o metro quadrado da placa ACM?"
+        },
+        {
+          "label": "resposta do assistente concluída (com origem declarada)",
+          "ok": true,
+          "actual": {
+            "role": "assistant",
+            "status": "answered",
+            "origem": "material 3 · HML04B-ACM"
+          },
+          "expected": "assistant com status e origem"
+        },
+        {
+          "label": "painel anuncia \"Respondendo em voz alta\" com botão de parar",
+          "ok": true,
+          "actual": {
+            "state": "responding",
+            "parar": true
+          },
+          "expected": {
+            "state": "responding",
+            "parar": true
+          }
+        },
+        {
+          "label": "exatamente uma fala entregue nesta pergunta",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "voz escolhida é a melhor do ranking",
+          "ok": true,
+          "actual": "Luciana",
+          "expected": "Luciana"
+        },
+        {
+          "label": "voz escolhida não é de novidade",
+          "ok": true,
+          "actual": "Luciana",
+          "expected": "voz de qualidade"
+        },
+        {
+          "label": "idioma da fala é pt-BR",
+          "ok": true,
+          "actual": {
+            "voiceLang": "pt-BR",
+            "lang": "pt-BR"
+          },
+          "expected": "pt-BR"
+        },
+        {
+          "label": "texto falado é a versão preparada do texto exibido",
+          "ok": true,
+          "actual": "Placa ACM 3mm está a cento e oitenta e sete reais e quarenta e cinco centavos por Metro quadrado.",
+          "expected": "Placa ACM 3mm está a cento e oitenta e sete reais e quarenta e cinco centavos por Metro quadrado."
+        },
+        {
+          "label": "texto falado sem símbolo de dinheiro, ponto de milhar e travessão",
+          "ok": true,
+          "actual": "Placa ACM 3mm está a cento e oitenta e sete reais e quarenta e cinco centavos por Metro quadrado.",
+          "expected": "sem R$, sem 1.000, sem travessão"
+        },
+        {
+          "label": "texto exibido preserva o dado original (R$ 187,45)",
+          "ok": true,
+          "actual": "Placa ACM 3mm (04.B) está a R$ 187,45 por Metro quadrado (m²).",
+          "expected": "R$ 187,45"
+        },
+        {
+          "label": "valor por extenso presente na fala (\"cento e oitenta e sete reais e quarenta e cinco centavos\")",
+          "ok": true,
+          "actual": "Placa ACM 3mm está a cento e oitenta e sete reais e quarenta e cinco centavos por Metro quadrado.",
+          "expected": "cento e oitenta e sete reais e quarenta e cinco centavos"
+        },
+        {
+          "label": "sem erro de fala na interface",
+          "ok": true,
+          "actual": {
+            "interface": "",
+            "driver": null
+          },
+          "expected": {
+            "interface": "",
+            "driver": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "V6",
+      "title": "\"Parar leitura\" interrompe a fala e devolve o estado pronto",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "havia fala em curso antes do clique",
+          "ok": true,
+          "actual": {
+            "state": "responding",
+            "parar": true
+          },
+          "expected": {
+            "state": "responding",
+            "parar": true
+          }
+        },
+        {
+          "label": "estado voltou a \"pronto\"",
+          "ok": true,
+          "actual": "ready",
+          "expected": "ready"
+        },
+        {
+          "label": "botão \"Parar leitura\" desapareceu",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "síntese do navegador recebeu cancelamento",
+          "ok": true,
+          "actual": {
+            "antes": 3,
+            "depois": 5
+          },
+          "expected": "cancelamentos aumentam"
+        },
+        {
+          "label": "nenhuma fala nova foi criada pelo cancelamento",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "key": "V7",
+      "title": "fechar o painel durante a fala cancela o áudio",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "pergunta nova voltou a falar com a mesma voz",
+          "ok": true,
+          "actual": {
+            "state": "responding",
+            "falas": 1,
+            "voz": "Luciana"
+          },
+          "expected": {
+            "state": "responding",
+            "falas": 1,
+            "voz": "Luciana"
+          }
+        },
+        {
+          "label": "painel fechou com Escape",
+          "ok": true,
+          "actual": {
+            "fechou": true,
+            "painel": false
+          },
+          "expected": {
+            "fechou": true,
+            "painel": false
+          }
+        },
+        {
+          "label": "síntese recebeu cancelamento ao fechar",
+          "ok": true,
+          "actual": {
+            "antes": 5,
+            "depois": 7
+          },
+          "expected": "cancelamentos aumentam"
+        },
+        {
+          "label": "nenhuma fala nova disparada no fechamento",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "key": "V8",
+      "title": "reabrir o painel volta ao estado inicial (sem fala pendente)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel reabriu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "estado inicial é \"pronto\"",
+          "ok": true,
+          "actual": "ready",
+          "expected": "ready"
+        },
+        {
+          "label": "log voltou ao cumprimento (1 mensagem)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "voz escolhida continua a melhor do ranking",
+          "ok": true,
+          "actual": "Voz: Luciana (pt-BR)",
+          "expected": "Voz: Luciana (pt-BR)"
+        },
+        {
+          "label": "rótulo continua \"Demonstração\" nas duas entradas",
+          "ok": true,
+          "actual": [
+            "Demonstração",
+            "Demonstração"
+          ],
+          "expected": "Demonstração"
+        }
+      ]
+    },
+    {
+      "key": "R1",
+      "title": "rodada somente leitura: só o login da tela usou método não seguro",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "nenhuma escrita além do POST /auth/login",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "síntese do navegador recusou alguma fala",
+          "ok": true,
+          "actual": {
+            "driver": null,
+            "interface": ""
+          },
+          "expected": {
+            "driver": null,
+            "interface": ""
+          }
+        },
+        {
+          "label": "respostas 4xx/5xx não previstas na API",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "erros de console no navegador",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "ausência do rótulo legado na tela final",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "checks": 9,
+    "checksPassed": 9,
+    "assertions": 88,
+    "assertionsPassed": 88
+  },
+  "screenshots": [
+    "01-entrada-demonstracao.png",
+    "02-painel-voz-escolhida.png",
+    "03-q1-fichas-ativas.png",
+    "04-q2-custo-por-extenso.png",
+    "05-q4-material-sem-simbolo.png",
+    "06-parar-leitura.png",
+    "07-painel-fechado-na-fala.png",
+    "08-painel-reaberto.png"
+  ],
+  "passed": true
+}

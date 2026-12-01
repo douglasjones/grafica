@@ -14,6 +14,12 @@ class AuditLogService
     public const ORIGIN_API = 'api';
 
     /**
+     * Origem: execução de provisionamento por comando de console — G-2 /
+     * ERR-01 `DG-09` (`origin = 'system'` por execução).
+     */
+    public const ORIGIN_SYSTEM = 'system';
+
+    /**
      * Registra um evento em `audit_log`.
      *
      * SPEC GRAF-COM-B0 §B0.1 — `$origin` é um parâmetro **opcional** acrescentado

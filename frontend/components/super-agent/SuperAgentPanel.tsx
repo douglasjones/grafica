@@ -6,14 +6,23 @@ import { InformationCircleIcon, SparklesIcon, XMarkIcon } from '@heroicons/react
 import {
   SUPER_AGENT_NAME,
   SUPER_AGENT_PANEL_ID,
-  SUPER_AGENT_STATUS_LABEL,
   superAgentModeLabel,
   type SuperAgentContext,
 } from '@/lib/superAgent';
+import SuperAgentAssistant from './SuperAgentAssistant';
 import styles from './SuperAgent.module.css';
 
 const TITLE_ID = 'super-agent-panel-title';
 const DESCRIPTION_ID = 'super-agent-panel-description';
+
+/**
+ * Selo do painel a partir do GRAF-IA-DEMO-02.
+ *
+ * Desde o GRAF-IA-DEMO-04 o gatilho usa o mesmo rótulo
+ * (`SUPER_AGENT_STATUS_LABEL` = 'Demonstração'): entrada e painel anunciam a
+ * mesma coisa, sem prometer no botão algo diferente do que o painel faz.
+ */
+const PANEL_BADGE_LABEL = 'Demonstração';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -38,11 +47,13 @@ type SuperAgentPanelProps = {
 };
 
 /**
- * Painel informativo do Super Agente (GRAF-UI-02.3).
+ * Painel do Super Agente (GRAF-UI-02.3 → GRAF-IA-DEMO-02).
  *
- * Diálogo central provisório desta fase, compartilhado pelas entradas
- * global e contextual. Solução de interface apenas: não há IA, chat,
- * requisição, histórico nem envio de dados.
+ * Diálogo central compartilhado pelas entradas global e contextual. O
+ * conteúdo informativo da fase anterior deu lugar ao assistente de voz e
+ * texto, que consulta as APIs do próprio produto (somente leitura). O contexto
+ * desta entrada — modo e rota — continua apresentado no topo do painel e não é
+ * enviado a lugar nenhum.
  */
 export default function SuperAgentPanel({ context, onClose, returnFocusRef }: SuperAgentPanelProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -156,7 +167,7 @@ export default function SuperAgentPanel({ context, onClose, returnFocusRef }: Su
             <h2 id={TITLE_ID} className={styles.panelTitle}>
               {SUPER_AGENT_NAME}
             </h2>
-            <span className={styles.badge}>{SUPER_AGENT_STATUS_LABEL}</span>
+            <span className={styles.badge}>{PANEL_BADGE_LABEL}</span>
           </div>
 
           <button
@@ -169,45 +180,32 @@ export default function SuperAgentPanel({ context, onClose, returnFocusRef }: Su
           </button>
         </header>
 
-        <div className={styles.panelBody}>
-          <p id={DESCRIPTION_ID} className={styles.lead}>
-            O {SUPER_AGENT_NAME} ainda não está disponível nesta versão do GPROS Gráfica. Esta
-            entrada existe apenas para apresentar como o recurso será acessado quando for liberado.
+        <div className={`${styles.panelBody} ${styles.panelBodyAssistant}`}>
+          <p className={styles.panelMeta} data-super-agent-context>
+            <span>{superAgentModeLabel(context.mode)}</span>
+            <span aria-hidden="true">·</span>
+            <code className={styles.contextCode}>{context.route}</code>
           </p>
 
-          <div className={styles.contextBox}>
-            <h3 className={styles.contextTitle}>Contexto desta entrada</h3>
+          <p id={DESCRIPTION_ID} className={styles.lead}>
+            Eu falo e ouço em português do Brasil e respondo com os dados do próprio sistema: fichas
+            técnicas ativas, custo estimado de uma ficha por lote e custo de um material.
+          </p>
 
-            <dl className={styles.contextList}>
-              <div className={styles.contextRow}>
-                <dt>Modo</dt>
-                <dd>{superAgentModeLabel(context.mode)}</dd>
-              </div>
-              <div className={styles.contextRow}>
-                <dt>Tela</dt>
-                <dd>
-                  <code className={styles.contextCode}>{context.route}</code>
-                </dd>
-              </div>
-              <div className={styles.contextRow}>
-                <dt>Título</dt>
-                <dd>{context.pageTitle}</dd>
-              </div>
-            </dl>
-          </div>
+          <SuperAgentAssistant />
 
           <p className={styles.note}>
             <InformationCircleIcon aria-hidden="true" />
             <span>
-              Nesta fase, apenas modo, rota e título da página são considerados. Nenhum conteúdo da
-              tela, dado de cliente ou informação de negócio é capturado ou enviado.
+              Consultas somente leitura às APIs do GPROS Gráfica. Nenhuma pergunta é enviada a
+              serviço externo de IA e a conversa não é gravada.
             </span>
           </p>
         </div>
 
         <footer className={styles.panelFooter}>
           <button type="button" className="btn btn-primary" onClick={onClose}>
-            Entendi
+            Fechar
           </button>
         </footer>
       </div>
