@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-11-19T18:05:07.202Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "mode": "opcao A — migrations aplicadas, listagem validada vazia (sem criacao de dado)",
+  "steps": {
+    "login": {
+      "status": 200,
+      "ok": true,
+      "email": "admin@gpros-grafica.test"
+    },
+    "api": {
+      "capabilitiesStatus": 200,
+      "capabilities": {
+        "view": true,
+        "create": true,
+        "update": true,
+        "delete": false
+      },
+      "listStatus": 200,
+      "listIsArray": true,
+      "listLength": 0
+    },
+    "precificacao": {
+      "settled": true,
+      "state": {
+        "path": "/configuracoes-comerciais/precificacao",
+        "hasTitle": true,
+        "hasSubtitle": true,
+        "hasRestricted": false,
+        "hasEmptyTitle": true,
+        "hasListError": false,
+        "hasPermissionError": false,
+        "rows": 0,
+        "tables": 0,
+        "hasRefreshButton": true
+      },
+      "requests": [
+        "GET 200 http://127.0.0.1:8090/api/v1/commercial/pricing-policies/permissions",
+        "GET 200 http://127.0.0.1:8090/api/v1/commercial/pricing-policies",
+        "GET 200 http://127.0.0.1:8090/api/v1/commercial/pricing-policies/permissions",
+        "GET 200 http://127.0.0.1:8090/api/v1/commercial/pricing-policies/permissions",
+        "GET 200 http://127.0.0.1:8090/api/v1/commercial/pricing-policies"
+      ]
+    },
+    "catalogo": {
+      "shortcutReady": true,
+      "after": {
+        "path": "/configuracoes-comerciais/precificacao",
+        "hasEmptyTitle": true,
+        "hasRestricted": false
+      }
+    },
+    "higiene": {
+      "unsafeMethods": [],
+      "apiErrors": [],
+      "consoleErrors": []
+    }
+  },
+  "checks": [
+    {
+      "id": "V1 · login real com o usuário do Gerente",
+      "ok": true,
+      "detail": "HTTP 200 · admin@gpros-grafica.test"
+    },
+    {
+      "id": "V2 · GET /permissions = 200 e capacidades do Gerente",
+      "ok": true,
+      "detail": "HTTP 200 · {\"view\":true,\"create\":true,\"update\":true,\"delete\":false}"
+    },
+    {
+      "id": "V3 · GET / = 200 com lista real vazia",
+      "ok": true,
+      "detail": "HTTP 200 · data.length = 0"
+    },
+    {
+      "id": "V4 · tela abre sem \"Acesso restrito\"",
+      "ok": true,
+      "detail": "título=true subtítulo=true restrito=false"
+    },
+    {
+      "id": "V5 · estado vazio honesto, nenhuma linha inventada",
+      "ok": true,
+      "detail": "vazio=true erroLista=false linhas=0 tabelas=0"
+    },
+    {
+      "id": "V6 · rede da tela: /permissions e / 200, zero 4xx/5xx",
+      "ok": true,
+      "detail": "permissions200=3 lista200=2 erros=0"
+    },
+    {
+      "id": "V7 · atalho do Catálogo leva à tela liberada",
+      "ok": true,
+      "detail": "/configuracoes-comerciais/precificacao · vazio=true · restrito=false"
+    },
+    {
+      "id": "V8 · nenhuma escrita e nenhum erro",
+      "ok": true,
+      "detail": "escritas=0 apiErrors=0 consoleErrors=0"
+    }
+  ],
+  "screenshots": [
+    "01-precificacao-liberada.png",
+    "02-catalogo-atalho.png",
+    "03-precificacao-via-atalho.png"
+  ],
+  "consoleErrors": [],
+  "summary": {
+    "checks": 8,
+    "passed": 8,
+    "failed": [],
+    "veredito": "APROVADO",
+    "requests": 141,
+    "capabilities": {
+      "view": true,
+      "create": true,
+      "update": true,
+      "delete": false
+    },
+    "listLength": 0,
+    "unsafeWrites": 0
+  }
+}

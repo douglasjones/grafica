@@ -1,0 +1,829 @@
+{
+  "generatedAt": "2026-11-19T11:33:15.547Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginPreenchimento": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24,
+      "tentativas": 2
+    },
+    "permissions": {
+      "view": true,
+      "create": true,
+      "update": true
+    },
+    "options": {
+      "status": 200,
+      "items": 4
+    },
+    "scan": [
+      {
+        "itemId": 6,
+        "versoesAtivas": 2,
+        "status": 200,
+        "drafts": 0
+      },
+      {
+        "itemId": 3,
+        "versoesAtivas": 1,
+        "status": 200,
+        "drafts": 6
+      },
+      {
+        "itemId": 5,
+        "versoesAtivas": 1,
+        "status": 200,
+        "drafts": 8
+      },
+      {
+        "itemId": 4,
+        "versoesAtivas": 4,
+        "status": 200,
+        "drafts": 0
+      }
+    ],
+    "apiRetries": [],
+    "registroAntes": {
+      "status": 200,
+      "id": 12,
+      "statusDoRegistro": "draft",
+      "updatedAt": "2026-11-18T08:46:24-03:00",
+      "ficha": {
+        "id": 30,
+        "code": "HML04B-DIG-407447",
+        "name": "Impressao digital — cartao de visita 4/4 407447",
+        "version_id": 35,
+        "version": 1,
+        "version_label": "v1",
+        "version_status": "active",
+        "base_quantity": "1.0000",
+        "base_unit": "thousand"
+      },
+      "item": {
+        "id": 3,
+        "code": "HML04B-DIG",
+        "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "unit": "thousand",
+        "unit_label": "Milheiro",
+        "status": "active"
+      }
+    },
+    "layout": {
+      "workspace": true,
+      "main": true,
+      "aside": true,
+      "classes": "config-workspace",
+      "gridTemplateColumns": "788px 420px",
+      "display": "grid",
+      "tracks": 2,
+      "positionDoAside": "sticky",
+      "topDoAside": "16px",
+      "mainRect": {
+        "left": 328,
+        "right": 1116,
+        "width": 788
+      },
+      "asideRect": {
+        "left": 1140,
+        "right": 1560,
+        "width": 420
+      },
+      "identidadeRect": {
+        "left": 328,
+        "width": 788
+      },
+      "previaNoAside": true,
+      "previaNoMain": false,
+      "edicaoAEsquerda": true,
+      "edicaoMaisLarga": true,
+      "formularioNoMain": true,
+      "atalhoNoCabecalho": true
+    },
+    "identidade": {
+      "obtido": {
+        "titulo": "Identificação",
+        "labels": [
+          "Empresa",
+          "Item do catálogo",
+          "Ficha técnica",
+          "Versão da ficha técnica",
+          "Medidas informadas",
+          "Área calculada pelo servidor"
+        ],
+        "empresa": {
+          "label": "Empresa",
+          "value": "GPROS Gráfica (Teste)",
+          "hint": "A configuração pertence à empresa da sessão; outra empresa não a encontra."
+        },
+        "item": {
+          "label": "Item do catálogo",
+          "value": "HML04B-DIG · Milheiro",
+          "hint": "Os atributos editáveis abaixo vêm deste item."
+        },
+        "ficha": {
+          "label": "Ficha técnica",
+          "value": "HML04B-DIG-407447",
+          "hint": "Versão fixada na criação: v1."
+        },
+        "versao": {
+          "label": "Versão da ficha técnica",
+          "value": "v1",
+          "hint": "Situação atual da versão: active."
+        },
+        "inputs": 0
+      },
+      "esperado": {
+        "titulo": "Identificação",
+        "labels": [
+          "Empresa",
+          "Item do catálogo",
+          "Ficha técnica",
+          "Versão da ficha técnica",
+          "Medidas informadas",
+          "Área calculada pelo servidor"
+        ],
+        "item": "HML04B-DIG · Milheiro",
+        "ficha": "HML04B-DIG-407447",
+        "versao": "v1",
+        "codigoNulo": false
+      }
+    },
+    "estadoDoPreenchimento": {
+      "larguraInicial": "",
+      "larguraDigitada": "1.0000",
+      "larguraRevertida": "",
+      "aoAbrir": {
+        "key": "saved",
+        "label": "Dados salvos",
+        "classes": "badge badge-active",
+        "title": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo.",
+        "ariaLive": "polite",
+        "hint": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo. Salvar grava apenas os dados de entrada: o custo não é recalculado por isso — consulte o custo quando quiser o valor atual."
+      },
+      "aoDigitar": {
+        "key": "dirty",
+        "label": "Alterações não salvas",
+        "classes": "badge badge-suspended",
+        "title": "Estas alterações ainda não foram gravadas — e o custo exibido não as acompanha.",
+        "ariaLive": "polite",
+        "hint": "Estas alterações ainda não foram gravadas — e o custo exibido não as acompanha. Salvar grava apenas os dados de entrada: o custo não é recalculado por isso — consulte o custo quando quiser o valor atual."
+      },
+      "aoDesfazer": {
+        "key": "saved",
+        "label": "Dados salvos",
+        "classes": "badge badge-active",
+        "title": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo.",
+        "ariaLive": "polite",
+        "hint": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo. Salvar grava apenas os dados de entrada: o custo não é recalculado por isso — consulte o custo quando quiser o valor atual."
+      },
+      "previasAoAbrir": 0,
+      "previasAoDigitar": 0,
+      "gravacoesAoAbrir": 0,
+      "gravacoesAoDigitar": 0,
+      "dicaObrigatoria": "Salvar grava apenas os dados de entrada: o custo não é recalculado por isso — consulte o custo quando quiser o valor atual."
+    },
+    "consultaExplicita": {
+      "antesDoClique": {
+        "rotulo": "Consultar custo",
+        "dica": "A consulta é uma ação explícita: a tela não recalcula o custo sozinha quando os dados mudam.",
+        "quantidade": "1",
+        "temResultado": false,
+        "temBloqueio": false,
+        "temErro": false,
+        "temMarcaDeAnterior": false,
+        "previaNoAside": true
+      },
+      "clique": "clicado",
+      "respostaChegou": true,
+      "requisicoes": [
+        {
+          "step": "consulta-explicita",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "depoisDoClique": {
+        "temResultado": true,
+        "temErro": false,
+        "codigoDoErro": null,
+        "mensagemDeErro": null,
+        "bloqueios": [],
+        "temMarcaDeAnterior": false,
+        "destaques": [
+          {
+            "rotulo": "Materiais",
+            "valor": "24,1741"
+          },
+          {
+            "rotulo": "Tempo de execução",
+            "valor": "32,227"
+          },
+          {
+            "rotulo": "Preparação",
+            "valor": "35,00"
+          },
+          {
+            "rotulo": "Terceirizado",
+            "valor": "0,00"
+          }
+        ],
+        "total": "91,4011",
+        "custoUnitario": "91,4011",
+        "fronteiraDePreco": "Custo calculado não é preço de venda.",
+        "previaNoAside": true,
+        "asideAindaSticky": true
+      },
+      "somaDasParcelas": 91.4011,
+      "totalExibido": 91.4011,
+      "parcelasFechamComTotal": true
+    },
+    "resultadoAnterior": {
+      "larguraQueInvalida": "2.0000",
+      "marcaApareceu": true,
+      "marca": {
+        "rotulo": "Resultado anterior",
+        "nota": "Os dados ou as regras de custo mudaram depois desta consulta. Consulte o custo novamente para ver o valor atual.",
+        "role": "status",
+        "classes": "alert alert-warning",
+        "seloDoPreenchimento": "dirty",
+        "resultadoContinuaNaTela": true
+      },
+      "requisicoesComMarcaNaTela": 1,
+      "cliqueDeReconsulta": "clicado",
+      "marcaSaiu": true,
+      "requisicoesTotais": [
+        {
+          "step": "consulta-explicita",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "step": "resultado-anterior",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "depoisDaReconsulta": {
+        "temMarcaDeAnterior": false,
+        "seloDoPreenchimento": "dirty",
+        "temResultado": true,
+        "temErro": false,
+        "codigoDoErro": null,
+        "destaques": 4
+      }
+    },
+    "atalhoDeRegras": {
+      "rotulo": "Regras de custo",
+      "href": "#configuration-cost-rules",
+      "destinoExiste": true,
+      "destinosComEsseId": 1,
+      "destinoAbaixoDoWorkspace": true,
+      "noCabecalho": true,
+      "avisoDuplicadoNaTela": 0,
+      "regrasPresentes": true,
+      "posicaoDoLink": {
+        "left": 1029,
+        "top": 128
+      },
+      "clique": "clicado",
+      "hash": "#configuration-cost-rules"
+    },
+    "preenchimentoNovo": {
+      "itemId": 3,
+      "itemAptoACriar": true,
+      "abaPadrao": {
+        "rotulos": [
+          "Configurações salvas",
+          "Preencher nova"
+        ],
+        "ativa": "Configurações salvas"
+      },
+      "cliqueNaAba": "clicado",
+      "workspace": true,
+      "classes": "config-workspace is-single-column",
+      "display": "grid",
+      "gridTemplateColumns": "1232px",
+      "tracks": 1,
+      "aside": false,
+      "previa": false,
+      "formulario": true,
+      "selo": "empty",
+      "seloLabel": "Nada preenchido ainda",
+      "atalhoDeRegras": false,
+      "secaoDeRegras": false,
+      "avisosDeNovo": 1
+    },
+    "depois": {
+      "registro": {
+        "status": 200,
+        "updatedAt": "2026-11-18T08:46:24-03:00",
+        "statusDoRegistro": "draft"
+      },
+      "lista": {
+        "status": 200,
+        "ids": [
+          12,
+          11,
+          10,
+          9,
+          8,
+          1
+        ]
+      },
+      "consultasDePrevia": 2,
+      "gravacoesForaDoLoginEPrevia": []
+    },
+    "consoleErrors": []
+  },
+  "checks": [
+    {
+      "id": "V0.login-e-permissoes",
+      "ok": true,
+      "detail": {
+        "pathnameAposLogin": "/login",
+        "hasToken": true,
+        "permissionsStatus": 200,
+        "camposDoLogin": {
+          "emailConfere": true,
+          "tentativasDePreenchimento": 2
+        }
+      }
+    },
+    {
+      "id": "V1.amostra-pelo-dado-real",
+      "ok": true,
+      "detail": {
+        "itemComRascunho": {
+          "itemId": 3,
+          "label": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)",
+          "configurationId": 12
+        },
+        "itensVarridos": 4,
+        "errosDeVarredura": []
+      }
+    },
+    {
+      "id": "V2.duas-colunas",
+      "ok": true,
+      "detail": {
+        "workspace": true,
+        "main": true,
+        "aside": true,
+        "classes": "config-workspace",
+        "gridTemplateColumns": "788px 420px",
+        "display": "grid",
+        "tracks": 2,
+        "positionDoAside": "sticky",
+        "topDoAside": "16px",
+        "mainRect": {
+          "left": 328,
+          "right": 1116,
+          "width": 788
+        },
+        "asideRect": {
+          "left": 1140,
+          "right": 1560,
+          "width": 420
+        },
+        "identidadeRect": {
+          "left": 328,
+          "width": 788
+        },
+        "previaNoAside": true,
+        "previaNoMain": false,
+        "edicaoAEsquerda": true,
+        "edicaoMaisLarga": true,
+        "formularioNoMain": true,
+        "atalhoNoCabecalho": true
+      }
+    },
+    {
+      "id": "V3.identificacao-derivada",
+      "ok": true,
+      "detail": {
+        "titulo": "Identificação",
+        "semCamposDeEntrada": 0,
+        "empresa": {
+          "label": "Empresa",
+          "value": "GPROS Gráfica (Teste)",
+          "hint": "A configuração pertence à empresa da sessão; outra empresa não a encontra."
+        },
+        "item": {
+          "label": "Item do catálogo",
+          "value": "HML04B-DIG · Milheiro",
+          "hint": "Os atributos editáveis abaixo vêm deste item."
+        },
+        "ficha": {
+          "label": "Ficha técnica",
+          "value": "HML04B-DIG-407447",
+          "hint": "Versão fixada na criação: v1."
+        },
+        "versao": {
+          "label": "Versão da ficha técnica",
+          "value": "v1",
+          "hint": "Situação atual da versão: active."
+        },
+        "esperado": {
+          "titulo": "Identificação",
+          "labels": [
+            "Empresa",
+            "Item do catálogo",
+            "Ficha técnica",
+            "Versão da ficha técnica",
+            "Medidas informadas",
+            "Área calculada pelo servidor"
+          ],
+          "item": "HML04B-DIG · Milheiro",
+          "ficha": "HML04B-DIG-407447",
+          "versao": "v1",
+          "codigoNulo": false
+        }
+      }
+    },
+    {
+      "id": "V4.estado-do-preenchimento",
+      "ok": true,
+      "detail": {
+        "aoAbrir": {
+          "key": "saved",
+          "label": "Dados salvos",
+          "classes": "badge badge-active",
+          "title": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo.",
+          "ariaLive": "polite",
+          "hint": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo. Salvar grava apenas os dados de entrada: o custo não é recalculado por isso — consulte o custo quando quiser o valor atual."
+        },
+        "aoDigitar": {
+          "key": "dirty",
+          "label": "Alterações não salvas",
+          "classes": "badge badge-suspended",
+          "title": "Estas alterações ainda não foram gravadas — e o custo exibido não as acompanha.",
+          "ariaLive": "polite",
+          "hint": "Estas alterações ainda não foram gravadas — e o custo exibido não as acompanha. Salvar grava apenas os dados de entrada: o custo não é recalculado por isso — consulte o custo quando quiser o valor atual."
+        },
+        "aoDesfazer": {
+          "key": "saved",
+          "label": "Dados salvos",
+          "classes": "badge badge-active",
+          "title": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo.",
+          "ariaLive": "polite",
+          "hint": "O que está na tela é o que o servidor tem. Salvar não recalcula o custo. Salvar grava apenas os dados de entrada: o custo não é recalculado por isso — consulte o custo quando quiser o valor atual."
+        },
+        "confirmacaoDeAlteracao": true,
+        "confirmacaoDeRetorno": true,
+        "previasAntes": 0,
+        "previasDepoisDeDigitar": 0,
+        "gravacoes": {
+          "antes": 0,
+          "depois": 0
+        }
+      }
+    },
+    {
+      "id": "V5.consulta-sob-demanda",
+      "ok": true,
+      "detail": {
+        "rotuloEsperado": "Consultar custo",
+        "dicaEsperada": "A consulta é uma ação explícita: a tela não recalcula o custo sozinha quando os dados mudam.",
+        "requisicoesDePreviaAntesDoClique": 0,
+        "antesDoClique": {
+          "rotulo": "Consultar custo",
+          "dica": "A consulta é uma ação explícita: a tela não recalcula o custo sozinha quando os dados mudam.",
+          "quantidade": "1",
+          "temResultado": false,
+          "temBloqueio": false,
+          "temErro": false,
+          "temMarcaDeAnterior": false,
+          "previaNoAside": true
+        },
+        "clique": "clicado",
+        "respostaChegou": true,
+        "requisicoes": [
+          {
+            "step": "consulta-explicita",
+            "method": "POST",
+            "status": 200
+          }
+        ],
+        "depoisDoClique": {
+          "temResultado": true,
+          "temErro": false,
+          "codigoDoErro": null,
+          "mensagemDeErro": null,
+          "bloqueios": [],
+          "temMarcaDeAnterior": false,
+          "destaques": [
+            {
+              "rotulo": "Materiais",
+              "valor": "24,1741"
+            },
+            {
+              "rotulo": "Tempo de execução",
+              "valor": "32,227"
+            },
+            {
+              "rotulo": "Preparação",
+              "valor": "35,00"
+            },
+            {
+              "rotulo": "Terceirizado",
+              "valor": "0,00"
+            }
+          ],
+          "total": "91,4011",
+          "custoUnitario": "91,4011",
+          "fronteiraDePreco": "Custo calculado não é preço de venda.",
+          "previaNoAside": true,
+          "asideAindaSticky": true
+        },
+        "somaDasParcelas": 91.4011,
+        "totalExibido": 91.4011,
+        "parcelasFechamComTotal": true
+      }
+    },
+    {
+      "id": "V6.resultado-anterior",
+      "ok": true,
+      "detail": {
+        "rotuloEsperado": "Resultado anterior",
+        "larguraQueInvalida": "2.0000",
+        "marcaApareceu": true,
+        "marca": {
+          "rotulo": "Resultado anterior",
+          "nota": "Os dados ou as regras de custo mudaram depois desta consulta. Consulte o custo novamente para ver o valor atual.",
+          "role": "status",
+          "classes": "alert alert-warning",
+          "seloDoPreenchimento": "dirty",
+          "resultadoContinuaNaTela": true
+        },
+        "requisicoesComMarcaNaTela": 1,
+        "cliqueDeReconsulta": "clicado",
+        "marcaSaiu": true,
+        "requisicoesTotais": [
+          {
+            "step": "consulta-explicita",
+            "method": "POST",
+            "status": 200
+          },
+          {
+            "step": "resultado-anterior",
+            "method": "POST",
+            "status": 200
+          }
+        ],
+        "depoisDaReconsulta": {
+          "temMarcaDeAnterior": false,
+          "seloDoPreenchimento": "dirty",
+          "temResultado": true,
+          "temErro": false,
+          "codigoDoErro": null,
+          "destaques": 4
+        }
+      }
+    },
+    {
+      "id": "V7.atalho-de-regras",
+      "ok": true,
+      "detail": {
+        "rotulo": "Regras de custo",
+        "href": "#configuration-cost-rules",
+        "destinoExiste": true,
+        "destinosComEsseId": 1,
+        "destinoAbaixoDoWorkspace": true,
+        "noCabecalho": true,
+        "avisoDuplicadoNaTela": 0,
+        "regrasPresentes": true,
+        "posicaoDoLink": {
+          "left": 1029,
+          "top": 128
+        },
+        "clique": "clicado",
+        "hash": "#configuration-cost-rules"
+      }
+    },
+    {
+      "id": "V8.coluna-unica-sem-previa",
+      "ok": true,
+      "detail": {
+        "workspace": true,
+        "classes": "config-workspace is-single-column",
+        "display": "grid",
+        "gridTemplateColumns": "1232px",
+        "tracks": 1,
+        "aside": false,
+        "previa": false,
+        "formulario": true,
+        "selo": "empty",
+        "seloLabel": "Nada preenchido ainda",
+        "atalhoDeRegras": false,
+        "secaoDeRegras": false,
+        "avisosDeNovo": 1
+      }
+    },
+    {
+      "id": "R1.nao-escreve-e-registro-preservado",
+      "ok": true,
+      "detail": {
+        "registro": {
+          "status": 200,
+          "updatedAt": "2026-11-18T08:46:24-03:00",
+          "statusDoRegistro": "draft"
+        },
+        "lista": {
+          "status": 200,
+          "ids": [
+            12,
+            11,
+            10,
+            9,
+            8,
+            1
+          ]
+        },
+        "consultasDePrevia": 2,
+        "gravacoesForaDoLoginEPrevia": []
+      }
+    },
+    {
+      "id": "R2.console-limpo",
+      "ok": true,
+      "detail": {
+        "erros": 0,
+        "amostra": []
+      }
+    }
+  ],
+  "screenshots": [
+    "01-duas-colunas.png",
+    "02-estado-alteracoes-nao-salvas.png",
+    "03-consulta-explicita.png",
+    "04-resultado-anterior.png",
+    "05-reconsulta-limpa-a-marca.png",
+    "06-coluna-unica-preenchimento-novo.png"
+  ],
+  "consoleErrors": [],
+  "notes": [],
+  "summary": {
+    "checks": 11,
+    "passed": 11,
+    "failed": [],
+    "veredito": "APROVADO"
+  },
+  "network": {
+    "total": 146,
+    "unsafe": 3,
+    "sample": [
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=6&status=draft&per_page=100"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=4&status=draft&per_page=100"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/12"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/12"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/12"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100"
+      },
+      {
+        "step": "duas-colunas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100"
+      },
+      {
+        "step": "consulta-explicita",
+        "method": "POST",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/12/preview"
+      },
+      {
+        "step": "resultado-anterior",
+        "method": "POST",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/12/preview"
+      },
+      {
+        "step": "preenchimento-novo",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "preenchimento-novo",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "preenchimento-novo",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "preenchimento-novo",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100"
+      },
+      {
+        "step": "preenchimento-novo",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "preenchimento-novo",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100"
+      },
+      {
+        "step": "nao-escreve",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/12"
+      },
+      {
+        "step": "nao-escreve",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100"
+      }
+    ]
+  }
+}

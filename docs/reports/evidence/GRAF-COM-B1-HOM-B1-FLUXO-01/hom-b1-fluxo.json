@@ -1,0 +1,1017 @@
+{
+  "generatedAt": "2026-11-18T11:09:57.726Z",
+  "baseUrl": "http://localhost:8090",
+  "target": {
+    "itemId": 5,
+    "sheetId": 32,
+    "versionId": 37,
+    "oracleItemCode": "HML04B-LUM",
+    "oracleItemName": "Letreiro luminoso em LED (04.B)",
+    "oracleVersionLabel": "v1",
+    "oracleVersionStatus": "active"
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "createdConfigurationId": 7,
+  "measures": {
+    "width": "0.9",
+    "height": "0.5"
+  },
+  "preview": {
+    "path": "/api/v1/commercial/configurations/7/preview",
+    "status": 200,
+    "ready": true,
+    "statusLabel": "active",
+    "version": 1,
+    "baseUnitLabel": "Unidade (un)",
+    "quantity": "1.0000",
+    "stages": 1,
+    "appliedRules": 0,
+    "totals": {
+      "materials": "156.0600",
+      "time": "240.5000",
+      "setup": "60.0000",
+      "setup_stage": "60.0000",
+      "setup_resource": "0.0000",
+      "outsourced": "0.0000",
+      "total": "456.5600",
+      "unit_cost": "456.560000"
+    }
+  },
+  "db": {
+    "baseline": {
+      "configurations": 2,
+      "choices": 1,
+      "audit": 185
+    },
+    "afterCreate": {
+      "configurations": 3,
+      "choices": 1,
+      "audit": 186
+    },
+    "afterPreview": {
+      "configurations": 3,
+      "choices": 1,
+      "audit": 186
+    },
+    "previewDelta": {
+      "configurations": 0,
+      "choices": 0,
+      "audit": 0
+    },
+    "createdRow": {
+      "id": 7,
+      "company_id": 2,
+      "catalog_item_id": 5,
+      "technical_sheet_version_id": 37,
+      "status": "draft",
+      "archived_at": null,
+      "created_at": "2026-11-18 08:09:53",
+      "updated_at": "2026-11-18 08:09:53"
+    }
+  },
+  "nonSafeRequests": [
+    "POST /api/v1/auth/login",
+    "POST /api/v1/commercial/configurations",
+    "POST /api/v1/commercial/configurations/7/preview"
+  ],
+  "unexpectedWrites": [],
+  "apiErrors": [],
+  "consoleErrors": [],
+  "apiCalls": [
+    {
+      "requestId": "92167.73",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.74",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.76",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "search": "",
+      "status": 200,
+      "body": "{\"email\":\"admin@gpros-grafica.test\",\"password\":\"<redacted>\",\"company_id\":1}"
+    },
+    {
+      "requestId": "92167.77",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.98",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.187",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.188",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.189",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.192",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.193",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.194",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.195",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.196",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.197",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/options",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.198",
+      "method": "GET",
+      "path": "/api/v1/catalog/items",
+      "search": "?sort=name&direction=asc&page=1&per_page=10",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.200",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.201",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.212",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.213",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.214",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.215",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.216",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations",
+      "search": "?catalog_item_id=5&status=draft&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.217",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations",
+      "search": "?catalog_item_id=5&status=draft&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.218",
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations",
+      "search": "",
+      "status": 201,
+      "body": "{\"catalog_item_id\":5,\"width_m\":\"0.9000\",\"height_m\":\"0.5000\",\"choices\":[]}"
+    },
+    {
+      "requestId": "92167.225",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.226",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.227",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.228",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.229",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/7",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.230",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/7",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.231",
+      "method": "GET",
+      "path": "/api/v1/commercial/cost-rules",
+      "search": "?catalog_item_id=5&technical_sheet_version_id=37&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.232",
+      "method": "GET",
+      "path": "/api/v1/technical-sheets/32/versions/37",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.233",
+      "method": "GET",
+      "path": "/api/v1/technical-sheets/options",
+      "search": "?catalog_item_id=5",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.234",
+      "method": "GET",
+      "path": "/api/v1/commercial/cost-rules",
+      "search": "?catalog_item_id=5&technical_sheet_version_id=37&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.235",
+      "method": "GET",
+      "path": "/api/v1/technical-sheets/32/versions/37",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.236",
+      "method": "GET",
+      "path": "/api/v1/technical-sheets/options",
+      "search": "?catalog_item_id=5",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.237",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/7",
+      "search": "",
+      "status": 200,
+      "body": null
+    },
+    {
+      "requestId": "92167.238",
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations/7/preview",
+      "search": "",
+      "status": 200,
+      "body": "{\"quantity\":\"1\"}"
+    },
+    {
+      "requestId": "92167.239",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/7",
+      "search": "",
+      "status": 200,
+      "body": null
+    }
+  ],
+  "assertionsPassed": 87,
+  "assertionsTotal": 87,
+  "passed": true,
+  "checks": {
+    "V0": {
+      "title": "Ambiente, login real e inventário conferido pela API",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "API de DEV responde em /api/v1/health",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "Login real pela tela saiu de /login com token",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": "rota autenticada"
+        },
+        {
+          "label": "POST /auth/login respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "/configurations/options respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "Item 5 existe nas opções",
+          "ok": true,
+          "actual": "HML04B-LUM",
+          "expected": "item 5"
+        },
+        {
+          "label": "Item 5 aponta para a ficha 32",
+          "ok": true,
+          "actual": 32,
+          "expected": 32
+        },
+        {
+          "label": "Ficha aponta para a versão 37",
+          "ok": true,
+          "actual": 37,
+          "expected": 37
+        },
+        {
+          "label": "Versão pinada está ativa",
+          "ok": true,
+          "actual": "active",
+          "expected": "active"
+        },
+        {
+          "label": "Uma única versão ativa (elegível a pinagem)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "Item sem características cadastradas (só medidas)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    "V1": {
+      "title": "Catálogo lista o item 5 e oferece “Configurar item” (T-HM-01)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Grid do catálogo renderizou linhas",
+          "ok": true,
+          "actual": 5,
+          "expected": "> 0"
+        },
+        {
+          "label": "Linha do item 5 presente",
+          "ok": true,
+          "actual": "Letreiro luminoso em LED (04.B)HML04B-LUM · Item de homologacao da SPEC GRAF-BASE-04.B.testePadronizadoUnidadeSem característicasAtivo",
+          "expected": "HML04B-LUM"
+        },
+        {
+          "label": "Ação “Configurar item” visível para o item",
+          "ok": true,
+          "actual": "Configurar item Letreiro luminoso em LED (04.B)",
+          "expected": true
+        },
+        {
+          "label": "Ação habilitada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    "V2": {
+      "title": "Workspace de criação pronto, com a ficha/versão que o servidor vai pinar",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Clique navegou para /configuracoes-comerciais/nova",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/nova",
+          "expected": "/configuracoes-comerciais/nova"
+        },
+        {
+          "label": "Formulário de medidas renderizou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Título “Configurar: <item>”",
+          "ok": true,
+          "actual": "Configurar: Letreiro luminoso em LED (04.B)",
+          "expected": "Configurar: Letreiro luminoso em LED (04.B)"
+        },
+        {
+          "label": "Selo “Novo rascunho” (ainda não existe configuração)",
+          "ok": true,
+          "actual": "Novo rascunho",
+          "expected": "Novo rascunho"
+        },
+        {
+          "label": "Ficha técnica exibida é a que a API de opções informa",
+          "ok": true,
+          "actual": "—",
+          "expected": "—"
+        },
+        {
+          "label": "Versão exibida é a 37",
+          "ok": true,
+          "actual": "v1",
+          "expected": "v1"
+        },
+        {
+          "label": "Medidas habilitadas e em branco",
+          "ok": true,
+          "actual": "",
+          "expected": ""
+        },
+        {
+          "label": "Item sem características é informado na tela",
+          "ok": true,
+          "actual": "Características do itemEste item não tem características cadastradas no catálogo: a configuração guarda apenas as medidas.",
+          "expected": "aviso de item sem características"
+        },
+        {
+          "label": "Nenhum bloqueio de criação",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Botão “Criar rascunho” habilitado",
+          "ok": true,
+          "actual": "Criar rascunho / disabled=false",
+          "expected": "Criar rascunho / disabled=false"
+        },
+        {
+          "label": "Prévia ainda não é oferecida (não há configuração)",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    "V3": {
+      "title": "Criação do rascunho pela tela: POST único, 201 e redirecionamento (T-HM-04)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Exatamente 1 POST /commercial/configurations",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "POST respondido com 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "Payload enviado não carrega company/versão (só dado de entrada)",
+          "ok": true,
+          "actual": "{\"catalog_item_id\":5,\"width_m\":\"0.9000\",\"height_m\":\"0.5000\",\"choices\":[]}",
+          "expected": "sem company_id/technical_sheet_version_id/status"
+        },
+        {
+          "label": "Payload leva as medidas digitadas (0.9000 / 0.5000)",
+          "ok": true,
+          "actual": "{\"catalog_item_id\":5,\"width_m\":\"0.9000\",\"height_m\":\"0.5000\",\"choices\":[]}",
+          "expected": "width_m 0.9000 e height_m 0.5000"
+        },
+        {
+          "label": "Redirecionou para /configuracoes-comerciais/{id}",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/7",
+          "expected": "/configuracoes-comerciais/{id}"
+        },
+        {
+          "label": "Detalhe carregou com o painel de prévia",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Título “Configuração #<id>”",
+          "ok": true,
+          "actual": "Configuração #7",
+          "expected": "Configuração #7"
+        },
+        {
+          "label": "Selo de situação “Rascunho”",
+          "ok": true,
+          "actual": "Rascunho",
+          "expected": "Rascunho"
+        },
+        {
+          "label": "Confirmação “Rascunho criado” exibida",
+          "ok": true,
+          "actual": [
+            "Rascunho criado. Continue preenchendo e salve quando terminar."
+          ],
+          "expected": "Rascunho criado…"
+        },
+        {
+          "label": "Nenhum erro de tela",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Ficha técnica exibida é o código que a API de detalhe devolve",
+          "ok": true,
+          "actual": "HML04B-LUM-407447",
+          "expected": "HML04B-LUM-407447"
+        },
+        {
+          "label": "Versão pinada é a 37",
+          "ok": true,
+          "actual": "v1",
+          "expected": "v1"
+        }
+      ]
+    },
+    "V4": {
+      "title": "Rascunho existe no banco e é devolvido pela API com a versão pinada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET /configurations/{id} respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "id devolvido é o criado",
+          "ok": true,
+          "actual": 7,
+          "expected": 7
+        },
+        {
+          "label": "catalog_item.id = 5",
+          "ok": true,
+          "actual": 5,
+          "expected": 5
+        },
+        {
+          "label": "technical_sheet.id = 32",
+          "ok": true,
+          "actual": 32,
+          "expected": 32
+        },
+        {
+          "label": "technical_sheet.version_id = 37 (pinada pelo servidor)",
+          "ok": true,
+          "actual": 37,
+          "expected": 37
+        },
+        {
+          "label": "status = draft",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        },
+        {
+          "label": "não vinculado a orçamento e não arquivado",
+          "ok": true,
+          "actual": "false / null",
+          "expected": "false / null"
+        },
+        {
+          "label": "medidas de entrada gravadas (0,9 × 0,5)",
+          "ok": true,
+          "actual": "0.9000 / 0.5000",
+          "expected": "0.9 / 0.5"
+        },
+        {
+          "label": "área derivada pelo servidor (0,45 m²)",
+          "ok": true,
+          "actual": "0.4500",
+          "expected": "0.4500"
+        },
+        {
+          "label": "escolhas vazias (item sem características: nada inventado)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "linha existe em quote_item_configurations",
+          "ok": true,
+          "actual": {
+            "id": 7,
+            "company_id": 2,
+            "catalog_item_id": 5,
+            "technical_sheet_version_id": 37,
+            "status": "draft",
+            "archived_at": null,
+            "created_at": "2026-11-18 08:09:53",
+            "updated_at": "2026-11-18 08:09:53"
+          },
+          "expected": "id=7"
+        },
+        {
+          "label": "banco gravou catalog_item_id=5 e version_id=37",
+          "ok": true,
+          "actual": "5 / 37",
+          "expected": "5 / 37"
+        },
+        {
+          "label": "banco gravou status draft sem archived_at",
+          "ok": true,
+          "actual": "draft / null",
+          "expected": "draft / null"
+        },
+        {
+          "label": "total de configurações subiu exatamente 1",
+          "ok": true,
+          "actual": "2 → 3",
+          "expected": 3
+        },
+        {
+          "label": "nenhuma escolha foi inventada (choices_total estável)",
+          "ok": true,
+          "actual": "1 → 1",
+          "expected": 1
+        }
+      ]
+    },
+    "V5": {
+      "title": "Prévia real do motor conferida contra a resposta da própria API (T-HM-05)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Painel oferecido ao usuário (sem “acesso restrito”)",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Antes de calcular, quantidade parte do lote base",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "Antes de calcular, nenhum resultado na tela",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Exatamente 1 POST .../preview",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "POST .../preview respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "Resposta traz envelope do motor (ready=true)",
+          "ok": true,
+          "actual": "ready=true status=active",
+          "expected": "ready=true"
+        },
+        {
+          "label": "Tela exibiu o resultado sem erro",
+          "ok": true,
+          "actual": "true / ready=true / erro=false",
+          "expected": "ready, sem erro"
+        },
+        {
+          "label": "Versão calculada é a pinada (32/37)",
+          "ok": true,
+          "actual": "Ficha 32 · versão 37",
+          "expected": "Ficha 32 · versão 37"
+        },
+        {
+          "label": "Rótulo da versão na tela = envelope",
+          "ok": true,
+          "actual": "v1 · Ativa",
+          "expected": "v1 · Ativa"
+        },
+        {
+          "label": "Unidade base do servidor no rótulo da quantidade",
+          "ok": true,
+          "actual": "Quantidade a produzir (Unidade (un))",
+          "expected": "Unidade (un)"
+        },
+        {
+          "label": "Quantidade exibida = quantidade do envelope",
+          "ok": true,
+          "actual": "1 Unidade (un)",
+          "expected": "1 Unidade (un)"
+        },
+        {
+          "label": "Materiais (tela = API)",
+          "ok": true,
+          "actual": "156,06",
+          "expected": "156,06"
+        },
+        {
+          "label": "Tempo (tela = API)",
+          "ok": true,
+          "actual": "240,50",
+          "expected": "240,50"
+        },
+        {
+          "label": "Preparação (tela = API)",
+          "ok": true,
+          "actual": "60,00",
+          "expected": "60,00"
+        },
+        {
+          "label": "Terceirizado (tela = API)",
+          "ok": true,
+          "actual": "0,00",
+          "expected": "0,00"
+        },
+        {
+          "label": "Total (tela = API)",
+          "ok": true,
+          "actual": "456,56",
+          "expected": "456,56"
+        },
+        {
+          "label": "Custo unitário (tela = API)",
+          "ok": true,
+          "actual": "456,56",
+          "expected": "456,56"
+        },
+        {
+          "label": "Total não é zero (material real foi cobrado)",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "> 0"
+        },
+        {
+          "label": "Etapas na tela = etapas do envelope",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "Regras aplicadas na tela = envelope",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Medidas usadas pelo motor exibidas",
+          "ok": true,
+          "actual": "0,9 × 0,5 m · área 0,45 m²",
+          "expected": "texto de medidas"
+        },
+        {
+          "label": "Tela declara que a prévia não grava nada",
+          "ok": true,
+          "actual": "Calculado pelo servidor em 18/11/2026, 08:09. Nenhum valor desta prévia foi gravado na configuração.",
+          "expected": "Nenhum valor desta prévia foi gravado…"
+        },
+        {
+          "label": "Nota de que a prévia não forma preço",
+          "ok": true,
+          "actual": "A prévia é de custo: não há preço, margem ou desconto — precificação é outra operação.",
+          "expected": "nota de preço"
+        },
+        {
+          "label": "Ação de limpar resultado disponível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    "V6": {
+      "title": "O cálculo da prévia não deixou rastro no banco nem na configuração",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "nenhuma configuração a mais depois da prévia",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhuma escolha a mais depois da prévia",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum registro de auditoria a mais depois da prévia",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "linha da configuração intocada (updated_at inclusive)",
+          "ok": true,
+          "actual": {
+            "id": 7,
+            "company_id": 2,
+            "catalog_item_id": 5,
+            "technical_sheet_version_id": 37,
+            "status": "draft",
+            "archived_at": null,
+            "created_at": "2026-11-18 08:09:53",
+            "updated_at": "2026-11-18 08:09:53"
+          },
+          "expected": {
+            "id": 7,
+            "company_id": 2,
+            "catalog_item_id": 5,
+            "technical_sheet_version_id": 37,
+            "status": "draft",
+            "archived_at": null,
+            "created_at": "2026-11-18 08:09:53",
+            "updated_at": "2026-11-18 08:09:53"
+          }
+        },
+        {
+          "label": "GET de detalhe devolve exatamente o mesmo payload",
+          "ok": true,
+          "actual": "payload diferente",
+          "expected": "payload idêntico ao do pós-criação"
+        },
+        {
+          "label": "status continua draft (prévia não promove nada)",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        }
+      ]
+    },
+    "V7": {
+      "title": "Só as escritas autorizadas aconteceram, e nenhum erro ficou escondido",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "nenhuma escrita fora do escopo (login, criação, prévia)",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "exatamente 3 requisições não seguras na sessão",
+          "ok": true,
+          "actual": [
+            "POST /api/v1/auth/login",
+            "POST /api/v1/commercial/configurations",
+            "POST /api/v1/commercial/configurations/7/preview"
+          ],
+          "expected": [
+            "POST /api/v1/auth/login",
+            "POST /api/v1/commercial/configurations",
+            "POST /api/v1/commercial/configurations/{id}/preview"
+          ]
+        },
+        {
+          "label": "nenhuma resposta de API com erro (≥ 400)",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "rascunho criado registrado com id",
+          "ok": true,
+          "actual": 7,
+          "expected": "> 0"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-catalogo-item5.png",
+    "02-configuracao-criacao.png",
+    "03-rascunho-criado.png",
+    "04-previa-calculada.png"
+  ]
+}

@@ -1,0 +1,5 @@
+H4-P07: REPROVADO · piso=1790 · novo id=17 · eventos na janela=1
+T-HM-03: BLOQUEADO_POR_DADOS · nenhuma das 12 configurações existentes devolveu 422 cost.blocked; as 2 versões pinadas respondem 200 (R-16 ok) e a empresa tem 0 material(is) com custo zero ou nulo (D-2 sem gatilho)
+Asserções: 33/33 · falhas=0
+Escritas: POST /api/v1/commercial/configurations → 201 (id 17)
+RESULTADO FAIL

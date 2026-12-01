@@ -1,0 +1,127 @@
+{
+  "spec": "GRAF-COM-B2-ORC-FIX-02",
+  "generatedAt": "2026-11-25T19:37:10.275Z",
+  "expectation": {
+    "quoteId": 1,
+    "total": "118821.43",
+    "status": "draft"
+  },
+  "findings": [
+    {
+      "step": "v1",
+      "title": "menu Comercial publica Orçamentos (sem injeção local)",
+      "assertions": [
+        {
+          "label": "grupo Comercial presente",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "grupo Comercial expandido",
+          "ok": true,
+          "actual": "true",
+          "expected": "true"
+        },
+        {
+          "label": "um único link /orcamentos",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "um único rótulo Orçamentos",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "rótulo do item",
+          "ok": true,
+          "actual": "Orçamentos",
+          "expected": "Orçamentos"
+        },
+        {
+          "label": "item dentro de submenu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "grupo Comercial",
+          "ok": true,
+          "actual": "Comercial",
+          "expected": "Comercial"
+        }
+      ]
+    },
+    {
+      "step": "v2",
+      "title": "orçamento #1 abre na tela com o total do banco",
+      "assertions": [
+        {
+          "label": "painel aberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "título do orçamento",
+          "ok": true,
+          "actual": "Orçamento #1",
+          "expected": "Orçamento #1"
+        },
+        {
+          "label": "sem erro de consulta",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "situação",
+          "ok": true,
+          "actual": "Rascunho",
+          "expected": "contém Rascunho"
+        },
+        {
+          "label": "total igual ao banco",
+          "ok": true,
+          "actual": "118821.43",
+          "expected": 118821.43
+        }
+      ]
+    },
+    {
+      "step": "v3",
+      "title": "somente leitura",
+      "assertions": [
+        {
+          "label": "nenhuma escrita inesperada",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "sem resposta HTTP de erro",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "sem erro de console",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        }
+      ]
+    }
+  ],
+  "unexpectedWrites": [],
+  "httpErrors": [],
+  "consoleErrors": [],
+  "totals": {
+    "checks": 3,
+    "assertions": 15,
+    "failures": 0
+  }
+}

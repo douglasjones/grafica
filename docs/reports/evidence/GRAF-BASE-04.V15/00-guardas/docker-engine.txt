@@ -1,0 +1,29 @@
+Mon Oct 26 11:20:10 UTC 2026
+--- docker version ---
+Client:
+ Version:           29.2.1
+ API version:       1.53
+ Go version:        go1.25.6
+ Git commit:        a5c7197
+ Built:             Mon Feb  2 17:16:37 2026
+ OS/Arch:           darwin/arm64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.62.0 (219486)
+ Engine:
+  Version:          29.2.1
+  API version:      1.53 (minimum version 1.44)
+  Go version:       go1.25.6
+  Git commit:       6bc6209
+  Built:            Mon Feb  2 17:16:47 2026
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.1
+--- docker info ---
+ Containers: 41
+ Images: 44
+ Server Version: 29.2.1
+ Storage Driver: overlayfs
+ Docker Root Dir: /var/lib/docker
+  com.docker.desktop.address=unix:///Users/douglasjoneslopes/Library/Containers/com.docker.docker/Data/docker-cli.sock

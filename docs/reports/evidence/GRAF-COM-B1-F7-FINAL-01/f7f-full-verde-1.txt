@@ -1,0 +1,164 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+...............................................................  63 / 524 ( 12%)
+.................................[2026-11-20 18:10:47] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-B","anomalies":["no_manager_group"],"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-B","anomalies":["no_manager_group"],"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":3,"managers_granted":6,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.......[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:48] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+...[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+..[2026-11-20 18:10:49] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-A","anomalies":["parent_module_bootstrapped"],"modules_created":2,"modules_updated":0,"parent_module_created":1} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":1} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:49] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-A","anomalies":["parent_module_bootstrapped"],"modules_created":2,"modules_updated":0,"parent_module_created":1} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":1} 
+..[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":0,"managers_total":2,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+. 126 / 524 ( 24%)
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":0,"managers_total":2,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":0,"modules_updated":2,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:10:49] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":0,"managers_total":2,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+............................................................. 189 / 524 ( 36%)
+............................................................... 252 / 524 ( 48%)
+............................................................... 315 / 524 ( 60%)
+............................................................... 378 / 524 ( 72%)
+............................................................... 441 / 524 ( 84%)
+........................[2026-11-20 18:11:44] testing.ERROR: auditoria indisponível {"userId":14451,"exception":"[object] (RuntimeException(code: 0): auditoria indisponível at /var/www/html/tests/Feature/ProfileAuditTrailTest.php:482)
+[stacktrace]
+#0 /var/www/html/vendor/mockery/mockery/library/Mockery/Container.php(421): Tests\\Feature\\ProfileAuditTrailTest->Tests\\Feature\\{closure}(Object(Mockery_3_App_Services_Audit_AuditLogService))
+#1 /var/www/html/vendor/mockery/mockery/library/Mockery.php(477): Mockery\\Container->mock('App\\\\Services\\\\Au...', Object(Closure))
+#2 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithContainer.php(71): Mockery::mock('App\\\\Services\\\\Au...', Object(Closure))
+#3 /var/www/html/tests/Feature/ProfileAuditTrailTest.php(481): Illuminate\\Foundation\\Testing\\TestCase->mock('App\\\\Services\\\\Au...', Object(Closure))
+#4 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1667): Tests\\Feature\\ProfileAuditTrailTest->test_au_11_audit_failure_rolls_back_the_created_profile()
+#5 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(519): PHPUnit\\Framework\\TestCase->runTest()
+#6 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(87): PHPUnit\\Framework\\TestCase->runBare()
+#7 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(365): PHPUnit\\Framework\\TestRunner->run(Object(Tests\\Feature\\ProfileAuditTrailTest))
+#8 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestCase->run()
+#9 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()
+#10 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()
+#11 /var/www/html/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()
+#12 /var/www/html/vendor/phpunit/phpunit/src/TextUI/Application.php(211): PHPUnit\\TextUI\\TestRunner->run(Object(PHPUnit\\TextUI\\Configuration\\Configuration), Object(PHPUnit\\Runner\\ResultCache\\DefaultResultCache), Object(PHPUnit\\Framework\\TestSuite))
+#13 /var/www/html/vendor/phpunit/phpunit/phpunit(104): PHPUnit\\TextUI\\Application->run(Array)
+#14 /var/www/html/vendor/bin/phpunit(122): include('/var/www/html/v...')
+#15 {main}
+"} 
+.[2026-11-20 18:11:44] testing.ERROR: auditoria indisponível {"userId":14452,"exception":"[object] (RuntimeException(code: 0): auditoria indisponível at /var/www/html/tests/Feature/ProfileAuditTrailTest.php:525)
+[stacktrace]
+#0 /var/www/html/vendor/mockery/mockery/library/Mockery/Expectation.php(901): Tests\\Feature\\ProfileAuditTrailTest->Tests\\Feature\\{closure}(14452, 19319, 'group_permissio...', Object(App\\Modules\\Permissions\\Requests\\SaveGroupProfileRequest), 'group_permissio...', 16263, Array, Array)
+#1 /var/www/html/vendor/mockery/mockery/library/Mockery/Expectation.php(761): Mockery\\Expectation->_getReturnValue(Array)
+#2 /var/www/html/vendor/mockery/mockery/library/Mockery/ExpectationDirector.php(87): Mockery\\Expectation->verifyCall(Array)
+#3 /var/www/html/vendor/mockery/mockery/library/Mockery/Loader/EvalLoader.php(30) : eval()'d code(925): Mockery\\ExpectationDirector->call(Array)
+#4 /var/www/html/vendor/mockery/mockery/library/Mockery/Loader/EvalLoader.php(30) : eval()'d code(1023): Mockery_3_App_Services_Audit_AuditLogService->_mockery_handleMethodCall('log', Array)
+#5 /var/www/html/app/Modules/Permissions/Services/PermissionService.php(401): Mockery_3_App_Services_Audit_AuditLogService->log(14452, 19319, 'group_permissio...', Object(App\\Modules\\Permissions\\Requests\\SaveGroupProfileRequest), 'group_permissio...', 16263, Array, Array)
+#6 /var/www/html/app/Modules/Permissions/Services/PermissionService.php(369): App\\Modules\\Permissions\\Services\\PermissionService->audit(14452, 19319, 'group_permissio...', 'group_permissio...', 16263, Array, Array, Object(App\\Modules\\Permissions\\Requests\\SaveGroupProfileRequest))
+#7 /var/www/html/app/Modules/Permissions/Services/PermissionService.php(174): App\\Modules\\Permissions\\Services\\PermissionService->applyPermissionPayload(19319, Object(App\\Modules\\Permissions\\Models\\Group), Array, 14452, Object(App\\Modules\\Permissions\\Requests\\SaveGroupProfileRequest))
+#8 /var/www/html/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php(32): App\\Modules\\Permissions\\Services\\PermissionService->App\\Modules\\Permissions\\Services\\{closure}(Object(Illuminate\\Database\\MySqlConnection))
+#9 /var/www/html/vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php(495): Illuminate\\Database\\Connection->transaction(Object(Closure))
+#10 /var/www/html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(361): Illuminate\\Database\\DatabaseManager->__call('transaction', Array)
+#11 /var/www/html/app/Modules/Permissions/Services/PermissionService.php(172): Illuminate\\Support\\Facades\\Facade::__callStatic('transaction', Array)
+#12 /var/www/html/app/Modules/Permissions/Controllers/GroupController.php(155): App\\Modules\\Permissions\\Services\\PermissionService->saveGroupProfile(19319, 16263, Array, Array, 14452, Object(App\\Modules\\Permissions\\Requests\\SaveGroupProfileRequest))
+#13 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(47): App\\Modules\\Permissions\\Controllers\\GroupController->saveProfile(Object(App\\Modules\\Permissions\\Requests\\SaveGroupProfileRequest), 16263)
+#14 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Route.php(266): Illuminate\\Routing\\ControllerDispatcher->dispatch(Object(Illuminate\\Routing\\Route), Object(App\\Modules\\Permissions\\Controllers\\GroupController), 'saveProfile')
+#15 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Route.php(212): Illuminate\\Routing\\Route->runController()
+#16 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(808): Illuminate\\Routing\\Route->run()
+#17 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Routing\\Router->Illuminate\\Routing\\{closure}(Object(Illuminate\\Http\\Request))
+#18 /var/www/html/app/Http/Middleware/EnsureModulePermission.php(47): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#19 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\EnsureModulePermission->handle(Object(Illuminate\\Http\\Request), Object(Closure), 'users.perfis', 'update')
+#20 /var/www/html/app/Http/Middleware/EnsurePasswordChanged.php(16): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#21 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\EnsurePasswordChanged->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#22 /var/www/html/app/Modules/Auth/Middleware/CompanyContext.php(54): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#23 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Modules\\Auth\\Middleware\\CompanyContext->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#24 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#25 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\EnsureTokenNotExpired->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#26 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(51): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#27 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\SubstituteBindings->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#28 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(64): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#29 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Auth\\Middleware\\Authenticate->handle(Object(Illuminate\\Http\\Request), Object(Closure), 'sanctum')
+#30 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#31 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#32 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack(Object(Illuminate\\Routing\\Route), Object(Illuminate\\Http\\Request))
+#33 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute(Object(Illuminate\\Http\\Request), Object(Illuminate\\Routing\\Route))
+#34 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute(Object(Illuminate\\Http\\Request))
+#35 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch(Object(Illuminate\\Http\\Request))
+#36 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}(Object(Illuminate\\Http\\Request))
+#37 /var/www/html/app/Http/Middleware/SecurityHeaders.php(13): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#38 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#39 /var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php(37): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#40 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\EnsureTokenNotExpired->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#41 /var/www/html/app/Http/Middleware/ForceHttps.php(19): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#42 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\ForceHttps->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#43 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#44 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#45 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#46 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#47 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#48 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#49 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#50 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#51 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#52 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#53 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#54 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#55 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#56 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#57 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#58 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#59 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#60 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#61 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
+#62 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(607): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
+#63 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(573): Illuminate\\Foundation\\Testing\\TestCase->call('PUT', '/api/v1/groups/...', Array, Array, Array, Array, '{\"name\":\"Nome q...')
+#64 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(441): Illuminate\\Foundation\\Testing\\TestCase->json('PUT', '/api/v1/groups/...', Array, Array, 0)
+#65 /var/www/html/tests/Feature/ProfileAuditTrailTest.php(533): Illuminate\\Foundation\\Testing\\TestCase->putJson('/api/v1/groups/...', Array)
+#66 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1667): Tests\\Feature\\ProfileAuditTrailTest->test_au_12_matrix_audit_failure_rolls_back_metadata_and_previous_event()
+#67 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(519): PHPUnit\\Framework\\TestCase->runTest()
+#68 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(87): PHPUnit\\Framework\\TestCase->runBare()
+#69 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(365): PHPUnit\\Framework\\TestRunner->run(Object(Tests\\Feature\\ProfileAuditTrailTest))
+#70 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestCase->run()
+#71 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()
+#72 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()
+#73 /var/www/html/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()
+#74 /var/www/html/vendor/phpunit/phpunit/src/TextUI/Application.php(211): PHPUnit\\TextUI\\TestRunner->run(Object(PHPUnit\\TextUI\\Configuration\\Configuration), Object(PHPUnit\\Runner\\ResultCache\\DefaultResultCache), Object(PHPUnit\\Framework\\TestSuite))
+#75 /var/www/html/vendor/phpunit/phpunit/phpunit(104): PHPUnit\\TextUI\\Application->run(Array)
+#76 /var/www/html/vendor/bin/phpunit(122): include('/var/www/html/v...')
+#77 {main}
+"} 
+...................................... 504 / 524 ( 96%)
+....................                                            524 / 524 (100%)
+
+Time: 01:19.739, Memory: 106.50 MB
+
+OK (524 tests, 9133 assertions)

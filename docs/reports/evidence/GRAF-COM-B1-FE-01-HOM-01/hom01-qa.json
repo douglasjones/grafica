@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-11-17T14:19:27.911Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho"
+  },
+  "checks": [
+    {
+      "id": "HOM01-1",
+      "step": "hom-01-catalogo",
+      "label": "item ativo listado no catálogo com o perfil de teste",
+      "ok": true,
+      "expected": "pelo menos 1 linha na tabela",
+      "observed": "5 linha(s) · primeira: Ade ivacao veicular completa (04.B)\nHML04B-ADE · Item de homologacao da SPEC GRAF-BASE-04.B.\n\tte te\tPadronizado\tUnidade\tSem caracterí tica \tAtivo"
+    },
+    {
+      "id": "HOM01-2",
+      "step": "hom-01-catalogo",
+      "label": "ação \"Configurar\" NÃO aparece sem permissão efetiva (servidor respondeu 403)",
+      "ok": true,
+      "expected": "0 botões \"Configurar item\"",
+      "observed": "0 botão(ões) · CB1-E01 => 403"
+    },
+    {
+      "id": "HOM01-3",
+      "step": "hom-01-catalogo",
+      "label": "catálogo continua operável nas demais ações (perfil tem commercial.catalog)",
+      "ok": true,
+      "expected": "pelo menos 1 ação \"Editar item\"",
+      "observed": "5 botão(ões) \"Editar item\""
+    },
+    {
+      "id": "HOM01-4",
+      "step": "hom-01-catalogo",
+      "label": "ausência de entrada de menu para configurações comerciais",
+      "ok": true,
+      "expected": "nenhuma menção a \"Configurações comerciais\" na navegação",
+      "observed": "nenhuma menção"
+    },
+    {
+      "id": "HOM01-5",
+      "step": "hom-01-catalogo",
+      "label": "catálogo não exibe cálculo monetário",
+      "ok": true,
+      "expected": "0 ocorrências de \"R$\"",
+      "observed": "0 ocorrência(s)"
+    },
+    {
+      "id": "HOM02-1",
+      "step": "hom-02-workspace",
+      "label": "CB1-E01 chamado pelo workspace e recusado pelo backend real",
+      "ok": true,
+      "expected": "GET /commercial/configurations/permissions => 403",
+      "observed": "GET /api/v1/commercial/configurations/permissions => 403"
+    },
+    {
+      "id": "HOM02-2",
+      "step": "hom-02-workspace",
+      "label": "tela cai no estado de acesso restrito em vez de anunciar ação impossível",
+      "ok": true,
+      "expected": "título \"Acesso restrito\" + escopo citado",
+      "observed": "restrito=true escopo=true"
+    },
+    {
+      "id": "HOM02-3",
+      "step": "hom-02-workspace",
+      "label": "nenhum formulário de medidas é renderizado sem permissão",
+      "ok": true,
+      "expected": "0 campos de medida e 0 submit",
+      "observed": "width=false height=false submit=0"
+    },
+    {
+      "id": "HOM02-4",
+      "step": "hom-02-workspace",
+      "label": "estado restrito não exibe cálculo monetário",
+      "ok": true,
+      "expected": "0 ocorrências de \"R$\"",
+      "observed": "0 ocorrência(s)"
+    },
+    {
+      "id": "HOM08-1",
+      "step": "hom-08-sem-listagem",
+      "label": "rota raiz de configurações não é listagem administrativa",
+      "ok": true,
+      "expected": "sem tabela/listagem em /configuracoes-comerciais",
+      "observed": "pathname=/configuracoes-comerciais tabela=false 404=true texto=\"404\nThi  page could not be found.\""
+    },
+    {
+      "id": "HOM08-2",
+      "step": "hom-08-contencao",
+      "label": "nenhuma chamada a CB1-E07 (preview) ou CB1-E08 (copy)",
+      "ok": true,
+      "expected": "0 chamadas a /preview e /copy",
+      "observed": "0 chamada(s)"
+    },
+    {
+      "id": "HOM08-3",
+      "step": "hom-08-contencao",
+      "label": "nenhuma escrita na superfície de configurações",
+      "ok": true,
+      "expected": "0 POST/PUT/PATCH/DELETE em /commercial/configurations",
+      "observed": "0 escrita(s): nenhuma"
+    },
+    {
+      "id": "HOM08-4",
+      "step": "hom-08-contencao",
+      "label": "nenhum DELETE em nenhuma rota da API",
+      "ok": true,
+      "expected": "0 DELETE",
+      "observed": "0 DELETE"
+    },
+    {
+      "id": "HOM08-5",
+      "step": "hom-08-contencao",
+      "label": "nenhum método não seguro fora do login",
+      "ok": true,
+      "expected": "apenas o POST /auth/login",
+      "observed": "nenhum"
+    }
+  ],
+  "totals": {
+    "checks": 14,
+    "passed": 14,
+    "failed": 0
+  },
+  "http": {
+    "configurationCalls": [
+      {
+        "step": "hom-01-catalogo",
+        "method": "GET",
+        "url": "/api/v1/commercial/configurations/permissions",
+        "status": 403
+      },
+      {
+        "step": "hom-01-catalogo",
+        "method": "GET",
+        "url": "/api/v1/commercial/configurations/permissions",
+        "status": 403
+      },
+      {
+        "step": "hom-02-workspace",
+        "method": "GET",
+        "url": "/api/v1/commercial/configurations/permissions",
+        "status": 403
+      },
+      {
+        "step": "hom-02-workspace",
+        "method": "GET",
+        "url": "/api/v1/commercial/configurations/permissions",
+        "status": 403
+      }
+    ],
+    "consoleErrors": []
+  },
+  "screens": {
+    "catalog": {
+      "rows": 5,
+      "configurarButtons": 0,
+      "editButtons": 5,
+      "hasMenuEntry": false,
+      "hasCatalogHeading": true,
+      "moneyMentions": 0,
+      "firstRowText": "Ade ivacao veicular completa (04.B)\nHML04B-ADE · Item de homologacao da SPEC GRAF-BASE-04.B.\n\tte te\tPadronizado\tUnidade\tSem caracterí tica \tAtivo"
+    },
+    "workspace": {
+      "hasRestrictedTitle": true,
+      "mentionsScope": true,
+      "hasWidthInput": false,
+      "hasHeightInput": false,
+      "saveButtons": 0,
+      "moneyMentions": 0,
+      "text": "Ir para o conteúdo principal\nGPROS Gráfica\nAdmini trador de Te te\nEMPRESA ATIVA\nGPROS Gráfica (Te te)\nMeu Trabalho\nFUNCIONALIDADES\nComercial\nRecur o  produtivo \nADMINISTRAÇÃO\nADM SaaS\nGPROS\nv0.1.0\nGPROS GRÁFICA\nSuper Agente\nDEMONSTRAÇÃO\n\nEmpre a ativa:\nGPROS Gráfica (Te te)\n\nAdmini trador de Te te\nAdmini trador\nComercial / Catálogo / Configuração do item\nConfiguração do item\n\nConfiguração comercial da  caracterí tica"
+    },
+    "rootRoute": {
+      "pathname": "/configuracoes-comerciais",
+      "isNotFound": true,
+      "hasTable": false,
+      "text": "404\nThi  page could not be found."
+    }
+  }
+}

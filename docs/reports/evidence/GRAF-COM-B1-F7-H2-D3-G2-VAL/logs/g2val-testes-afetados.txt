@@ -1,0 +1,4 @@
+OK (13 tests, 112 assertions)
+OK (15 tests, 194 assertions)
+OK (10 tests, 1984 assertions)
+OK (9 tests, 273 assertions)

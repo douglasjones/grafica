@@ -1,0 +1,690 @@
+{
+  "spec": "GRAF-COM-B2-DEV-05",
+  "executedAt": "2026-11-20T14:32:46.516Z",
+  "baseUrl": "http://localhost:8090",
+  "environment": {
+    "environment": "local",
+    "company": {
+      "id": 2,
+      "name": "GPROS Gráfica (Teste)",
+      "cnpj": "11222333000181"
+    },
+    "group": {
+      "id": 2,
+      "name": "Administrador"
+    }
+  },
+  "session": {
+    "email": "admin@gpros-grafica.test",
+    "companyId": 2,
+    "userId": 2,
+    "loginSubmissions": 1
+  },
+  "policy": {
+    "id": 2,
+    "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32"
+  },
+  "versions": {
+    "v1": {
+      "markup": "25.0000",
+      "hash": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee"
+    },
+    "v2": {
+      "markup": "30.0000",
+      "hash": "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0"
+    }
+  },
+  "checks": [
+    {
+      "id": "S0-01",
+      "ok": true,
+      "detail": {
+        "sonda": 200,
+        "submissoes": 1,
+        "pathname": "/meu-trabalho"
+      }
+    },
+    {
+      "id": "S0-02",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "abilities": {
+          "view": true,
+          "create": true,
+          "update": true,
+          "delete": false
+        }
+      }
+    },
+    {
+      "id": "S1-01",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "linhasNaApi": 1,
+        "politicasNoBanco": 1,
+        "nota": "linha de base medida no início desta execução, não presumida zero"
+      }
+    },
+    {
+      "id": "S1-02",
+      "ok": true,
+      "detail": {
+        "baseline": {
+          "policies": 1,
+          "versions": 1,
+          "itemMarkups": 0
+        },
+        "versoesV2Antes": "0"
+      }
+    },
+    {
+      "id": "S1-03",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "id": "S1-04",
+      "ok": true,
+      "detail": {
+        "estadoVazio": null,
+        "gradeComBusca": true
+      }
+    },
+    {
+      "id": "S2-01",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "id": "S2-02",
+      "ok": true,
+      "detail": {
+        "catalogReady": true,
+        "catalogRequests": [
+          {
+            "url": "/api/v1/commercial/pricing-policies/permissions",
+            "status": 200
+          },
+          {
+            "url": "/api/v1/commercial/pricing-policies/permissions",
+            "status": 200
+          },
+          {
+            "url": "/api/v1/commercial/pricing-policies",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "S2-03",
+      "ok": true,
+      "detail": {
+        "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+        "markup": "25,0000",
+        "markupError": null,
+        "nameError": null
+      }
+    },
+    {
+      "id": "S2-04",
+      "ok": true,
+      "detail": {
+        "submitCreate": true
+      }
+    },
+    {
+      "id": "S2-05",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "postData": "{\"name\":\"HOMOLOG B2-DEV-05 - 20/11/2026 11:32\",\"default_markup_percent\":\"25.0000\",\"item_markups\":[]}",
+        "url": "/api/v1/commercial/pricing-policies"
+      }
+    },
+    {
+      "id": "S2-06",
+      "ok": true,
+      "detail": {
+        "policyId": 2,
+        "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+        "version": 1
+      }
+    },
+    {
+      "id": "S2-07",
+      "ok": true,
+      "detail": {
+        "markup": "25.0000",
+        "hash": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee",
+        "versaoId": 2
+      }
+    },
+    {
+      "id": "S2-08",
+      "ok": true,
+      "detail": {
+        "pathname": "/configuracoes-comerciais/precificacao/2",
+        "search": "?version=1"
+      }
+    },
+    {
+      "id": "S2-09",
+      "ok": true,
+      "detail": {
+        "detailRenderedAfterCreate": true
+      }
+    },
+    {
+      "id": "S2-10",
+      "ok": true,
+      "detail": {
+        "flashAfterCreate": "Política de precificação criada com sucesso."
+      }
+    },
+    {
+      "id": "S3-01",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "id": "S3-02",
+      "ok": true,
+      "detail": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/v1/commercial/pricing-policies/permissions",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/commercial/pricing-policies/permissions",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/commercial/pricing-policies",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "S3-03",
+      "ok": true,
+      "detail": {
+        "rows": [
+          [
+            "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+            "v1",
+            "25,0000 %",
+            "Completa",
+            "20/11/2026"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S3-04",
+      "ok": true,
+      "detail": {
+        "row": [
+          "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+          "v1",
+          "25,0000 %",
+          "Completa",
+          "20/11/2026"
+        ],
+        "listHeaders": [
+          "Política↕",
+          "Última versão↕",
+          "Markup padrão↕",
+          "Situação↕",
+          "Publicada↕"
+        ]
+      }
+    },
+    {
+      "id": "S4-01",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "id": "S4-02",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "policy": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+        "keys": [
+          "policy",
+          "versions",
+          "version"
+        ]
+      }
+    },
+    {
+      "id": "S4-03",
+      "ok": true,
+      "detail": {
+        "version": 1,
+        "markup": "25.0000",
+        "hash": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee",
+        "hashDaCriacao": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee"
+      }
+    },
+    {
+      "id": "S4-04",
+      "ok": true,
+      "detail": {
+        "detailTitle": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+        "detailMarkup": "25,0000 %",
+        "detailHashShort": "f247b6ceceb2…"
+      }
+    },
+    {
+      "id": "S4-05",
+      "ok": true,
+      "detail": {
+        "versionListV1": [
+          {
+            "id": "pricing-version-1",
+            "text": "v1 · 20/11/202625,0000 %última · exibida"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S4-06",
+      "ok": true,
+      "detail": {
+        "createdByProbe": [
+          [
+            "2",
+            "2",
+            "HOMOLOG B2-DEV-05 - 20/11/2026 11:32"
+          ]
+        ],
+        "versionsProbe": [
+          [
+            "2",
+            "1",
+            "25.0000",
+            "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S5-01",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "id": "S5-02",
+      "ok": true,
+      "detail": {
+        "copyPrefilled": true,
+        "startCopyChecked": true,
+        "startCopyInitiallyChecked": true
+      }
+    },
+    {
+      "id": "S5-03",
+      "ok": true,
+      "detail": {
+        "markup": "30,0000",
+        "error": null
+      }
+    },
+    {
+      "id": "S5-04",
+      "ok": true,
+      "detail": {
+        "submitVersion": true
+      }
+    },
+    {
+      "id": "S5-05",
+      "ok": true,
+      "detail": {
+        "dialogOpen": true,
+        "dialogText": "Publicar nova versão?A versão atual não é alterada: publicar cria a próxima. A versão publicada também não poderá ser editada depois.CancelarPublicar"
+      }
+    },
+    {
+      "id": "S5-06",
+      "ok": true,
+      "detail": {
+        "confirmed": true
+      }
+    },
+    {
+      "id": "S5-07",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "postData": "{\"default_markup_percent\":\"30.0000\",\"item_markups\":[]}",
+        "url": "/api/v1/commercial/pricing-policies/2/versions"
+      }
+    },
+    {
+      "id": "S5-08",
+      "ok": true,
+      "detail": {
+        "version": 2,
+        "markup": "30.0000",
+        "hash": "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0",
+        "hashV1": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee",
+        "numeroPedidoNoPayload": "{\"default_markup_percent\":\"30.0000\",\"item_markups\":[]}"
+      }
+    },
+    {
+      "id": "S5-09",
+      "ok": true,
+      "detail": {
+        "pathname": "/configuracoes-comerciais/precificacao/2",
+        "search": "?version=2"
+      }
+    },
+    {
+      "id": "S5-10",
+      "ok": true,
+      "detail": {
+        "markup": "30,0000 %"
+      }
+    },
+    {
+      "id": "S6-01",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "version": 1,
+        "markup": "25.0000",
+        "hash": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee",
+        "hashDaCriacao": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee"
+      }
+    },
+    {
+      "id": "S6-02",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "version": 2,
+        "markup": "30.0000",
+        "hash": "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0",
+        "hashDaCriacao": "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0"
+      }
+    },
+    {
+      "id": "S6-03",
+      "ok": true,
+      "detail": {
+        "hashV1": "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee",
+        "hashV2": "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0"
+      }
+    },
+    {
+      "id": "S6-04",
+      "ok": true,
+      "detail": {
+        "created_atAgora": "2026-11-20T11:32:36-03:00",
+        "created_atDaCriacao": "2026-11-20T11:32:36-03:00"
+      }
+    },
+    {
+      "id": "S6-05",
+      "ok": true,
+      "detail": {
+        "historyList": [
+          {
+            "id": "pricing-version-2",
+            "text": "v2 · 20/11/202630,0000 %última · exibida"
+          },
+          {
+            "id": "pricing-version-1",
+            "text": "v1 · 20/11/202625,0000 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S6-06",
+      "ok": true,
+      "detail": {
+        "v1UiBack": true,
+        "v2UiBack": true,
+        "uiV1Markup": "25,0000 %",
+        "uiV2Markup": "30,0000 %",
+        "uiV1Hash": "f247b6ceceb2…",
+        "uiV2Hash": "451387b90aeb…"
+      }
+    },
+    {
+      "id": "S7-01",
+      "ok": true,
+      "detail": {
+        "antes": {
+          "policies": 1,
+          "versions": 1,
+          "itemMarkups": 0
+        },
+        "depois": {
+          "policies": 2,
+          "versions": 3,
+          "itemMarkups": 0
+        }
+      }
+    },
+    {
+      "id": "S7-02",
+      "ok": true,
+      "detail": {
+        "policyRows": [
+          [
+            "2",
+            "2",
+            "2",
+            "HOMOLOG B2-DEV-05 - 20/11/2026 11:32"
+          ]
+        ],
+        "companyId": 2,
+        "userId": 2
+      }
+    },
+    {
+      "id": "S7-03",
+      "ok": true,
+      "detail": {
+        "versionRows": [
+          [
+            "1",
+            "25.0000",
+            "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "30.0000",
+            "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0",
+            "2",
+            "2",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S7-04",
+      "ok": true,
+      "detail": {
+        "versionRows": [
+          [
+            "1",
+            "25.0000",
+            "f247b6ceceb22273d8977a801866d7f83e41bf629674148c3d0ebf3b2a6a7dee",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "30.0000",
+            "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0",
+            "2",
+            "2",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S7-05",
+      "ok": true,
+      "detail": {
+        "auditRows": [
+          [
+            "pricing_policy.created",
+            "pricing_policy",
+            "2",
+            "api",
+            "2",
+            "2"
+          ],
+          [
+            "pricing_policy.version_created",
+            "pricing_policy",
+            "2",
+            "api",
+            "2",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S7-06",
+      "ok": true,
+      "detail": {
+        "itemMarkupRows": [
+          [
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R1-01",
+      "ok": true,
+      "detail": {
+        "writes": [
+          {
+            "method": "POST",
+            "url": "/api/v1/commercial/pricing-policies",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "url": "/api/v1/commercial/pricing-policies/2/versions",
+            "status": 201
+          }
+        ]
+      }
+    },
+    {
+      "id": "R1-02",
+      "ok": true,
+      "detail": {
+        "unsafe": [
+          {
+            "method": "POST",
+            "url": "/api/v1/auth/login",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "url": "/api/v1/commercial/pricing-policies",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "url": "/api/v1/commercial/pricing-policies/2/versions",
+            "status": 201
+          }
+        ]
+      }
+    },
+    {
+      "id": "R1-03",
+      "ok": true,
+      "detail": {
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "R1-04",
+      "ok": true,
+      "detail": {
+        "pageErrors": []
+      }
+    },
+    {
+      "id": "R1-05",
+      "ok": true,
+      "detail": {
+        "apiErrors": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 53,
+    "approved": 53,
+    "failed": 0
+  },
+  "screenshots": [
+    "01-lista-antes-vazia.png",
+    "02-e15-preenchido.png",
+    "03-detalhe-apos-201-v1.png",
+    "04-lista-com-a-politica.png",
+    "05-detalhe-versao-1.png",
+    "06-e16-copia-em-30.png",
+    "07-confirmacao-publicar-dialogo.png",
+    "08-detalhe-apos-201-v2.png",
+    "09-detalhe-v1-reaberta.png",
+    "10-detalhe-v2-reaberta.png"
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "unsafeRequests": [
+    {
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies/2/versions",
+      "status": 201
+    }
+  ]
+}

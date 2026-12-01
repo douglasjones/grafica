@@ -1,0 +1,727 @@
+{
+  "generatedAt": "2026-11-17T18:47:52.742Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "descoberta": {
+      "configurations": 1,
+      "scenario": {
+        "configurationId": 1,
+        "catalogItemId": 3,
+        "itemName": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "itemCode": "HML04B-DIG",
+        "versionId": 35,
+        "versionLabel": "v1",
+        "sheetId": 30
+      }
+    },
+    "ambiente": {
+      "realStatus": 500,
+      "realMessage": "SQLSTATE[42S02]: Base table or view not found: 1146 Table 'gpros_grafica_dev.item_cost_effect_rules' doesn't exist (Connection: mysql, SQL: select count(*) as aggregate from `item_cost_effect_rules` where `company_id` = 2 and `catalog_item_",
+      "pendingMigrations": [
+        "2026_11_05_120200_create_item_cost_effect_rules_table",
+        "2026_11_05_120300_create_item_cost_effect_rule_options_table"
+      ]
+    },
+    "secao": {
+      "heading": "Regras de custo",
+      "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · 2 regra(s), 1 ativa(s)",
+      "rows": [
+        "10 CR-QA-01 Regra de teste A (tempo de execução) Injetada pelo roteiro FE-02 — não existe no banco. Sempre Tempo de execução de etapa #1: 12,5 min Ativa",
+        "20 CR-QA-02 Regra de teste B (recurso adicional) Largura (m) entre 0,5 e 2 Acrescentar Impressora digital HML (1) em etapa #2 Inativa"
+      ],
+      "rowCount": 2,
+      "hasCreateButton": true,
+      "accessDenied": false,
+      "writeDenied": false,
+      "contextError": "",
+      "apiCount": 2,
+      "apiCodes": [
+        "CR-QA-01",
+        "CR-QA-02"
+      ]
+    },
+    "falha-de-leitura": {
+      "heading": "Regras de custo",
+      "alert": "Falha ao carregar as regras de custo.",
+      "scopePresent": true,
+      "createButton": true,
+      "bodyLength": 1965
+    },
+    "formulario": {
+      "initialForm": {
+        "conditionType": "always",
+        "effectType": "",
+        "fields": {
+          "attribute": false,
+          "option": false,
+          "optionSet": false,
+          "measureField": false,
+          "rangeMin": false,
+          "rangeMax": false,
+          "boolean": false,
+          "targetStage": false,
+          "materialLink": false,
+          "valueMaterial": false,
+          "consumptionSource": false,
+          "valueQuantity": false,
+          "valueUnit": false,
+          "valueMinutes": false,
+          "valueResource": false,
+          "quantity": false,
+          "isPrimary": false
+        },
+        "submitLabel": "Criar regra"
+      },
+      "rangeForm": {
+        "attribute": false,
+        "option": false,
+        "optionSet": false,
+        "measureField": true,
+        "rangeMin": true,
+        "rangeMax": true,
+        "boolean": false,
+        "targetStage": false,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": false,
+        "valueResource": false,
+        "quantity": false,
+        "isPrimary": false
+      },
+      "attributeForm": {
+        "attribute": true,
+        "option": true,
+        "optionSet": false,
+        "measureField": false,
+        "rangeMin": false,
+        "rangeMax": false,
+        "boolean": false,
+        "targetStage": false,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": false,
+        "valueResource": false,
+        "quantity": false,
+        "isPrimary": false
+      },
+      "attributeOptions": [
+        "",
+        "185",
+        "186"
+      ],
+      "runTimeForm": {
+        "attribute": false,
+        "option": false,
+        "optionSet": false,
+        "measureField": false,
+        "rangeMin": false,
+        "rangeMax": false,
+        "boolean": false,
+        "targetStage": true,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": true,
+        "valueResource": false,
+        "quantity": false,
+        "isPrimary": false
+      },
+      "addResourceForm": {
+        "attribute": false,
+        "option": false,
+        "optionSet": false,
+        "measureField": false,
+        "rangeMin": false,
+        "rangeMax": false,
+        "boolean": false,
+        "targetStage": true,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": false,
+        "valueResource": true,
+        "quantity": true,
+        "isPrimary": true
+      },
+      "validationState": {
+        "formErrors": [
+          "Informe o código da regra.",
+          "Informe o nome da regra.",
+          "Selecione a etapa alvo do efeito.",
+          "Selecione o recurso do efeito."
+        ],
+        "alert": "Revise os campos destacados antes de salvar.",
+        "stillOpen": true
+      },
+      "closedState": {
+        "section": true,
+        "gridRows": 2,
+        "createButton": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "V0.login-real",
+      "ok": true,
+      "detail": {
+        "pathname": "/meu-trabalho",
+        "hasToken": true
+      }
+    },
+    {
+      "id": "V0.cenario-com-versao-fixada",
+      "ok": true,
+      "detail": {
+        "configurationId": 1,
+        "catalogItemId": 3,
+        "itemName": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "itemCode": "HML04B-DIG",
+        "versionId": 35,
+        "versionLabel": "v1",
+        "sheetId": 30
+      }
+    },
+    {
+      "id": "V1.secao-renderizada-na-tela-existente",
+      "ok": true,
+      "detail": {
+        "heading": "Regras de custo",
+        "contextError": ""
+      }
+    },
+    {
+      "id": "V1.escopo-igual-a-api",
+      "ok": true,
+      "detail": {
+        "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · 2 regra(s), 1 ativa(s)",
+        "expectedScope": "2 regra(s)",
+        "apiCount": 2
+      }
+    },
+    {
+      "id": "V2.grade-igual-a-api",
+      "ok": true,
+      "detail": {
+        "domRows": [
+          "10 CR-QA-01 Regra de teste A (tempo de execução) Injetada pelo roteiro FE-02 — não existe no banco. Sempre Tempo de execução de etapa #1: 12,5 min Ativa",
+          "20 CR-QA-02 Regra de teste B (recurso adicional) Largura (m) entre 0,5 e 2 Acrescentar Impressora digital HML (1) em etapa #2 Inativa"
+        ],
+        "apiCodes": [
+          "CR-QA-01",
+          "CR-QA-02"
+        ]
+      }
+    },
+    {
+      "id": "V2.condicao-e-efeito-em-pt-br",
+      "ok": true,
+      "detail": [
+        "10 CR-QA-01 Regra de teste A (tempo de execução) Injetada pelo roteiro FE-02 — não existe no banco. Sempre Tempo de execução de etapa #1: 12,5 min Ativa",
+        "20 CR-QA-02 Regra de teste B (recurso adicional) Largura (m) entre 0,5 e 2 Acrescentar Impressora digital HML (1) em etapa #2 Inativa"
+      ]
+    },
+    {
+      "id": "V2.situacao-de-cada-regra",
+      "ok": true,
+      "detail": [
+        "10 CR-QA-01 Regra de teste A (tempo de execução) Injetada pelo roteiro FE-02 — não existe no banco. Sempre Tempo de execução de etapa #1: 12,5 min Ativa",
+        "20 CR-QA-02 Regra de teste B (recurso adicional) Largura (m) entre 0,5 e 2 Acrescentar Impressora digital HML (1) em etapa #2 Inativa"
+      ]
+    },
+    {
+      "id": "V2.contagem-de-ativas-no-escopo",
+      "ok": true,
+      "detail": {
+        "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · 2 regra(s), 1 ativa(s)"
+      }
+    },
+    {
+      "id": "V3.formulario-abre-sem-escrever",
+      "ok": true,
+      "detail": {
+        "conditionType": "always",
+        "effectType": "",
+        "fields": {
+          "attribute": false,
+          "option": false,
+          "optionSet": false,
+          "measureField": false,
+          "rangeMin": false,
+          "rangeMax": false,
+          "boolean": false,
+          "targetStage": false,
+          "materialLink": false,
+          "valueMaterial": false,
+          "consumptionSource": false,
+          "valueQuantity": false,
+          "valueUnit": false,
+          "valueMinutes": false,
+          "valueResource": false,
+          "quantity": false,
+          "isPrimary": false
+        },
+        "submitLabel": "Criar regra"
+      }
+    },
+    {
+      "id": "V3.efeito-vazio-sem-campos-de-alvo",
+      "ok": true,
+      "detail": {
+        "attribute": false,
+        "option": false,
+        "optionSet": false,
+        "measureField": false,
+        "rangeMin": false,
+        "rangeMax": false,
+        "boolean": false,
+        "targetStage": false,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": false,
+        "valueResource": false,
+        "quantity": false,
+        "isPrimary": false
+      }
+    },
+    {
+      "id": "V4.condicao-measure_between-campos-certos",
+      "ok": true,
+      "detail": {
+        "attribute": false,
+        "option": false,
+        "optionSet": false,
+        "measureField": true,
+        "rangeMin": true,
+        "rangeMax": true,
+        "boolean": false,
+        "targetStage": false,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": false,
+        "valueResource": false,
+        "quantity": false,
+        "isPrimary": false
+      }
+    },
+    {
+      "id": "V5.condicao-attribute_option_is-campos-certos",
+      "ok": true,
+      "detail": {
+        "fields": {
+          "attribute": true,
+          "option": true,
+          "optionSet": false,
+          "measureField": false,
+          "rangeMin": false,
+          "rangeMax": false,
+          "boolean": false,
+          "targetStage": false,
+          "materialLink": false,
+          "valueMaterial": false,
+          "consumptionSource": false,
+          "valueQuantity": false,
+          "valueUnit": false,
+          "valueMinutes": false,
+          "valueResource": false,
+          "quantity": false,
+          "isPrimary": false
+        },
+        "attributeOptions": [
+          "",
+          "185",
+          "186"
+        ]
+      }
+    },
+    {
+      "id": "V6.efeito-set_run_time-campos-certos",
+      "ok": true,
+      "detail": {
+        "attribute": false,
+        "option": false,
+        "optionSet": false,
+        "measureField": false,
+        "rangeMin": false,
+        "rangeMax": false,
+        "boolean": false,
+        "targetStage": true,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": true,
+        "valueResource": false,
+        "quantity": false,
+        "isPrimary": false
+      }
+    },
+    {
+      "id": "V7.efeito-add_resource-campos-certos",
+      "ok": true,
+      "detail": {
+        "attribute": false,
+        "option": false,
+        "optionSet": false,
+        "measureField": false,
+        "rangeMin": false,
+        "rangeMax": false,
+        "boolean": false,
+        "targetStage": true,
+        "materialLink": false,
+        "valueMaterial": false,
+        "consumptionSource": false,
+        "valueQuantity": false,
+        "valueUnit": false,
+        "valueMinutes": false,
+        "valueResource": true,
+        "quantity": true,
+        "isPrimary": true
+      }
+    },
+    {
+      "id": "V8.salvar-vazio-validacao-local",
+      "ok": true,
+      "detail": {
+        "errors": [
+          "Informe o código da regra.",
+          "Informe o nome da regra.",
+          "Selecione a etapa alvo do efeito.",
+          "Selecione o recurso do efeito."
+        ],
+        "alert": "Revise os campos destacados antes de salvar."
+      }
+    },
+    {
+      "id": "V8.salvar-vazio-nao-chama-api",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "V9.cancelar-fecha-e-devolve-grade",
+      "ok": true,
+      "detail": {
+        "section": true,
+        "gridRows": 2,
+        "createButton": true
+      }
+    },
+    {
+      "id": "V10.falha-de-leitura-vira-aviso-sem-quebrar",
+      "ok": true,
+      "detail": {
+        "heading": "Regras de custo",
+        "alert": "Falha ao carregar as regras de custo.",
+        "scopePresent": true,
+        "createButton": true,
+        "bodyLength": 1965
+      }
+    },
+    {
+      "id": "R1.nenhuma-escrita-de-negocio",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R1.sem-erro-de-api-inesperado",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R1.sem-erro-de-console",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    "01-secao-regras-de-custo.png",
+    "02-formulario-nova-regra.png",
+    "03-condicao-medida-entre.png",
+    "04-efeito-tempo-de-execucao.png",
+    "05-efeito-recurso-adicional.png",
+    "06-validacao-local.png",
+    "07-apos-cancelar.png",
+    "08-falha-de-leitura-do-backend.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "ambiente",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "falha-de-leitura",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "falha-de-leitura",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ],
+  "notes": [],
+  "businessWrites": [],
+  "apiResponses": [
+    {
+      "step": "login",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "login",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/health",
+      "status": 200
+    },
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "step": "login",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "descoberta",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations?per_page=100",
+      "status": 200
+    },
+    {
+      "step": "descoberta",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/1",
+      "status": 200
+    },
+    {
+      "step": "ambiente",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "status": 500
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/options",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/options",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/1",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/1",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "status": 200
+    },
+    {
+      "step": "secao",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/options",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/1",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/options",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/configurations/1",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "status": 500
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "status": 500
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "status": 200
+    },
+    {
+      "step": "falha-de-leitura",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "status": 200
+    }
+  ],
+  "markers": {
+    "navMarker": 46,
+    "formMarker": 95
+  },
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "failedIds": []
+  }
+}

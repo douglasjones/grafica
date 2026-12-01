@@ -1,0 +1,2 @@
+76d91e33d09b4269b25a63820dc7e1ea4cdf2af35bca47b944cb79e9ed9931ba  frontend/lib/itemConfiguration.ts
+b14cb4f972815f09fab502b9f44062f340b24c3c3dc2bc438c01a4bf36a7519f  frontend/app/(main)/configuracoes-comerciais/ItemConfigurationWorkspace.tsx

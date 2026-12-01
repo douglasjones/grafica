@@ -1,0 +1,37 @@
+# GRAF-BASE-04.R13-F1 — contrato da resposta de custo (somente aditivo)
+
+Linhas REMOVIDAS do TechnicalSheetCostService (git diff):
+- * - C3  preparação e custo fixo valem **uma vez por lote** (D-3, `ceil(Q / BQ)`)
+-        $setupCost = BcMath::mul($stage->setup_cost, $batches);
+
+Chaves ADICIONADAS (git diff, apenas linhas de chave):
+            'setup_stage' => '0',
+            'setup_resource' => '0',
+                'setup_stage' => $this->money($totals['setup_stage']),
+                'setup_resource' => $this->money($totals['setup_resource']),
+                'fixed_setup_cost' => $this->money($fixedSetupCost),
+                'setup_per_batch' => $this->money($setupPerBatch),
+                'setup_cost' => $this->money(BcMath::mul($setupPerBatch, $batches)),
+                'setup_cost_charged' => $chargesResourceSetup,
+            'setup_stage' => $stageSetupCost,
+            'setup_resource' => $resourceSetupCost,
+                'setup_cost_declared' => $this->money($declaredSetupCost),
+                'setup_cost_stage' => $this->money($stageSetupCost),
+                'setup_cost_resource' => $this->money($resourceSetupCost),
+                'setup_cost_mode' => $setupMode,
+                'setup_cost_mode_label' => TechnicalSheetStage::setupCostModeLabel($setupMode),
+                'setup_breakdown' => [
+                    'mode' => $setupMode,
+                    'mode_label' => TechnicalSheetStage::setupCostModeLabel($setupMode),
+                    'batches' => (int) $batches,
+                    'stage' => [
+                        'declared' => $stage->setup_cost !== null,
+                        'per_batch' => $this->money($declaredSetupCost),
+                        'amount' => $this->money(BcMath::mul($declaredSetupCost, $batches)),
+                        'charged' => $chargesStageSetup,
+                    'resources' => [
+                        'per_batch' => $this->money($resourceSetupPerBatch),
+                        'amount' => $this->money(BcMath::mul($resourceSetupPerBatch, $batches)),
+                        'charged' => $chargesResourceSetup,
+                        'count' => count($resourceRows),
+                    'charged_total' => $this->money($setupCost),

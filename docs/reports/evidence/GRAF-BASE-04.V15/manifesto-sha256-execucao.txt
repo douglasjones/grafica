@@ -1,0 +1,12 @@
+686a71b9d7f38bf680945a4100bea51dfa29c224a17aceb9c6af8ae95736a03b  05-etapa-c-executado/am01-evidencias.jsonl
+c1eb47e9854ae05536d15fae49d97788ef2202be46502da4a77fc9daa5f5a4f5  05-etapa-c-executado/am01-execucao.log
+cd363d4a5b5ebfe39cf9a423d8731dac2112f05146aeb257d8d5f7a56b49709b  05-etapa-c-executado/comparacao-18-valores.md
+45364a8ae826394a64bb873c0315a3662b8021c53411bc9660b37bb964ecab6f  05-etapa-c-executado/dev-fingerprint-antes.txt
+45364a8ae826394a64bb873c0315a3662b8021c53411bc9660b37bb964ecab6f  05-etapa-c-executado/dev-fingerprint-depois.txt
+45364a8ae826394a64bb873c0315a3662b8021c53411bc9660b37bb964ecab6f  06-etapa-f-regressao/dev-fingerprint-pos-regressao.txt
+0288152d713077f85be92d2e54a9b9ef08f2f2222aecc88d2c15f472e73c6aec  06-etapa-f-regressao/regressao-completa-219.log
+fa90d38bfbda7885ca6072bec7e84c1830a0ea8ba080bd7ef5ce20a28992836d  06-etapa-f-regressao/regressao-completa.md
+6d59f6b8c63f89715cd581e5016d834c58345bb5a736a3f77e8f3406dbda00de  06-etapa-f-regressao/summary-oficial.txt
+95ce54bcf175e6ecc95119261ac6dd90c5c81a8596b19709973dd4df33e04761  03-etapa-e/c1-reexecucao-pos-patch.log
+fafd1a12ad5015104f8f4c915f3586ce2b2b4a007c802218a7f9b89f60edfe0e  03-etapa-e/c1-assercao-obsoleta-addendum.txt
+265d52fbc57aa01da17d5b08f73187b08af0c3d4b75e16649e37ab81e14e82bf  ../../GRAF-BASE-04.V15-relatorio-conclusivo.md

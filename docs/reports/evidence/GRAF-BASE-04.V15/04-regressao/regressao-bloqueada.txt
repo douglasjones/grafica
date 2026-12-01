@@ -1,0 +1,18 @@
+# Etapa F — regressao: BLOQUEADA — 2026-10-26T11:23:22Z
+
+## mecanismo oficial: infrastructure/tests/run-suites.sh
+modos: all|infra|migrate|provision|checks|suites|verify|teardown
+dependencia: docker (container efemero gpros-grafica-runtime:local + MySQL gpros_grafica_tests_mysql)
+
+## pre-condicao 1 — imagem runtime presente?
+
+Error response from daemon: rpc error: code = Unknown desc = blob sha256:3686b36b1f3f31bc8a731f83e0fd29c38b291fc67e5d56ba5c7e7410afed96fc expected at /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/3686b36b1f3f31bc8a731f83e0fd29c38b291fc67e5d56ba5c7e7410afed96fc: open /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/3686b36b1f3f31bc8a731f83e0fd29c38b291fc67e5d56ba5c7e7410afed96fc: input/output error
+
+## pre-condicao 2 — MySQL de testes acessivel?
+exec /usr/bin/sh: input/output error
+
+## pre-condicao 3 — runner responde? (modo verify, sem escrita)
+Nao executado: exigiria docker/compose funcionando e o proprio script toma lock + snapshot; abortado por politica STOP.
+
+## estado: PHPUnit NAO executado nesta rodada (nenhum teste rodou)
+## container backend de desenvolvimento: NAO utilizado para PHPUnit (conforme SPEC §9)

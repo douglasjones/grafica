@@ -1,0 +1,77 @@
+{
+  "spec": "GRAF-COM-B2-ORC-02-HOM-01",
+  "mode": "entry-only (somente leitura)",
+  "generatedAt": "2026-11-25T18:51:21.419Z",
+  "ui": {
+    "title": "Orçamentos",
+    "openButton": "habilitado",
+    "customerSelect": "habilitado",
+    "openCard": true,
+    "lookupCard": true,
+    "lookupInput": true,
+    "lookupSubmit": "habilitado",
+    "hasQuotePanel": false,
+    "hasItemForm": false
+  },
+  "findings": [
+    {
+      "step": "v1",
+      "title": "V1 — entrada do orçamento carrega com as dependências de formulário",
+      "assertions": [
+        {
+          "label": "título da página",
+          "ok": true,
+          "actual": "Orçamentos",
+          "expected": "Orçamentos"
+        },
+        {
+          "label": "cartão de abertura do rascunho presente",
+          "ok": true,
+          "actual": true
+        },
+        {
+          "label": "botão de abertura habilitado",
+          "ok": true,
+          "actual": "habilitado"
+        },
+        {
+          "label": "seletor de cliente habilitado (clientes carregados)",
+          "ok": true,
+          "actual": "habilitado"
+        },
+        {
+          "label": "cartão de consulta presente, com campo e botão habilitados",
+          "ok": true,
+          "actual": {
+            "card": true,
+            "input": true,
+            "submit": "habilitado"
+          }
+        },
+        {
+          "label": "nenhum orçamento em foco ainda",
+          "ok": true,
+          "actual": false
+        },
+        {
+          "label": "formulário de item ausente sem rascunho aberto",
+          "ok": true,
+          "actual": false
+        }
+      ]
+    }
+  ],
+  "hygiene": {
+    "writes": [
+      "POST http://127.0.0.1:8090/api/v1/auth/login"
+    ],
+    "unexpectedWrites": [],
+    "consoleErrors": []
+  },
+  "totals": {
+    "assertions": 7,
+    "passed": 7,
+    "failed": 0,
+    "failedAssertions": []
+  }
+}

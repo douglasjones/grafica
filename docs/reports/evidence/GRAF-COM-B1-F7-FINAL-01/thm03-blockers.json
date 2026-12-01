@@ -1,0 +1,42 @@
+{
+    "criterio": "T-HM-03",
+    "origem": "POST /api/v1/commercial/configurations/{id}/preview — motor real (D-2)",
+    "http_status": 422,
+    "body": {
+        "message": "A versão não está pronta para o cálculo de custo.",
+        "code": "cost.blocked",
+        "errors": {
+            "calculation_blockers": [
+                {
+                    "code": "material.zero_cost",
+                    "message": "Etapa 1: o material \"Chapa MAT-ZERO-HM-03\" está com custo unitário zero. Atualize o custo do material para calcular.",
+                    "path": "stages.0.materials.0.material_id"
+                }
+            ]
+        }
+    },
+    "configuration_id": 4153,
+    "technical_sheet_version_id": 10545,
+    "regra": {
+        "id": 2901,
+        "code": "HM-03-SEM-CUSTO",
+        "effect_type": "replace_material",
+        "is_active": false,
+        "desligada_apos_a_captura": true,
+        "origem": "POST /api/v1/commercial/cost-rules (CB1-E10)"
+    },
+    "insumo_sem_custo": {
+        "id": 11583,
+        "code": "MAT-ZERO-HM-03",
+        "name": "Chapa MAT-ZERO-HM-03",
+        "reference_cost": "0.0000"
+    },
+    "antes_da_regra": {
+        "ready": true,
+        "blockers": []
+    },
+    "depois_de_desligar": {
+        "ready": true,
+        "blockers": []
+    }
+}

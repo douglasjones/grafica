@@ -756,6 +756,50 @@ class ItemConfigurationHttpTest extends TestCase
     }
 
     /**
+     * `GRAF-COM-B2-ORC-FINAL-01` (`D-AUD-01`) — `exclude_archived` é **opt-in**.
+     *
+     * A listagem padrão continua devolvendo o conjunto completo (arquivadas
+     * inclusive), porque é o contrato que a tela de configurações usa. Quem pede
+     * a exclusão é o seletor do orçamento, que não pode oferecer insumo
+     * encerrado; `status` explícito continua vencendo a flag.
+     */
+    public function test_index_can_exclude_archived_configurations_on_request(): void
+    {
+        $company = $this->createCompany('Configuração exclui arquivada');
+        [$user, $token] = $this->createActor($company, ['view' => true, 'create' => true]);
+
+        $firstFixture = $this->createItemFixture($company, $user);
+        $secondFixture = $this->createItemFixture($company, $user, code: 'CFG-ARQUIVADA');
+
+        $aliveId = $this->createConfigurationViaHttp($token, $firstFixture);
+        $archivedId = $this->createConfigurationViaHttp($token, $secondFixture);
+
+        // Estado de entrada: o arquivamento não tem rota nesta fase (§5.2).
+        DB::table('quote_item_configurations')
+            ->where('id', $archivedId)
+            ->update(['status' => 'archived', 'archived_at' => now()]);
+
+        $this->asUser($token)
+            ->getJson('/api/v1/commercial/configurations')
+            ->assertOk()
+            ->assertJsonPath('meta.total', 2);
+
+        $scoped = $this->asUser($token)
+            ->getJson('/api/v1/commercial/configurations?exclude_archived=1')
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.id', $aliveId);
+
+        $this->assertNotContains($archivedId, array_column($scoped->json('data'), 'id'));
+
+        $this->asUser($token)
+            ->getJson('/api/v1/commercial/configurations?exclude_archived=1&status=archived')
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.id', $archivedId);
+    }
+
+    /**
      * CB1-08 — `/options` só lista o que é configurável: item ativo **da
      * empresa** com versão ativa. Item sem versão ativa fica de fora; item com
      * duas aparece com `technical_sheet` nulo e a contagem, sem eleição.

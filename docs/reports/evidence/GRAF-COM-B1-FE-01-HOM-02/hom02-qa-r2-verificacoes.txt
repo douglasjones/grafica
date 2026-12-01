@@ -1,0 +1,158 @@
+OK   E-01 :: CB1-E02 responde 200 e traz o item 3 entre os itens configuráveis
+     esperado: "status 200 e item 3 presente"
+     observado: {"status":200,"itens":4,"itemIds":[6,3,5,4]}
+OK   E-02 :: Atributo obrigatório Acabamento e atributo opcional Laminação existem no item 3
+     esperado: "Acabamento is_required=true, Laminação is_required=false"
+     observado: {"acabamento":{"id":185,"is_required":true},"laminacao":{"id":186,"is_required":false}}
+OK   E-03 :: Opções de referência existem com os nomes esperados
+     esperado: "Fosco, Brilhante e Soft Touch presentes"
+     observado: {"fosco":190,"brilhante":191,"softTouch":192}
+OK   E-04 :: Item 3 tem uma única versão ativa fixável (versão 35, v1)
+     esperado: "version_id=35 e version_label=v1"
+     observado: {"version_id":35,"version_label":"v1","sheet":null}
+OK   E-05 :: Permissões do workspace são exatamente view/create/update (CB1-E01)
+     esperado: "[\"create\",\"update\",\"view\"] todas true"
+     observado: {"view":true,"create":true,"update":true}
+OK   E-06 :: Linha de base da R1: exatamente uma configuração viva do item 3 (criada na R0)
+     esperado: {"total":1,"item":3,"status":"draft"}
+     observado: {"status":200,"total":1,"ids":[{"id":1,"item":3,"status":"draft"}]}
+OK   E-07 :: A configuração adotada é legível por id (sem 404)
+     esperado: "configurationId resolvido da listagem"
+     observado: {"configurationId":1}
+OK   H1-05R :: Seletores oferecem exatamente as opções publicadas por CB1-E02 (comparação por valor)
+     esperado: {"acabamento":["","190","191"],"laminacao":["","192"]}
+     observado: {"acabamento":["","190","191"],"laminacao":["","192"]}
+OK   H1-06R :: Abrir o modo criação sem enviar não escreve nada
+     esperado: 0
+     observado: []
+OK   H2-01R :: O detalhe abre a configuração existente com o título da edição, o selo de rascunho e o item vinculado
+     esperado: {"pathname":"/configuracoes-comerciais/1","title":"Configuração #1","badge":"Rascunho","item":"Cartao de visita 4/4 - impressao digital (04.B)"}
+     observado: {"pathname":"/configuracoes-comerciais/1","title":"Configuração #1","badge":"Rascunho","item":"Cartao de visita 4/4 - impressao digital (04.B)"}
+OK   H2-02R :: Versão da ficha continua pinada em v1 (versão 35) e em somente leitura
+     esperado: {"texto":"Versão da ficha técnica = v1","version_id":35}
+     observado: {"readonly":["Ficha técnica = HML04B-DIG-407447","Versão da ficha técnica = v1","Medidas informadas = Medidas não informadas","Área calculada pelo servidor = —","Largura (m) = Decimal com até 4 casas (ex.: 0.9000), sem separador de milhar. Em branco, a medida fica não informada.","Altura (m) = Mesma escala da largura. A área em m² é calculada pelo servidor."],"version_id":35}
+OK   H2-03R :: Os seletores refletem o estado persistido pela R0 (Brilhante, sem Laminação)
+     esperado: {"acabamento":"191","laminacao":""}
+     observado: {"acabamento":"191","laminacao":""}
+OK   H2-04R :: O detalhe não oferece exclusão, arquivamento nem transição de situação
+     esperado: "nenhuma ação destrutiva"
+     observado: []
+OK   H3-01R :: Os dois seletores aceitam Fosco e Soft Touch
+     esperado: {"acabamento":"190","laminacao":"192"}
+     observado: {"acabamento":"190","laminacao":"192"}
+OK   H3-02R :: PUT responde 200 e devolve exatamente as duas escolhas persistidas
+     esperado: {"status":200,"choices":[{"attribute":185,"option":190},{"attribute":186,"option":192}]}
+     observado: {"status":200,"choices":[{"attribute":185,"option":190},{"attribute":186,"option":192}]}
+OK   H3-03R :: O corpo enviado pela tela contém apenas as duas escolhas (sem resíduo)
+     esperado: [{"attribute":185,"option":190},{"attribute":186,"option":192}]
+     observado: [{"attribute":185,"option":190},{"attribute":186,"option":192}]
+OK   H3-04R :: A gravação gerou exatamente uma escrita
+     esperado: 1
+     observado: ["PUT /api/v1/commercial/configurations/1 → 200"]
+OK   H4-01R :: A tela aceita trocar Acabamento para Brilhante e limpar Laminação
+     esperado: {"acabamento":"191","laminacao":""}
+     observado: {"acabamento":"191","laminacao":""}
+OK   H4-02R :: PUT substitutivo responde 200 e devolve só Acabamento = Brilhante
+     esperado: {"status":200,"choices":[{"attribute":185,"option":191}]}
+     observado: {"status":200,"choices":[{"attribute":185,"option":191}]}
+OK   H4-03R :: A escolha removida (Laminação) desaparece do corpo enviado
+     esperado: [{"attribute":185,"option":191}]
+     observado: [{"attribute":185,"option":191}]
+OK   H4-04R :: Versão 35 permanece pinada e o rascunho não é arquivado pela edição
+     esperado: {"version_id":35,"status":"draft","archived_at":null}
+     observado: {"version_id":35,"status":"draft","archived_at":null}
+OK   H4-05R :: A edição gerou exatamente uma escrita
+     esperado: 2
+     observado: ["PUT /api/v1/commercial/configurations/1 → 200","PUT /api/v1/commercial/configurations/1 → 200"]
+OK   H4-06R :: Após recarregar, Acabamento = Brilhante e Laminação vazia
+     esperado: {"acabamento":"191","laminacao":""}
+     observado: {"acabamento":"191","laminacao":""}
+OK   H4-07R :: O servidor guarda uma única escolha — a removida não sobrevive
+     esperado: [{"attribute":185,"option":191}]
+     observado: [{"attribute":185,"option":191}]
+OK   H4-08R :: A edição não duplicou a configuração nem criou outra
+     esperado: {"total":1,"id":1}
+     observado: {"total":1,"ids":[1]}
+OK   H5-01R :: UI bloqueia o envio sem a escolha obrigatória e explica o campo
+     esperado: "mensagem \"Selecione uma opção para Acabamento.\""
+     observado: {"cleared":"","blocked":true}
+OK   H5-02R :: Bloqueio da UI não chega ao servidor: nenhuma requisição de escrita
+     esperado: 2
+     observado: ["PUT /api/v1/commercial/configurations/1 → 200","PUT /api/v1/commercial/configurations/1 → 200"]
+OK   H5-03R :: Backend recusa opção de outro atributo com 422 choice_foreign_option
+     esperado: {"status":422,"code":"configuration.choice_foreign_option"}
+     observado: {"status":422,"code":"configuration.choice_foreign_option","message":"A opção não pertence ao atributo Acabamento."}
+OK   H5-04R :: Backend recusa opção inexistente com 422 choice_foreign_option
+     esperado: {"status":422,"code":"configuration.choice_foreign_option"}
+     observado: {"status":422,"code":"configuration.choice_foreign_option"}
+OK   H5-05R :: Backend recusa remover a escolha obrigatória com 422 required_choice_missing
+     esperado: {"status":422,"code":"configuration.required_choice_missing"}
+     observado: {"status":422,"code":"configuration.required_choice_missing","message":"Escolha obrigatória não informada: Acabamento."}
+OK   H5-06R :: Backend recusa atributo que não pertence ao item com 422 choice_foreign_attribute
+     esperado: {"status":422,"code":"configuration.choice_foreign_attribute"}
+     observado: {"status":422,"code":"configuration.choice_foreign_attribute"}
+OK   H5-07R :: As quatro recusas não alteraram a configuração persistida
+     esperado: {"choices":[{"attribute":185,"option":191}],"status":"draft","version_id":35}
+     observado: {"status":200,"choices":[{"attribute":185,"option":191}],"situacao":"draft","version_id":35}
+OK   H5-08R :: As recusas não criaram configuração adicional
+     esperado: 1
+     observado: 1
+OK   H5-09R :: A tela volta ao estado gravado depois das recusas
+     esperado: {"acabamento":"191","laminacao":""}
+     observado: {"acabamento":"191","laminacao":""}
+OK   H6-01R :: Contrato de permissões não expõe exclusão (só view/create/update)
+     esperado: "create,update,view"
+     observado: {"view":true,"create":true,"update":true}
+OK   H6-02R :: Não existe configuração sem item: POST sem catalog_item_id é recusado
+     esperado: {"status":422,"code":null,"message":"Informe o item de catálogo que será configurado."}
+     observado: {"status":422,"code":null,"message":"Informe o item de catálogo que será configurado."}
+OK   H6-03R :: Item inexistente/estrangeiro é recusado sem criar registro
+     esperado: {"status":404,"code":"configuration.item_not_found"}
+     observado: {"status":404,"code":"configuration.item_not_found"}
+OK   H6-04R :: Não há rota de transição de situação (PATCH → 405)
+     esperado: 405
+     observado: {"status":405,"body":"{\n    \"message\": \"The PATCH method is not supported for route api/v1/commercial/configurations/1. Supported methods: GET, HEAD, PUT.\",\n    \"exception\": \"Symfony"}
+OK   H6-05R :: Não há rota de exclusão (DELETE → 405)
+     esperado: 405
+     observado: {"status":405,"body":"{\n    \"message\": \"The DELETE method is not supported for route api/v1/commercial/configurations/1. Supported methods: GET, HEAD, PUT.\",\n    \"exception\": \"Symfon"}
+OK   H6-06R :: Configuração inexistente/estrangeira responde 404 configuration.not_found
+     esperado: {"status":404,"code":"configuration.not_found"}
+     observado: {"status":404,"code":"configuration.not_found"}
+OK   H6-07R :: Nenhuma configuração global/desvinculada: todas as linhas apontam o item 3
+     esperado: "1 linha com catalog_item.id = 3"
+     observado: [{"id":1,"item":3}]
+OK   H6-08R :: A tela de detalhe não oferece exclusão/arquivamento
+     esperado: "nenhuma ação destrutiva"
+     observado: []
+OK   H6-09R :: Sessão não registrou erro de console nem exceção
+     esperado: "consoleErrors = 0"
+     observado: []
+OK   H6-10R :: Toda escrita observada é a esperada pelo roteiro (nada de escrita indevida)
+     esperado: [{"method":"PUT","suffix":"/1","status":200},{"method":"PUT","suffix":"/1","status":200},{"method":"PUT","suffix":"/1","status":422},{"method":"PUT","suffix":"/1","status":422},{"method":"PUT","suffix":"/1","status":422},{"method":"PUT","suffix":"/1","status":422},{"method":"POST","suffix":"","status":422},{"method":"POST","suffix":"","status":404},{"method":"PATCH","suffix":"/1","status":405},{"method":"DELETE","suffix":"/1","status":405}]
+     observado: {"observed":[{"method":"PUT","suffix":"/1","status":200},{"method":"PUT","suffix":"/1","status":200},{"method":"PUT","suffix":"/1","status":422},{"method":"PUT","suffix":"/1","status":422},{"method":"PUT","suffix":"/1","status":422},{"method":"PUT","suffix":"/1","status":422},{"method":"POST","suffix":"","status":422},{"method":"POST","suffix":"","status":404},{"method":"PATCH","suffix":"/1","status":405},{"method":"DELETE","suffix":"/1","status":405}],"unexpected":[]}
+OK   ISO-01 :: `?company_id=1` do cliente é ignorado: a listagem continua a da empresa do token
+     esperado: "200 com 1 linha (id da configuração da empresa do token)"
+     observado: {"status":200,"ids":[1],"total":1}
+OK   ISO-02 :: `X-Company-Id: 1` do cliente é ignorado: a listagem é idêntica à do token
+     esperado: {"status":200,"ids":[1]}
+     observado: {"status":200,"ids":[1]}
+OK   ISO-03 :: Detalhe com `X-Company-Id` estrangeiro e `?company_id=1` devolve o registro do token (não vaza, não troca de empresa)
+     esperado: {"status":200,"id":1,"version_id":35}
+     observado: {"status":200,"id":1,"version_id":35}
+OK   ISO-04 :: `/options` publica exatamente os itens configuráveis da empresa do token (item 1 é `inactive`)
+     esperado: {"status":200,"itens":[3,4,5,6]}
+     observado: {"status":200,"itens":[3,4,5,6],"statusCatalogo":200}
+OK   ISO-05 :: Id inexistente/estrangeiro é indistinguível: 404 `configuration.not_found`, sem revelar existência
+     esperado: {"status":404,"code":"configuration.not_found","semData":true}
+     observado: {"status":404,"code":"configuration.not_found","semData":true}
+OK   ISO-06 :: As sondagens de isolamento não alteraram o estado persistido
+     esperado: {"choices":[{"attribute":185,"option":191}],"version_id":35,"escritasNovas":0}
+     observado: {"choices":[{"attribute":185,"option":191}],"version_id":35,"escritasNovas":0}
+
+totals {"checks":50,"passed":50,"failed":0,"apiCalls":71,"configurationCalls":50,"writes":10,"consoleErrors":0}
+initialState {"optionsStatus":200,"permissionsStatus":200,"permissions":{"view":true,"create":true,"update":true},"itemCount":4,"item":{"id":3,"code":"HML04B-DIG","name":"Cartao de visita 4/4 - impressao digital (04.B)","unit_label":"Milheiro","technical_sheet":{"id":30,"code":null,"name":null,"version_id":35,"version":1,"version_label":"v1","version_status":"active","base_quantity":"1.0000","base_unit":"thousand"},"attributes":[{"id":185,"name":"Acabamento","is_required":true,"value_type":"single_select","position":1,"options":[{"id":190,"value":"Fosco","position":1},{"id":191,"value":"Brilhante","position":2}]},{"id":186,"name":"Laminação","is_required":false,"value_type":"single_select","position":2,"options":[{"id":192,"value":"Soft Touch","position":1}]}]},"listBeforeStatus":200,"listBeforeTotal":1,"listBeforeIds":[{"id":1,"item":3,"status":"draft"}]}
+finalState {"status":"draft","versionId":35,"choices":[{"attribute":185,"option":191}],"archivedAt":null,"listTotal":1}
+screenshots 01-login-sessao-r2.png | 14-hom01-releitura-seletores-r2.png | 15-hom02-retomada-r2.png | 16-hom03-salvo-r2.png | 17-hom04-salvo-r2.png | 18-hom04-apos-recarga-r2.png | 19-hom05-protecao-ui-r2.png | 20-hom05-estado-preservado-r2.png | 21-hom06-estado-final-r2.png
+consoleErrors 0 :: []
+apiCalls 71
+environment {"composeProject":"gpros-grafica-dev","backendContainer":"gpros_grafica_dev_backend","frontendContainer":"gpros_grafica_dev_frontend","mysqlContainer":"gpros_grafica_dev_mysql","staleChromeClosed":false}

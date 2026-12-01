@@ -15,13 +15,18 @@ use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
 use App\Services\Audit\AuditLogService;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * SPEC GRAF-COM-B1-ARQ-02 R6.1 §5.6 — escrita da regra de custo comercial
- * (`CB1-E10`).
+ * SPEC GRAF-COM-B1-ARQ-02 R6.3 §5.2/§5.6 — regras de custo comercial.
+ *
+ * Três operações, uma por endpoint da série: **escrita** (`CB1-E10`,
+ * `POST`/`PUT`, o corpo deste docblock até §5.6.9), **listagem** (`CB1-E09`,
+ * `GET /cost-rules` — {@see self::paginate()}) e **estado** (`CB1-E11`,
+ * `PATCH /cost-rules/{id}/status` — {@see self::updateStatus()}).
  *
  * A camada 1 (transporte) fica no `Request`; a camada 2 (vocabulário, alvo do
  * efeito, valor obrigatório, chave monetária, precedência única) fica no
@@ -89,13 +94,23 @@ use Illuminate\Validation\ValidationException;
  * `500` com `SQLSTATE` no corpo, para uma condição que §8.2 linha 15 e §11.1
  * nomeiam (`422 configuration.rule_precedence_duplicated`).
  *
- * {@see self::saveOrPrecedenceConflict()} traduz **exatamente** essa violação —
+ * {@see self::saveOrConflict()} traduz **exatamente** essa violação —
  * `SQLSTATE 23000` **e** o nome do índice de precedência na mensagem — e
  * reescreve o código porque o serviço é o único ponto que conhece a
  * precedência pedida (o validador já passou, então ele não tem como saber que
- * falhou). Tudo o mais continua subindo: `P04-F01` registra que a duplicidade
- * de `code`, por exemplo, segue sem tradução, e disfarçá-la de conflito de
- * precedência mandaria o gestor corrigir o campo errado.
+ * falhou).
+ *
+ * ## `CORR-01`/`A` — a duplicidade de `code` também sai do `500`
+ *
+ * A `P04-F01` registrava que a duplicidade de `code` seguia **sem tradução**:
+ * o índice `item_cost_effect_rules_company_item_version_code_unique` recusava,
+ * o `UniqueConstraintViolationException` subia e a resposta era `500` com
+ * `SQLSTATE` no corpo. O argumento de não confundir os campos continua valendo —
+ * e é **por isso** que a tradução é por **nome de índice**, não por `SQLSTATE`:
+ * `code` repetido ⇒ `422 configuration.rule_code_duplicated` com
+ * `errors.code`; precedência repetida ⇒ `422 rule_precedence_duplicated` com
+ * `errors.precedence`. Qualquer outro `23000` (inclusive o `uq_` do pivot de
+ * opções) continua subindo intacto.
  *
  * Não é `409`: §11.1 reserva `409` a `locked` (versão ativa) e a
  * `rule_conflict` pertence à **avaliação** (`D-7`). A condição aqui é a mesma
@@ -120,6 +135,47 @@ class ItemCostRuleService
      * é o critério que separa **esta** violação de qualquer outra integridade.
      */
     private const PRECEDENCE_UNIQUE_INDEX = 'item_cost_effect_rules_company_item_version_precedence_unique';
+
+    /**
+     * Índice que garante o `code` único no escopo item+versão (`CORR-01`/`A`).
+     *
+     * Também da `2026_11_05_120200_*`. Como o `PUT` é proibido de trocar o
+     * `code` (§5.6.3), a violação só nasce em `POST` — ou na corrida entre dois
+     * `POST` idênticos, que é justamente o caso que o `EXISTS` do validador não
+     * cobre.
+     */
+    private const CODE_UNIQUE_INDEX = 'item_cost_effect_rules_company_item_version_code_unique';
+
+    /** Tamanho de página padrão da listagem (`CB1-E09`), igual ao de `CB1-E08`. */
+    public const DEFAULT_PER_PAGE = 15;
+
+    /**
+     * Teto de página da listagem.
+     *
+     * Duas leituras, e elas se completam: `ItemCostRuleIndexRequest` **recusa**
+     * `per_page` acima disto (`max:`) para o cliente saber o que pediu; o
+     * serviço **trunca** (`min()`), porque é chamado também sem `Request` e um
+     * `per_page` absurdo nunca pode virar uma consulta sem limite.
+     */
+    public const MAX_PER_PAGE = 100;
+
+    /**
+     * Relações do envelope de leitura (`CB1-E09`).
+     *
+     * São exatamente as que `ItemCostRulePresenter::toArray()` publica como
+     * rótulo — `catalogItem` (item), `technicalSheetVersion.sheet` (código/nome
+     * da ficha), `options.catalogAttributeOption` (o `label` de cada opção do
+     * conjunto). Carregá-las aqui é o que impede o `loadMissing()` do presenter
+     * de virar N+1 na listagem.
+     *
+     * `targetStage` **não** entra: o presenter publica `target_stage_id`, não um
+     * resumo da etapa — carregar a relação seria consulta por linha sem uso.
+     */
+    private const LIST_RELATIONS = [
+        'catalogItem',
+        'technicalSheetVersion.sheet',
+        'options.catalogAttributeOption',
+    ];
 
     public function __construct(
         private readonly CostRuleValidator $validator,
@@ -160,7 +216,7 @@ class ItemCostRuleService
         return DB::transaction(function () use ($companyId, $normalized, $scope, $optionIds, $userId, $request): ItemCostEffectRule {
             $rule = new ItemCostEffectRule();
             $rule->fill(array_merge($normalized, $scope, ['is_active' => true]));
-            $this->saveOrPrecedenceConflict($rule);
+            $this->saveOrConflict($rule);
 
             $this->syncOptions($rule, $optionIds);
 
@@ -233,7 +289,7 @@ class ItemCostRuleService
 
         return DB::transaction(function () use ($companyId, $rule, $normalized, $optionIds, $userId, $request, $before): ItemCostEffectRule {
             $rule->fill($normalized);
-            $this->saveOrPrecedenceConflict($rule);
+            $this->saveOrConflict($rule);
 
             $this->syncOptions($rule, $optionIds);
 
@@ -272,6 +328,94 @@ class ItemCostRuleService
         }
 
         return $rule;
+    }
+
+    /**
+     * Listagem paginada da empresa — `CB1-E09` (§5.2, §5.6.8).
+     *
+     * Filtros do contrato: `catalog_item_id` e `technical_sheet_version_id`
+     * (“lista regras do item/versão”). Não há filtro por empresa nem por
+     * `company_id` na query: o escopo vem do `company.context` (§8.6) — um
+     * `company_id` enviado pelo cliente é **ignorado**, como manda `T-IS-02`.
+     *
+     * Ordem `precedence` asc, `id` asc: é a ordem em que o motor aplica as
+     * regras (`ItemCostRuleMatcher::load` ordena por `precedence`, `effect_type`
+     * e `id`), então a tela do gestor mostra a sequência de avaliação. O
+     * desempate por `id` mantém a paginação estável quando duas regras
+     * compartilham precedência em itens/versões diferentes.
+     *
+     * `is_active` **não** é filtro: é estado publicado em cada linha (§5.6.2,
+     * `D-8`) e filtrar por ele seria inventar parâmetro que o contrato não tem.
+     *
+     * @param  array<string, mixed>  $filters
+     */
+    public function paginate(int $companyId, array $filters = []): LengthAwarePaginator
+    {
+        $query = ItemCostEffectRule::query()
+            ->forCompany($companyId)
+            ->with(self::LIST_RELATIONS);
+
+        if (! empty($filters['catalog_item_id'])) {
+            $query->where('catalog_item_id', (int) $filters['catalog_item_id']);
+        }
+
+        if (! empty($filters['technical_sheet_version_id'])) {
+            $query->where('technical_sheet_version_id', (int) $filters['technical_sheet_version_id']);
+        }
+
+        $perPage = (int) ($filters['per_page'] ?? self::DEFAULT_PER_PAGE);
+
+        return $query
+            ->orderBy('precedence')
+            ->orderBy('id')
+            ->paginate(max(1, min($perPage, self::MAX_PER_PAGE)))
+            ->withQueryString();
+    }
+
+    /**
+     * `PATCH /cost-rules/{id}/status` — liga/desliga a regra (`CB1-E11`, `D-8`).
+     *
+     * Desligar **não** apaga (§5.6.0/§5.1: o módulo não tem `DELETE`) e **não**
+     * libera a `precedence`: a unicidade do índice vale para a linha viva, ativa
+     * ou não (§5.6.5). Quem calcula é que passa a ignorar a regra —
+     * `ItemCostRuleMatcher::load` filtra `is_active = true` (`:76`) —, e nenhuma
+     * coluna muda de significado aqui.
+     *
+     * Idempotente de propósito: pedir o estado que a regra **já** tem devolve
+     * `200` com o corpo atual e **não** grava auditoria (não houve transição) —
+     * mesmo critério de `CustomerService::updateStatus`. É o que permite à tela
+     * reenviar o `PATCH` depois de um timeout sem duplicar rastro.
+     *
+     * @throws ItemConfigurationException `404 configuration.rule_not_found`
+     */
+    public function updateStatus(
+        int $companyId,
+        int $ruleId,
+        bool $isActive,
+        ?int $userId,
+        Request $request
+    ): ItemCostEffectRule {
+        return DB::transaction(function () use ($companyId, $ruleId, $isActive, $userId, $request): ItemCostEffectRule {
+            $rule = $this->find($companyId, $ruleId);
+            $previous = (bool) $rule->is_active;
+
+            if ($previous !== $isActive) {
+                $rule->fill(['is_active' => $isActive])->save();
+
+                $this->auditLogService->log(
+                    $userId,
+                    $companyId,
+                    'item_cost_rule.status_changed',
+                    $request,
+                    'item_cost_rule',
+                    $rule->id,
+                    ['is_active' => $previous],
+                    ['is_active' => (bool) $rule->is_active]
+                );
+            }
+
+            return $this->reload($rule);
+        });
     }
 
     // ---------------------------------------------------------------------
@@ -517,53 +661,63 @@ class ItemCostRuleService
     }
 
     // ---------------------------------------------------------------------
-    // `P04` — corrida de `precedence` (violação do índice único)
+    // `P04`/`CORR-01` — violações dos índices únicos (precedência e `code`)
     // ---------------------------------------------------------------------
 
     /**
-     * Persiste a regra traduzindo **apenas** a corrida de `precedence` (`P04`).
+     * Persiste a regra traduzindo **apenas** as duas corridas de índice único:
+     * `precedence` (`P04`) e `code` (`CORR-01`/`A`).
      *
      * O `INSERT`/`UPDATE` é a última linha de defesa da unicidade: o validador
      * conferiu com `EXISTS` **sem lock** e a concorrência pode ter ocupado a
-     * precedência entre a conferência e a escrita. Quando o índice recusa, o
-     * erro chega aqui como `Illuminate\Database\UniqueConstraintViolationException`
-     * (subclasse de {@see QueryException}) e é reescrito no envelope de §11.3 —
-     * o **mesmo** `422 configuration.rule_precedence_duplicated` que o caminho
-     * sequencial devolve, com `errors.precedence` e a mensagem de §8.2 linha 15.
+     * precedência (ou o código) entre a conferência e a escrita. Quando o índice
+     * recusa, o erro chega aqui como
+     * `Illuminate\Database\UniqueConstraintViolationException` (subclasse de
+     * {@see QueryException}) e é reescrito no envelope de §11.3 — o **mesmo**
+     * `422` que o caminho sequencial devolveria, com a âncora no campo que o
+     * cliente enviou:
      *
-     * A mensagem usa a precedência **pedida** (a do model, já preenchido), e não
-     * um id: é o valor que a tela precisa para destacar o campo.
+     * - precedência ⇒ `configuration.rule_precedence_duplicated`, `errors.precedence`;
+     * - `code` ⇒ `configuration.rule_code_duplicated`, `errors.code`.
      *
-     * @throws ItemConfigurationException `422 configuration.rule_precedence_duplicated`
+     * A mensagem da precedência usa o valor **pedido** (o do model, já
+     * preenchido), e não um id: é o que a tela precisa para destacar o campo.
+     *
+     * @throws ItemConfigurationException 422 do índice que recusou
      * @throws QueryException qualquer outra violação de integridade, intacta
      */
-    private function saveOrPrecedenceConflict(ItemCostEffectRule $rule): void
+    private function saveOrConflict(ItemCostEffectRule $rule): void
     {
         try {
             $rule->save();
         } catch (QueryException $exception) {
-            if (! $this->isPrecedenceUniqueViolation($exception)) {
-                throw $exception;
+            if ($this->violatesIndex($exception, self::PRECEDENCE_UNIQUE_INDEX)) {
+                throw ItemConfigurationException::forCode(
+                    ItemCostCodes::RULE_PRECEDENCE_DUPLICATED,
+                    'precedence',
+                    ['{n}' => (string) $rule->precedence]
+                );
             }
 
-            throw ItemConfigurationException::forCode(
-                ItemCostCodes::RULE_PRECEDENCE_DUPLICATED,
-                'precedence',
-                ['{n}' => (string) $rule->precedence]
-            );
+            if ($this->violatesIndex($exception, self::CODE_UNIQUE_INDEX)) {
+                throw ItemConfigurationException::forCode(ItemCostCodes::RULE_CODE_DUPLICATED, 'code');
+            }
+
+            throw $exception;
         }
     }
 
     /**
-     * `true` **só** para `SQLSTATE 23000` do índice de precedência.
+     * `true` **só** para `SQLSTATE 23000` do índice nomeado.
      *
      * Duas condições, ambas necessárias: o estado (`23000`, com recurso a
      * `getCode()` porque `errorInfo` depende do driver) e o nome do índice na
-     * mensagem do MySQL (`for key '..._precedence_unique'`). Sem a segunda,
-     * qualquer chave duplicada — `code`, por exemplo — viraria “precedência
-     * repetida” e a tela apontaria o campo errado (`P04-F01`).
+     * mensagem do MySQL (`for key '...'`). É essa segunda metade que mantém os
+     * dois conflitos **separados**: sem ela, qualquer chave duplicada viraria
+     * “precedência repetida” e a tela apontaria o campo errado (`P04-F01`) —
+     * exatamente o defeito que a `CORR-01` fecha pelo outro lado.
      */
-    private function isPrecedenceUniqueViolation(QueryException $exception): bool
+    private function violatesIndex(QueryException $exception, string $index): bool
     {
         $sqlState = (string) ($exception->errorInfo[0] ?? '');
 
@@ -572,7 +726,7 @@ class ItemCostRuleService
         }
 
         return $sqlState === '23000'
-            && str_contains($exception->getMessage(), self::PRECEDENCE_UNIQUE_INDEX);
+            && str_contains($exception->getMessage(), $index);
     }
 
     // ---------------------------------------------------------------------

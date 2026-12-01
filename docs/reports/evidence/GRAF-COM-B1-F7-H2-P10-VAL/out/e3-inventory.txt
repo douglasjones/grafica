@@ -1,0 +1,93 @@
+# ============================================================
+# P10 — inventário do schema descartável (somente SELECT)
+# ============================================================
+schema.database=gpros_p10_val_20261116163215
+schema.host=gpros_grafica_tests_mysql
+schema.tables_total=53
+schema.table.migrations=presente
+schema.table.modules=presente
+schema.table.companies=presente
+schema.table.groups=presente
+schema.table.users=presente
+schema.table.group_module_permissions=presente
+schema.table.group_template_permissions=presente
+schema.table.group_templates=presente
+schema.table.plans=presente
+
+[migrations]
+migrations.total=108
+migrations.duplicadas=0
+migrations.batches=2
+migrations.batch.1=105
+migrations.batch.2=3
+migrations.commercial=2026_10_20_140400_provision_commercial_catalog_navigation
+migrations.commercial=2026_11_04_120000_provision_commercial_cost_scopes_navigation
+migrations.commercial=2026_11_04_120100_provision_commercial_cost_rules_permissions
+migrations.commercial=2026_11_11_120100_provision_commercial_pricing_policies_permission
+migrations.pricing=2026_11_11_120000_create_pricing_policies_table
+migrations.pricing=2026_11_11_120100_create_pricing_policy_versions_table
+migrations.pricing=2026_11_11_120100_provision_commercial_pricing_policies_permission
+migrations.pricing=2026_11_11_120200_create_pricing_policy_item_markups_table
+
+[modules]
+modules.columns=id,parent_id,level,is_permissionable,name,slug,description,is_active,order,created_at,updated_at,route,icon,role_required
+modules.total=11
+modules.ativos=8
+modules.inativos=3
+modules.permissionaveis=11
+
+[modules.inventario] id | slug | parent_slug | level | order | route | is_permissionable | is_active
+module 1 | productive | - | 2 | 3 | NULL | 1 | 1
+module 2 | productive.materials | productive | 3 | 2 | /materiais | 1 | 1
+module 3 | productive.material_categories | productive | 3 | 3 | NULL | 1 | 1
+module 4 | productive.resources | productive | 3 | 4 | /recursos-produtivos | 1 | 1
+module 5 | productive.processes | productive | 3 | 5 | /processos-produtivos | 1 | 1
+module 6 | productive.operations | productive | 3 | 6 | /operacoes-produtivas | 1 | 1
+module 7 | productive.technical_sheets | productive | 3 | 1 | /fichas-tecnicas | 1 | 1
+module 8 | commercial | - | 2 | 2 | NULL | 1 | 1
+module 9 | commercial.configurations | commercial | 3 | 4 | NULL | 1 | 0
+module 10 | commercial.cost_rules | commercial | 3 | 5 | NULL | 1 | 0
+module 11 | commercial.pricing_policies | commercial | 3 | 6 | NULL | 1 | 0
+
+[commercial]
+commercial.rows=4
+commercial row | id=8 | slug=commercial | parent_id=NULL | level=2 | order=2 | route=NULL | is_permissionable=1 | is_active=1 | name=Comercial
+commercial row | id=9 | slug=commercial.configurations | parent_id=8 | level=3 | order=4 | route=NULL | is_permissionable=1 | is_active=0 | name=Configurações de item
+commercial row | id=10 | slug=commercial.cost_rules | parent_id=8 | level=3 | order=5 | route=NULL | is_permissionable=1 | is_active=0 | name=Regras de custo
+commercial row | id=11 | slug=commercial.pricing_policies | parent_id=8 | level=3 | order=6 | route=NULL | is_permissionable=1 | is_active=0 | name=Políticas de precificação
+commercial.root_id=8
+commercial.scope.commercial.configurations=id=9 parent=8 level=3 order=4 route=NULL active=0 permissionable=1
+commercial.scope.commercial.cost_rules=id=10 parent=8 level=3 order=5 route=NULL active=0 permissionable=1
+commercial.scope.commercial.pricing_policies=id=11 parent=8 level=3 order=6 route=NULL active=0 permissionable=1
+commercial.testemunhas_provisionamento=ausentes
+
+[permissions]
+permissions.group_module_permissions=0
+permissions.group_module_permissions_trashed=0
+permissions.group_template_permissions=0
+permissions.group_templates=0
+permissions.groups=0
+permissions.companies=0
+permissions.users=0
+
+[integrity]
+integrity.fks_declaradas=137
+integrity.unique_declarados=41
+integrity.modules_parent_orfao=0
+integrity.modules_nivel_inconsistente=0
+integrity.modules_raiz_nivel_invalido=0
+integrity.modules_slug_duplicado=0
+integrity.gmp_grupo_orfao=0
+integrity.gmp_modulo_orfao=0
+integrity.gmp_empresa_orfao=0
+integrity.gmp_empresa_divergente=0
+integrity.gmp_duplicado=0
+integrity.gtp_modulo_orfao=0
+integrity.gtp_template_orfao=0
+integrity.gtp_duplicado=0
+
+[fingerprint]
+fingerprint.sha256=8803e947f20eafa629a252604b63868d10c30b8be5fceab16c84023aa309ff17
+fingerprint.componentes=9
+
+# fim do inventário

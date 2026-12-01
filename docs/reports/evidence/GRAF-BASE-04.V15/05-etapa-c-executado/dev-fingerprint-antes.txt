@@ -1,0 +1,32 @@
+tables	44
+rows:audit_log	143
+rows:catalog_items	5
+rows:companies	1
+rows:material_cost_history	0
+rows:materials	5
+rows:migrations	86
+rows:productive_operations	8
+rows:productive_processes	10
+rows:productive_resource_cost_history	5
+rows:productive_resources	3
+rows:technical_sheet_stage_materials	8
+rows:technical_sheet_stage_resources	6
+rows:technical_sheet_stages	6
+rows:technical_sheet_variables	11
+rows:technical_sheet_versions	8
+rows:technical_sheets	6
+rows:users	1
+gpros_grafica_dev.technical_sheets	2501450122
+gpros_grafica_dev.technical_sheet_versions	3926388342
+gpros_grafica_dev.technical_sheet_stages	3777773601
+gpros_grafica_dev.technical_sheet_stage_materials	1472698886
+gpros_grafica_dev.technical_sheet_stage_resources	1269402279
+gpros_grafica_dev.materials	924680829
+gpros_grafica_dev.productive_resources	1316406739
+gpros_grafica_dev.catalog_items	3058309677
+gpros_grafica_dev.productive_operations	69032622
+gpros_grafica_dev.productive_processes	1694060485
+max_updated_versions	2026-10-21 16:50:03
+max_updated_materials	2026-10-21 10:20:48
+max_updated_resources	2026-10-20 16:15:18
+migrations	95

@@ -1,0 +1,1075 @@
+{
+  "spec": "GRAF-BASE-04.R13-F3",
+  "generatedAt": "2026-10-26T15:59:58.066Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "sheet": {
+    "id": 28,
+    "versionId": 32,
+    "path": "/fichas-tecnicas/28?tab=visao-geral&version=32"
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "checks": {
+    "v0": {
+      "title": "V0 — painel aberto na Visão geral, sem cálculo prévio",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel \"Custo estimado\" presente, com o campo de quantidade preenchido",
+          "ok": true,
+          "actual": {
+            "hasPanel": true,
+            "hasBreakdownSection": true,
+            "fallbackNote": null,
+            "idle": "Informe a quantidade e clique em Calcular custo para ver a estimativa.",
+            "quantity": "1000"
+          },
+          "expected": {
+            "hasPanel": true
+          }
+        },
+        {
+          "label": "nenhuma decomposição antes de calcular (a seção nasce com o resultado)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "versão em foco é a ativa: sem nota de fallback D-5",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "v1": {
+      "title": "V1 — \"Somente custo da etapa\": etapa cobrada, recursos informativos",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "cabeçalho da \"Preparação do lote\" na ordem oficial das colunas",
+          "ok": true,
+          "actual": [
+            "ETAPA",
+            "MODALIDADE",
+            "CUSTO DA ETAPA (R$)",
+            "CUSTO DOS RECURSOS (R$)",
+            "COBRADO NA ETAPA (R$)",
+            "FORA DO TOTAL (R$)"
+          ],
+          "expected": [
+            "Etapa",
+            "Modalidade",
+            "Custo da etapa (R$)",
+            "Custo dos recursos (R$)",
+            "Cobrado na etapa (R$)",
+            "Fora do total (R$)"
+          ]
+        },
+        {
+          "label": "uma linha por etapa do roteiro",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "etapa 1 · Impressão offset com \"3 lote(s) pagos na preparação\"",
+          "ok": true,
+          "actual": "1 · Impressão offset 3 lote(s) pagos na preparação",
+          "expected": "1 · Impressão offset · 3 lote(s) pagos na preparação"
+        },
+        {
+          "label": "modalidade \"Somente custo da etapa\" com a regra \"Cobra só o custo fixo da etapa\"",
+          "ok": true,
+          "actual": "Somente custo da etapa Cobra só o custo fixo da etapa",
+          "expected": "Somente custo da etapa · Cobra só o custo fixo da etapa"
+        },
+        {
+          "label": "parcela da etapa = R$ 76,50 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 76,50",
+            "badge": "Cobrado"
+          },
+          "expected": {
+            "strong": "R$ 76,50",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "nota da etapa: \"R$ 25,50 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 76,50 Cobrado R$ 25,50 por lote × 3 lote(s)",
+          "expected": "R$ 25,50 por lote × 3 lote(s)"
+        },
+        {
+          "label": "parcela dos recursos = R$ 275,40 com selo Informativo",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 275,40",
+            "badge": "Informativo"
+          },
+          "expected": {
+            "strong": "R$ 275,40",
+            "badge": "Informativo"
+          }
+        },
+        {
+          "label": "nota dos recursos: \"2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 275,40 Informativo 2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)",
+          "expected": "2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)"
+        },
+        {
+          "label": "\"Cobrado na etapa\" = R$ 76,50",
+          "ok": true,
+          "actual": "R$ 76,50",
+          "expected": "R$ 76,50"
+        },
+        {
+          "label": "\"Fora do total\" = R$ 275,40",
+          "ok": true,
+          "actual": "R$ 275,40",
+          "expected": "R$ 275,40"
+        },
+        {
+          "label": "card \"Preparação e custo fixo\" = totals.setup do payload",
+          "ok": true,
+          "actual": "R$ 76,50",
+          "expected": "R$ 76,50"
+        },
+        {
+          "label": "card \"Preparação da etapa\" = totals.setup_stage do payload",
+          "ok": true,
+          "actual": "R$ 76,50",
+          "expected": "R$ 76,50"
+        },
+        {
+          "label": "card \"Preparação dos recursos\" = totals.setup_resource do payload",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "total exibido = soma apenas das parcelas com selo \"Cobrado\" no payload",
+          "ok": true,
+          "actual": {
+            "displayed": "R$ 76,50",
+            "chargedParcels": "R$ 76,50"
+          },
+          "expected": "R$ 76,50"
+        },
+        {
+          "label": "aviso de parcela informativa presente (há parcela fora do total)",
+          "ok": true,
+          "actual": "Há parcela de preparação marcada como Informativo: ela existe no cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.",
+          "expected": "aviso presente"
+        },
+        {
+          "label": "legenda cita os dois selos e a regra do zero apurado",
+          "ok": true,
+          "actual": "Cobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.",
+          "expected": "Cobrado + Informativo + nota do zero apurado"
+        },
+        {
+          "label": "sem mensagem de erro no painel",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação/lote (R$)\" presente e igual a 91,80",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "91,80"
+          },
+          "expected": {
+            "index": 6,
+            "text": "91,80"
+          }
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação (R$)\" = 275,40 com selo Informativo",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "275,40 Informativo",
+            "badge": "Informativo",
+            "strong": "275,40"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "275,40",
+            "badge": "Informativo"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação/lote (R$)\" presente e igual a 0,00",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "0,00"
+          },
+          "expected": {
+            "index": 6,
+            "text": "0,00"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação (R$)\" = 0,00 com selo Informativo",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "0,00 Informativo",
+            "badge": "Informativo",
+            "strong": "0,00"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "0,00",
+            "badge": "Informativo"
+          }
+        }
+      ]
+    },
+    "v2": {
+      "title": "V2 — \"Somente custo dos recursos\": etapa informativa, recursos cobrados",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "cabeçalho da \"Preparação do lote\" na ordem oficial das colunas",
+          "ok": true,
+          "actual": [
+            "ETAPA",
+            "MODALIDADE",
+            "CUSTO DA ETAPA (R$)",
+            "CUSTO DOS RECURSOS (R$)",
+            "COBRADO NA ETAPA (R$)",
+            "FORA DO TOTAL (R$)"
+          ],
+          "expected": [
+            "Etapa",
+            "Modalidade",
+            "Custo da etapa (R$)",
+            "Custo dos recursos (R$)",
+            "Cobrado na etapa (R$)",
+            "Fora do total (R$)"
+          ]
+        },
+        {
+          "label": "uma linha por etapa do roteiro",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "etapa 1 · Impressão offset com \"3 lote(s) pagos na preparação\"",
+          "ok": true,
+          "actual": "1 · Impressão offset 3 lote(s) pagos na preparação",
+          "expected": "1 · Impressão offset · 3 lote(s) pagos na preparação"
+        },
+        {
+          "label": "modalidade \"Somente custo dos recursos\" com a regra \"Cobra só o custo fixo dos recursos\"",
+          "ok": true,
+          "actual": "Somente custo dos recursos Cobra só o custo fixo dos recursos",
+          "expected": "Somente custo dos recursos · Cobra só o custo fixo dos recursos"
+        },
+        {
+          "label": "parcela da etapa = R$ 76,50 com selo Informativo",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 76,50",
+            "badge": "Informativo"
+          },
+          "expected": {
+            "strong": "R$ 76,50",
+            "badge": "Informativo"
+          }
+        },
+        {
+          "label": "nota da etapa: \"R$ 25,50 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 76,50 Informativo R$ 25,50 por lote × 3 lote(s)",
+          "expected": "R$ 25,50 por lote × 3 lote(s)"
+        },
+        {
+          "label": "parcela dos recursos = R$ 275,40 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 275,40",
+            "badge": "Cobrado"
+          },
+          "expected": {
+            "strong": "R$ 275,40",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "nota dos recursos: \"2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 275,40 Cobrado 2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)",
+          "expected": "2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)"
+        },
+        {
+          "label": "\"Cobrado na etapa\" = R$ 275,40",
+          "ok": true,
+          "actual": "R$ 275,40",
+          "expected": "R$ 275,40"
+        },
+        {
+          "label": "\"Fora do total\" = R$ 76,50",
+          "ok": true,
+          "actual": "R$ 76,50",
+          "expected": "R$ 76,50"
+        },
+        {
+          "label": "card \"Preparação e custo fixo\" = totals.setup do payload",
+          "ok": true,
+          "actual": "R$ 275,40",
+          "expected": "R$ 275,40"
+        },
+        {
+          "label": "card \"Preparação da etapa\" = totals.setup_stage do payload",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "card \"Preparação dos recursos\" = totals.setup_resource do payload",
+          "ok": true,
+          "actual": "R$ 275,40",
+          "expected": "R$ 275,40"
+        },
+        {
+          "label": "total exibido = soma apenas das parcelas com selo \"Cobrado\" no payload",
+          "ok": true,
+          "actual": {
+            "displayed": "R$ 275,40",
+            "chargedParcels": "R$ 275,40"
+          },
+          "expected": "R$ 275,40"
+        },
+        {
+          "label": "aviso de parcela informativa presente (há parcela fora do total)",
+          "ok": true,
+          "actual": "Há parcela de preparação marcada como Informativo: ela existe no cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.",
+          "expected": "aviso presente"
+        },
+        {
+          "label": "legenda cita os dois selos e a regra do zero apurado",
+          "ok": true,
+          "actual": "Cobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.",
+          "expected": "Cobrado + Informativo + nota do zero apurado"
+        },
+        {
+          "label": "sem mensagem de erro no painel",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação/lote (R$)\" presente e igual a 91,80",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "91,80"
+          },
+          "expected": {
+            "index": 6,
+            "text": "91,80"
+          }
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação (R$)\" = 275,40 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "275,40 Cobrado",
+            "badge": "Cobrado",
+            "strong": "275,40"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "275,40",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação/lote (R$)\" presente e igual a 0,00",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "0,00"
+          },
+          "expected": {
+            "index": 6,
+            "text": "0,00"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação (R$)\" = 0,00 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "0,00 Cobrado",
+            "badge": "Cobrado",
+            "strong": "0,00"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "0,00",
+            "badge": "Cobrado"
+          }
+        }
+      ]
+    },
+    "v3": {
+      "title": "V3 — \"Etapa + recursos\": as duas parcelas entram no total",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "cabeçalho da \"Preparação do lote\" na ordem oficial das colunas",
+          "ok": true,
+          "actual": [
+            "ETAPA",
+            "MODALIDADE",
+            "CUSTO DA ETAPA (R$)",
+            "CUSTO DOS RECURSOS (R$)",
+            "COBRADO NA ETAPA (R$)",
+            "FORA DO TOTAL (R$)"
+          ],
+          "expected": [
+            "Etapa",
+            "Modalidade",
+            "Custo da etapa (R$)",
+            "Custo dos recursos (R$)",
+            "Cobrado na etapa (R$)",
+            "Fora do total (R$)"
+          ]
+        },
+        {
+          "label": "uma linha por etapa do roteiro",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "etapa 1 · Impressão offset com \"3 lote(s) pagos na preparação\"",
+          "ok": true,
+          "actual": "1 · Impressão offset 3 lote(s) pagos na preparação",
+          "expected": "1 · Impressão offset · 3 lote(s) pagos na preparação"
+        },
+        {
+          "label": "modalidade \"Etapa + recursos\" com a regra \"Cobra as duas parcelas\"",
+          "ok": true,
+          "actual": "Etapa + recursos Cobra as duas parcelas",
+          "expected": "Etapa + recursos · Cobra as duas parcelas"
+        },
+        {
+          "label": "parcela da etapa = R$ 76,50 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 76,50",
+            "badge": "Cobrado"
+          },
+          "expected": {
+            "strong": "R$ 76,50",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "nota da etapa: \"R$ 25,50 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 76,50 Cobrado R$ 25,50 por lote × 3 lote(s)",
+          "expected": "R$ 25,50 por lote × 3 lote(s)"
+        },
+        {
+          "label": "parcela dos recursos = R$ 275,40 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 275,40",
+            "badge": "Cobrado"
+          },
+          "expected": {
+            "strong": "R$ 275,40",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "nota dos recursos: \"2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 275,40 Cobrado 2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)",
+          "expected": "2 recursos vinculados · R$ 91,80 por lote × 3 lote(s)"
+        },
+        {
+          "label": "\"Cobrado na etapa\" = R$ 351,90",
+          "ok": true,
+          "actual": "R$ 351,90",
+          "expected": "R$ 351,90"
+        },
+        {
+          "label": "\"Fora do total\" = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "card \"Preparação e custo fixo\" = totals.setup do payload",
+          "ok": true,
+          "actual": "R$ 351,90",
+          "expected": "R$ 351,90"
+        },
+        {
+          "label": "card \"Preparação da etapa\" = totals.setup_stage do payload",
+          "ok": true,
+          "actual": "R$ 76,50",
+          "expected": "R$ 76,50"
+        },
+        {
+          "label": "card \"Preparação dos recursos\" = totals.setup_resource do payload",
+          "ok": true,
+          "actual": "R$ 275,40",
+          "expected": "R$ 275,40"
+        },
+        {
+          "label": "total exibido = soma apenas das parcelas com selo \"Cobrado\" no payload",
+          "ok": true,
+          "actual": {
+            "displayed": "R$ 351,90",
+            "chargedParcels": "R$ 351,90"
+          },
+          "expected": "R$ 351,90"
+        },
+        {
+          "label": "sem aviso de parcela informativa (nada ficou fora do total)",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "legenda cita os dois selos e a regra do zero apurado",
+          "ok": true,
+          "actual": "Cobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.",
+          "expected": "Cobrado + Informativo + nota do zero apurado"
+        },
+        {
+          "label": "sem mensagem de erro no painel",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação/lote (R$)\" presente e igual a 91,80",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "91,80"
+          },
+          "expected": {
+            "index": 6,
+            "text": "91,80"
+          }
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação (R$)\" = 275,40 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "275,40 Cobrado",
+            "badge": "Cobrado",
+            "strong": "275,40"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "275,40",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação/lote (R$)\" presente e igual a 0,00",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "0,00"
+          },
+          "expected": {
+            "index": 6,
+            "text": "0,00"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação (R$)\" = 0,00 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "0,00 Cobrado",
+            "badge": "Cobrado",
+            "strong": "0,00"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "0,00",
+            "badge": "Cobrado"
+          }
+        }
+      ]
+    },
+    "v4": {
+      "title": "V4 — tudo zero: \"R$ 0,00\" apurado, sem aviso de parcela fora do total",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "cabeçalho da \"Preparação do lote\" na ordem oficial das colunas",
+          "ok": true,
+          "actual": [
+            "ETAPA",
+            "MODALIDADE",
+            "CUSTO DA ETAPA (R$)",
+            "CUSTO DOS RECURSOS (R$)",
+            "COBRADO NA ETAPA (R$)",
+            "FORA DO TOTAL (R$)"
+          ],
+          "expected": [
+            "Etapa",
+            "Modalidade",
+            "Custo da etapa (R$)",
+            "Custo dos recursos (R$)",
+            "Cobrado na etapa (R$)",
+            "Fora do total (R$)"
+          ]
+        },
+        {
+          "label": "uma linha por etapa do roteiro",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "etapa 1 · Impressão offset com \"3 lote(s) pagos na preparação\"",
+          "ok": true,
+          "actual": "1 · Impressão offset 3 lote(s) pagos na preparação",
+          "expected": "1 · Impressão offset · 3 lote(s) pagos na preparação"
+        },
+        {
+          "label": "modalidade \"Somente custo da etapa\" com a regra \"Cobra só o custo fixo da etapa\"",
+          "ok": true,
+          "actual": "Somente custo da etapa Cobra só o custo fixo da etapa",
+          "expected": "Somente custo da etapa · Cobra só o custo fixo da etapa"
+        },
+        {
+          "label": "parcela da etapa = R$ 0,00 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 0,00",
+            "badge": "Cobrado"
+          },
+          "expected": {
+            "strong": "R$ 0,00",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "nota da etapa: \"R$ 0,00 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 0,00 Cobrado R$ 0,00 por lote × 3 lote(s)",
+          "expected": "R$ 0,00 por lote × 3 lote(s)"
+        },
+        {
+          "label": "parcela dos recursos = R$ 0,00 com selo Informativo",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 0,00",
+            "badge": "Informativo"
+          },
+          "expected": {
+            "strong": "R$ 0,00",
+            "badge": "Informativo"
+          }
+        },
+        {
+          "label": "nota dos recursos: \"2 recursos vinculados · R$ 0,00 por lote × 3 lote(s)\"",
+          "ok": true,
+          "actual": "R$ 0,00 Informativo 2 recursos vinculados · R$ 0,00 por lote × 3 lote(s)",
+          "expected": "2 recursos vinculados · R$ 0,00 por lote × 3 lote(s)"
+        },
+        {
+          "label": "\"Cobrado na etapa\" = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "\"Fora do total\" = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "card \"Preparação e custo fixo\" = totals.setup do payload",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "card \"Preparação da etapa\" = totals.setup_stage do payload",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "card \"Preparação dos recursos\" = totals.setup_resource do payload",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "total exibido = soma apenas das parcelas com selo \"Cobrado\" no payload",
+          "ok": true,
+          "actual": {
+            "displayed": "R$ 0,00",
+            "chargedParcels": "R$ 0,00"
+          },
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "sem aviso de parcela informativa (nada ficou fora do total)",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "legenda cita os dois selos e a regra do zero apurado",
+          "ok": true,
+          "actual": "Cobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.",
+          "expected": "Cobrado + Informativo + nota do zero apurado"
+        },
+        {
+          "label": "sem mensagem de erro no painel",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação/lote (R$)\" presente e igual a 0,00",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "0,00"
+          },
+          "expected": {
+            "index": 6,
+            "text": "0,00"
+          }
+        },
+        {
+          "label": "recurso REC-01: coluna \"Preparação (R$)\" = 0,00 com selo Informativo",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "0,00 Informativo",
+            "badge": "Informativo",
+            "strong": "0,00"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "0,00",
+            "badge": "Informativo"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação/lote (R$)\" presente e igual a 0,00",
+          "ok": true,
+          "actual": {
+            "index": 6,
+            "text": "0,00"
+          },
+          "expected": {
+            "index": 6,
+            "text": "0,00"
+          }
+        },
+        {
+          "label": "recurso REC-02: coluna \"Preparação (R$)\" = 0,00 com selo Informativo",
+          "ok": true,
+          "actual": {
+            "index": 7,
+            "text": "0,00 Informativo",
+            "badge": "Informativo",
+            "strong": "0,00"
+          },
+          "expected": {
+            "index": 7,
+            "strong": "0,00",
+            "badge": "Informativo"
+          }
+        }
+      ]
+    },
+    "v5": {
+      "title": "V5 — resposta legada (sem setup_breakdown): lacuna declarada, nada inventado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "cabeçalho completo mesmo sem `setup_breakdown`",
+          "ok": true,
+          "actual": [
+            "ETAPA",
+            "MODALIDADE",
+            "CUSTO DA ETAPA (R$)",
+            "CUSTO DOS RECURSOS (R$)",
+            "COBRADO NA ETAPA (R$)",
+            "FORA DO TOTAL (R$)"
+          ],
+          "expected": [
+            "Etapa",
+            "Modalidade",
+            "Custo da etapa (R$)",
+            "Custo dos recursos (R$)",
+            "Cobrado na etapa (R$)",
+            "Fora do total (R$)"
+          ]
+        },
+        {
+          "label": "uma linha (a etapa do roteiro)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "lotes não informados: a tela declara a lacuna em vez de estimar",
+          "ok": true,
+          "actual": "1 · Impressão offset lotes não informados",
+          "expected": "lotes não informados"
+        },
+        {
+          "label": "modalidade lida do contrato antigo (\"Somente custo da etapa\")",
+          "ok": true,
+          "actual": "Somente custo da etapa Cobra só o custo fixo da etapa",
+          "expected": "Somente custo da etapa · Cobra só o custo fixo da etapa"
+        },
+        {
+          "label": "parcela da etapa = R$ 76,50 com selo Cobrado",
+          "ok": true,
+          "actual": {
+            "strong": "R$ 76,50",
+            "badge": "Cobrado"
+          },
+          "expected": {
+            "strong": "R$ 76,50",
+            "badge": "Cobrado"
+          }
+        },
+        {
+          "label": "sem nota de \"por lote\" quando o lote não foi informado",
+          "ok": true,
+          "actual": "R$ 76,50 Cobrado",
+          "expected": "R$ 76,50 Cobrado"
+        },
+        {
+          "label": "parcela dos recursos fica \"-\" com selo Informativo (nada inventado)",
+          "ok": true,
+          "actual": {
+            "strong": "-",
+            "badge": "Informativo"
+          },
+          "expected": {
+            "strong": "-",
+            "badge": "Informativo"
+          }
+        },
+        {
+          "label": "\"Cobrado na etapa\" = R$ 76,50",
+          "ok": true,
+          "actual": "R$ 76,50",
+          "expected": "R$ 76,50"
+        },
+        {
+          "label": "\"Fora do total\" fica \"-\" (o contrato antigo não decompõe)",
+          "ok": true,
+          "actual": "-",
+          "expected": "-"
+        },
+        {
+          "label": "cards: total = totals.setup; parcelas decompostas ficam \"-\"",
+          "ok": true,
+          "actual": {
+            "total": "R$ 76,50",
+            "stage": "-",
+            "resource": "-"
+          },
+          "expected": {
+            "total": "R$ 76,50",
+            "stage": "-",
+            "resource": "-"
+          }
+        },
+        {
+          "label": "sem aviso de parcela informativa quando o valor não foi informado (lacuna não vira alerta)",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "grid de recursos: colunas de preparação presentes e \"não informado\" onde o contrato antigo cala",
+          "ok": true,
+          "actual": {
+            "indices": {
+              "perBatchIndex": 6,
+              "setupIndex": 7
+            },
+            "perBatch": "-",
+            "setup": {
+              "text": "-",
+              "badge": null,
+              "strong": "-"
+            }
+          },
+          "expected": {
+            "perBatch": "-",
+            "setup": {
+              "text": "-",
+              "badge": null
+            }
+          }
+        }
+      ]
+    },
+    "r0": {
+      "title": "R0 — controle sem injeção: o painel fala com o motor real e trata o retorno",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel assumiu um dos dois estados possíveis (resultado real ou bloqueio real)",
+          "ok": true,
+          "actual": {
+            "hasResult": false,
+            "hasError": true,
+            "hasBlockers": true,
+            "errorText": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+            "blockerCount": 2
+          },
+          "expected": "resultado ou erro, nunca os dois nem nenhum"
+        },
+        {
+          "label": "o backend real do ambiente de dev respondeu a esta chamada",
+          "ok": true,
+          "actual": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            422
+          ],
+          "expected": "200/422/409 vindos do backend"
+        }
+      ]
+    },
+    "r1": {
+      "title": "R1 — leitura pura: nenhuma escrita e nenhum erro inesperado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "7 chamadas ao endpoint de custo (5 cenários + 1 captura extra, todas injetadas, e 1 de controle real)",
+          "ok": true,
+          "actual": {
+            "requests": 7,
+            "fulfilled": 6
+          },
+          "expected": {
+            "requests": 7,
+            "fulfilled": 6
+          }
+        },
+        {
+          "label": "nenhum método não seguro (POST/PUT/PATCH/DELETE) disparado fora do login",
+          "ok": true,
+          "actual": [
+            {
+              "step": "login",
+              "method": "POST",
+              "url": "http://localhost:8090/api/v1/auth/login"
+            }
+          ],
+          "expected": "apenas o POST de /auth/login"
+        },
+        {
+          "label": "nenhum 4xx/5xx inesperado nas chamadas à API",
+          "ok": true,
+          "actual": [
+            {
+              "step": "r0-control",
+              "status": 422,
+              "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/32/cost?quantity=1000"
+            }
+          ],
+          "expected": []
+        },
+        {
+          "label": "nenhum erro de console no navegador",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        }
+      ]
+    }
+  },
+  "totals": {
+    "checks": 8,
+    "passed": 8,
+    "assertions": 105,
+    "approvedAssertions": 105,
+    "failed": []
+  },
+  "hygiene": {
+    "costRequests": 7,
+    "costFulfilled": 6,
+    "costStatuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      422
+    ],
+    "insecureMethods": [
+      {
+        "step": "login",
+        "method": "POST",
+        "url": "http://localhost:8090/api/v1/auth/login"
+      }
+    ],
+    "apiErrors": [
+      {
+        "step": "r0-control",
+        "status": 422,
+        "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/32/cost?quantity=1000"
+      }
+    ],
+    "consoleErrors": []
+  },
+  "control": {
+    "hasResult": false,
+    "hasError": true,
+    "hasBlockers": true,
+    "errorText": "O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).",
+    "blockerCount": 2
+  },
+  "screenshots": [
+    "01-modalidade-etapa.png",
+    "02-modalidade-recursos.png",
+    "03-modalidade-etapa-mais-recursos.png",
+    "04-tudo-zero.png",
+    "05-contrato-legado.png",
+    "06-totais-preparacao.png",
+    "06-totais-preparacao.png"
+  ]
+}

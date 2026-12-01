@@ -1,0 +1,12 @@
+OK   V1 :: Acesso pelo catálogo: item, ação “Configurar item” e navegação contextual (T-HM-01) (21/21)
+OK   V2 :: Criação do rascunho pela tela: medidas, POST 201 e confirmação (T-HM-01) (30/30)
+OK   V3 :: Rascunho persistido e devolvido pela API: contrato §5.5 e linha gravada (22/22)
+OK   V4 :: Prévia de custo do rascunho: motor executado pela tela, sem escrita (T-HM-04) (38/38) [200]
+OK   V5 :: Retorno ao catálogo pelo Cancelar, sem escrita e sem listagem paralela (T-HM-05) (11/11)
+OK   V6 :: Retomada do rascunho pela grade contextual, sem duplicar configuração (T-HM-05) (13/13)
+OK   V7 :: T-HM-03 — sem bloqueio real no DEV: cenário não reproduzível sem mock (3/3) [SKIP]
+OK   V8 :: Contenção: a rodada não alterou nada além do rascunho criado (14/14)
+OK   V9 :: Síntese: fluxo Catálogo → rascunho → prévia → catálogo → retomada homologado (6/6)
+TOTAL 158/158 asserções · veredictos=9 · escritas=3 · capturas=6
+CRIADO #15 · prévia 200 (ready) · deltas desde a criação=0
+RESULTADO PASS · EXIT=0

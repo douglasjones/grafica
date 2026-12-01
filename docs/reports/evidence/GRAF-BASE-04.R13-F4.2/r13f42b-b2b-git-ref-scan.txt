@@ -1,0 +1,20 @@
+agulhas=1
+head=32b0c0b origin/main=f2af7b1
+commits_alcancaveis=453 commits_inalcancaveis=129
+OCORRENCIA 64e6217 docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b1-qa.json de_origin_main=false
+OCORRENCIA 64e6217 docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b1-verify.json de_origin_main=false
+OCORRENCIA 64e6217 docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b2.json de_origin_main=false
+OCORRENCIA 64e6217 docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b3.json de_origin_main=false
+OCORRENCIA 64e6217 docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b3b.json de_origin_main=false
+OCORRENCIA 64e6217 docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b4.json de_origin_main=false
+OCORRENCIA 64e6217 docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b4b.json de_origin_main=false
+OCORRENCIA 7b89eaa docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b1-qa.json de_origin_main=false
+OCORRENCIA 7b89eaa docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b1-verify.json de_origin_main=false
+OCORRENCIA 7b89eaa docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b2.json de_origin_main=false
+OCORRENCIA 7b89eaa docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b3.json de_origin_main=false
+OCORRENCIA 7b89eaa docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b3b.json de_origin_main=false
+OCORRENCIA 7b89eaa docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b4.json de_origin_main=false
+OCORRENCIA 7b89eaa docs/reports/evidence/GRAF-BASE-04.R13-F4.2/r13f42b-b4b.json de_origin_main=false
+ref=HEAD arquivos_com_ocorrencia=0
+ref=origin/main arquivos_com_ocorrencia=0
+commits_com_ocorrencia=2 alcancaveis=2 inalcancaveis=0 alcancaveis_de_origin_main=0

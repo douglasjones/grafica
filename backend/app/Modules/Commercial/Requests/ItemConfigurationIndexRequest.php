@@ -35,6 +35,7 @@ class ItemConfigurationIndexRequest extends FormRequest
         return [
             'catalog_item_id' => ['nullable', 'integer', 'min:1'],
             'status' => ['nullable', 'string', Rule::in(QuoteItemConfiguration::STATUSES)],
+            'exclude_archived' => ['nullable', 'boolean'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:' . ItemConfigurationService::MAX_PER_PAGE],
         ];

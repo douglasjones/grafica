@@ -1,0 +1,15 @@
+# Suítes oficiais — infrastructure/tests/run-suites.sh suites
+# 2026-11-09T13:38:46Z
+unit     EXIT=0 DURATION=4s OK (31 tests, 410 assertions) 
+feature  EXIT=0 DURATION=28s OK (353 tests, 6457 assertions) 
+full     EXIT=0 DURATION=25s OK (384 tests, 6867 assertions) 
+steps_failed=0 suite_exit=0 suites_ran=1
+EXIT=0
+
+# Reexecução depois dos controles negativos (arquivos restaurados, sha256 idêntico)
+# 2026-11-09T13:44:04Z
+unit     EXIT=0 DURATION=2s OK (31 tests, 410 assertions) 
+feature  EXIT=0 DURATION=23s OK (353 tests, 6457 assertions) 
+full     EXIT=0 DURATION=24s OK (384 tests, 6867 assertions) 
+steps_failed=0 suite_exit=0 suites_ran=1
+EXIT=0

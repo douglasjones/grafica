@@ -6,7 +6,7 @@ use InvalidArgumentException;
 
 /**
  * Catálogo único dos códigos de erro de L2 do módulo Comercial
- * (SPEC GRAF-COM-B1-ARQ-02 §11.1, revisão R4).
+ * (SPEC GRAF-COM-B1-ARQ-02 §11.1, revisão **R6.3**).
  *
  * [`ItemCostCodes`] é a **única** fonte das strings `configuration.*`: nenhum
  * serviço, request ou presenter as repete à mão (§11.1, "uma classe, sem
@@ -17,7 +17,7 @@ use InvalidArgumentException;
  *
  * ## Escopo desta classe
  *
- * Só os **18 códigos de L2** (§11.1, revisão R6.1). Ficam de fora, de propósito:
+ * Só os **19 códigos de L2** (§11.1, revisão **R6.3**). Ficam de fora, de propósito:
  *
  * - `composition.*` — são de **L3** (§8.3) e continuam sendo emitidos pelo
  *   motor (`TechnicalSheetCostService`), não por L2;
@@ -33,6 +33,12 @@ use InvalidArgumentException;
  * `measure_missing` já nascem aqui **com a string de §11.1** porque o catálogo
  * é um só: o `CostRuleValidator` (F4) e o consumo por geometria passam a
  * usá-las sem reabrir esta classe nem inventar variante de nome.
+ *
+ * **[R6.3]** A `GRAF-COM-B1-CORR-01` acrescenta a **décima nona** —
+ * `configuration.rule_code_duplicated` (`422`, §8.2 linha 19) —, emitida pela
+ * escrita da regra (`ItemCostRuleService`), não pelo validador: a duplicidade
+ * de `code` é garantida pelo índice `unique` e só se manifesta no `INSERT`, e
+ * sem o código a corrida respondia `500` com `SQLSTATE` no corpo.
  */
 final class ItemCostCodes
 {
@@ -83,6 +89,18 @@ final class ItemCostCodes
 
     /** `precedence` repetida no escopo (§8.2 linha 15). */
     public const RULE_PRECEDENCE_DUPLICATED = 'configuration.rule_precedence_duplicated';
+
+    /**
+     * `code` repetido no escopo item+versão (§8.2 linha 19, `CORR-01`/`A`).
+     *
+     * Nasce na correção `GRAF-COM-B1-CORR-01` para fechar `P04-F01`: o índice
+     * `item_cost_effect_rules_company_item_version_code_unique` já era a
+     * garantia real, mas a violação subia como `500` com `SQLSTATE` no corpo —
+     * e §8.1 fecha o envelope em `422` com `code` para erro de domínio.
+     * A âncora é `errors.code`, o mesmo campo que o cliente enviou: é o que
+     * `rule_precedence_duplicated` faz com `errors.precedence`.
+     */
+    public const RULE_CODE_DUPLICATED = 'configuration.rule_code_duplicated';
 
     /**
      * Regra de custo inexistente, de outra empresa ou descartada (§8.2 linha 17).
@@ -137,6 +155,7 @@ final class ItemCostCodes
         self::RULE_PRECEDENCE_DUPLICATED => self::HTTP_UNPROCESSABLE,
         self::RULE_NOT_FOUND => self::HTTP_NOT_FOUND,
         self::REFERENCE_NOT_FOUND => self::HTTP_NOT_FOUND,
+        self::RULE_CODE_DUPLICATED => self::HTTP_UNPROCESSABLE,
     ];
 
     /**
@@ -163,6 +182,7 @@ final class ItemCostCodes
         self::RULE_PRECEDENCE_DUPLICATED => 'Já existe regra com a precedência {n}.',
         self::RULE_NOT_FOUND => 'Regra de custo não encontrada.',
         self::REFERENCE_NOT_FOUND => 'Referência não encontrada.',
+        self::RULE_CODE_DUPLICATED => 'Já existe regra com este código nesta versão do item.',
     ];
 
     /**

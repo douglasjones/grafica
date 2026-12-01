@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-10-26T18:06:37.667Z",
+  "company": {
+    "id": 2,
+    "name": "GPROS Gráfica (Teste)"
+  },
+  "materials": [
+    {
+      "id": 2,
+      "status": 200,
+      "code": "HML04B-PAPEL",
+      "name": "Papel couche 300g (04.B)",
+      "unit": "sheet",
+      "type": "paper",
+      "material_category_id": 1,
+      "reference_cost": "0.0000",
+      "cost_updated_at": "2026-10-21"
+    },
+    {
+      "id": 3,
+      "status": 200,
+      "code": "HML04B-ACM",
+      "name": "Placa ACM 3mm (04.B)",
+      "unit": "square_meter",
+      "type": "flexible_substrate",
+      "material_category_id": 1,
+      "reference_cost": "0.0000",
+      "cost_updated_at": "2026-10-21"
+    },
+    {
+      "id": 4,
+      "status": 200,
+      "code": "HML04B-LED",
+      "name": "Modulo LED branco (04.B)",
+      "unit": "unit",
+      "type": "other",
+      "material_category_id": 1,
+      "reference_cost": "0.0000",
+      "cost_updated_at": "2026-10-21"
+    },
+    {
+      "id": 5,
+      "status": 200,
+      "code": "HML04B-ADESIVO",
+      "name": "Adesivo vinilico (04.B)",
+      "unit": "square_meter",
+      "type": "flexible_substrate",
+      "material_category_id": 1,
+      "reference_cost": "0.0000",
+      "cost_updated_at": "2026-10-21"
+    }
+  ],
+  "resources": [
+    {
+      "id": 1,
+      "status": 200,
+      "code": "HML-BASE02",
+      "name": "Impressora digital HML",
+      "hourly_cost": "192.4000",
+      "fixed_setup_cost": "0.0000",
+      "setup_time_minutes": null,
+      "capacity_review_required": true,
+      "status_label": "Ativo"
+    },
+    {
+      "id": 9,
+      "status": 200,
+      "code": "HML-021A",
+      "name": "Impressora digital HML 02.1",
+      "hourly_cost": "190.5000",
+      "fixed_setup_cost": "45.9000",
+      "setup_time_minutes": "15.00",
+      "capacity_review_required": false,
+      "status_label": "Ativo"
+    }
+  ],
+  "sheets": [
+    {
+      "sheet": 31,
+      "version": 36,
+      "status": 200,
+      "code": "HML04B-ACM-407447",
+      "name": "Comunicacao visual — placa ACM 3mm 407447",
+      "base_quantity": "1.0000",
+      "base_unit": "square_meter",
+      "version_status": "active",
+      "stages": []
+    },
+    {
+      "sheet": 32,
+      "version": 37,
+      "status": 200,
+      "code": "HML04B-LUM-407447",
+      "name": "Letreiro luminoso em LED 407447",
+      "base_quantity": "1.0000",
+      "base_unit": "unit",
+      "version_status": "active",
+      "stages": []
+    },
+    {
+      "sheet": 33,
+      "version": 38,
+      "status": 200,
+      "code": "HML04B-ADE-407447",
+      "name": "Adesivacao veicular completa 407447",
+      "base_quantity": "1.0000",
+      "base_unit": "unit",
+      "version_status": "active",
+      "stages": []
+    },
+    {
+      "sheet": 30,
+      "version": 35,
+      "status": 200,
+      "code": "HML04B-DIG-407447",
+      "name": "Impressao digital — cartao de visita 4/4 407447",
+      "base_quantity": "1.0000",
+      "base_unit": "thousand",
+      "version_status": "active",
+      "stages": []
+    },
+    {
+      "sheet": 28,
+      "version": 32,
+      "status": 200,
+      "code": "HML04B-407447",
+      "name": "Ficha homologacao 04.B 407447",
+      "base_quantity": "1000.0000",
+      "base_unit": "unit",
+      "version_status": "active",
+      "stages": []
+    }
+  ],
+  "costBefore": [
+    {
+      "sheet": 31,
+      "version": 36,
+      "status": 422,
+      "message": "A versão não está pronta para o cálculo de custo.",
+      "blockers": [],
+      "total": null
+    },
+    {
+      "sheet": 32,
+      "version": 37,
+      "status": 422,
+      "message": "A versão não está pronta para o cálculo de custo.",
+      "blockers": [],
+      "total": null
+    },
+    {
+      "sheet": 33,
+      "version": 38,
+      "status": 422,
+      "message": "A versão não está pronta para o cálculo de custo.",
+      "blockers": [],
+      "total": null
+    },
+    {
+      "sheet": 30,
+      "version": 35,
+      "status": 422,
+      "message": "A versão não está pronta para o cálculo de custo.",
+      "blockers": [],
+      "total": null
+    },
+    {
+      "sheet": 28,
+      "version": 32,
+      "status": 422,
+      "message": "A versão não está pronta para o cálculo de custo.",
+      "blockers": [],
+      "total": null
+    }
+  ],
+  "options": {
+    "status": 200,
+    "catalog_items": [
+      {
+        "id": 6,
+        "code": "HML04B-ADE",
+        "name": "Adesivacao veicular completa (04.B)"
+      },
+      {
+        "id": 3,
+        "code": "HML04B-DIG",
+        "name": "Cartao de visita 4/4 - impressao digital (04.B)"
+      },
+      {
+        "id": 5,
+        "code": "HML04B-LUM",
+        "name": "Letreiro luminoso em LED (04.B)"
+      },
+      {
+        "id": 4,
+        "code": "HML04B-ACM",
+        "name": "Placa ACM 3mm sob medida (04.B)"
+      }
+    ],
+    "operations": [
+      {
+        "id": 5,
+        "code": "HMLF01-N-OP1494329",
+        "name": "HML FIX-01 Operacao criada 494329"
+      },
+      {
+        "id": 6,
+        "code": "HMLF01-N-OP1614534",
+        "name": "HML FIX-01 Operacao criada 614534"
+      },
+      {
+        "id": 7,
+        "code": "HMLF01-N-OP1737086",
+        "name": "HML FIX-01 Operacao criada 737086"
+      },
+      {
+        "id": 8,
+        "code": "HMLF01-N-OP1765662",
+        "name": "HML FIX-01 Operacao criada 765662"
+      },
+      {
+        "id": 1,
+        "code": "HMLB03-OP1",
+        "name": "Acabamento final HML BASE03"
+      },
+      {
+        "id": 2,
+        "code": "HMLB03B-OP1",
+        "name": "Acabamento final HML BASE03 B"
+      },
+      {
+        "id": 3,
+        "code": "HMLB03C-OP1",
+        "name": "Acabamento final HML BASE03 C"
+      },
+      {
+        "id": 4,
+        "code": "HMLB03D-OP1",
+        "name": "Acabamento final HML BASE03 D"
+      }
+    ],
+    "materials": [
+      {
+        "id": 5,
+        "code": "HML04B-ADESIVO",
+        "unit": "square_meter"
+      },
+      {
+        "id": 4,
+        "code": "HML04B-LED",
+        "unit": "unit"
+      },
+      {
+        "id": 2,
+        "code": "HML04B-PAPEL",
+        "unit": "sheet"
+      },
+      {
+        "id": 1,
+        "code": "HML-BASE01",
+        "unit": "sheet"
+      },
+      {
+        "id": 3,
+        "code": "HML04B-ACM",
+        "unit": "square_meter"
+      }
+    ],
+    "resources": [
+      {
+        "id": 1,
+        "code": "HML-BASE02",
+        "fixed_setup_cost": "0.0000"
+      },
+      {
+        "id": 9,
+        "code": "HML-021A",
+        "fixed_setup_cost": "45.9000"
+      },
+      {
+        "id": 8,
+        "code": "HML-021B",
+        "fixed_setup_cost": "35.7500"
+      }
+    ],
+    "setup_cost_modes": [
+      {
+        "value": "stage",
+        "label": "Somente custo da etapa"
+      },
+      {
+        "value": "resource",
+        "label": "Somente custo dos recursos"
+      },
+      {
+        "value": "stage_plus_resource",
+        "label": "Etapa + recursos"
+      }
+    ]
+  },
+  "moSearch": {
+    "status": 200,
+    "total": 5,
+    "codes": [
+      "30:HML04B-DIG-407447",
+      "28:HML04B-407447",
+      "33:HML04B-ADE-407447",
+      "31:HML04B-ACM-407447",
+      "32:HML04B-LUM-407447"
+    ],
+    "moExists": false
+  },
+  "unsafeMethodsOutsideLogin": []
+}

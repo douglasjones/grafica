@@ -1,0 +1,65 @@
+GRAF-COM-B1-F6-A — RESULTADOS CONSOLIDADOS
+Data: 11 de novembro de 2026
+Runner: gpros-grafica-runtime:local (PHP 8.3.33 · PHPUnit 11.5.55 · MySQL de testes)
+
+1) LINHA DE BASE (feature sem os arquivos da F6-A)
+   f6a-baseline-feature-sem-f6a.log
+   OK (403 tests, 7352 assertions) — 00:21.367
+
+2) SELECAO DIRECIONADA DA F6-A
+   f6a-phpunit-pricing.log
+   comando: php vendor/bin/phpunit --filter 'PricingEngineTest|QuoteItemPriceSnapshotTest'
+   OK (14 tests, 190 assertions) — 00:01.297
+   (9 testes T-PZ-01…09 + 5 testes do QuoteItemPriceSnapshotTest)
+
+3) SUITE OFICIAL COMPLETA (infrastructure/tests/run-suites.sh suites)
+   f6a-suites.log
+   unit     EXIT=0  36 tests /   473 assertions
+   feature  EXIT=0 417 tests / 7.542 assertions
+   full     EXIT=0 453 tests / 8.015 assertions
+   steps_failed=0  suite_exit=0  suites_ran=1
+
+4) DELTA MEDIDO (feature)
+   417 - 403 = +14 testes      7.542 - 7.352 = +190 asserções
+   O delta e exatamente a selecao direcionada: nenhuma outra suite mudou de
+   contagem por causa da F6-A.
+
+5) LINT
+   f6a-lint.log
+   No syntax errors detected in backend/tests/Feature/PricingEngineTest.php
+   No syntax errors detected in backend/tests/Feature/QuoteItemPriceSnapshotTest.php
+   No syntax errors detected in backend/tests/Support/BuildsPricingFixtures.php
+
+6) CONTROLES NEGATIVOS (mutacoes em codigo de producao)
+   NC-1  sem forCompany no override        -> Tests: 14, Assertions: 187, Failures: 1 (T-PZ-07)
+   NC-2  ROUNDING_SCALE 2 -> 3             -> Tests: 14, Assertions: 106, Failures: 7
+   NC-3  !== null -> !empty                -> OK (14 tests, 190 assertions) = MUTANTE EQUIVALENTE
+   NC-3b zero tratado como ausente         -> Tests: 14, Assertions: 174, Errors: 2
+   Detalhe por assercao em f6a-controles-negativos.md
+
+7) RESTAURACAO (verificada no estado final)
+   shasum -a 256 -c /tmp/f6a-sha-before.txt
+     backend/app/Modules/Commercial/Services/PricingService.php: OK
+     backend/app/Modules/Commercial/Support/Pricing/PricingMechanism.php: OK
+   diff -q contra /tmp/*.bak: vazio nos dois arquivos
+   f6a-sha256.txt (baseline de hash)
+
+8) ARVORE DE TRABALHO
+   git status --porcelain | wc -l        -> 218 entradas (24 ' M' + 194 '??')
+   git status --porcelain frontend       -> 18 entradas, TODAS herdadas
+   Escopo da F6-A: 19 arquivos novos + 2 alteracoes de docblock; nenhuma
+   migration executada, nenhum seeder, nenhuma rota, nenhuma dependencia.
+
+9) RECONFERENCIA FINAL (mesmo estado de arvore, apos o fechamento da documentacao)
+   phpunit tests/Feature --filter 'PricingEngineTest|QuoteItemPriceSnapshotTest'
+     -> OK (14 tests, 190 assertions)                      [reexecutado]
+   infrastructure/tests/run-suites.sh suites
+     -> unit 36/473 EXIT=0 · feature 417/7542 EXIT=0 · full 453/8015 EXIT=0
+        steps_failed=0  suite_exit=0                        [reexecutado]
+   shasum -a 256 -c /tmp/f6a-sha-before.txt
+     -> PricingService.php: OK · PricingMechanism.php: OK    [reconferido]
+   wc -l dos 15 arquivos de codigo/teste -> identico ao §2 do relatorio
+     (393/190/119/62/138/93/115/193/72/69/102/110/622/266/213)
+   git diff --stat dos 2 docblocks -> +18/-3 (2 arquivos), so comentario
+   Logs da pasta de evidencias relidos: batem com as colunas do relatorio.
+   Medicao NAO reexecutada: (1) linha de base — declarada medida de contagem.

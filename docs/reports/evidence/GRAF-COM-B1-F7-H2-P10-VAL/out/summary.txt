@@ -1,0 +1,85 @@
+PASS rede de testes é interna (sem rota para a internet) = true
+PASS schema descartável sorteado: gpros_p10_val_20261116163215 (usuário exclusivo p10val_20261116163215)
+PASS schema gpros_p10_val_20261116163215 criado (usuário p10val_20261116163215 só tem privilégio nele)
+PASS schema recém-criado está vazio (0 tabelas) = 0
+PASS privilégio do usuário exclusivo limitado ao schema descartável = 1
+PASS execução 1 terminou com EXIT=0
+PASS execução 1 aplicou todas as migrations de migrations-core = 108
+PASS execução 1 não emitiu exceção/SQLSTATE = 0
+PASS execução 1 não invocou o provisionamento = 0
+PASS execução 1 registrou exatamente 1 anomalia (bootstrap da raiz comercial) = 1
+PASS inventário sem erro fatal/aviso PHP (e1-inventory.txt) = 0
+PASS inventário enxerga o schema criado (53 tabelas base)
+PASS inventário leu as colunas de modules (14 colunas)
+PASS migrations registradas após a execução 1 = 108
+PASS migrations duplicadas = 0
+PASS execução 1 gravou um único batch = 1
+PASS nenhuma tabela obrigatória ausente = 0
+PASS nenhuma testemunha de provisionamento (dashboard/adm/cpanel ausentes)
+PASS módulo raiz 'commercial' existe
+PASS escopo commercial.configurations criado na execução 1
+PASS   commercial.configurations pendurado no módulo raiz (8)
+PASS   commercial.configurations no nível 3
+PASS   commercial.configurations sem rota (não publica menu)
+PASS   commercial.configurations nasce ativo
+PASS escopo commercial.cost_rules criado na execução 1
+PASS   commercial.cost_rules pendurado no módulo raiz (8)
+PASS   commercial.cost_rules no nível 3
+PASS   commercial.cost_rules sem rota (não publica menu)
+PASS   commercial.cost_rules nasce ativo
+PASS escopo commercial.pricing_policies criado na execução 1
+PASS   commercial.pricing_policies pendurado no módulo raiz (8)
+PASS   commercial.pricing_policies no nível 3
+PASS   commercial.pricing_policies sem rota (não publica menu)
+PASS   commercial.pricing_policies nasce ativo
+PASS concessões de grupo criadas em base sem grupos = 0
+PASS concessões de template criadas em base sem templates = 0
+PASS empresas criadas pela execução 1 = 0
+PASS usuários criados pela execução 1 = 0
+PASS linhas do catálogo comercial (raiz + 3 escopos) = 4
+PASS integrity.modules_parent_orfao = 0
+PASS integrity.modules_nivel_inconsistente = 0
+PASS integrity.modules_raiz_nivel_invalido = 0
+PASS integrity.modules_slug_duplicado = 0
+PASS integrity.gmp_grupo_orfao = 0
+PASS integrity.gmp_modulo_orfao = 0
+PASS integrity.gmp_empresa_orfao = 0
+PASS integrity.gmp_empresa_divergente = 0
+PASS integrity.gmp_duplicado = 0
+PASS integrity.gtp_modulo_orfao = 0
+PASS integrity.gtp_template_orfao = 0
+PASS integrity.gtp_duplicado = 0
+PASS DDL saiu com chaves estrangeiras declaradas (137)
+PASS fingerprint calculado sobre o estado 1
+PASS execução 2 terminou com EXIT=0
+PASS execução 2 não tinha nada a migrar (idempotência)
+PASS execução 2 não aplicou nenhuma migration (0 DONE) = 0
+PASS execução 2 não registrou anomalia de bootstrap = 0
+PASS inventário sem erro fatal/aviso PHP (e2-inventory.txt) = 0
+PASS migrations registradas após a execução 2 = 108
+PASS execução 2 manteve um único batch = 1
+PASS linhas do catálogo comercial após a execução 2 = 4
+PASS fingerprint idêntico ao da execução 1 (estado congelado) = a6553c1c89266acca6b0becf189fd2533f73c8afcc1091990c61a41320fc99c2
+PASS probe R6 desativou os 3 escopos comerciais antes da reaplicação = 0
+PASS probe R6 terminou com EXIT=0 (catálogo desativado não bloqueia o migrate)
+PASS probe R6 reaplicou exatamente os 3 provisionamentos = 3
+PASS probe R6 não registrou anomalia de bootstrap (raiz já existia) = 0
+PASS inventário sem erro fatal/aviso PHP (e3-inventory.txt) = 0
+PASS probe R6 devolveu o total de migrations ao inventário = 108
+PASS probe R6 não duplicou o catálogo comercial = 4
+PASS probe R6 NÃO reativou escopo desativado (R6 do FIX-01) = 0
+PASS probe R6 não criou concessões = 0
+PASS probe R6 não criou concessões de template = 0
+PASS probe R6 manteve slugs únicos = 0
+PASS probe R6 manteve hierarquia íntegra = 0
+PASS logs de provisionamento capturados (7 linhas)
+PASS FIX-01: 6 provisionamentos registraram modules_reactivated=0
+PASS FIX-01: nenhum provisionamento reativou módulo desativado = 0
+PASS gpros_grafica_tests: migrations intactas = 108
+PASS gpros_grafica_tests: catálogo de módulos intacto = 25
+PASS gpros_grafica_f7h2: migrations intactas = 108
+PASS gpros_grafica_f7h2: catálogo de módulos intacto = 25
+PASS git status idêntico antes/depois (fora a pasta de evidência desta SPEC)
+P10 checks=82 falhas=0 migrations_core=108 schema=gpros_p10_val_20261116163215
+VEREDITO=P10_APROVADO
+evidencias=/Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/docs/reports/evidence/GRAF-COM-B1-F7-H2-P10-VAL/out

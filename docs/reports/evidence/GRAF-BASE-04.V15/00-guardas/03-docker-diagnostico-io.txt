@@ -1,0 +1,30 @@
+# Diagnostico de I/O do Docker — 2026-10-26T11:22:05Z
+
+## docker images (leitura do content store)
+Error response from daemon: rpc error: code = Unknown desc = blob sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 expected at /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752: open /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752: input/output error
+
+## docker system df
+Error response from daemon: failed to retrieve image list: rpc error: code = Unknown desc = blob sha256:77e5d4a6ad906c5d3793764085706577fa705b1dc6f244ea0241c4b5e2155385 expected at /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/77e5d4a6ad906c5d3793764085706577fa705b1dc6f244ea0241c4b5e2155385: open /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/77e5d4a6ad906c5d3793764085706577fa705b1dc6f244ea0241c4b5e2155385: input/output error
+
+## docker exec (runtime de qualquer container)
+exec /bin/ls: input/output error
+
+## docker exec (mysql de testes)
+OCI runtime exec failed: exec failed: unable to start container process: exec: "true": executable file not found in $PATH
+
+## docker exec (backend de dev)
+exec /usr/local/bin/php: input/output error
+
+## docker logs (tests mysql)
+error from daemon in stream: Error grabbing logs: open /var/lib/docker/containers/8fae69c6be9032ece79a8d3741998c704b8eea1eff34e57004c2609d7bd2abd7/8fae69c6be9032ece79a8d3741998c704b8eea1eff34e57004c2609d7bd2abd7-json.log: input/output error
+
+
+## disco do host (volume externo do repo)
+/dev/disk5s1   745Gi   493Gi   251Gi    67%    813k  2.6G    0%   /Volumes/MACWORK
+
+## Data/vms do Docker Desktop
+total 0
+drwxr-xr-x@ 3 douglasjoneslopes  staff  96 Oct 23 09:12 .
+drwxr-xr-x@ 3 douglasjoneslopes  staff  96 Mar  2  2026 ..
+srwxr-xr-x@ 1 douglasjoneslopes  staff   0 Oct 23 09:12 00000002.000007cf
+ 47M	/Users/douglasjoneslopes/Library/Containers/com.docker.docker/Data

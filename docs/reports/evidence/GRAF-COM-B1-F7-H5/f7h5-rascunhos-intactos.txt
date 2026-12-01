@@ -1,0 +1,15 @@
+# Rascunhos protegidos — linhas do baseline antes x depois (rodada valida)
+# Fonte: f7h5-baseline-antes.tsv e f7h5-baseline-depois.tsv (probe somente-leitura)
+
+#13 IDENTICO
+#14 IDENTICO
+#15 IDENTICO
+#16 IDENTICO
+#17 IDENTICO
+
+## conteudo integral de cada rascunho protegido (antes = depois)
+linha.quote_item_configurations.13	{"id":13,"company_id":2,"catalog_item_id":5,"technical_sheet_version_id":37,"status":"draft","width_m":"0.9000","height_m":"0.5000","linked_to_quote_item":0,"created_by":2,"updated_by":2,"archived_at":null,"created_at":"2026-11-18 12:13:16","updated_at":"2026-11-18 12:13:16"}
+linha.quote_item_configurations.14	{"id":14,"company_id":2,"catalog_item_id":5,"technical_sheet_version_id":37,"status":"draft","width_m":"0.9000","height_m":"0.5000","linked_to_quote_item":0,"created_by":2,"updated_by":2,"archived_at":null,"created_at":"2026-11-18 12:28:01","updated_at":"2026-11-18 12:28:01"}
+linha.quote_item_configurations.15	{"id":15,"company_id":2,"catalog_item_id":5,"technical_sheet_version_id":37,"status":"draft","width_m":"0.9000","height_m":"0.5000","linked_to_quote_item":0,"created_by":2,"updated_by":2,"archived_at":null,"created_at":"2026-11-18 12:35:03","updated_at":"2026-11-18 12:35:03"}
+linha.quote_item_configurations.16	{"id":16,"company_id":2,"catalog_item_id":5,"technical_sheet_version_id":37,"status":"draft","width_m":"0.8500","height_m":"0.4500","linked_to_quote_item":0,"created_by":2,"updated_by":2,"archived_at":null,"created_at":"2026-11-18 13:03:21","updated_at":"2026-11-18 13:03:21"}
+linha.quote_item_configurations.17	{"id":17,"company_id":2,"catalog_item_id":5,"technical_sheet_version_id":37,"status":"draft","width_m":"0.8500","height_m":"0.4500","linked_to_quote_item":0,"created_by":2,"updated_by":2,"archived_at":null,"created_at":"2026-11-18 13:10:02","updated_at":"2026-11-18 13:10:02"}

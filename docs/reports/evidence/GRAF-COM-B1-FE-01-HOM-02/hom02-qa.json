@@ -1,0 +1,2181 @@
+{
+  "spec": "GRAF-COM-B1-FE-01-HOM-02",
+  "generatedAt": "2026-11-17T15:49:19.852Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "environment": {
+    "composeProject": "gpros-grafica-dev",
+    "backendContainer": "gpros_grafica_dev_backend",
+    "frontendContainer": "gpros_grafica_dev_frontend",
+    "mysqlContainer": "gpros_grafica_dev_mysql"
+  },
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "tokenPresent": true,
+    "companyId": null
+  },
+  "initialState": {
+    "optionsStatus": 200,
+    "permissionsStatus": 200,
+    "permissions": {
+      "view": true,
+      "create": true,
+      "update": true
+    },
+    "itemCount": 4,
+    "item": {
+      "id": 3,
+      "code": "HML04B-DIG",
+      "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+      "unit_label": "Milheiro",
+      "technical_sheet": {
+        "id": 30,
+        "code": null,
+        "name": null,
+        "version_id": 35,
+        "version": 1,
+        "version_label": "v1",
+        "version_status": "active",
+        "base_quantity": "1.0000",
+        "base_unit": "thousand"
+      },
+      "attributes": [
+        {
+          "id": 185,
+          "name": "Acabamento",
+          "is_required": true,
+          "value_type": "single_select",
+          "position": 1,
+          "options": [
+            {
+              "id": 190,
+              "value": "Fosco",
+              "position": 1
+            },
+            {
+              "id": 191,
+              "value": "Brilhante",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": 186,
+          "name": "Laminação",
+          "is_required": false,
+          "value_type": "single_select",
+          "position": 2,
+          "options": [
+            {
+              "id": 192,
+              "value": "Soft Touch",
+              "position": 1
+            }
+          ]
+        }
+      ]
+    },
+    "listBeforeStatus": 200,
+    "listBeforeTotal": 0,
+    "listBeforeIds": []
+  },
+  "configurationId": 1,
+  "finalState": {
+    "status": "draft",
+    "versionId": 35,
+    "choices": [
+      {
+        "attribute": 185,
+        "option": 191
+      }
+    ],
+    "archivedAt": null,
+    "listTotal": 1
+  },
+  "totals": {
+    "checks": 59,
+    "passed": 56,
+    "failed": 3,
+    "apiCalls": 117,
+    "configurationCalls": 79,
+    "writes": 11,
+    "consoleErrors": 0
+  },
+  "checks": [
+    {
+      "id": "E-01",
+      "step": "estado-inicial",
+      "label": "CB1-E02 responde 200 e traz o item 3 entre os itens configuráveis",
+      "ok": true,
+      "expected": "status 200 e item 3 presente",
+      "observed": {
+        "status": 200,
+        "itens": 4,
+        "itemIds": [
+          6,
+          3,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "id": "E-02",
+      "step": "estado-inicial",
+      "label": "Atributo obrigatório Acabamento e atributo opcional Laminação existem no item 3",
+      "ok": true,
+      "expected": "Acabamento is_required=true, Laminação is_required=false",
+      "observed": {
+        "acabamento": {
+          "id": 185,
+          "is_required": true
+        },
+        "laminacao": {
+          "id": 186,
+          "is_required": false
+        }
+      }
+    },
+    {
+      "id": "E-03",
+      "step": "estado-inicial",
+      "label": "Opções de referência existem com os nomes esperados",
+      "ok": true,
+      "expected": "Fosco, Brilhante e Soft Touch presentes",
+      "observed": {
+        "fosco": 190,
+        "brilhante": 191,
+        "softTouch": 192
+      }
+    },
+    {
+      "id": "E-04",
+      "step": "estado-inicial",
+      "label": "Item 3 tem uma única versão ativa fixável (versão 35, v1)",
+      "ok": true,
+      "expected": "version_id=35 e version_label=v1",
+      "observed": {
+        "version_id": 35,
+        "version_label": "v1",
+        "sheet": null
+      }
+    },
+    {
+      "id": "E-05",
+      "step": "estado-inicial",
+      "label": "Permissões do workspace são exatamente view/create/update (CB1-E01)",
+      "ok": true,
+      "expected": "[\"create\",\"update\",\"view\"] todas true",
+      "observed": {
+        "view": true,
+        "create": true,
+        "update": true
+      }
+    },
+    {
+      "id": "E-06",
+      "step": "estado-inicial",
+      "label": "Contagem inicial de configurações da empresa é zero",
+      "ok": true,
+      "expected": "meta.total = 0",
+      "observed": {
+        "status": 200,
+        "total": 0,
+        "ids": []
+      }
+    },
+    {
+      "id": "H1-01",
+      "step": "hom-01-catalogo",
+      "label": "Catálogo exibe a ação \"Configurar item\" para o item 3",
+      "ok": true,
+      "expected": "Configurar item Cartao de visita 4/4 - impressao digital (04.B)",
+      "observed": {
+        "rows": 5,
+        "firstRowText": "Adesivacao veicular completa (04.B) HML04B-ADE · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Unidade Sem características Ativo",
+        "configurarButtons": [
+          "Configurar item Adesivacao veicular completa (04.B)",
+          "Configurar item Cartao de visita 4/4 - impressao digital (04.B)",
+          "Configurar item Letreiro luminoso em LED (04.B)",
+          "Configurar item Placa ACM 3mm sob medida (04.B)"
+        ]
+      }
+    },
+    {
+      "id": "H1-02",
+      "step": "hom-01-catalogo",
+      "label": "Ação do catálogo abre o workspace em modo criação com o item 3 vinculado",
+      "ok": true,
+      "expected": "pathname=/configuracoes-comerciais/nova?item=3",
+      "observed": {
+        "clicked": true,
+        "ready": true,
+        "pathname": "/configuracoes-comerciais/nova",
+        "search": "?item=3"
+      }
+    },
+    {
+      "id": "H1-03",
+      "step": "hom-01-catalogo",
+      "label": "Modo criação anuncia o item e o selo \"Novo rascunho\"",
+      "ok": true,
+      "expected": {
+        "title": "Configurar: Cartao de visita 4/4 - impressao digital (04.B)",
+        "badge": "Novo rascunho"
+      },
+      "observed": {
+        "title": "Configurar: Cartao de visita 4/4 - impressao digital (04.B)",
+        "badge": "Novo rascunho"
+      }
+    },
+    {
+      "id": "H1-04",
+      "step": "hom-01-catalogo",
+      "label": "Versão da ficha é fixada no servidor e exibida como v1",
+      "ok": true,
+      "expected": "Versão da ficha técnica = v1",
+      "observed": [
+        "Ficha técnica = —",
+        "Versão da ficha técnica = v1",
+        "Largura (m) = Decimal com até 4 casas (ex.: 0.9000), sem separador de milhar. Em branco, a medida fica não informada.",
+        "Altura (m) = Mesma escala da largura. A área em m² é calculada pelo servidor."
+      ]
+    },
+    {
+      "id": "H1-05",
+      "step": "hom-01-catalogo",
+      "label": "Seletores de característica oferecem exatamente as opções publicadas por CB1-E02",
+      "ok": false,
+      "expected": {
+        "acabamento": [
+          "",
+          "Fosco",
+          "Brilhante"
+        ],
+        "laminacao": [
+          "",
+          "Soft Touch"
+        ]
+      },
+      "observed": {
+        "acabamento": [
+          "|Selecione...",
+          "190|Fosco",
+          "191|Brilhante"
+        ],
+        "laminacao": [
+          "|Selecione...",
+          "192|Soft Touch"
+        ]
+      }
+    },
+    {
+      "id": "H1-06",
+      "step": "hom-01-catalogo",
+      "label": "Rascunho novo não oferece exclusão, arquivamento nem transição de situação",
+      "ok": true,
+      "expected": "nenhuma ação destrutiva",
+      "observed": []
+    },
+    {
+      "id": "H1-07",
+      "step": "hom-01-catalogo",
+      "label": "Seleção de Acabamento = Fosco reflete no controle",
+      "ok": true,
+      "expected": "190",
+      "observed": {
+        "ok": true,
+        "value": "190",
+        "options": [
+          "|Selecione...",
+          "190|Fosco",
+          "191|Brilhante"
+        ]
+      }
+    },
+    {
+      "id": "H1-08",
+      "step": "hom-01-catalogo",
+      "label": "POST /commercial/configurations responde 201 e cria rascunho",
+      "ok": true,
+      "expected": "status 201, data.status = draft",
+      "observed": {
+        "status": 201,
+        "submitLabel": "Criar rascunho",
+        "request": "{\"catalog_item_id\":3,\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":190}]}"
+      }
+    },
+    {
+      "id": "H1-09",
+      "step": "hom-01-catalogo",
+      "label": "Criação pina a versão ativa 35 do item 3",
+      "ok": true,
+      "expected": "technical_sheet.version_id = 35 e catalog_item.id = 3",
+      "observed": {
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active",
+          "base_quantity": "1.0000",
+          "base_unit": "thousand"
+        },
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        }
+      }
+    },
+    {
+      "id": "H1-10",
+      "step": "hom-01-catalogo",
+      "label": "Criação persiste exatamente uma escolha: Acabamento = Fosco",
+      "ok": true,
+      "expected": {
+        "quantidade": 1,
+        "atributo": 185,
+        "opcao": 190
+      },
+      "observed": [
+        {
+          "id": 1,
+          "catalog_item_attribute_id": 185,
+          "attribute": "Acabamento",
+          "value_type": "single_select",
+          "value_type_label": "Seleção única",
+          "option_id": 190,
+          "option": "Fosco",
+          "value": "Fosco"
+        }
+      ]
+    },
+    {
+      "id": "H1-11",
+      "step": "hom-01-catalogo",
+      "label": "A tela passa para o detalhe da configuração criada",
+      "ok": true,
+      "expected": "pathname=/configuracoes-comerciais/1 e título \"Configuração #1\"",
+      "observed": {
+        "routed": true,
+        "pathname": "/configuracoes-comerciais/1",
+        "title": "Configuração #1"
+      }
+    },
+    {
+      "id": "H1-12",
+      "step": "hom-01-catalogo",
+      "label": "A única escrita observada na criação foi o POST",
+      "ok": true,
+      "expected": 1,
+      "observed": [
+        "POST /api/v1/commercial/configurations → 201"
+      ]
+    },
+    {
+      "id": "H2-01",
+      "step": "hom-02-retomada",
+      "label": "Rota individual /{id} recarrega a configuração criada (GET 200)",
+      "ok": true,
+      "expected": {
+        "status": 200,
+        "id": 1
+      },
+      "observed": {
+        "status": 200,
+        "id": 1
+      }
+    },
+    {
+      "id": "H2-02",
+      "step": "hom-02-retomada",
+      "label": "Retomada mostra a configuração em rascunho com a versão 35 pinada",
+      "ok": true,
+      "expected": {
+        "badge": "Rascunho",
+        "version_id": 35
+      },
+      "observed": {
+        "badge": "Rascunho",
+        "version_id": 35,
+        "readonly": [
+          "Ficha técnica = HML04B-DIG-407447",
+          "Versão da ficha técnica = v1",
+          "Medidas informadas = Medidas não informadas",
+          "Área calculada pelo servidor = —",
+          "Largura (m) = Decimal com até 4 casas (ex.: 0.9000), sem separador de milhar. Em branco, a medida fica não informada.",
+          "Altura (m) = Mesma escala da largura. A área em m² é calculada pelo servidor."
+        ]
+      }
+    },
+    {
+      "id": "H2-03",
+      "step": "hom-02-retomada",
+      "label": "Retomada hidrata a escolha gravada (Acabamento = Fosco) sem escrever nada",
+      "ok": true,
+      "expected": {
+        "acabamento": "190",
+        "laminacao": ""
+      },
+      "observed": {
+        "acabamento": "190",
+        "laminacao": ""
+      }
+    },
+    {
+      "id": "H2-04",
+      "step": "hom-02-retomada",
+      "label": "Abrir a configuração existente não produz escrita",
+      "ok": true,
+      "expected": "somente o POST da criação",
+      "observed": [
+        "POST /api/v1/commercial/configurations → 201"
+      ]
+    },
+    {
+      "id": "H2-05",
+      "step": "hom-02-retomada",
+      "label": "Lista de rascunhos do item 3 mostra exatamente uma configuração — a criada",
+      "ok": true,
+      "expected": [
+        "Continuar rascunho de configuração 1"
+      ],
+      "observed": [
+        "Continuar rascunho de configuração 1"
+      ]
+    },
+    {
+      "id": "H2-06",
+      "step": "hom-02-retomada",
+      "label": "Nenhuma configuração duplicada foi criada pela retomada",
+      "ok": true,
+      "expected": {
+        "total": 1,
+        "id": 1
+      },
+      "observed": {
+        "status": 200,
+        "total": 1,
+        "ids": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "H2-07",
+      "step": "hom-02-retomada",
+      "label": "\"Continuar rascunho\" reabre a mesma configuração, sem criar outra",
+      "ok": true,
+      "expected": "pathname=/configuracoes-comerciais/1 e 1 escrita no total",
+      "observed": {
+        "clicked": true,
+        "continued": true,
+        "pathname": "/configuracoes-comerciais/1",
+        "writes": 1
+      }
+    },
+    {
+      "id": "H3-01",
+      "step": "hom-03-duas-escolhas",
+      "label": "Os dois seletores aceitam Fosco e Soft Touch",
+      "ok": true,
+      "expected": {
+        "acabamento": "190",
+        "laminacao": "192"
+      },
+      "observed": {
+        "acabamento": "190",
+        "laminacao": "192"
+      }
+    },
+    {
+      "id": "H3-02",
+      "step": "hom-03-duas-escolhas",
+      "label": "PUT substitutivo responde 200 e devolve as duas escolhas",
+      "ok": true,
+      "expected": {
+        "status": 200,
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 190
+          },
+          {
+            "attribute": 186,
+            "option": 192
+          }
+        ]
+      },
+      "observed": {
+        "status": 200,
+        "submit": "Salvar rascunho",
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 190
+          },
+          {
+            "attribute": 186,
+            "option": 192
+          }
+        ]
+      }
+    },
+    {
+      "id": "H3-03",
+      "step": "hom-03-duas-escolhas",
+      "label": "O corpo enviado pela tela é substitutivo e contém apenas as duas escolhas",
+      "ok": true,
+      "expected": [
+        {
+          "attribute": 185,
+          "option": 190
+        },
+        {
+          "attribute": 186,
+          "option": 192
+        }
+      ],
+      "observed": [
+        {
+          "attribute": 185,
+          "option": 190
+        },
+        {
+          "attribute": 186,
+          "option": 192
+        }
+      ]
+    },
+    {
+      "id": "H3-04",
+      "step": "hom-03-duas-escolhas",
+      "label": "A tela confirma a gravação ao usuário",
+      "ok": true,
+      "expected": "alerta de sucesso visível",
+      "observed": {
+        "visible": true,
+        "text": [
+          "Rascunho salvo."
+        ]
+      }
+    },
+    {
+      "id": "H3-05",
+      "step": "hom-03-duas-escolhas",
+      "label": "Salvar não altera a versão pinada nem a situação do rascunho",
+      "ok": true,
+      "expected": {
+        "version_id": 35,
+        "status": "draft"
+      },
+      "observed": {
+        "version_id": 35,
+        "status": "draft"
+      }
+    },
+    {
+      "id": "H3-06",
+      "step": "hom-03-duas-escolhas",
+      "label": "Após recarregar, os dois seletores voltam com as escolhas gravadas",
+      "ok": true,
+      "expected": {
+        "acabamento": "190",
+        "laminacao": "192"
+      },
+      "observed": {
+        "acabamento": "190",
+        "laminacao": "192"
+      }
+    },
+    {
+      "id": "H3-07",
+      "step": "hom-03-duas-escolhas",
+      "label": "A API confirma exatamente duas escolhas persistidas (sem resíduo)",
+      "ok": true,
+      "expected": [
+        {
+          "attribute": 185,
+          "option": 190
+        },
+        {
+          "attribute": 186,
+          "option": 192
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 190
+          },
+          {
+            "attribute": 186,
+            "option": 192
+          }
+        ]
+      }
+    },
+    {
+      "id": "H4-01",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "A tela aceita trocar Acabamento para Brilhante e limpar Laminação",
+      "ok": true,
+      "expected": {
+        "acabamento": "191",
+        "laminacao": ""
+      },
+      "observed": {
+        "acabamento": "191",
+        "laminacao": ""
+      }
+    },
+    {
+      "id": "H4-02",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "PUT substitutivo responde 200 e devolve só Acabamento = Brilhante",
+      "ok": false,
+      "expected": {
+        "status": 200,
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 191
+          }
+        ]
+      },
+      "observed": {
+        "status": 200,
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 190
+          },
+          {
+            "attribute": 186,
+            "option": 192
+          }
+        ]
+      }
+    },
+    {
+      "id": "H4-03",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "A escolha removida (Laminação) desaparece do corpo enviado",
+      "ok": false,
+      "expected": [
+        {
+          "attribute": 185,
+          "option": 191
+        }
+      ],
+      "observed": [
+        {
+          "attribute": 185,
+          "option": 190
+        },
+        {
+          "attribute": 186,
+          "option": 192
+        }
+      ]
+    },
+    {
+      "id": "H4-04",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "Versão 35 permanece pinada e o rascunho não é arquivado pela edição",
+      "ok": true,
+      "expected": {
+        "version_id": 35,
+        "status": "draft",
+        "archived_at": null
+      },
+      "observed": {
+        "version_id": 35,
+        "status": "draft",
+        "archived_at": null
+      }
+    },
+    {
+      "id": "H4-05",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "A edição gerou exatamente uma escrita (um PUT)",
+      "ok": true,
+      "expected": 3,
+      "observed": [
+        "POST /api/v1/commercial/configurations → 201",
+        "PUT /api/v1/commercial/configurations/1 → 200",
+        "PUT /api/v1/commercial/configurations/1 → 200"
+      ]
+    },
+    {
+      "id": "H4-06",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "Após recarregar, Acabamento = Brilhante e Laminação vazia",
+      "ok": true,
+      "expected": {
+        "acabamento": "191",
+        "laminacao": ""
+      },
+      "observed": {
+        "acabamento": "191",
+        "laminacao": ""
+      }
+    },
+    {
+      "id": "H4-07",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "O servidor guarda uma única escolha — a removida não sobrevive",
+      "ok": true,
+      "expected": [
+        {
+          "attribute": 185,
+          "option": 191
+        }
+      ],
+      "observed": [
+        {
+          "attribute": 185,
+          "option": 191
+        }
+      ]
+    },
+    {
+      "id": "H4-08",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "A edição não duplicou a configuração nem criou outra",
+      "ok": true,
+      "expected": {
+        "total": 1,
+        "id": 1
+      },
+      "observed": {
+        "total": 1,
+        "ids": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "H5-01",
+      "step": "hom-05-ui-sem-escolha-obrigatoria",
+      "label": "UI bloqueia o envio sem a escolha obrigatória e explica o campo",
+      "ok": true,
+      "expected": "mensagem \"Selecione uma opção para Acabamento.\"",
+      "observed": {
+        "cleared": "",
+        "blocked": true,
+        "errors": [
+          "Revise os campos destacados antes de salvar.",
+          "Selecione uma opção para Acabamento."
+        ]
+      }
+    },
+    {
+      "id": "H5-02",
+      "step": "hom-05-ui-sem-escolha-obrigatoria",
+      "label": "Bloqueio da UI não chega ao servidor: nenhuma requisição de escrita",
+      "ok": true,
+      "expected": 3,
+      "observed": [
+        "POST /api/v1/commercial/configurations → 201",
+        "PUT /api/v1/commercial/configurations/1 → 200",
+        "PUT /api/v1/commercial/configurations/1 → 200"
+      ]
+    },
+    {
+      "id": "H5-03",
+      "step": "hom-05-backend",
+      "label": "Backend recusa opção de outro atributo com 422 choice_foreign_option",
+      "ok": true,
+      "expected": {
+        "status": 422,
+        "code": "configuration.choice_foreign_option"
+      },
+      "observed": {
+        "status": 422,
+        "code": "configuration.choice_foreign_option",
+        "body": {
+          "message": "A opção não pertence ao atributo Acabamento.",
+          "code": "configuration.choice_foreign_option",
+          "errors": {
+            "choices.0.option_id": [
+              "A opção não pertence ao atributo Acabamento."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "H5-04",
+      "step": "hom-05-backend",
+      "label": "Backend recusa opção inexistente com 422 choice_foreign_option",
+      "ok": true,
+      "expected": {
+        "status": 422,
+        "code": "configuration.choice_foreign_option"
+      },
+      "observed": {
+        "status": 422,
+        "code": "configuration.choice_foreign_option"
+      }
+    },
+    {
+      "id": "H5-05",
+      "step": "hom-05-backend",
+      "label": "Backend recusa remover a escolha obrigatória com 422 required_choice_missing",
+      "ok": true,
+      "expected": {
+        "status": 422,
+        "code": "configuration.required_choice_missing"
+      },
+      "observed": {
+        "status": 422,
+        "code": "configuration.required_choice_missing",
+        "body": {
+          "message": "Escolha obrigatória não informada: Acabamento.",
+          "code": "configuration.required_choice_missing",
+          "errors": {
+            "choices": [
+              "Escolha obrigatória não informada: Acabamento."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "H5-06",
+      "step": "hom-05-backend",
+      "label": "Backend recusa atributo que não pertence ao item com 422 choice_foreign_attribute",
+      "ok": true,
+      "expected": {
+        "status": 422,
+        "code": "configuration.choice_foreign_attribute"
+      },
+      "observed": {
+        "status": 422,
+        "code": "configuration.choice_foreign_attribute"
+      }
+    },
+    {
+      "id": "H5-07",
+      "step": "hom-05-backend",
+      "label": "As quatro recusas não alteraram a configuração persistida",
+      "ok": true,
+      "expected": {
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 191
+          }
+        ],
+        "status": "draft",
+        "version_id": 35
+      },
+      "observed": {
+        "status": 200,
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 191
+          }
+        ],
+        "situacao": "draft"
+      }
+    },
+    {
+      "id": "H5-08",
+      "step": "hom-05-backend",
+      "label": "As recusas não criaram configuração adicional",
+      "ok": true,
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "id": "H5-09",
+      "step": "hom-05-backend",
+      "label": "A tela volta ao estado gravado depois das recusas",
+      "ok": true,
+      "expected": {
+        "acabamento": "191",
+        "laminacao": ""
+      },
+      "observed": {
+        "acabamento": "191",
+        "laminacao": ""
+      }
+    },
+    {
+      "id": "H6-01",
+      "step": "hom-06-controles-negativos",
+      "label": "Contrato de permissões não expõe exclusão (só view/create/update)",
+      "ok": true,
+      "expected": "create,update,view",
+      "observed": {
+        "view": true,
+        "create": true,
+        "update": true
+      }
+    },
+    {
+      "id": "H6-02",
+      "step": "hom-06-controles-negativos",
+      "label": "Não existe configuração sem item: POST sem catalog_item_id é recusado",
+      "ok": true,
+      "expected": "422/404 com erro de item não informado",
+      "observed": {
+        "status": 422,
+        "code": null,
+        "message": "Informe o item de catálogo que será configurado."
+      }
+    },
+    {
+      "id": "H6-03",
+      "step": "hom-06-controles-negativos",
+      "label": "Item inexistente/estrangeiro é recusado sem criar registro",
+      "ok": true,
+      "expected": {
+        "status": 404,
+        "code": "configuration.item_not_found"
+      },
+      "observed": {
+        "status": 404,
+        "code": "configuration.item_not_found"
+      }
+    },
+    {
+      "id": "H6-04",
+      "step": "hom-06-controles-negativos",
+      "label": "Não há rota de transição de situação (PATCH → 405)",
+      "ok": true,
+      "expected": 405,
+      "observed": {
+        "status": 405,
+        "body": "{\n    \"message\": \"The PATCH method is not supported for route api/v1/commercial/configurations/1. Supported methods: GET, HEAD, PUT.\",\n    \"exception\": \"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\Meth"
+      }
+    },
+    {
+      "id": "H6-05",
+      "step": "hom-06-controles-negativos",
+      "label": "Não há rota de exclusão (DELETE → 405)",
+      "ok": true,
+      "expected": 405,
+      "observed": {
+        "status": 405,
+        "body": "{\n    \"message\": \"The DELETE method is not supported for route api/v1/commercial/configurations/1. Supported methods: GET, HEAD, PUT.\",\n    \"exception\": \"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\Met"
+      }
+    },
+    {
+      "id": "H6-06",
+      "step": "hom-06-controles-negativos",
+      "label": "Configuração inexistente/estrangeira responde 404 configuration.not_found",
+      "ok": true,
+      "expected": {
+        "status": 404,
+        "code": "configuration.not_found"
+      },
+      "observed": {
+        "status": 404,
+        "code": "configuration.not_found"
+      }
+    },
+    {
+      "id": "H6-07",
+      "step": "hom-06-controles-negativos",
+      "label": "Nenhuma configuração global/desvinculada: todas as linhas apontam o item 3",
+      "ok": true,
+      "expected": "1 linha com catalog_item.id = 3",
+      "observed": [
+        {
+          "id": 1,
+          "item": 3
+        }
+      ]
+    },
+    {
+      "id": "H6-08",
+      "step": "hom-06-controles-negativos",
+      "label": "A tela de detalhe não oferece exclusão/arquivamento",
+      "ok": true,
+      "expected": "nenhuma ação destrutiva",
+      "observed": []
+    },
+    {
+      "id": "H6-09",
+      "step": "hom-06-controles-negativos",
+      "label": "Sessão não registrou erro de console nem exceção",
+      "ok": true,
+      "expected": "consoleErrors = 0",
+      "observed": []
+    },
+    {
+      "id": "H6-10",
+      "step": "hom-06-controles-negativos",
+      "label": "Toda escrita observada é a esperada pelo roteiro (nada de escrita indevida)",
+      "ok": true,
+      "expected": [
+        {
+          "method": "POST",
+          "suffix": "",
+          "status": 201
+        },
+        {
+          "method": "PUT",
+          "suffix": "/1",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "suffix": "/1",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "suffix": "/1",
+          "status": 422
+        },
+        {
+          "method": "PUT",
+          "suffix": "/1",
+          "status": 422
+        },
+        {
+          "method": "PUT",
+          "suffix": "/1",
+          "status": 422
+        },
+        {
+          "method": "PUT",
+          "suffix": "/1",
+          "status": 422
+        },
+        {
+          "method": "POST",
+          "suffix": "",
+          "status": 422
+        },
+        {
+          "method": "POST",
+          "suffix": "",
+          "status": 404
+        },
+        {
+          "method": "PATCH",
+          "suffix": "/1",
+          "status": 405
+        },
+        {
+          "method": "DELETE",
+          "suffix": "/1",
+          "status": 405
+        }
+      ],
+      "observed": {
+        "observed": [
+          {
+            "method": "POST",
+            "suffix": "",
+            "status": 201
+          },
+          {
+            "method": "PUT",
+            "suffix": "/1",
+            "status": 200
+          },
+          {
+            "method": "PUT",
+            "suffix": "/1",
+            "status": 200
+          },
+          {
+            "method": "PUT",
+            "suffix": "/1",
+            "status": 422
+          },
+          {
+            "method": "PUT",
+            "suffix": "/1",
+            "status": 422
+          },
+          {
+            "method": "PUT",
+            "suffix": "/1",
+            "status": 422
+          },
+          {
+            "method": "PUT",
+            "suffix": "/1",
+            "status": 422
+          },
+          {
+            "method": "POST",
+            "suffix": "",
+            "status": 422
+          },
+          {
+            "method": "POST",
+            "suffix": "",
+            "status": 404
+          },
+          {
+            "method": "PATCH",
+            "suffix": "/1",
+            "status": 405
+          },
+          {
+            "method": "DELETE",
+            "suffix": "/1",
+            "status": 405
+          }
+        ],
+        "unexpected": []
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "H1-05",
+      "step": "hom-01-catalogo",
+      "label": "Seletores de característica oferecem exatamente as opções publicadas por CB1-E02",
+      "ok": false,
+      "expected": {
+        "acabamento": [
+          "",
+          "Fosco",
+          "Brilhante"
+        ],
+        "laminacao": [
+          "",
+          "Soft Touch"
+        ]
+      },
+      "observed": {
+        "acabamento": [
+          "|Selecione...",
+          "190|Fosco",
+          "191|Brilhante"
+        ],
+        "laminacao": [
+          "|Selecione...",
+          "192|Soft Touch"
+        ]
+      }
+    },
+    {
+      "id": "H4-02",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "PUT substitutivo responde 200 e devolve só Acabamento = Brilhante",
+      "ok": false,
+      "expected": {
+        "status": 200,
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 191
+          }
+        ]
+      },
+      "observed": {
+        "status": 200,
+        "choices": [
+          {
+            "attribute": 185,
+            "option": 190
+          },
+          {
+            "attribute": 186,
+            "option": 192
+          }
+        ]
+      }
+    },
+    {
+      "id": "H4-03",
+      "step": "hom-04-edicao-substitutiva",
+      "label": "A escolha removida (Laminação) desaparece do corpo enviado",
+      "ok": false,
+      "expected": [
+        {
+          "attribute": 185,
+          "option": 191
+        }
+      ],
+      "observed": [
+        {
+          "attribute": 185,
+          "option": 190
+        },
+        {
+          "attribute": 186,
+          "option": 192
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "01-login-sessao.png",
+    "02-catalogo-item3.png",
+    "03-workspace-criacao.png",
+    "04-hom01-rascunho-criado.png",
+    "05-hom02-retomada.png",
+    "06-hom02-lista-rascunhos.png",
+    "07-hom03-salvo.png",
+    "08-hom03-apos-recarga.png",
+    "09-hom04-salvo.png",
+    "10-hom04-apos-recarga.png",
+    "11-hom05-protecao-ui.png",
+    "12-hom05-estado-preservado.png",
+    "13-hom06-estado-final.png"
+  ],
+  "consoleErrors": [],
+  "apiCalls": [
+    {
+      "step": "login",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"status\":\"ok\",\"timestamp\":\"2026-11-17T15:48:11.482203Z\",\"version\":\"1.0.0\"}"
+    },
+    {
+      "step": "login",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"status\":\"ok\",\"timestamp\":\"2026-11-17T15:48:11.690376Z\",\"version\":\"1.0.0\"}"
+    },
+    {
+      "step": "login",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "requestBody": "{\"email\":\"admin@gpros-grafica.test\",\"password\":\"***\",\"company_id\":1}",
+      "response": "{\"data\":{\"token\":\"<redacted>\",\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "login",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "estado-inicial",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "estado-inicial",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "estado-inicial",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":0,\"last_page\":1,\"from\":null,\"to\":null}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true,\"delete\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true,\"delete\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"categories\":[{\"id\":1,\"name\":\"teste\",\"description\":\"sfsdfsdfsdfsdfsdfsdfsdf\",\"status\":\"active\",\"items_count\":5,\"created_at\":\"2026-10-20T12:22:49-03:00\",\"updated_at\":\"2026-10-20T12:22:49-03:00\"}]}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":6,\"catalog_category_id\":1,\"category\":{\"id\":1,\"name\":\"teste\",\"status\":\"active\"},\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"description\":\"Item de homologacao da SPEC GRAF-BASE-04.B.\",\"modality\":\"standardized\",\"modality_label\":\"Padronizado\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"status\":\"active\",\"notes\":null,\"attributes_count\":0,\"attributes\":[],\"created_at\":\"2026-10-21T10:20:35-03:00\",\"updated_at\":\"2026-10-21T10:20:48-03:00\"},{\"id\":3,\"catalog_category_id\":1,\"category\":{\"id\":1,\"name\":\"teste\",\"status\":\"active\"},\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"description\":\"Item de homologacao da SPEC GRAF-BASE-04.B.\",\"modality\":\"standardized\",\"modality_label\":\"Padronizado\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\",\"notes\":null,\"attributes_count\":2,\"attributes\":[],\"created_at\":\"2026-10-21T10:20:35-03:00\",\"updated_at\":\"2026-10-21T10:20:48-03:00\"},{\"id\":5,\"catalog_category_id\":1,\"category\":{\"id\":1,\"name\":\"teste\",\"status\":\"active\"},\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"description\":\"Item de homologacao da SPEC GRAF-BASE-04.B.\",\"modality\":\"standardized\",\"modality_label\":\"Padronizado\","
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true,\"delete\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true,\"delete\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":0,\"last_page\":1,\"from\":null,\"to\":null}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":0,\"last_page\":1,\"from\":null,\"to\":null}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations",
+      "status": 201,
+      "requestBody": "{\"catalog_item_id\":3,\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":190}]}",
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"},\"message\":\"Configura\\u00e7\\u00e3o de item criada com sucesso.\"}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-01-catalogo",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":1,\"last_page\":1,\"from\":1,\"to\":1}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":1,\"last_page\":1,\"from\":1,\"to\":1}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":1,\"last_page\":1,\"from\":1,\"to\":1}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-02-retomada",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":1,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "PUT",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": "{\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":190},{\"catalog_item_attribute_id\":186,\"option_id\":192}]}",
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":2,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"},{\"id\":3,\"catalog_item_attribute_id\":186,\"attribute\":\"Lamina\\u00e7\\u00e3o\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":192,\"option\":\"Soft Touch\",\"value\":\"Soft Touch\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"},\"message\":\"Configura\\u00e7\\u00e3o de item atualizada com sucesso.\"}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":2,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"},{\"id\":3,\"catalog_item_attribute_id\":186,\"attribute\":\"Lamina\\u00e7\\u00e3o\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":192,\"option\":\"Soft Touch\",\"value\":\"Soft Touch\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":2,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"},{\"id\":3,\"catalog_item_attribute_id\":186,\"attribute\":\"Lamina\\u00e7\\u00e3o\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":192,\"option\":\"Soft Touch\",\"value\":\"Soft Touch\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-03-duas-escolhas",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":2,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":190,\"option\":\"Fosco\",\"value\":\"Fosco\"},{\"id\":3,\"catalog_item_attribute_id\":186,\"attribute\":\"Lamina\\u00e7\\u00e3o\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":192,\"option\":\"Soft Touch\",\"value\":\"Soft Touch\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "PUT",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": "{\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":191}]}",
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"},\"message\":\"Configura\\u00e7\\u00e3o de item atualizada com sucesso.\"}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-04-edicao-substitutiva",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":1,\"last_page\":1,\"from\":1,\"to\":1}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "PUT",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 422,
+      "requestBody": "{\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":192}]}",
+      "response": "{\"message\":\"A op\\u00e7\\u00e3o n\\u00e3o pertence ao atributo Acabamento.\",\"code\":\"configuration.choice_foreign_option\",\"errors\":{\"choices.0.option_id\":[\"A op\\u00e7\\u00e3o n\\u00e3o pertence ao atributo Acabamento.\"]}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "PUT",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 422,
+      "requestBody": "{\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":999999}]}",
+      "response": "{\"message\":\"A op\\u00e7\\u00e3o n\\u00e3o pertence ao atributo Acabamento.\",\"code\":\"configuration.choice_foreign_option\",\"errors\":{\"choices.0.option_id\":[\"A op\\u00e7\\u00e3o n\\u00e3o pertence ao atributo Acabamento.\"]}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "PUT",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 422,
+      "requestBody": "{\"width_m\":null,\"height_m\":null,\"choices\":[]}",
+      "response": "{\"message\":\"Escolha obrigat\\u00f3ria n\\u00e3o informada: Acabamento.\",\"code\":\"configuration.required_choice_missing\",\"errors\":{\"choices\":[\"Escolha obrigat\\u00f3ria n\\u00e3o informada: Acabamento.\"]}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "PUT",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 422,
+      "requestBody": "{\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":999999,\"option_id\":190}]}",
+      "response": "{\"message\":\"O atributo n\\u00e3o pertence ao item.\",\"code\":\"configuration.choice_foreign_attribute\",\"errors\":{\"choices.0.catalog_item_attribute_id\":[\"O atributo n\\u00e3o pertence ao item.\"]}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":1,\"last_page\":1,\"from\":1,\"to\":1}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"companies\":[{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true}],\"needsPasswordChange\":false}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"view\":true,\"create\":true,\"update\":true}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/me/modules",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":2,\"name\":\"Dashboard\",\"slug\":\"dashboard\",\"route\":\"\\/dashboard\",\"icon\":\"home\",\"children\":[]},{\"id\":31,\"name\":\"Comercial\",\"slug\":\"commercial\",\"route\":null,\"icon\":\"commercial\",\"children\":[{\"id\":32,\"name\":\"Clientes\",\"slug\":\"commercial.customers\",\"route\":\"\\/clientes\",\"icon\":null,\"children\":[]},{\"id\":33,\"name\":\"Cat\\u00e1logo\",\"slug\":\"commercial.catalog\",\"route\":\"\\/catalogo\",\"icon\":null,\"children\":[]}]},{\"id\":35,\"name\":\"Recursos produtivos\",\"slug\":\"productive\",\"route\":null,\"icon\":\"productive\",\"children\":[{\"id\":41,\"name\":\"Fichas t\\u00e9cnicas\",\"slug\":\"productive.technical_sheets\",\"route\":\"\\/fichas-tecnicas\",\"icon\":null,\"children\":[]},{\"id\":36,\"name\":\"Materiais e insumos\",\"slug\":\"productive.materials\",\"route\":\"\\/materiais\",\"icon\":null,\"children\":[]},{\"id\":38,\"name\":\"M\\u00e1quinas e equipamentos\",\"slug\":\"productive.resources\",\"route\":\"\\/recursos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":39,\"name\":\"Processos de produ\\u00e7\\u00e3o\",\"slug\":\"productive.processes\",\"route\":\"\\/processos-produtivos\",\"icon\":null,\"children\":[]},{\"id\":40,\"name\":\"Opera\\u00e7\\u00f5es e acabamentos\",\"slug\":\"productive.operations\",\"route\":\"\\/operacoes-produtivas\",\"icon\":null,\"children\":[]}]},{\"id\":6,\"name\""
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/options",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"items\":[{\"id\":6,\"code\":\"HML04B-ADE\",\"name\":\"Adesivacao veicular completa (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":null,\"active_versions_count\":2,\"attributes\":[]},{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"technical_sheet\":{\"id\":30,\"code\":null,\"name\":null,\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"active_versions_count\":1,\"attributes\":[{\"id\":185,\"name\":\"Acabamento\",\"is_required\":true,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":1,\"options\":[{\"id\":190,\"value\":\"Fosco\",\"position\":1},{\"id\":191,\"value\":\"Brilhante\",\"position\":2}]},{\"id\":186,\"name\":\"Lamina\\u00e7\\u00e3o\",\"is_required\":false,\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"position\":2,\"options\":[{\"id\":192,\"value\":\"Soft Touch\",\"position\":1}]}]},{\"id\":5,\"code\":\"HML04B-LUM\",\"name\":\"Letreiro luminoso em LED (04.B)\",\"unit\":\"unit\",\"unit_label\":\"Unidade\",\"technical_sheet\":{\"id\":32,\"code\":null,\"name\":null,\"version_id\":37,\"version\":1,\"version_label\":\"v1\",\"version"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-05-backend",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    },
+    {
+      "step": "hom-06-controles-negativos",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":[{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}],\"meta\":{\"current_page\":1,\"per_page\":100,\"total\":1,\"last_page\":1,\"from\":1,\"to\":1}}"
+    },
+    {
+      "step": "hom-06-controles-negativos",
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations",
+      "status": 422,
+      "requestBody": "{\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":190}]}",
+      "response": "{\"message\":\"Informe o item de cat\\u00e1logo que ser\\u00e1 configurado.\",\"errors\":{\"catalog_item_id\":[\"Informe o item de cat\\u00e1logo que ser\\u00e1 configurado.\"]}}"
+    },
+    {
+      "step": "hom-06-controles-negativos",
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations",
+      "status": 404,
+      "requestBody": "{\"catalog_item_id\":999999,\"width_m\":null,\"height_m\":null,\"choices\":[{\"catalog_item_attribute_id\":185,\"option_id\":190}]}",
+      "response": "{\"message\":\"Item de cat\\u00e1logo n\\u00e3o encontrado.\",\"code\":\"configuration.item_not_found\",\"errors\":{\"catalog_item_id\":[\"Item de cat\\u00e1logo n\\u00e3o encontrado.\"]}}"
+    },
+    {
+      "step": "hom-06-controles-negativos",
+      "method": "PATCH",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 405,
+      "requestBody": "{\"status\":\"ready\"}",
+      "response": "{\n    \"message\": \"The PATCH method is not supported for route api/v1/commercial/configurations/1. Supported methods: GET, HEAD, PUT.\",\n    \"exception\": \"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\MethodNotAllowedHttpException\",\n    \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php\",\n    \"line\": 123,\n    \"trace\": [\n        {\n            \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php\",\n            \"line\": 108,\n            \"function\": \"requestMethodNotAllowed\",\n            \"class\": \"Illuminate\\\\Routing\\\\AbstractRouteCollection\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php\",\n            \"line\": 42,\n            \"function\": \"getRouteForMethods\",\n            \"class\": \"Illuminate\\\\Routing\\\\AbstractRouteCollection\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/RouteCollection.php\",\n            \"line\": 162,\n            \"function\": \"handleMatchedRoute\",\n            \"class\": \"Illuminate\\\\Routing\\\\Abst"
+    },
+    {
+      "step": "hom-06-controles-negativos",
+      "method": "DELETE",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 405,
+      "requestBody": null,
+      "response": "{\n    \"message\": \"The DELETE method is not supported for route api/v1/commercial/configurations/1. Supported methods: GET, HEAD, PUT.\",\n    \"exception\": \"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\MethodNotAllowedHttpException\",\n    \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php\",\n    \"line\": 123,\n    \"trace\": [\n        {\n            \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php\",\n            \"line\": 108,\n            \"function\": \"requestMethodNotAllowed\",\n            \"class\": \"Illuminate\\\\Routing\\\\AbstractRouteCollection\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php\",\n            \"line\": 42,\n            \"function\": \"getRouteForMethods\",\n            \"class\": \"Illuminate\\\\Routing\\\\AbstractRouteCollection\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/RouteCollection.php\",\n            \"line\": 162,\n            \"function\": \"handleMatchedRoute\",\n            \"class\": \"Illuminate\\\\Routing\\\\Abs"
+    },
+    {
+      "step": "hom-06-controles-negativos",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/999999",
+      "status": 404,
+      "requestBody": null,
+      "response": "{\"message\":\"Configura\\u00e7\\u00e3o n\\u00e3o encontrada.\",\"code\":\"configuration.not_found\",\"errors\":{\"id\":[\"Configura\\u00e7\\u00e3o n\\u00e3o encontrada.\"]}}"
+    },
+    {
+      "step": "hom-06-controles-negativos",
+      "method": "GET",
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "requestBody": null,
+      "response": "{\"data\":{\"id\":1,\"catalog_item\":{\"id\":3,\"code\":\"HML04B-DIG\",\"name\":\"Cartao de visita 4\\/4 - impressao digital (04.B)\",\"unit\":\"thousand\",\"unit_label\":\"Milheiro\",\"status\":\"active\"},\"technical_sheet\":{\"id\":30,\"code\":\"HML04B-DIG-407447\",\"name\":\"Impressao digital \\u2014 cartao de visita 4\\/4 407447\",\"version_id\":35,\"version\":1,\"version_label\":\"v1\",\"version_status\":\"active\",\"base_quantity\":\"1.0000\",\"base_unit\":\"thousand\"},\"width_m\":null,\"height_m\":null,\"area_m2\":null,\"choices\":[{\"id\":4,\"catalog_item_attribute_id\":185,\"attribute\":\"Acabamento\",\"value_type\":\"single_select\",\"value_type_label\":\"Sele\\u00e7\\u00e3o \\u00fanica\",\"option_id\":191,\"option\":\"Brilhante\",\"value\":\"Brilhante\"}],\"status\":\"draft\",\"linked_to_quote_item\":false,\"archived_at\":null,\"created_at\":\"2026-11-17T12:48:23-03:00\",\"updated_at\":\"2026-11-17T12:48:23-03:00\"}}"
+    }
+  ]
+}

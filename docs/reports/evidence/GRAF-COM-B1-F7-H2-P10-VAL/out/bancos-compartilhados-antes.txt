@@ -1,0 +1,13 @@
+# estado dos bancos compartilhados ANTES (2026-11-16T16:32:15Z) — somente SELECT
+gpros_grafica_f7h2	53
+gpros_grafica_tests	53
+gpros_grafica_tests	108
+gpros_grafica_f7h2	108
+gpros_grafica_tests	25
+gpros_grafica_f7h2	25
+gpros_grafica_f7h2
+gpros_grafica_tests
+information_schema
+mysql
+performance_schema
+sys

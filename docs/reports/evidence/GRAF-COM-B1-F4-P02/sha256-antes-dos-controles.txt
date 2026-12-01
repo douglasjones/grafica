@@ -1,0 +1,2 @@
+805e01c3792c5e6e5ff67bda67ea6b34967cf2096db7c4bb98b9f843e17be069  app/Modules/Commercial/Support/Cost/CostRuleConditionEvaluator.php
+6da6ed39422ea497a78aff2b6e90447bf242e9d5f3657b2edcb115343a7e1783  app/Modules/Commercial/Services/CostRuleValidator.php

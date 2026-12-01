@@ -1,0 +1,54 @@
+SPEC GRAF-COM-B2-DEV-02 (E14) — driver CDP
+url: http://localhost:8090 (viewport 1600x1000)
+usuario: admin@gpros-grafica.test
+execucao: 2026-11-19T19:09:43.196Z
+
+OK    V0-01
+OK    V0-02
+OK    V0-03
+OK    V0-04
+OK    V0-05
+OK    V0-06
+OK    V0-07
+OK    V0-08
+OK    V1-01
+OK    V1-02
+OK    V1-03
+OK    V1-04
+OK    V1-05
+OK    V1-06
+OK    V1-07
+OK    V1-08
+OK    V1-09
+OK    V1-10
+OK    V1-11
+OK    V2-01
+OK    V2-02
+OK    V2-03
+OK    V2-04
+OK    V2-05
+OK    V2-06
+OK    V3-01
+OK    V3-02
+OK    V3-03
+OK    V3-04
+OK    V3-05
+OK    V3-06
+OK    V4-01
+OK    V4-02
+OK    V4-03
+OK    V5-01
+OK    V5-02
+OK    V6-01
+OK    V6-02
+OK    V6-03
+OK    V6-04
+OK    V6-05
+OK    V6-06
+
+requisicoes observadas: 286
+injecoes: 13
+capturas: 6
+erros de console: 9
+veredito: APROVADO — 42/42 verificacoes aprovadas
+EXIT=0

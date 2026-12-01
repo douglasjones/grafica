@@ -51,6 +51,24 @@ const hasTechnicalSheetModuleAccess = (items: MenuItem[]): boolean =>
     return matchesCurrentItem || hasTechnicalSheetModuleAccess(item.children || []);
   });
 
+/**
+ * FIX-02-B — marca de retorno ao fluxo comercial (`?retorno=comercial`).
+ *
+ * É o caminho de volta de quem saiu de "Configurar item" porque falta a ficha:
+ * a lista abre **do item de origem** e oferece a volta. Nenhum parâmetro cria
+ * ou ativa nada; só filtra e navega.
+ */
+const COMERCIAL_RETURN_MARKER = 'comercial'
+
+/** Lê o item de origem (`catalog_item_id`); `null` quando ausente ou inválido. */
+const readOriginItemId = (value: string | null): number | null => {
+  if (value === null || value.trim() === '') return null
+
+  const parsed = Number(value)
+
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null
+}
+
 /** "3 etapas" — a versão corrente é a única que descreve o roteiro (R-15). */
 const stagesSummary = (sheet: TechnicalSheetSummary): string => {
   const stages = sheet.current_version?.stages_count;
@@ -86,6 +104,10 @@ function FichasTecnicasContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const contextualOrigin = searchParams.get('from');
+  /** FIX-02-B: item de origem e marca de retorno ao fluxo comercial. */
+  const originItemId = readOriginItemId(searchParams.get('catalog_item_id'));
+  const returnsToCommercial = originItemId !== null
+    && searchParams.get('retorno') === COMERCIAL_RETURN_MARKER;
   const { menu, company, user } = useAuth();
 
   const [sheets, setSheets] = useState<TechnicalSheetSummary[]>([]);
@@ -106,7 +128,11 @@ function FichasTecnicasContent() {
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<TechnicalSheetStatus | ''>('');
-  const [itemFilter, setItemFilter] = useState<number | ''>('');
+  /**
+   * FIX-02-B: a lista abre **filtrada pelo item de origem** quando se chega pela
+   * configuração comercial; sem o parâmetro, o filtro começa vazio como antes.
+   */
+  const [itemFilter, setItemFilter] = useState<number | ''>(originItemId ?? '');
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
 
@@ -227,13 +253,39 @@ function FichasTecnicasContent() {
     void loadSheets(true);
   }, [loadSheets]);
 
+  /**
+   * FIX-02-B: endereço de uma ficha preservando o caminho de volta ao comercial
+   * (`item`/`retorno`) quando se chegou por ali. Sem os parâmetros, o endereço
+   * é exatamente o de antes.
+   */
+  const sheetHref = useCallback(
+    (
+      sheetId: number,
+      tab?: 'visao-geral' | 'versao' | 'historico',
+      versionId?: number,
+    ) => {
+      const query = new URLSearchParams();
+
+      if (tab) query.set('tab', tab);
+      if (versionId !== undefined) query.set('version', String(versionId));
+
+      if (returnsToCommercial && originItemId !== null) {
+        query.set('item', String(originItemId));
+        query.set('retorno', COMERCIAL_RETURN_MARKER);
+      }
+
+      const suffix = query.toString();
+
+      return `/fichas-tecnicas/${sheetId}${suffix ? `?${suffix}` : ''}`;
+    },
+    [returnsToCommercial, originItemId],
+  );
+
   const openSheet = useCallback(
     (sheet: TechnicalSheetSummary, tab?: 'visao-geral' | 'versao' | 'historico') => {
-      const suffix = tab ? `?tab=${tab}` : '';
-
-      router.push(`/fichas-tecnicas/${sheet.id}${suffix}`);
+      router.push(sheetHref(sheet.id, tab));
     },
-    [router],
+    [router, sheetHref],
   );
 
   /**
@@ -250,7 +302,7 @@ function FichasTecnicasContent() {
       const result = await technicalSheetService.createVersion(versionTarget.id, {});
 
       setVersionTarget(null);
-      router.push(`/fichas-tecnicas/${versionTarget.id}?tab=versao&version=${result.data.id}`);
+      router.push(sheetHref(versionTarget.id, 'versao', result.data.id));
     } catch (err: any) {
       setVersionTarget(null);
       setListError(
@@ -532,7 +584,12 @@ function FichasTecnicasContent() {
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => router.push('/fichas-tecnicas/nova')}
+              onClick={() => router.push(
+                returnsToCommercial
+                  ? `/fichas-tecnicas/nova?item=${originItemId}&retorno=${COMERCIAL_RETURN_MARKER}`
+                  : '/fichas-tecnicas/nova',
+              )}
+              id="fichas-tecnicas-new-sheet"
             >
               <PlusIcon className="bi" /> Nova ficha
             </button>
@@ -543,6 +600,23 @@ function FichasTecnicasContent() {
       {pageError ? <div className="alert alert-danger">{pageError}</div> : null}
       {listError ? <div className="alert alert-danger">{listError}</div> : null}
       {successMessage ? <div className="alert alert-success">{successMessage}</div> : null}
+
+      {returnsToCommercial ? (
+        <div className="alert alert-info" id="fichas-tecnicas-commercial-return">
+          <span>
+            Fichas do item de origem. A configuração comercial do item é liberada quando
+            existir uma única versão ativa — crie a ficha, componha a versão e ative-a.
+          </span>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            id="fichas-tecnicas-back-to-commercial"
+            onClick={() => router.push(`/configuracoes-comerciais/nova?item=${originItemId}`)}
+          >
+            Voltar à configuração comercial
+          </button>
+        </div>
+      ) : null}
 
       {showOnboarding ? (
         <div className="table-card">
@@ -642,6 +716,15 @@ function FichasTecnicasContent() {
               aria-label="Filtrar por produto"
             >
               <option value="">Produto</option>
+              {/**
+                * FIX-02-B: item de origem fora das opções (inativo ou sem acesso)
+                * — o filtro continua visível com o item pedido, em vez de um
+                * seletor em branco sobre uma lista vazia.
+                */}
+              {originItemId !== null
+                && !itemOptions.some((option) => option.id === originItemId) ? (
+                  <option value={originItemId}>Item de origem #{originItemId}</option>
+                ) : null}
               {itemOptions.map((option) => (
                 <option key={option.id} value={option.id}>
                   {option.name}

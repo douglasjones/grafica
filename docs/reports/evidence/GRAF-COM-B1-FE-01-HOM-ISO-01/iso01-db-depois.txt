@@ -1,0 +1,27 @@
+# rotulo=depois
+tests.database=gpros_grafica_tests
+companies	1
+users	1
+groups	1
+modules	25
+group_module_permissions	21
+catalog_items	0
+catalog_item_attributes	0
+catalog_attribute_options	0
+technical_sheets	0
+technical_sheet_versions	0
+quote_item_configurations	0
+quote_item_configuration_choices	0
+dev.database=gpros_grafica_dev
+companies	1
+users	1
+groups	4
+modules	24
+group_module_permissions	64
+catalog_items	5
+catalog_item_attributes	2
+catalog_attribute_options	3
+technical_sheets	10
+technical_sheet_versions	12
+quote_item_configurations	1
+quote_item_configuration_choices	1

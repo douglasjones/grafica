@@ -1,0 +1,25 @@
+  Ambiente ........................................................... testing  
+  Modo .............................................................. execução  
++---------------------------+-------+--------+---------+----------------------+
+| Camada                    | Antes | Depois | Criados | Inativos preservados |
++---------------------------+-------+--------+---------+----------------------+
+| Planos                    | 0     | 2      | 2       | 0                    |
+| Módulos e funcionalidades | 11    | 25     | 14      | 0                    |
+| Serviços disponíveis      | 0     | 0      | 0       | —                    |
+| Templates de perfil       | 0     | 2      | 2       | 0                    |
+| Permissões de template    | 0     | 21     | 21      | —                    |
++---------------------------+-------+--------+---------+----------------------+
++----------------------+-------+--------+------------+
+| Dado de tenant       | Antes | Depois | Situação   |
++----------------------+-------+--------+------------+
+| Empresas             | 0     | 0      | preservada |
+| Usuários             | 0     | 0      | preservada |
+| Grupos               | 0     | 0      | preservada |
+| Concessões vivas     | 0     | 0      | preservada |
+| Concessões revogadas | 0     | 0      | preservada |
++----------------------+-------+--------+------------+
+  Catálogo de módulos .................................. 22/22 slugs presentes  
+  Permissões do template administrativo ..................... 21/18 concedidas  
+
+   INFO  Provisionamento de instância concluído: 39 registro(s) criado(s).  
+

@@ -1,0 +1,410 @@
+{
+  "spec": "GRAF-COM-B1-E08",
+  "scenario": "Copiar para rascunho",
+  "baseUrl": "http://localhost:8090",
+  "generatedAt": "2026-11-18T11:46:35.405Z",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "origin": {
+    "id": 1,
+    "catalog_item_id": 3,
+    "code": null,
+    "status": "draft",
+    "choices": 1
+  },
+  "copiedConfigurationId": 12,
+  "totals": {
+    "checks": 7,
+    "checksPassed": 7,
+    "assertions": 42,
+    "assertionsPassed": 42
+  },
+  "checks": {
+    "V1": {
+      "title": "Origem abre com “Copiar para rascunho” disponível",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "a tela abriu na configuração de origem",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/1",
+          "expected": "/configuracoes-comerciais/1"
+        },
+        {
+          "label": "o botão da ação existe e traz o rótulo do contrato",
+          "ok": true,
+          "actual": "Copiar para rascunho",
+          "expected": "Copiar para rascunho"
+        },
+        {
+          "label": "o botão está habilitado",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "nenhum diálogo aberto sem clique",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "nenhum POST de cópia antes do clique",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    "V2": {
+      "title": "Confirmação descreve a cópia e cancelar não chama o servidor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "o diálogo de confirmação abriu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o título é o rótulo da ação",
+          "ok": true,
+          "actual": "Copiar para rascunho",
+          "expected": "Copiar para rascunho"
+        },
+        {
+          "label": "a mensagem cita a origem",
+          "ok": true,
+          "actual": "Será criada uma configuração nova, em rascunho, a partir da #1, com as mesmas medidas e escolhas. A configuração original não é alterada. O servidor revalida a cópia contra a versão ativa atual da ficha técnica e as opções vigentes do catálogo. As regras de custo do item não são copiadas por esta ação.",
+          "expected": "contém #1"
+        },
+        {
+          "label": "a mensagem avisa que a origem não é alterada",
+          "ok": true,
+          "actual": "Será criada uma configuração nova, em rascunho, a partir da #1, com as mesmas medidas e escolhas. A configuração original não é alterada. O servidor revalida a cópia contra a versão ativa atual da ficha técnica e as opções vigentes do catálogo. As regras de custo do item não são copiadas por esta ação.",
+          "expected": "contém \"A configuração original não é alterada.\""
+        },
+        {
+          "label": "a mensagem avisa que as regras de custo não são copiadas",
+          "ok": true,
+          "actual": "Será criada uma configuração nova, em rascunho, a partir da #1, com as mesmas medidas e escolhas. A configuração original não é alterada. O servidor revalida a cópia contra a versão ativa atual da ficha técnica e as opções vigentes do catálogo. As regras de custo do item não são copiadas por esta ação.",
+          "expected": "contém \"As regras de custo do item não são copiadas por esta ação.\""
+        },
+        {
+          "label": "o diálogo oferece cancelar e confirmar",
+          "ok": true,
+          "actual": "Cancelar / Copiar para rascunho",
+          "expected": "Cancelar / Copiar para rascunho"
+        },
+        {
+          "label": "abrir o diálogo não chama o servidor",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "cancelar fecha o diálogo sem requisição e sem navegar",
+          "ok": true,
+          "actual": {
+            "hasDialog": false,
+            "pathname": "/configuracoes-comerciais/1",
+            "copyCalls": 0
+          },
+          "expected": {
+            "hasDialog": false,
+            "copyCalls": 0,
+            "pathname": "/configuracoes-comerciais/1"
+          }
+        }
+      ]
+    },
+    "V3": {
+      "title": "Cópia real cria rascunho novo e preserva a origem",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "a tela navegou da origem para a configuração criada",
+          "ok": true,
+          "actual": {
+            "navigated": true,
+            "copiedId": 12,
+            "originId": 1
+          },
+          "expected": "id novo, diferente da origem"
+        },
+        {
+          "label": "a confirmação nomeia origem e destino",
+          "ok": true,
+          "actual": "Rascunho #12 criado a partir da configuração #1. A configuração original segue inalterada.",
+          "expected": "Rascunho #12 criado a partir da configuração #1. A configuração original segue inalterada."
+        },
+        {
+          "label": "a tela aberta é o editor da configuração copiada",
+          "ok": true,
+          "actual": {
+            "heading": "Configuração #12",
+            "copyButton": "Copiar para rascunho",
+            "error": null
+          },
+          "expected": {
+            "heading": "Configuração #12",
+            "error": null
+          }
+        },
+        {
+          "label": "a cópia nasceu em rascunho",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        },
+        {
+          "label": "as escolhas da origem vieram na cópia",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "as medidas da origem vieram na cópia",
+          "ok": true,
+          "actual": [
+            null,
+            null,
+            null
+          ],
+          "expected": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "a cópia nasce sem vínculo com orçamento",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a origem continua com o mesmo estado, medidas e escolhas",
+          "ok": true,
+          "actual": {
+            "status": "draft",
+            "width_m": null,
+            "height_m": null,
+            "choices": 1
+          },
+          "expected": {
+            "status": "draft",
+            "width_m": null,
+            "height_m": null,
+            "choices": 1
+          }
+        },
+        {
+          "label": "a origem não foi tocada (updated_at idêntico)",
+          "ok": true,
+          "actual": "2026-11-17T12:48:23-03:00",
+          "expected": "2026-11-17T12:48:23-03:00"
+        },
+        {
+          "label": "o item ganhou exatamente uma configuração",
+          "ok": true,
+          "actual": {
+            "before": 5,
+            "after": 6
+          },
+          "expected": "after = before + 1"
+        },
+        {
+          "label": "um único POST de cópia para a origem",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "o rascunho novo também oferece a ação",
+          "ok": true,
+          "actual": "Copiar para rascunho",
+          "expected": "Copiar para rascunho"
+        }
+      ]
+    },
+    "V4": {
+      "title": "409 version.not_active explica a corrida e não cria nada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "a mensagem diz que a versão ativa mudou e que a operação foi desfeita",
+          "ok": true,
+          "actual": "A versão ativa da ficha técnica mudou durante a cópia e a operação foi desfeita. Nenhum rascunho foi criado. Revise o item e tente de novo.",
+          "expected": "contém a explicação da corrida de versão"
+        },
+        {
+          "label": "a mensagem afirma que nenhum rascunho foi criado",
+          "ok": true,
+          "actual": "A versão ativa da ficha técnica mudou durante a cópia e a operação foi desfeita. Nenhum rascunho foi criado. Revise o item e tente de novo.",
+          "expected": "contém \"Nenhum rascunho foi criado.\""
+        },
+        {
+          "label": "a tela permanece na origem",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/1",
+          "expected": "/configuracoes-comerciais/1"
+        },
+        {
+          "label": "o diálogo fechou e o botão voltou ao normal",
+          "ok": true,
+          "actual": {
+            "message": "A versão ativa da ficha técnica mudou durante a cópia e a operação foi desfeita. Nenhum rascunho foi criado. Revise o item e tente de novo.",
+            "pathname": "/configuracoes-comerciais/1",
+            "hasDialog": false,
+            "copyCalls": 1,
+            "buttonLabel": "Copiar para rascunho",
+            "buttonDisabled": false
+          },
+          "expected": {
+            "hasDialog": false,
+            "buttonLabel": "Copiar para rascunho",
+            "buttonDisabled": false
+          }
+        },
+        {
+          "label": "uma única tentativa de cópia",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "a contagem do item não mudou",
+          "ok": true,
+          "actual": 6,
+          "expected": 6
+        }
+      ]
+    },
+    "V5": {
+      "title": "422 cost.blocked publica as pendências do motor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "a mensagem traz a causa do motor",
+          "ok": true,
+          "actual": "A versão da ficha técnica não está pronta para o cálculo de custo. Etapa 1: o material \"Lona 440g\" está com custo unitário zero. Etapa 2: o recurso \"Impressora\" não tem custo de hora. Nenhum rascunho foi criado.",
+          "expected": "contém a mensagem do envelope"
+        },
+        {
+          "label": "as duas pendências aparecem no texto",
+          "ok": true,
+          "actual": "A versão da ficha técnica não está pronta para o cálculo de custo. Etapa 1: o material \"Lona 440g\" está com custo unitário zero. Etapa 2: o recurso \"Impressora\" não tem custo de hora. Nenhum rascunho foi criado.",
+          "expected": "contém as mensagens de calculation_blockers"
+        },
+        {
+          "label": "a mensagem evita prometer sucesso e afirma o rollback",
+          "ok": true,
+          "actual": "A versão da ficha técnica não está pronta para o cálculo de custo. Etapa 1: o material \"Lona 440g\" está com custo unitário zero. Etapa 2: o recurso \"Impressora\" não tem custo de hora. Nenhum rascunho foi criado.",
+          "expected": "contém \"Nenhum rascunho foi criado.\""
+        },
+        {
+          "label": "a tela permanece na origem",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/1",
+          "expected": "/configuracoes-comerciais/1"
+        },
+        {
+          "label": "uma única tentativa de cópia",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "a contagem do item não mudou",
+          "ok": true,
+          "actual": 6,
+          "expected": 6
+        }
+      ]
+    },
+    "V6": {
+      "title": "Sem permissão de criação a cópia não é oferecida",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "o botão não é renderizado",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a tela continua mostrando a configuração (não é 403 de leitura)",
+          "ok": true,
+          "actual": {
+            "heading": "Configuração #1",
+            "error": null
+          },
+          "expected": {
+            "heading": "Configuração #1",
+            "error": null
+          }
+        }
+      ]
+    },
+    "R1": {
+      "title": "O roteiro não escreve nada além da cópia solicitada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "as únicas requisições não seguras são o login e as cópias",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "duas tentativas de cópia respondidas por injeção (sem tocar no banco)",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "nenhum erro de console do produto",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        }
+      ]
+    }
+  },
+  "copyCalls": [
+    {
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations/1/copy"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations/1/copy"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/commercial/configurations/1/copy"
+    }
+  ],
+  "nonSafeRequests": [
+    "POST /api/v1/auth/login",
+    "POST /api/v1/commercial/configurations/1/copy",
+    "POST /api/v1/commercial/configurations/1/copy",
+    "POST /api/v1/commercial/configurations/1/copy"
+  ],
+  "unexpectedWrites": [],
+  "apiRequests": 83,
+  "consoleErrors": [],
+  "screenshots": [
+    "01-e08-origem.png",
+    "02-e08-dialogo.png",
+    "03-e08-rascunho-criado.png",
+    "04-e08-erro-409.png",
+    "05-e08-erro-422.png",
+    "06-e08-sem-permissao.png"
+  ]
+}

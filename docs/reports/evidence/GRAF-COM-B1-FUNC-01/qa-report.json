@@ -1,0 +1,3683 @@
+{
+    "generated_at": "2026-11-10T11:32:12+00:00",
+    "totals": {
+        "checks": 143,
+        "failed": 0
+    },
+    "scenarios": [
+        {
+            "id": "S1",
+            "name": "Sessão e autorização por funcionalidade (CB1-08, D-B1-07)",
+            "requirement": "Login real com contexto de empresa; /permissions espelha a concessão do perfil; view/create/update são barrados pelo middleware module.permission.",
+            "checks": [
+                {
+                    "id": "S1-01",
+                    "desc": "GET /configurations sem token — status HTTP",
+                    "expected": 401,
+                    "actual": 401,
+                    "pass": true
+                },
+                {
+                    "id": "S1-admin_a-http",
+                    "desc": "GET /permissions (admin_a) — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S1-admin_a-view",
+                    "desc": "capacidade view de admin_a",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S1-admin_a-create",
+                    "desc": "capacidade create de admin_a",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S1-admin_a-update",
+                    "desc": "capacidade update de admin_a",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S1-view_a-http",
+                    "desc": "GET /permissions (view_a) — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S1-view_a-view",
+                    "desc": "capacidade view de view_a",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S1-view_a-create",
+                    "desc": "capacidade create de view_a",
+                    "expected": false,
+                    "actual": false,
+                    "pass": true
+                },
+                {
+                    "id": "S1-view_a-update",
+                    "desc": "capacidade update de view_a",
+                    "expected": false,
+                    "actual": false,
+                    "pass": true
+                },
+                {
+                    "id": "S1-none_a-http",
+                    "desc": "GET /permissions (none_a) — status HTTP",
+                    "expected": 403,
+                    "actual": 403,
+                    "pass": true
+                },
+                {
+                    "id": "S1-08",
+                    "desc": "POST /configurations sem create (view_a) — status HTTP",
+                    "expected": 403,
+                    "actual": 403,
+                    "pass": true
+                },
+                {
+                    "id": "S1-09",
+                    "desc": "GET /configurations sem view (none_a) — status HTTP",
+                    "expected": 403,
+                    "actual": 403,
+                    "pass": true
+                },
+                {
+                    "id": "S1-10",
+                    "desc": "POST /{id}/preview sem update (view_a) — status HTTP",
+                    "expected": 403,
+                    "actual": 403,
+                    "pass": true
+                },
+                {
+                    "id": "S1-11",
+                    "desc": "POST /{id}/copy sem create (none_a) — status HTTP",
+                    "expected": 403,
+                    "actual": 403,
+                    "pass": true
+                },
+                {
+                    "id": "S1-12",
+                    "desc": "GET /options sem view (none_a) — status HTTP",
+                    "expected": 403,
+                    "actual": 403,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S2",
+            "name": "Listagem e opções de configuração (CB1-08)",
+            "requirement": "GET / devolve apenas configurações da empresa do token; GET /options lista itens com versão ativa, com atributos e opções, e exclui item sem ficha ativa.",
+            "checks": [
+                {
+                    "id": "S2-01",
+                    "desc": "GET /configurations antes de criar — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S2-02",
+                    "desc": "meta.total antes de criar",
+                    "expected": 0,
+                    "actual": 0,
+                    "pass": true
+                },
+                {
+                    "id": "S2-03",
+                    "desc": "data antes de criar",
+                    "expected": [],
+                    "actual": [],
+                    "pass": true
+                },
+                {
+                    "id": "S2-04",
+                    "desc": "GET /options — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S2-05",
+                    "desc": "itens configuráveis (sem o item sem ficha)",
+                    "expected": [
+                        "FUNC01-A",
+                        "FUNC01-D",
+                        "FUNC01-Z"
+                    ],
+                    "actual": [
+                        "FUNC01-A",
+                        "FUNC01-D",
+                        "FUNC01-Z"
+                    ],
+                    "pass": true
+                },
+                {
+                    "id": "S2-06",
+                    "desc": "versões ativas do item A",
+                    "expected": 1,
+                    "actual": 1,
+                    "pass": true
+                },
+                {
+                    "id": "S2-07",
+                    "desc": "versão que o POST vai pinar",
+                    "expected": 15883,
+                    "actual": 15883,
+                    "pass": true
+                },
+                {
+                    "id": "S2-08",
+                    "desc": "atributos do item A",
+                    "expected": 5,
+                    "actual": 5,
+                    "pass": true
+                },
+                {
+                    "id": "S2-09",
+                    "desc": "opções do atributo Acabamento",
+                    "expected": [
+                        "Fosco",
+                        "Brilhante"
+                    ],
+                    "actual": [
+                        "Fosco",
+                        "Brilhante"
+                    ],
+                    "pass": true
+                },
+                {
+                    "id": "S2-10",
+                    "desc": "Acabamento é obrigatório",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S3",
+            "name": "Criação da configuração e pin da versão ativa (CB1-09)",
+            "requirement": "POST /configurations cria em draft pinando a versão ativa da ficha (a v2 em rascunho não é eleita) e recusa item sem versão ativa (422), item de outra empresa (404) e escolha incoerente (422) com o código de §11.1.",
+            "checks": [
+                {
+                    "id": "S3-01",
+                    "desc": "POST /configurations — status HTTP",
+                    "expected": 201,
+                    "actual": 201,
+                    "pass": true
+                },
+                {
+                    "id": "S3-02",
+                    "desc": "situação inicial",
+                    "expected": "draft",
+                    "actual": "draft",
+                    "pass": true
+                },
+                {
+                    "id": "S3-03",
+                    "desc": "vínculo com orçamento",
+                    "expected": false,
+                    "actual": false,
+                    "pass": true
+                },
+                {
+                    "id": "S3-04",
+                    "desc": "versão pinada (id)",
+                    "expected": 15883,
+                    "actual": 15883,
+                    "pass": true
+                },
+                {
+                    "id": "S3-05",
+                    "desc": "versão pinada difere do rascunho v2 (id 15884)",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S3-06",
+                    "desc": "número da versão pinada",
+                    "expected": 1,
+                    "actual": 1,
+                    "pass": true
+                },
+                {
+                    "id": "S3-07",
+                    "desc": "situação da versão pinada",
+                    "expected": "active",
+                    "actual": "active",
+                    "pass": true
+                },
+                {
+                    "id": "S3-08",
+                    "desc": "item configurado",
+                    "expected": "FUNC01-A",
+                    "actual": "FUNC01-A",
+                    "pass": true
+                },
+                {
+                    "id": "S3-09",
+                    "desc": "área derivada (0,9 × 0,5)",
+                    "expected": "0.4500",
+                    "actual": "0.4500",
+                    "pass": true
+                },
+                {
+                    "id": "S3-10",
+                    "desc": "escolhas gravadas",
+                    "expected": 4,
+                    "actual": 4,
+                    "pass": true
+                },
+                {
+                    "id": "S3-11",
+                    "desc": "valor da escolha por opção",
+                    "expected": "Fosco",
+                    "actual": "Fosco",
+                    "pass": true
+                },
+                {
+                    "id": "S3-12",
+                    "desc": "DB: empresa da configuração",
+                    "expected": 42725,
+                    "actual": 42725,
+                    "pass": true
+                },
+                {
+                    "id": "S3-13",
+                    "desc": "DB: versão pinada",
+                    "expected": 15883,
+                    "actual": 15883,
+                    "pass": true
+                },
+                {
+                    "id": "S3-14",
+                    "desc": "DB: situação",
+                    "expected": "draft",
+                    "actual": "draft",
+                    "pass": true
+                },
+                {
+                    "id": "S3-15",
+                    "desc": "POST item sem versão ativa — status HTTP",
+                    "expected": 422,
+                    "actual": 422,
+                    "pass": true
+                },
+                {
+                    "id": "S3-16",
+                    "desc": "código do item sem versão ativa",
+                    "expected": "configuration.item_without_active_version",
+                    "actual": "configuration.item_without_active_version",
+                    "pass": true
+                },
+                {
+                    "id": "S3-17",
+                    "desc": "POST item de outra empresa — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S3-18",
+                    "desc": "código do item de outra empresa",
+                    "expected": "configuration.item_not_found",
+                    "actual": "configuration.item_not_found",
+                    "pass": true
+                },
+                {
+                    "id": "S3-19",
+                    "desc": "POST sem escolha obrigatória — status HTTP",
+                    "expected": 422,
+                    "actual": 422,
+                    "pass": true
+                },
+                {
+                    "id": "S3-20",
+                    "desc": "código da escolha obrigatória ausente",
+                    "expected": "configuration.required_choice_missing",
+                    "actual": "configuration.required_choice_missing",
+                    "pass": true
+                },
+                {
+                    "id": "S3-21",
+                    "desc": "POST com opção de outro atributo — status HTTP",
+                    "expected": 422,
+                    "actual": 422,
+                    "pass": true
+                },
+                {
+                    "id": "S3-22",
+                    "desc": "código da opção estrangeira",
+                    "expected": "configuration.choice_foreign_option",
+                    "actual": "configuration.choice_foreign_option",
+                    "pass": true
+                },
+                {
+                    "id": "S3-23",
+                    "desc": "POST com medida inválida (camada 1) — status HTTP",
+                    "expected": 422,
+                    "actual": 422,
+                    "pass": true
+                },
+                {
+                    "id": "S3-24",
+                    "desc": "erro aponta o campo width_m",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S3-25",
+                    "desc": "DB: nenhuma configuração extra depois das recusas",
+                    "expected": 1,
+                    "actual": 1,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S4",
+            "name": "Detalhe da configuração (CB1-10)",
+            "requirement": "GET /{id} devolve a configuração da empresa do token com escolhas, área derivada e a versão pinada; inexistente responde 404 configuration.not_found.",
+            "checks": [
+                {
+                    "id": "S4-01",
+                    "desc": "GET /{id} — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S4-02",
+                    "desc": "id devolvido",
+                    "expected": 3494,
+                    "actual": 3494,
+                    "pass": true
+                },
+                {
+                    "id": "S4-03",
+                    "desc": "escolhas devolvidas",
+                    "expected": 4,
+                    "actual": 4,
+                    "pass": true
+                },
+                {
+                    "id": "S4-04",
+                    "desc": "área derivada",
+                    "expected": "0.4500",
+                    "actual": "0.4500",
+                    "pass": true
+                },
+                {
+                    "id": "S4-05",
+                    "desc": "versão pinada no detalhe",
+                    "expected": 15883,
+                    "actual": 15883,
+                    "pass": true
+                },
+                {
+                    "id": "S4-06",
+                    "desc": "largura devolvida",
+                    "expected": "0.9000",
+                    "actual": "0.9000",
+                    "pass": true
+                },
+                {
+                    "id": "S4-07",
+                    "desc": "altura devolvida",
+                    "expected": "0.5000",
+                    "actual": "0.5000",
+                    "pass": true
+                },
+                {
+                    "id": "S4-08",
+                    "desc": "GET /{id} inexistente — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S4-09",
+                    "desc": "código da configuração inexistente",
+                    "expected": "configuration.not_found",
+                    "actual": "configuration.not_found",
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S5",
+            "name": "Alteração do rascunho (CB1-11)",
+            "requirement": "PUT /{id} substitui as escolhas por inteiro e mantém item e versão pinada, mesmo que o payload tente enviá-los; escolha incoerente responde 422 com código.",
+            "checks": [
+                {
+                    "id": "S5-01",
+                    "desc": "PUT /{id} — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S5-02",
+                    "desc": "mensagem de alteração",
+                    "expected": "Configuração de item atualizada com sucesso.",
+                    "actual": "Configuração de item atualizada com sucesso.",
+                    "pass": true
+                },
+                {
+                    "id": "S5-03",
+                    "desc": "escolhas após substituição integral",
+                    "expected": 2,
+                    "actual": 2,
+                    "pass": true
+                },
+                {
+                    "id": "S5-04",
+                    "desc": "item não muda pelo payload",
+                    "expected": "FUNC01-A",
+                    "actual": "FUNC01-A",
+                    "pass": true
+                },
+                {
+                    "id": "S5-05",
+                    "desc": "versão pinada não muda pelo payload",
+                    "expected": 15883,
+                    "actual": 15883,
+                    "pass": true
+                },
+                {
+                    "id": "S5-06",
+                    "desc": "situação continua draft",
+                    "expected": "draft",
+                    "actual": "draft",
+                    "pass": true
+                },
+                {
+                    "id": "S5-07",
+                    "desc": "PUT com escolha incoerente — status HTTP",
+                    "expected": 422,
+                    "actual": 422,
+                    "pass": true
+                },
+                {
+                    "id": "S5-08",
+                    "desc": "código da escolha incoerente",
+                    "expected": "configuration.choice_foreign_option",
+                    "actual": "configuration.choice_foreign_option",
+                    "pass": true
+                },
+                {
+                    "id": "S5-09",
+                    "desc": "DB: versão pinada preservada",
+                    "expected": 15883,
+                    "actual": 15883,
+                    "pass": true
+                },
+                {
+                    "id": "S5-10",
+                    "desc": "DB: escolhas persistidas depois da recusa",
+                    "expected": 2,
+                    "actual": 2,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S6",
+            "name": "Prévia de custo pelo motor (CB1-E07)",
+            "requirement": "POST /{id}/preview devolve o envelope de L3 com os números homologados do 04.C1 (R$ 188,1000 de material e R$ 1.238,1000 no lote de 1.000), escala com a quantidade, aplica a regra condicional só no lado verdadeiro e não grava nada.",
+            "checks": [
+                {
+                    "id": "S6-01",
+                    "desc": "POST /configurations (acabamento Brilhante) — status HTTP",
+                    "expected": 201,
+                    "actual": 201,
+                    "pass": true
+                },
+                {
+                    "id": "S6-02",
+                    "desc": "POST /{id}/preview (Fosco, Q=1.000) — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S6-03",
+                    "desc": "ready",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S6-04",
+                    "desc": "situação da versão no envelope",
+                    "expected": "active",
+                    "actual": "active",
+                    "pass": true
+                },
+                {
+                    "id": "S6-05",
+                    "desc": "bloqueios",
+                    "expected": [],
+                    "actual": [],
+                    "pass": true
+                },
+                {
+                    "id": "S6-06",
+                    "desc": "versão usada",
+                    "expected": 1,
+                    "actual": 1,
+                    "pass": true
+                },
+                {
+                    "id": "S6-07",
+                    "desc": "quantidade calculada",
+                    "expected": "1000.0000",
+                    "actual": "1000.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-08",
+                    "desc": "lotes de preparação",
+                    "expected": 1,
+                    "actual": 1,
+                    "pass": true
+                },
+                {
+                    "id": "S6-09",
+                    "desc": "material",
+                    "expected": "188.1000",
+                    "actual": "188.1000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-10",
+                    "desc": "tempo",
+                    "expected": "1030.0000",
+                    "actual": "1030.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-11",
+                    "desc": "preparação declarada",
+                    "expected": "20.0000",
+                    "actual": "20.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-12",
+                    "desc": "total",
+                    "expected": "1238.1000",
+                    "actual": "1238.1000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-13",
+                    "desc": "custo unitário",
+                    "expected": "1.238100",
+                    "actual": "1.238100",
+                    "pass": true
+                },
+                {
+                    "id": "S6-14",
+                    "desc": "nenhuma regra aplicada (Fosco)",
+                    "expected": [],
+                    "actual": [],
+                    "pass": true
+                },
+                {
+                    "id": "S6-15",
+                    "desc": "nenhuma substituição (Fosco)",
+                    "expected": [],
+                    "actual": [],
+                    "pass": true
+                },
+                {
+                    "id": "S6-16",
+                    "desc": "POST /{id}/preview (Fosco, Q=500) — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S6-17",
+                    "desc": "material em Q=500",
+                    "expected": "94.0500",
+                    "actual": "94.0500",
+                    "pass": true
+                },
+                {
+                    "id": "S6-18",
+                    "desc": "tempo em Q=500",
+                    "expected": "530.0000",
+                    "actual": "530.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-19",
+                    "desc": "total em Q=500",
+                    "expected": "644.0500",
+                    "actual": "644.0500",
+                    "pass": true
+                },
+                {
+                    "id": "S6-20",
+                    "desc": "custo unitário em Q=500 (lote parcial)",
+                    "expected": "1.288100",
+                    "actual": "1.288100",
+                    "pass": true
+                },
+                {
+                    "id": "S6-21",
+                    "desc": "lotes em Q=500",
+                    "expected": 1,
+                    "actual": 1,
+                    "pass": true
+                },
+                {
+                    "id": "S6-22",
+                    "desc": "POST /{id}/preview (Fosco, Q=2.000) — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S6-23",
+                    "desc": "material em Q=2.000",
+                    "expected": "376.2000",
+                    "actual": "376.2000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-24",
+                    "desc": "tempo em Q=2.000 (2 lotes)",
+                    "expected": "2060.0000",
+                    "actual": "2060.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-25",
+                    "desc": "preparação em Q=2.000 (2 lotes)",
+                    "expected": "40.0000",
+                    "actual": "40.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-26",
+                    "desc": "total em Q=2.000",
+                    "expected": "2476.2000",
+                    "actual": "2476.2000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-27",
+                    "desc": "custo unitário em Q=2.000",
+                    "expected": "1.238100",
+                    "actual": "1.238100",
+                    "pass": true
+                },
+                {
+                    "id": "S6-28",
+                    "desc": "lotes em Q=2.000",
+                    "expected": 2,
+                    "actual": 2,
+                    "pass": true
+                },
+                {
+                    "id": "S6-29",
+                    "desc": "POST /{id}/preview (Brilhante, Q=1.000) — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S6-30",
+                    "desc": "regra condicional aplicada",
+                    "expected": [
+                        "FUNC01-R1"
+                    ],
+                    "actual": [
+                        "FUNC01-R1"
+                    ],
+                    "pass": true
+                },
+                {
+                    "id": "S6-31",
+                    "desc": "material substituído na composição",
+                    "expected": 1,
+                    "actual": 1,
+                    "pass": true
+                },
+                {
+                    "id": "S6-32",
+                    "desc": "material de origem da substituição",
+                    "expected": 10414,
+                    "actual": 10414,
+                    "pass": true
+                },
+                {
+                    "id": "S6-33",
+                    "desc": "material de destino da substituição",
+                    "expected": 10415,
+                    "actual": 10415,
+                    "pass": true
+                },
+                {
+                    "id": "S6-34",
+                    "desc": "material com o custo alternativo (R$ 100,00)",
+                    "expected": "220.0000",
+                    "actual": "220.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-35",
+                    "desc": "total com o material alternativo",
+                    "expected": "1270.0000",
+                    "actual": "1270.0000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-36",
+                    "desc": "custo unitário com o material alternativo",
+                    "expected": "1.270000",
+                    "actual": "1.270000",
+                    "pass": true
+                },
+                {
+                    "id": "S6-37",
+                    "desc": "envelope do motor devolve a substituição aplicada também em result",
+                    "expected": 10415,
+                    "actual": 10415,
+                    "pass": true
+                },
+                {
+                    "id": "S6-38-configurations",
+                    "desc": "prévia não altera configurations",
+                    "expected": 2,
+                    "actual": 2,
+                    "pass": true
+                },
+                {
+                    "id": "S6-38-choices",
+                    "desc": "prévia não altera choices",
+                    "expected": 4,
+                    "actual": 4,
+                    "pass": true
+                },
+                {
+                    "id": "S6-38-snapshots",
+                    "desc": "prévia não altera snapshots",
+                    "expected": 0,
+                    "actual": 0,
+                    "pass": true
+                },
+                {
+                    "id": "S6-38-audit",
+                    "desc": "prévia não altera audit",
+                    "expected": 7,
+                    "actual": 7,
+                    "pass": true
+                },
+                {
+                    "id": "S6-38-stage_materials",
+                    "desc": "prévia não altera stage_materials",
+                    "expected": 4,
+                    "actual": 4,
+                    "pass": true
+                },
+                {
+                    "id": "S6-38-version_digest",
+                    "desc": "prévia não altera version_digest",
+                    "expected": "bbc63d48c858f7e0487bb6762d61529b",
+                    "actual": "bbc63d48c858f7e0487bb6762d61529b",
+                    "pass": true
+                },
+                {
+                    "id": "S6-38-configuration_digest",
+                    "desc": "prévia não altera configuration_digest",
+                    "expected": "6e8c3b4f5c651c2e70e812f5cfa17a85",
+                    "actual": "6e8c3b4f5c651c2e70e812f5cfa17a85",
+                    "pass": true
+                },
+                {
+                    "id": "S6-39",
+                    "desc": "configuração segue draft depois das prévias",
+                    "expected": "draft",
+                    "actual": "draft",
+                    "pass": true
+                },
+                {
+                    "id": "S6-40",
+                    "desc": "escolhas intactas depois das prévias",
+                    "expected": 2,
+                    "actual": 2,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S7",
+            "name": "Isolamento multiempresa (§8.4)",
+            "requirement": "Token da empresa B não lê, não altera, não pré-visualiza nem copia a configuração da empresa A (404 configuration.not_found); a listagem de B fica vazia e `company_id` do corpo do POST não escolhe o tenant.",
+            "checks": [
+                {
+                    "id": "S7-01",
+                    "desc": "GET /{id} de A com token de B — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S7-02",
+                    "desc": "código do isolamento de leitura",
+                    "expected": "configuration.not_found",
+                    "actual": "configuration.not_found",
+                    "pass": true
+                },
+                {
+                    "id": "S7-03",
+                    "desc": "PUT /{id} de A com token de B — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S7-04",
+                    "desc": "POST /{id}/preview de A com token de B — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S7-05",
+                    "desc": "POST /{id}/copy de A com token de B — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S7-06",
+                    "desc": "GET /configurations com token de B — status HTTP",
+                    "expected": 200,
+                    "actual": 200,
+                    "pass": true
+                },
+                {
+                    "id": "S7-07",
+                    "desc": "listagem de B não vê configuração de A",
+                    "expected": 0,
+                    "actual": 0,
+                    "pass": true
+                },
+                {
+                    "id": "S7-08",
+                    "desc": "company_id na query não fura o isolamento",
+                    "expected": 0,
+                    "actual": 0,
+                    "pass": true
+                },
+                {
+                    "id": "S7-09",
+                    "desc": "POST com company_id forjado no corpo — status HTTP",
+                    "expected": 201,
+                    "actual": 201,
+                    "pass": true
+                },
+                {
+                    "id": "S7-10",
+                    "desc": "DB: empresa do token, não a do corpo",
+                    "expected": 42725,
+                    "actual": 42725,
+                    "pass": true
+                },
+                {
+                    "id": "S7-11",
+                    "desc": "DB: nenhuma configuração gravada na empresa B",
+                    "expected": 0,
+                    "actual": 0,
+                    "pass": true
+                },
+                {
+                    "id": "S7-12",
+                    "desc": "DB: escolhas da configuração de A intactas depois das tentativas",
+                    "expected": 2,
+                    "actual": 2,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S8",
+            "name": "Cópia da configuração (CB1-E06)",
+            "requirement": "POST /{id}/copy cria um registro novo em draft com as mesmas escolhas e a mesma versão pinada, registra `quote_item_configuration.copied` com a origem e não devolve vínculo com orçamento.",
+            "checks": [
+                {
+                    "id": "S8-01",
+                    "desc": "POST /{id}/copy — status HTTP",
+                    "expected": 201,
+                    "actual": 201,
+                    "pass": true
+                },
+                {
+                    "id": "S8-02",
+                    "desc": "mensagem da cópia",
+                    "expected": "Configuração de item copiada com sucesso.",
+                    "actual": "Configuração de item copiada com sucesso.",
+                    "pass": true
+                },
+                {
+                    "id": "S8-03",
+                    "desc": "a cópia é um registro novo",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S8-04",
+                    "desc": "situação da cópia",
+                    "expected": "draft",
+                    "actual": "draft",
+                    "pass": true
+                },
+                {
+                    "id": "S8-05",
+                    "desc": "escolhas copiadas",
+                    "expected": 2,
+                    "actual": 2,
+                    "pass": true
+                },
+                {
+                    "id": "S8-06",
+                    "desc": "versão pinada herdada",
+                    "expected": 15883,
+                    "actual": 15883,
+                    "pass": true
+                },
+                {
+                    "id": "S8-07",
+                    "desc": "cópia sem vínculo com orçamento",
+                    "expected": false,
+                    "actual": false,
+                    "pass": true
+                },
+                {
+                    "id": "S8-08",
+                    "desc": "DB: uma configuração a mais",
+                    "expected": 4,
+                    "actual": 4,
+                    "pass": true
+                },
+                {
+                    "id": "S8-09",
+                    "desc": "auditoria da cópia registrada",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                },
+                {
+                    "id": "S8-10",
+                    "desc": "auditoria guarda a origem da cópia",
+                    "expected": 3494,
+                    "actual": 3494,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        },
+        {
+            "id": "S9",
+            "name": "Superfície de rotas de configuração (§5.2)",
+            "requirement": "A API publica exatamente as 8 rotas de configuração desta fase; snapshot e drift não são endpoints (responde 404) e ficam registrados como fora de alcance.",
+            "checks": [
+                {
+                    "id": "S9-01",
+                    "desc": "rotas publicadas",
+                    "expected": [
+                        "GET api/v1/commercial/configurations",
+                        "GET api/v1/commercial/configurations/options",
+                        "GET api/v1/commercial/configurations/permissions",
+                        "GET api/v1/commercial/configurations/{id}",
+                        "POST api/v1/commercial/configurations",
+                        "POST api/v1/commercial/configurations/{id}/copy",
+                        "POST api/v1/commercial/configurations/{id}/preview",
+                        "PUT api/v1/commercial/configurations/{id}"
+                    ],
+                    "actual": [
+                        "GET api/v1/commercial/configurations",
+                        "GET api/v1/commercial/configurations/options",
+                        "GET api/v1/commercial/configurations/permissions",
+                        "GET api/v1/commercial/configurations/{id}",
+                        "POST api/v1/commercial/configurations",
+                        "POST api/v1/commercial/configurations/{id}/copy",
+                        "POST api/v1/commercial/configurations/{id}/preview",
+                        "PUT api/v1/commercial/configurations/{id}"
+                    ],
+                    "pass": true
+                },
+                {
+                    "id": "S9-02",
+                    "desc": "POST /{id}/snapshot (fora de alcance) — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S9-03",
+                    "desc": "GET /{id}/snapshot (fora de alcance) — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S9-04",
+                    "desc": "GET /{id}/drift (fora de alcance) — status HTTP",
+                    "expected": 404,
+                    "actual": 404,
+                    "pass": true
+                },
+                {
+                    "id": "S9-05",
+                    "desc": "rotas comerciais observadas",
+                    "expected": "(observado)",
+                    "actual": [
+                        "GET api/v1/commercial/configurations",
+                        "GET api/v1/commercial/configurations/options",
+                        "GET api/v1/commercial/configurations/permissions",
+                        "GET api/v1/commercial/configurations/{id}",
+                        "POST api/v1/commercial/configurations",
+                        "POST api/v1/commercial/configurations/{id}/copy",
+                        "POST api/v1/commercial/configurations/{id}/preview",
+                        "PUT api/v1/commercial/configurations/{id}"
+                    ],
+                    "pass": true
+                },
+                {
+                    "id": "S9-06",
+                    "desc": "nenhuma rota de snapshot, drift ou DELETE publicada",
+                    "expected": true,
+                    "actual": true,
+                    "pass": true
+                }
+            ],
+            "verdict": "PASS",
+            "failed_checks": 0
+        }
+    ],
+    "target": {
+        "base_url": "http://127.0.0.1:8099",
+        "php": "8.3.33",
+        "database": "gpros_grafica_tests",
+        "host": "gpros_grafica_tests_mysql",
+        "companies": {
+            "a": 42725,
+            "b": 42726
+        }
+    },
+    "http_trace": [
+        {
+            "method": "POST",
+            "path": "/api/v1/auth/login",
+            "request": {
+                "email": "func01-admin-alfa-6af3009c9ba7f@example.com",
+                "password": "<redacted>",
+                "company_id": 42725
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "token": "<redacted>",
+                    "user": {
+                        "id": 38692,
+                        "pk": 38692,
+                        "company_id": 42725,
+                        "group_id": 42589,
+                        "name": "FUNC-01 Admin Alfa",
+                        "ds_usuario": "FUNC-01 Admin Alfa",
+                        "email": "func01-admin-alfa-6af3009c9ba7f@example.com",
+                        "role": "admin"
+                    },
+                    "company": {
+                        "id": 42725,
+                        "company_id": 42725,
+                        "name": "FUNC-01 Alfa",
+                        "cnpj": "99900000000001",
+                        "plan": "Essencial",
+                        "status": "active",
+                        "is_default": true
+                    },
+                    "needsPasswordChange": false
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/auth/login",
+            "request": {
+                "email": "func01-view-alfa-6af3009ca5071@example.com",
+                "password": "<redacted>",
+                "company_id": 42725
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "token": "<redacted>",
+                    "user": {
+                        "id": 38693,
+                        "pk": 38693,
+                        "company_id": 42725,
+                        "group_id": 42590,
+                        "name": "FUNC-01 Leitura Alfa",
+                        "ds_usuario": "FUNC-01 Leitura Alfa",
+                        "email": "func01-view-alfa-6af3009ca5071@example.com",
+                        "role": "admin"
+                    },
+                    "company": {
+                        "id": 42725,
+                        "company_id": 42725,
+                        "name": "FUNC-01 Alfa",
+                        "cnpj": "99900000000001",
+                        "plan": "Essencial",
+                        "status": "active",
+                        "is_default": true
+                    },
+                    "needsPasswordChange": false
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/auth/login",
+            "request": {
+                "email": "func01-none-alfa-6af3009ca70ad@example.com",
+                "password": "<redacted>",
+                "company_id": 42725
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "token": "<redacted>",
+                    "user": {
+                        "id": 38694,
+                        "pk": 38694,
+                        "company_id": 42725,
+                        "group_id": 42591,
+                        "name": "FUNC-01 Sem permissão Alfa",
+                        "ds_usuario": "FUNC-01 Sem permissão Alfa",
+                        "email": "func01-none-alfa-6af3009ca70ad@example.com",
+                        "role": "admin"
+                    },
+                    "company": {
+                        "id": 42725,
+                        "company_id": 42725,
+                        "name": "FUNC-01 Alfa",
+                        "cnpj": "99900000000001",
+                        "plan": "Essencial",
+                        "status": "active",
+                        "is_default": true
+                    },
+                    "needsPasswordChange": false
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/auth/login",
+            "request": {
+                "email": "func01-admin-beta-6af3009ca8ab1@example.com",
+                "password": "<redacted>",
+                "company_id": 42726
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "token": "<redacted>",
+                    "user": {
+                        "id": 38695,
+                        "pk": 38695,
+                        "company_id": 42726,
+                        "group_id": 42592,
+                        "name": "FUNC-01 Admin Beta",
+                        "ds_usuario": "FUNC-01 Admin Beta",
+                        "email": "func01-admin-beta-6af3009ca8ab1@example.com",
+                        "role": "admin"
+                    },
+                    "company": {
+                        "id": 42726,
+                        "company_id": 42726,
+                        "name": "FUNC-01 Beta",
+                        "cnpj": "99900000000002",
+                        "plan": "Essencial",
+                        "status": "active",
+                        "is_default": true
+                    },
+                    "needsPasswordChange": false
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations",
+            "request": null,
+            "status": 401,
+            "response": {
+                "message": "Não autenticado."
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/permissions",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": {
+                    "view": true,
+                    "create": true,
+                    "update": true
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/permissions",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": {
+                    "view": true,
+                    "create": false,
+                    "update": false
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/permissions",
+            "request": null,
+            "status": 403,
+            "response": {
+                "message": "Você não possui permissão para acessar esta funcionalidade."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13862
+            },
+            "status": 403,
+            "response": {
+                "message": "Você não possui permissão para acessar esta funcionalidade."
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations",
+            "request": null,
+            "status": 403,
+            "response": {
+                "message": "Você não possui permissão para acessar esta funcionalidade."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/999999999/preview",
+            "request": {
+                "quantity": "1000"
+            },
+            "status": 403,
+            "response": {
+                "message": "Você não possui permissão para acessar esta funcionalidade."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/999999999/copy",
+            "request": null,
+            "status": 403,
+            "response": {
+                "message": "Você não possui permissão para acessar esta funcionalidade."
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/options",
+            "request": null,
+            "status": 403,
+            "response": {
+                "message": "Você não possui permissão para acessar esta funcionalidade."
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": [],
+                "meta": {
+                    "current_page": 1,
+                    "per_page": 15,
+                    "total": 0,
+                    "last_page": 1,
+                    "from": null,
+                    "to": null
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/options",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": {
+                    "items": [
+                        {
+                            "id": 13862,
+                            "code": "FUNC01-A",
+                            "name": "Placa FUNC01-A",
+                            "unit": "thousand",
+                            "unit_label": "Milheiro",
+                            "technical_sheet": {
+                                "id": 11220,
+                                "code": null,
+                                "name": null,
+                                "version_id": 15883,
+                                "version": 1,
+                                "version_label": "v1",
+                                "version_status": "active",
+                                "base_quantity": "1000.0000",
+                                "base_unit": "thousand"
+                            },
+                            "active_versions_count": 1,
+                            "attributes": [
+                                {
+                                    "id": 31049,
+                                    "name": "Acabamento",
+                                    "is_required": true,
+                                    "value_type": "single_select",
+                                    "value_type_label": "Seleção única",
+                                    "position": 1,
+                                    "options": [
+                                        {
+                                            "id": 22549,
+                                            "value": "Fosco",
+                                            "position": 1
+                                        },
+                                        {
+                                            "id": 22550,
+                                            "value": "Brilhante",
+                                            "position": 2
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 31050,
+                                    "name": "Observação",
+                                    "is_required": false,
+                                    "value_type": "text",
+                                    "value_type_label": "Texto livre",
+                                    "position": 2,
+                                    "options": []
+                                },
+                                {
+                                    "id": 31051,
+                                    "name": "Cores",
+                                    "is_required": false,
+                                    "value_type": "number",
+                                    "value_type_label": "Numérico",
+                                    "position": 3,
+                                    "options": []
+                                },
+                                {
+                                    "id": 31052,
+                                    "name": "Verniz",
+                                    "is_required": false,
+                                    "value_type": "boolean",
+                                    "value_type_label": "Sim/Não",
+                                    "position": 4,
+                                    "options": []
+                                },
+                                {
+                                    "id": 31053,
+                                    "name": "Laminação",
+                                    "is_required": false,
+                                    "value_type": "single_select",
+                                    "value_type_label": "Seleção única",
+                                    "position": 5,
+                                    "options": [
+                                        {
+                                            "id": 22551,
+                                            "value": "Soft Touch",
+                                            "position": 1
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "id": 13864,
+                            "code": "FUNC01-D",
+                            "name": "Placa FUNC01-D",
+                            "unit": "thousand",
+                            "unit_label": "Milheiro",
+                            "technical_sheet": {
+                                "id": 11222,
+                                "code": null,
+                                "name": null,
+                                "version_id": 15887,
+                                "version": 1,
+                                "version_label": "v1",
+                                "version_status": "active",
+                                "base_quantity": "1000.0000",
+                                "base_unit": "thousand"
+                            },
+                            "active_versions_count": 1,
+                            "attributes": []
+                        },
+                        {
+                            "id": 13863,
+                            "code": "FUNC01-Z",
+                            "name": "Placa FUNC01-Z",
+                            "unit": "thousand",
+                            "unit_label": "Milheiro",
+                            "technical_sheet": {
+                                "id": 11221,
+                                "code": null,
+                                "name": null,
+                                "version_id": 15885,
+                                "version": 1,
+                                "version_label": "v1",
+                                "version_status": "active",
+                                "base_quantity": "1000.0000",
+                                "base_unit": "thousand"
+                            },
+                            "active_versions_count": 1,
+                            "attributes": []
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13862,
+                "width_m": "0.9000",
+                "height_m": "0.5000",
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22549
+                    },
+                    {
+                        "catalog_item_attribute_id": 31050,
+                        "value_text": "FUNC-01 chapa fosca"
+                    },
+                    {
+                        "catalog_item_attribute_id": 31051,
+                        "value_number": "4"
+                    },
+                    {
+                        "catalog_item_attribute_id": 31052,
+                        "value_boolean": true
+                    }
+                ]
+            },
+            "status": 201,
+            "response": {
+                "data": {
+                    "id": 3494,
+                    "catalog_item": {
+                        "id": 13862,
+                        "code": "FUNC01-A",
+                        "name": "Placa FUNC01-A",
+                        "unit": "thousand",
+                        "unit_label": "Milheiro",
+                        "status": "active"
+                    },
+                    "technical_sheet": {
+                        "id": 11220,
+                        "code": "FT-FUNC01-A",
+                        "name": "Ficha FT-FUNC01-A",
+                        "version_id": 15883,
+                        "version": 1,
+                        "version_label": "v1",
+                        "version_status": "active",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand"
+                    },
+                    "width_m": "0.9000",
+                    "height_m": "0.5000",
+                    "area_m2": "0.4500",
+                    "choices": [
+                        {
+                            "id": 6619,
+                            "catalog_item_attribute_id": 31049,
+                            "attribute": "Acabamento",
+                            "value_type": "single_select",
+                            "value_type_label": "Seleção única",
+                            "option_id": 22549,
+                            "option": "Fosco",
+                            "value": "Fosco"
+                        },
+                        {
+                            "id": 6620,
+                            "catalog_item_attribute_id": 31050,
+                            "attribute": "Observação",
+                            "value_type": "text",
+                            "value_type_label": "Texto livre",
+                            "option_id": null,
+                            "option": null,
+                            "value": "FUNC-01 chapa fosca"
+                        },
+                        {
+                            "id": 6621,
+                            "catalog_item_attribute_id": 31051,
+                            "attribute": "Cores",
+                            "value_type": "number",
+                            "value_type_label": "Numérico",
+                            "option_id": null,
+                            "option": null,
+                            "value": "4.0000"
+                        },
+                        {
+                            "id": 6622,
+                            "catalog_item_attribute_id": 31052,
+                            "attribute": "Verniz",
+                            "value_type": "boolean",
+                            "value_type_label": "Sim/Não",
+                            "option_id": null,
+                            "option": null,
+                            "value": true
+                        }
+                    ],
+                    "status": "draft",
+                    "linked_to_quote_item": false,
+                    "archived_at": null,
+                    "created_at": "2026-11-10T11:32:12+00:00",
+                    "updated_at": "2026-11-10T11:32:12+00:00"
+                },
+                "message": "Configuração de item criada com sucesso."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13865,
+                "choices": []
+            },
+            "status": 422,
+            "response": {
+                "message": "O item não possui ficha técnica com versão ativa.",
+                "code": "configuration.item_without_active_version",
+                "errors": {
+                    "catalog_item_id": [
+                        "O item não possui ficha técnica com versão ativa."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13866,
+                "choices": []
+            },
+            "status": 404,
+            "response": {
+                "message": "Item de catálogo não encontrado.",
+                "code": "configuration.item_not_found",
+                "errors": {
+                    "catalog_item_id": [
+                        "Item de catálogo não encontrado."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13862,
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31050,
+                        "value_text": "sem acabamento"
+                    }
+                ]
+            },
+            "status": 422,
+            "response": {
+                "message": "Escolha obrigatória não informada: Acabamento.",
+                "code": "configuration.required_choice_missing",
+                "errors": {
+                    "choices": [
+                        "Escolha obrigatória não informada: Acabamento."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13862,
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22551
+                    }
+                ]
+            },
+            "status": 422,
+            "response": {
+                "message": "A opção não pertence ao atributo Acabamento.",
+                "code": "configuration.choice_foreign_option",
+                "errors": {
+                    "choices.0.option_id": [
+                        "A opção não pertence ao atributo Acabamento."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13862,
+                "width_m": "abc",
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22549
+                    },
+                    {
+                        "catalog_item_attribute_id": 31050,
+                        "value_text": "FUNC-01 chapa fosca"
+                    },
+                    {
+                        "catalog_item_attribute_id": 31051,
+                        "value_number": "4"
+                    },
+                    {
+                        "catalog_item_attribute_id": 31052,
+                        "value_boolean": true
+                    }
+                ]
+            },
+            "status": 422,
+            "response": {
+                "message": "The width m field must be a number. (and 2 more errors)",
+                "errors": {
+                    "width_m": [
+                        "The width m field must be a number.",
+                        "Informe a largura como decimal com até 4 casas e sem separador de milhar (ex.: 0.9000).",
+                        "A largura deve ser maior que zero."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/3494",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": {
+                    "id": 3494,
+                    "catalog_item": {
+                        "id": 13862,
+                        "code": "FUNC01-A",
+                        "name": "Placa FUNC01-A",
+                        "unit": "thousand",
+                        "unit_label": "Milheiro",
+                        "status": "active"
+                    },
+                    "technical_sheet": {
+                        "id": 11220,
+                        "code": "FT-FUNC01-A",
+                        "name": "Ficha FT-FUNC01-A",
+                        "version_id": 15883,
+                        "version": 1,
+                        "version_label": "v1",
+                        "version_status": "active",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand"
+                    },
+                    "width_m": "0.9000",
+                    "height_m": "0.5000",
+                    "area_m2": "0.4500",
+                    "choices": [
+                        {
+                            "id": 6619,
+                            "catalog_item_attribute_id": 31049,
+                            "attribute": "Acabamento",
+                            "value_type": "single_select",
+                            "value_type_label": "Seleção única",
+                            "option_id": 22549,
+                            "option": "Fosco",
+                            "value": "Fosco"
+                        },
+                        {
+                            "id": 6620,
+                            "catalog_item_attribute_id": 31050,
+                            "attribute": "Observação",
+                            "value_type": "text",
+                            "value_type_label": "Texto livre",
+                            "option_id": null,
+                            "option": null,
+                            "value": "FUNC-01 chapa fosca"
+                        },
+                        {
+                            "id": 6621,
+                            "catalog_item_attribute_id": 31051,
+                            "attribute": "Cores",
+                            "value_type": "number",
+                            "value_type_label": "Numérico",
+                            "option_id": null,
+                            "option": null,
+                            "value": "4.0000"
+                        },
+                        {
+                            "id": 6622,
+                            "catalog_item_attribute_id": 31052,
+                            "attribute": "Verniz",
+                            "value_type": "boolean",
+                            "value_type_label": "Sim/Não",
+                            "option_id": null,
+                            "option": null,
+                            "value": true
+                        }
+                    ],
+                    "status": "draft",
+                    "linked_to_quote_item": false,
+                    "archived_at": null,
+                    "created_at": "2026-11-10T11:32:12+00:00",
+                    "updated_at": "2026-11-10T11:32:12+00:00"
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/999999999",
+            "request": null,
+            "status": 404,
+            "response": {
+                "message": "Configuração não encontrada.",
+                "code": "configuration.not_found",
+                "errors": {
+                    "id": [
+                        "Configuração não encontrada."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "PUT",
+            "path": "/api/v1/commercial/configurations/3494",
+            "request": {
+                "catalog_item_id": 13866,
+                "technical_sheet_version_id": 15884,
+                "width_m": "0.9000",
+                "height_m": "0.5000",
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22549
+                    },
+                    {
+                        "catalog_item_attribute_id": 31050,
+                        "value_text": "alterado pela validação"
+                    }
+                ]
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "id": 3494,
+                    "catalog_item": {
+                        "id": 13862,
+                        "code": "FUNC01-A",
+                        "name": "Placa FUNC01-A",
+                        "unit": "thousand",
+                        "unit_label": "Milheiro",
+                        "status": "active"
+                    },
+                    "technical_sheet": {
+                        "id": 11220,
+                        "code": "FT-FUNC01-A",
+                        "name": "Ficha FT-FUNC01-A",
+                        "version_id": 15883,
+                        "version": 1,
+                        "version_label": "v1",
+                        "version_status": "active",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand"
+                    },
+                    "width_m": "0.9000",
+                    "height_m": "0.5000",
+                    "area_m2": "0.4500",
+                    "choices": [
+                        {
+                            "id": 6623,
+                            "catalog_item_attribute_id": 31049,
+                            "attribute": "Acabamento",
+                            "value_type": "single_select",
+                            "value_type_label": "Seleção única",
+                            "option_id": 22549,
+                            "option": "Fosco",
+                            "value": "Fosco"
+                        },
+                        {
+                            "id": 6624,
+                            "catalog_item_attribute_id": 31050,
+                            "attribute": "Observação",
+                            "value_type": "text",
+                            "value_type_label": "Texto livre",
+                            "option_id": null,
+                            "option": null,
+                            "value": "alterado pela validação"
+                        }
+                    ],
+                    "status": "draft",
+                    "linked_to_quote_item": false,
+                    "archived_at": null,
+                    "created_at": "2026-11-10T11:32:12+00:00",
+                    "updated_at": "2026-11-10T11:32:12+00:00"
+                },
+                "message": "Configuração de item atualizada com sucesso."
+            }
+        },
+        {
+            "method": "PUT",
+            "path": "/api/v1/commercial/configurations/3494",
+            "request": {
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22551
+                    }
+                ]
+            },
+            "status": 422,
+            "response": {
+                "message": "A opção não pertence ao atributo Acabamento.",
+                "code": "configuration.choice_foreign_option",
+                "errors": {
+                    "choices.0.option_id": [
+                        "A opção não pertence ao atributo Acabamento."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "catalog_item_id": 13862,
+                "width_m": "0.9000",
+                "height_m": "0.5000",
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22550
+                    },
+                    {
+                        "catalog_item_attribute_id": 31050,
+                        "value_text": "FUNC-01 brilhante"
+                    }
+                ]
+            },
+            "status": 201,
+            "response": {
+                "data": {
+                    "id": 3495,
+                    "catalog_item": {
+                        "id": 13862,
+                        "code": "FUNC01-A",
+                        "name": "Placa FUNC01-A",
+                        "unit": "thousand",
+                        "unit_label": "Milheiro",
+                        "status": "active"
+                    },
+                    "technical_sheet": {
+                        "id": 11220,
+                        "code": "FT-FUNC01-A",
+                        "name": "Ficha FT-FUNC01-A",
+                        "version_id": 15883,
+                        "version": 1,
+                        "version_label": "v1",
+                        "version_status": "active",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand"
+                    },
+                    "width_m": "0.9000",
+                    "height_m": "0.5000",
+                    "area_m2": "0.4500",
+                    "choices": [
+                        {
+                            "id": 6625,
+                            "catalog_item_attribute_id": 31049,
+                            "attribute": "Acabamento",
+                            "value_type": "single_select",
+                            "value_type_label": "Seleção única",
+                            "option_id": 22550,
+                            "option": "Brilhante",
+                            "value": "Brilhante"
+                        },
+                        {
+                            "id": 6626,
+                            "catalog_item_attribute_id": 31050,
+                            "attribute": "Observação",
+                            "value_type": "text",
+                            "value_type_label": "Texto livre",
+                            "option_id": null,
+                            "option": null,
+                            "value": "FUNC-01 brilhante"
+                        }
+                    ],
+                    "status": "draft",
+                    "linked_to_quote_item": false,
+                    "archived_at": null,
+                    "created_at": "2026-11-10T11:32:12+00:00",
+                    "updated_at": "2026-11-10T11:32:12+00:00"
+                },
+                "message": "Configuração de item criada com sucesso."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3494/preview",
+            "request": {
+                "quantity": "1000"
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "composition": {
+                        "configuration_id": 3494,
+                        "catalog_item_id": 13862,
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "applied_rules": [],
+                        "substitutions": [],
+                        "measures": {
+                            "width_m": "0.9000",
+                            "height_m": "0.5000",
+                            "area_m2": "0.4500"
+                        }
+                    },
+                    "ready": true,
+                    "status": "active",
+                    "blockers": [],
+                    "result": {
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "version": 1,
+                        "status": "active",
+                        "status_label": "Ativa",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand",
+                        "base_unit_label": "Milheiro",
+                        "quantity": "1000.0000",
+                        "setup_batches": 1,
+                        "commercial_unit": "thousand",
+                        "commercial_unit_label": "Milheiro",
+                        "commercial_unit_factor": null,
+                        "commercial_quantity": null,
+                        "totals": {
+                            "materials": "188.1000",
+                            "time": "1030.0000",
+                            "setup": "20.0000",
+                            "setup_stage": "20.0000",
+                            "setup_resource": "0.0000",
+                            "outsourced": "0.0000",
+                            "total": "1238.1000",
+                            "unit_cost": "1.238100"
+                        },
+                        "stages": [
+                            {
+                                "id": 8135,
+                                "sequence": 1,
+                                "label": "Impressão",
+                                "productive_operation_id": 8945,
+                                "operation_code": "OP-FUNC-A",
+                                "operation_name": "Impressão FUNC-A",
+                                "is_outsourced": false,
+                                "outsourced_cost_basis": null,
+                                "outsourced_cost_basis_label": null,
+                                "run_minutes": "500.0000",
+                                "setup_minutes": "15.0000",
+                                "total_minutes": "515.0000",
+                                "materials": [
+                                    {
+                                        "id": 6212,
+                                        "material_id": 10414,
+                                        "material_code": "MAT-FUNC-A",
+                                        "material_name": "Chapa MAT-FUNC-A",
+                                        "consumption_mode": "per_unit",
+                                        "consumption_mode_label": "Por unidade produzida",
+                                        "unit": "sheet",
+                                        "unit_label": "Folha",
+                                        "material_unit": "sheet",
+                                        "material_unit_label": "Folha",
+                                        "material_unit_factor": null,
+                                        "declared_quantity": "0.0020",
+                                        "consumed_base_quantity": "2.000000",
+                                        "consumed_material_quantity": "2.000000",
+                                        "consumed_with_waste_quantity": "2.200000",
+                                        "waste_percent": "10.00",
+                                        "unit_cost": "85.5000",
+                                        "cost": "188.1000"
+                                    }
+                                ],
+                                "resources": [
+                                    {
+                                        "id": 8120,
+                                        "productive_resource_id": 11173,
+                                        "code": "REC-FUNC-A",
+                                        "name": "Impressora REC-FUNC-A",
+                                        "is_primary": true,
+                                        "quantity": "1.0000",
+                                        "hourly_cost": "120.0000",
+                                        "minutes": "515.0000",
+                                        "cost": "1030.0000",
+                                        "fixed_setup_cost": "50.0000",
+                                        "setup_per_batch": "50.0000",
+                                        "setup_cost": "50.0000",
+                                        "setup_cost_charged": false
+                                    }
+                                ],
+                                "materials_cost": "188.1000",
+                                "time_cost": "1030.0000",
+                                "setup_cost": "20.0000",
+                                "setup_cost_declared": "20.0000",
+                                "setup_cost_stage": "20.0000",
+                                "setup_cost_resource": "0.0000",
+                                "setup_cost_mode": "stage",
+                                "setup_cost_mode_label": "Somente custo da etapa",
+                                "setup_breakdown": {
+                                    "mode": "stage",
+                                    "mode_label": "Somente custo da etapa",
+                                    "batches": 1,
+                                    "stage": {
+                                        "declared": true,
+                                        "per_batch": "20.0000",
+                                        "amount": "20.0000",
+                                        "charged": true
+                                    },
+                                    "resources": {
+                                        "per_batch": "50.0000",
+                                        "amount": "50.0000",
+                                        "charged": false,
+                                        "count": 1
+                                    },
+                                    "charged_total": "20.0000",
+                                    "not_charged_total": "50.0000"
+                                },
+                                "outsourced_cost": "0.0000",
+                                "total": "1238.1000"
+                            }
+                        ],
+                        "calculated_at": "2026-11-10T11:32:12+00:00",
+                        "composition_hash": "398b97c6eeb0dd68de5d06a3d3c53260c9b175e748729c00189f61a5b98e3634",
+                        "cost_hash": "e1365feaaca41db3307c314ab43b18516f0a1089799c138b5f435e35ce937af3",
+                        "applied_rules": [],
+                        "rule_substitutions": []
+                    }
+                },
+                "message": "Prévia de custo calculada."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3494/preview",
+            "request": {
+                "quantity": "500"
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "composition": {
+                        "configuration_id": 3494,
+                        "catalog_item_id": 13862,
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "applied_rules": [],
+                        "substitutions": [],
+                        "measures": {
+                            "width_m": "0.9000",
+                            "height_m": "0.5000",
+                            "area_m2": "0.4500"
+                        }
+                    },
+                    "ready": true,
+                    "status": "active",
+                    "blockers": [],
+                    "result": {
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "version": 1,
+                        "status": "active",
+                        "status_label": "Ativa",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand",
+                        "base_unit_label": "Milheiro",
+                        "quantity": "500.0000",
+                        "setup_batches": 1,
+                        "commercial_unit": "thousand",
+                        "commercial_unit_label": "Milheiro",
+                        "commercial_unit_factor": null,
+                        "commercial_quantity": null,
+                        "totals": {
+                            "materials": "94.0500",
+                            "time": "530.0000",
+                            "setup": "20.0000",
+                            "setup_stage": "20.0000",
+                            "setup_resource": "0.0000",
+                            "outsourced": "0.0000",
+                            "total": "644.0500",
+                            "unit_cost": "1.288100"
+                        },
+                        "stages": [
+                            {
+                                "id": 8135,
+                                "sequence": 1,
+                                "label": "Impressão",
+                                "productive_operation_id": 8945,
+                                "operation_code": "OP-FUNC-A",
+                                "operation_name": "Impressão FUNC-A",
+                                "is_outsourced": false,
+                                "outsourced_cost_basis": null,
+                                "outsourced_cost_basis_label": null,
+                                "run_minutes": "250.0000",
+                                "setup_minutes": "15.0000",
+                                "total_minutes": "265.0000",
+                                "materials": [
+                                    {
+                                        "id": 6212,
+                                        "material_id": 10414,
+                                        "material_code": "MAT-FUNC-A",
+                                        "material_name": "Chapa MAT-FUNC-A",
+                                        "consumption_mode": "per_unit",
+                                        "consumption_mode_label": "Por unidade produzida",
+                                        "unit": "sheet",
+                                        "unit_label": "Folha",
+                                        "material_unit": "sheet",
+                                        "material_unit_label": "Folha",
+                                        "material_unit_factor": null,
+                                        "declared_quantity": "0.0020",
+                                        "consumed_base_quantity": "1.000000",
+                                        "consumed_material_quantity": "1.000000",
+                                        "consumed_with_waste_quantity": "1.100000",
+                                        "waste_percent": "10.00",
+                                        "unit_cost": "85.5000",
+                                        "cost": "94.0500"
+                                    }
+                                ],
+                                "resources": [
+                                    {
+                                        "id": 8120,
+                                        "productive_resource_id": 11173,
+                                        "code": "REC-FUNC-A",
+                                        "name": "Impressora REC-FUNC-A",
+                                        "is_primary": true,
+                                        "quantity": "1.0000",
+                                        "hourly_cost": "120.0000",
+                                        "minutes": "265.0000",
+                                        "cost": "530.0000",
+                                        "fixed_setup_cost": "50.0000",
+                                        "setup_per_batch": "50.0000",
+                                        "setup_cost": "50.0000",
+                                        "setup_cost_charged": false
+                                    }
+                                ],
+                                "materials_cost": "94.0500",
+                                "time_cost": "530.0000",
+                                "setup_cost": "20.0000",
+                                "setup_cost_declared": "20.0000",
+                                "setup_cost_stage": "20.0000",
+                                "setup_cost_resource": "0.0000",
+                                "setup_cost_mode": "stage",
+                                "setup_cost_mode_label": "Somente custo da etapa",
+                                "setup_breakdown": {
+                                    "mode": "stage",
+                                    "mode_label": "Somente custo da etapa",
+                                    "batches": 1,
+                                    "stage": {
+                                        "declared": true,
+                                        "per_batch": "20.0000",
+                                        "amount": "20.0000",
+                                        "charged": true
+                                    },
+                                    "resources": {
+                                        "per_batch": "50.0000",
+                                        "amount": "50.0000",
+                                        "charged": false,
+                                        "count": 1
+                                    },
+                                    "charged_total": "20.0000",
+                                    "not_charged_total": "50.0000"
+                                },
+                                "outsourced_cost": "0.0000",
+                                "total": "644.0500"
+                            }
+                        ],
+                        "calculated_at": "2026-11-10T11:32:12+00:00",
+                        "composition_hash": "398b97c6eeb0dd68de5d06a3d3c53260c9b175e748729c00189f61a5b98e3634",
+                        "cost_hash": "4d8d8300130b665dcd5379056c3626c8b49bc115d5e878e844ceed64467d335b",
+                        "applied_rules": [],
+                        "rule_substitutions": []
+                    }
+                },
+                "message": "Prévia de custo calculada."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3494/preview",
+            "request": {
+                "quantity": "2000"
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "composition": {
+                        "configuration_id": 3494,
+                        "catalog_item_id": 13862,
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "applied_rules": [],
+                        "substitutions": [],
+                        "measures": {
+                            "width_m": "0.9000",
+                            "height_m": "0.5000",
+                            "area_m2": "0.4500"
+                        }
+                    },
+                    "ready": true,
+                    "status": "active",
+                    "blockers": [],
+                    "result": {
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "version": 1,
+                        "status": "active",
+                        "status_label": "Ativa",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand",
+                        "base_unit_label": "Milheiro",
+                        "quantity": "2000.0000",
+                        "setup_batches": 2,
+                        "commercial_unit": "thousand",
+                        "commercial_unit_label": "Milheiro",
+                        "commercial_unit_factor": null,
+                        "commercial_quantity": null,
+                        "totals": {
+                            "materials": "376.2000",
+                            "time": "2060.0000",
+                            "setup": "40.0000",
+                            "setup_stage": "40.0000",
+                            "setup_resource": "0.0000",
+                            "outsourced": "0.0000",
+                            "total": "2476.2000",
+                            "unit_cost": "1.238100"
+                        },
+                        "stages": [
+                            {
+                                "id": 8135,
+                                "sequence": 1,
+                                "label": "Impressão",
+                                "productive_operation_id": 8945,
+                                "operation_code": "OP-FUNC-A",
+                                "operation_name": "Impressão FUNC-A",
+                                "is_outsourced": false,
+                                "outsourced_cost_basis": null,
+                                "outsourced_cost_basis_label": null,
+                                "run_minutes": "1000.0000",
+                                "setup_minutes": "30.0000",
+                                "total_minutes": "1030.0000",
+                                "materials": [
+                                    {
+                                        "id": 6212,
+                                        "material_id": 10414,
+                                        "material_code": "MAT-FUNC-A",
+                                        "material_name": "Chapa MAT-FUNC-A",
+                                        "consumption_mode": "per_unit",
+                                        "consumption_mode_label": "Por unidade produzida",
+                                        "unit": "sheet",
+                                        "unit_label": "Folha",
+                                        "material_unit": "sheet",
+                                        "material_unit_label": "Folha",
+                                        "material_unit_factor": null,
+                                        "declared_quantity": "0.0020",
+                                        "consumed_base_quantity": "4.000000",
+                                        "consumed_material_quantity": "4.000000",
+                                        "consumed_with_waste_quantity": "4.400000",
+                                        "waste_percent": "10.00",
+                                        "unit_cost": "85.5000",
+                                        "cost": "376.2000"
+                                    }
+                                ],
+                                "resources": [
+                                    {
+                                        "id": 8120,
+                                        "productive_resource_id": 11173,
+                                        "code": "REC-FUNC-A",
+                                        "name": "Impressora REC-FUNC-A",
+                                        "is_primary": true,
+                                        "quantity": "1.0000",
+                                        "hourly_cost": "120.0000",
+                                        "minutes": "1030.0000",
+                                        "cost": "2060.0000",
+                                        "fixed_setup_cost": "50.0000",
+                                        "setup_per_batch": "50.0000",
+                                        "setup_cost": "100.0000",
+                                        "setup_cost_charged": false
+                                    }
+                                ],
+                                "materials_cost": "376.2000",
+                                "time_cost": "2060.0000",
+                                "setup_cost": "40.0000",
+                                "setup_cost_declared": "20.0000",
+                                "setup_cost_stage": "40.0000",
+                                "setup_cost_resource": "0.0000",
+                                "setup_cost_mode": "stage",
+                                "setup_cost_mode_label": "Somente custo da etapa",
+                                "setup_breakdown": {
+                                    "mode": "stage",
+                                    "mode_label": "Somente custo da etapa",
+                                    "batches": 2,
+                                    "stage": {
+                                        "declared": true,
+                                        "per_batch": "20.0000",
+                                        "amount": "40.0000",
+                                        "charged": true
+                                    },
+                                    "resources": {
+                                        "per_batch": "50.0000",
+                                        "amount": "100.0000",
+                                        "charged": false,
+                                        "count": 1
+                                    },
+                                    "charged_total": "40.0000",
+                                    "not_charged_total": "100.0000"
+                                },
+                                "outsourced_cost": "0.0000",
+                                "total": "2476.2000"
+                            }
+                        ],
+                        "calculated_at": "2026-11-10T11:32:12+00:00",
+                        "composition_hash": "398b97c6eeb0dd68de5d06a3d3c53260c9b175e748729c00189f61a5b98e3634",
+                        "cost_hash": "7b3dcbe79c31e6d53996672b121562a765ccfefe2a3a4a50d26a31a6c64c4bbe",
+                        "applied_rules": [],
+                        "rule_substitutions": []
+                    }
+                },
+                "message": "Prévia de custo calculada."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3495/preview",
+            "request": {
+                "quantity": "1000"
+            },
+            "status": 200,
+            "response": {
+                "data": {
+                    "composition": {
+                        "configuration_id": 3495,
+                        "catalog_item_id": 13862,
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "applied_rules": [
+                            {
+                                "code": "FUNC01-R1",
+                                "name": "Brilhante usa chapa premium",
+                                "precedence": 1
+                            }
+                        ],
+                        "substitutions": [
+                            {
+                                "stage_sequence": 1,
+                                "from_material_id": 10414,
+                                "to_material_id": 10415,
+                                "rule_code": "FUNC01-R1"
+                            }
+                        ],
+                        "measures": {
+                            "width_m": "0.9000",
+                            "height_m": "0.5000",
+                            "area_m2": "0.4500"
+                        }
+                    },
+                    "ready": true,
+                    "status": "active",
+                    "blockers": [],
+                    "result": {
+                        "technical_sheet_id": 11220,
+                        "technical_sheet_version_id": 15883,
+                        "version": 1,
+                        "status": "active",
+                        "status_label": "Ativa",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand",
+                        "base_unit_label": "Milheiro",
+                        "quantity": "1000.0000",
+                        "setup_batches": 1,
+                        "commercial_unit": "thousand",
+                        "commercial_unit_label": "Milheiro",
+                        "commercial_unit_factor": null,
+                        "commercial_quantity": null,
+                        "totals": {
+                            "materials": "220.0000",
+                            "time": "1030.0000",
+                            "setup": "20.0000",
+                            "setup_stage": "20.0000",
+                            "setup_resource": "0.0000",
+                            "outsourced": "0.0000",
+                            "total": "1270.0000",
+                            "unit_cost": "1.270000"
+                        },
+                        "stages": [
+                            {
+                                "id": 8135,
+                                "sequence": 1,
+                                "label": "Impressão",
+                                "productive_operation_id": 8945,
+                                "operation_code": "OP-FUNC-A",
+                                "operation_name": "Impressão FUNC-A",
+                                "is_outsourced": false,
+                                "outsourced_cost_basis": null,
+                                "outsourced_cost_basis_label": null,
+                                "run_minutes": "500.0000",
+                                "setup_minutes": "15.0000",
+                                "total_minutes": "515.0000",
+                                "materials": [
+                                    {
+                                        "id": 6212,
+                                        "material_id": 10415,
+                                        "material_code": "MAT-FUNC-ALT",
+                                        "material_name": "Chapa MAT-FUNC-ALT",
+                                        "consumption_mode": "per_unit",
+                                        "consumption_mode_label": "Por unidade produzida",
+                                        "unit": "sheet",
+                                        "unit_label": "Folha",
+                                        "material_unit": "sheet",
+                                        "material_unit_label": "Folha",
+                                        "material_unit_factor": null,
+                                        "declared_quantity": "0.0020",
+                                        "consumed_base_quantity": "2.000000",
+                                        "consumed_material_quantity": "2.000000",
+                                        "consumed_with_waste_quantity": "2.200000",
+                                        "waste_percent": "10.00",
+                                        "unit_cost": "100.0000",
+                                        "cost": "220.0000"
+                                    }
+                                ],
+                                "resources": [
+                                    {
+                                        "id": 8120,
+                                        "productive_resource_id": 11173,
+                                        "code": "REC-FUNC-A",
+                                        "name": "Impressora REC-FUNC-A",
+                                        "is_primary": true,
+                                        "quantity": "1.0000",
+                                        "hourly_cost": "120.0000",
+                                        "minutes": "515.0000",
+                                        "cost": "1030.0000",
+                                        "fixed_setup_cost": "50.0000",
+                                        "setup_per_batch": "50.0000",
+                                        "setup_cost": "50.0000",
+                                        "setup_cost_charged": false
+                                    }
+                                ],
+                                "materials_cost": "220.0000",
+                                "time_cost": "1030.0000",
+                                "setup_cost": "20.0000",
+                                "setup_cost_declared": "20.0000",
+                                "setup_cost_stage": "20.0000",
+                                "setup_cost_resource": "0.0000",
+                                "setup_cost_mode": "stage",
+                                "setup_cost_mode_label": "Somente custo da etapa",
+                                "setup_breakdown": {
+                                    "mode": "stage",
+                                    "mode_label": "Somente custo da etapa",
+                                    "batches": 1,
+                                    "stage": {
+                                        "declared": true,
+                                        "per_batch": "20.0000",
+                                        "amount": "20.0000",
+                                        "charged": true
+                                    },
+                                    "resources": {
+                                        "per_batch": "50.0000",
+                                        "amount": "50.0000",
+                                        "charged": false,
+                                        "count": 1
+                                    },
+                                    "charged_total": "20.0000",
+                                    "not_charged_total": "50.0000"
+                                },
+                                "outsourced_cost": "0.0000",
+                                "total": "1270.0000"
+                            }
+                        ],
+                        "calculated_at": "2026-11-10T11:32:12+00:00",
+                        "composition_hash": "594e09d808c983be7579565a535bcaeed4524b171183c71bb443b74b0c1dfd78",
+                        "cost_hash": "c548e5b41fa3896069d8045d14c62c8c5602ecd29af1ad1d2374e4cbbe3590f0",
+                        "applied_rules": [
+                            {
+                                "rule_id": 943,
+                                "code": "FUNC01-R1",
+                                "name": "Brilhante usa chapa premium",
+                                "effect_type": "replace_material",
+                                "precedence": 1,
+                                "destructive": false,
+                                "catalog_item_id": 13862,
+                                "technical_sheet_version_id": 15883,
+                                "condition_type": "attribute_option_is",
+                                "catalog_item_attribute_id": 31049,
+                                "compare_option_id": 22550,
+                                "compare_number_min": null,
+                                "compare_number_max": null,
+                                "compare_boolean": null,
+                                "measure_field": null,
+                                "target_stage_id": null,
+                                "target_material_link_id": 6212,
+                                "stage_key": null,
+                                "value_material_id": 10415,
+                                "value_resource_id": null,
+                                "consumption_source": null,
+                                "value_quantity": null,
+                                "value_unit": null,
+                                "factor_material_unit": null,
+                                "factor_base_unit": null,
+                                "value_minutes": null,
+                                "quantity": null,
+                                "is_primary": null,
+                                "notes": null,
+                                "effect_payload": null,
+                                "condition_option_ids": [],
+                                "condition_observed": {
+                                    "option_id": 22550,
+                                    "value_number": null,
+                                    "value_boolean": null,
+                                    "measure_value": null
+                                }
+                            }
+                        ],
+                        "rule_substitutions": [
+                            {
+                                "rule_code": "FUNC01-R1",
+                                "stage_sequence": 1,
+                                "material_link_id": 6212,
+                                "from_material_id": 10414,
+                                "to_material_id": 10415
+                            }
+                        ]
+                    }
+                },
+                "message": "Prévia de custo calculada."
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/3494",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": {
+                    "id": 3494,
+                    "catalog_item": {
+                        "id": 13862,
+                        "code": "FUNC01-A",
+                        "name": "Placa FUNC01-A",
+                        "unit": "thousand",
+                        "unit_label": "Milheiro",
+                        "status": "active"
+                    },
+                    "technical_sheet": {
+                        "id": 11220,
+                        "code": "FT-FUNC01-A",
+                        "name": "Ficha FT-FUNC01-A",
+                        "version_id": 15883,
+                        "version": 1,
+                        "version_label": "v1",
+                        "version_status": "active",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand"
+                    },
+                    "width_m": "0.9000",
+                    "height_m": "0.5000",
+                    "area_m2": "0.4500",
+                    "choices": [
+                        {
+                            "id": 6623,
+                            "catalog_item_attribute_id": 31049,
+                            "attribute": "Acabamento",
+                            "value_type": "single_select",
+                            "value_type_label": "Seleção única",
+                            "option_id": 22549,
+                            "option": "Fosco",
+                            "value": "Fosco"
+                        },
+                        {
+                            "id": 6624,
+                            "catalog_item_attribute_id": 31050,
+                            "attribute": "Observação",
+                            "value_type": "text",
+                            "value_type_label": "Texto livre",
+                            "option_id": null,
+                            "option": null,
+                            "value": "alterado pela validação"
+                        }
+                    ],
+                    "status": "draft",
+                    "linked_to_quote_item": false,
+                    "archived_at": null,
+                    "created_at": "2026-11-10T11:32:12+00:00",
+                    "updated_at": "2026-11-10T11:32:12+00:00"
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/3494",
+            "request": null,
+            "status": 404,
+            "response": {
+                "message": "Configuração não encontrada.",
+                "code": "configuration.not_found",
+                "errors": {
+                    "id": [
+                        "Configuração não encontrada."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "PUT",
+            "path": "/api/v1/commercial/configurations/3494",
+            "request": {
+                "width_m": "0.9000",
+                "height_m": "0.5000",
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22549
+                    }
+                ]
+            },
+            "status": 404,
+            "response": {
+                "message": "Configuração não encontrada.",
+                "code": "configuration.not_found",
+                "errors": {
+                    "id": [
+                        "Configuração não encontrada."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3494/preview",
+            "request": {
+                "quantity": "1000"
+            },
+            "status": 404,
+            "response": {
+                "message": "Configuração não encontrada.",
+                "code": "configuration.not_found",
+                "errors": {
+                    "id": [
+                        "Configuração não encontrada."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3494/copy",
+            "request": null,
+            "status": 404,
+            "response": {
+                "message": "Configuração não encontrada.",
+                "code": "configuration.not_found",
+                "errors": {
+                    "id": [
+                        "Configuração não encontrada."
+                    ]
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": [],
+                "meta": {
+                    "current_page": 1,
+                    "per_page": 15,
+                    "total": 0,
+                    "last_page": 1,
+                    "from": null,
+                    "to": null
+                }
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations?company_id=42725",
+            "request": null,
+            "status": 200,
+            "response": {
+                "data": [],
+                "meta": {
+                    "current_page": 1,
+                    "per_page": 15,
+                    "total": 0,
+                    "last_page": 1,
+                    "from": null,
+                    "to": null
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations",
+            "request": {
+                "company_id": 42726,
+                "catalog_item_id": 13862,
+                "width_m": "0.9000",
+                "height_m": "0.5000",
+                "choices": [
+                    {
+                        "catalog_item_attribute_id": 31049,
+                        "option_id": 22549
+                    }
+                ]
+            },
+            "status": 201,
+            "response": {
+                "data": {
+                    "id": 3496,
+                    "catalog_item": {
+                        "id": 13862,
+                        "code": "FUNC01-A",
+                        "name": "Placa FUNC01-A",
+                        "unit": "thousand",
+                        "unit_label": "Milheiro",
+                        "status": "active"
+                    },
+                    "technical_sheet": {
+                        "id": 11220,
+                        "code": "FT-FUNC01-A",
+                        "name": "Ficha FT-FUNC01-A",
+                        "version_id": 15883,
+                        "version": 1,
+                        "version_label": "v1",
+                        "version_status": "active",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand"
+                    },
+                    "width_m": "0.9000",
+                    "height_m": "0.5000",
+                    "area_m2": "0.4500",
+                    "choices": [
+                        {
+                            "id": 6627,
+                            "catalog_item_attribute_id": 31049,
+                            "attribute": "Acabamento",
+                            "value_type": "single_select",
+                            "value_type_label": "Seleção única",
+                            "option_id": 22549,
+                            "option": "Fosco",
+                            "value": "Fosco"
+                        }
+                    ],
+                    "status": "draft",
+                    "linked_to_quote_item": false,
+                    "archived_at": null,
+                    "created_at": "2026-11-10T11:32:12+00:00",
+                    "updated_at": "2026-11-10T11:32:12+00:00"
+                },
+                "message": "Configuração de item criada com sucesso."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3494/copy",
+            "request": null,
+            "status": 201,
+            "response": {
+                "data": {
+                    "id": 3497,
+                    "catalog_item": {
+                        "id": 13862,
+                        "code": "FUNC01-A",
+                        "name": "Placa FUNC01-A",
+                        "unit": "thousand",
+                        "unit_label": "Milheiro",
+                        "status": "active"
+                    },
+                    "technical_sheet": {
+                        "id": 11220,
+                        "code": "FT-FUNC01-A",
+                        "name": "Ficha FT-FUNC01-A",
+                        "version_id": 15883,
+                        "version": 1,
+                        "version_label": "v1",
+                        "version_status": "active",
+                        "base_quantity": "1000.0000",
+                        "base_unit": "thousand"
+                    },
+                    "width_m": "0.9000",
+                    "height_m": "0.5000",
+                    "area_m2": "0.4500",
+                    "choices": [
+                        {
+                            "id": 6628,
+                            "catalog_item_attribute_id": 31049,
+                            "attribute": "Acabamento",
+                            "value_type": "single_select",
+                            "value_type_label": "Seleção única",
+                            "option_id": 22549,
+                            "option": "Fosco",
+                            "value": "Fosco"
+                        },
+                        {
+                            "id": 6629,
+                            "catalog_item_attribute_id": 31050,
+                            "attribute": "Observação",
+                            "value_type": "text",
+                            "value_type_label": "Texto livre",
+                            "option_id": null,
+                            "option": null,
+                            "value": "alterado pela validação"
+                        }
+                    ],
+                    "status": "draft",
+                    "linked_to_quote_item": false,
+                    "archived_at": null,
+                    "created_at": "2026-11-10T11:32:12+00:00",
+                    "updated_at": "2026-11-10T11:32:12+00:00"
+                },
+                "message": "Configuração de item copiada com sucesso."
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/commercial/configurations/3494/snapshot",
+            "request": null,
+            "status": 404,
+            "response": {
+                "message": "The route api/v1/commercial/configurations/3494/snapshot could not be found.",
+                "exception": "Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException",
+                "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php",
+                "line": 45,
+                "trace": [
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/RouteCollection.php",
+                        "line": 162,
+                        "function": "handleMatchedRoute",
+                        "class": "Illuminate\\Routing\\AbstractRouteCollection",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 763,
+                        "function": "match",
+                        "class": "Illuminate\\Routing\\RouteCollection",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 750,
+                        "function": "findRoute",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 739,
+                        "function": "dispatchToRoute",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 201,
+                        "function": "dispatch",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 170,
+                        "function": "Illuminate\\Foundation\\Http\\{closure}",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/SecurityHeaders.php",
+                        "line": 13,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\SecurityHeaders",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php",
+                        "line": 37,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\EnsureTokenNotExpired",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/ForceHttps.php",
+                        "line": 19,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\ForceHttps",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+                        "line": 21,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
+                        "line": 31,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+                        "line": 21,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
+                        "line": 51,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
+                        "line": 27,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\ValidatePostSize",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
+                        "line": 110,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
+                        "line": 62,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\HandleCors",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
+                        "line": 58,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\TrustProxies",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
+                        "line": 22,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 127,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 176,
+                        "function": "then",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 145,
+                        "function": "sendRequestThroughRouter",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+                        "line": 1220,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/public/index.php",
+                        "line": 17,
+                        "function": "handleRequest",
+                        "class": "Illuminate\\Foundation\\Application",
+                        "type": "->"
+                    }
+                ]
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/3494/snapshot",
+            "request": null,
+            "status": 404,
+            "response": {
+                "message": "The route api/v1/commercial/configurations/3494/snapshot could not be found.",
+                "exception": "Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException",
+                "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php",
+                "line": 45,
+                "trace": [
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/RouteCollection.php",
+                        "line": 162,
+                        "function": "handleMatchedRoute",
+                        "class": "Illuminate\\Routing\\AbstractRouteCollection",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 763,
+                        "function": "match",
+                        "class": "Illuminate\\Routing\\RouteCollection",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 750,
+                        "function": "findRoute",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 739,
+                        "function": "dispatchToRoute",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 201,
+                        "function": "dispatch",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 170,
+                        "function": "Illuminate\\Foundation\\Http\\{closure}",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/SecurityHeaders.php",
+                        "line": 13,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\SecurityHeaders",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php",
+                        "line": 37,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\EnsureTokenNotExpired",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/ForceHttps.php",
+                        "line": 19,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\ForceHttps",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+                        "line": 21,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
+                        "line": 31,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+                        "line": 21,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
+                        "line": 51,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
+                        "line": 27,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\ValidatePostSize",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
+                        "line": 110,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
+                        "line": 62,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\HandleCors",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
+                        "line": 58,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\TrustProxies",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
+                        "line": 22,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 127,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 176,
+                        "function": "then",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 145,
+                        "function": "sendRequestThroughRouter",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+                        "line": 1220,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/public/index.php",
+                        "line": 17,
+                        "function": "handleRequest",
+                        "class": "Illuminate\\Foundation\\Application",
+                        "type": "->"
+                    }
+                ]
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/commercial/configurations/3494/drift",
+            "request": null,
+            "status": 404,
+            "response": {
+                "message": "The route api/v1/commercial/configurations/3494/drift could not be found.",
+                "exception": "Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException",
+                "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php",
+                "line": 45,
+                "trace": [
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/RouteCollection.php",
+                        "line": 162,
+                        "function": "handleMatchedRoute",
+                        "class": "Illuminate\\Routing\\AbstractRouteCollection",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 763,
+                        "function": "match",
+                        "class": "Illuminate\\Routing\\RouteCollection",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 750,
+                        "function": "findRoute",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+                        "line": 739,
+                        "function": "dispatchToRoute",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 201,
+                        "function": "dispatch",
+                        "class": "Illuminate\\Routing\\Router",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 170,
+                        "function": "Illuminate\\Foundation\\Http\\{closure}",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/SecurityHeaders.php",
+                        "line": 13,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\SecurityHeaders",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php",
+                        "line": 37,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\EnsureTokenNotExpired",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/app/Http/Middleware/ForceHttps.php",
+                        "line": 19,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "App\\Http\\Middleware\\ForceHttps",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+                        "line": 21,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
+                        "line": 31,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+                        "line": 21,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
+                        "line": 51,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
+                        "line": 27,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\ValidatePostSize",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
+                        "line": 110,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
+                        "line": 62,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\HandleCors",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
+                        "line": 58,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Http\\Middleware\\TrustProxies",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
+                        "line": 22,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 209,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                        "line": 127,
+                        "function": "Illuminate\\Pipeline\\{closure}",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 176,
+                        "function": "then",
+                        "class": "Illuminate\\Pipeline\\Pipeline",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+                        "line": 145,
+                        "function": "sendRequestThroughRouter",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+                        "line": 1220,
+                        "function": "handle",
+                        "class": "Illuminate\\Foundation\\Http\\Kernel",
+                        "type": "->"
+                    },
+                    {
+                        "file": "/var/www/html/public/index.php",
+                        "line": 17,
+                        "function": "handleRequest",
+                        "class": "Illuminate\\Foundation\\Application",
+                        "type": "->"
+                    }
+                ]
+            }
+        }
+    ]
+}

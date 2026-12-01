@@ -1,0 +1,236 @@
+{
+  "spec": "GRAF-COM-B2-ORC-02-HOM-01",
+  "mode": "reopen-only (somente leitura)",
+  "generatedAt": "2026-11-25T18:54:05.327Z",
+  "quoteId": 1,
+  "panel": {
+    "panelTitle": "Orçamento #1",
+    "status": "Rascunho",
+    "factStatus": "Rascunho",
+    "factCustomer": "Douglas Jones Lopes",
+    "factCurrency": "BRL",
+    "count": "1",
+    "internalId": "1",
+    "subtotal": "R$ 118.821,43",
+    "total": "R$ 118.821,43",
+    "emptyState": false,
+    "itemError": null,
+    "lookupError": null,
+    "quoteError": null,
+    "restricted": false,
+    "headers": [
+      "Item",
+      "Quantidade",
+      "Custo",
+      "Markup",
+      "Preço unitário",
+      "Total"
+    ],
+    "rows": [
+      [
+        "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)Configuração #1 · custo congelado #131",
+        "1.000",
+        "R$ 91.401,10",
+        "30%",
+        "R$ 118,82143",
+        "R$ 118.821,43"
+      ]
+    ]
+  },
+  "banco": {
+    "quote": [
+      "1",
+      "1",
+      "draft",
+      "BRL",
+      "118821.43",
+      "118821.43"
+    ],
+    "itemCount": "1",
+    "somaTotaisItens": "118821.43",
+    "priceRow": [
+      "30.0000",
+      "118821.43",
+      "118.821430",
+      "1000.0000",
+      "91401.1000"
+    ]
+  },
+  "findings": [
+    {
+      "step": "v1",
+      "title": "V1 — entrada do orçamento carrega com as dependências de formulário",
+      "assertions": [
+        {
+          "label": "título da página",
+          "ok": true,
+          "actual": "Orçamentos",
+          "expected": "Orçamentos"
+        },
+        {
+          "label": "cartão de abertura do rascunho presente",
+          "ok": true,
+          "actual": true
+        },
+        {
+          "label": "botão de abertura habilitado",
+          "ok": true,
+          "actual": "habilitado"
+        },
+        {
+          "label": "seletor de cliente habilitado (clientes carregados)",
+          "ok": true,
+          "actual": "habilitado"
+        },
+        {
+          "label": "cartão de consulta presente, com campo e botão habilitados",
+          "ok": true,
+          "actual": {
+            "card": true,
+            "input": true,
+            "submit": "habilitado"
+          }
+        },
+        {
+          "label": "nenhum orçamento em foco ainda",
+          "ok": true,
+          "actual": false
+        },
+        {
+          "label": "formulário de item ausente sem rascunho aberto",
+          "ok": true,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "step": "r1",
+      "title": "R1 — releitura do rascunho pelo identificador interno (somente leitura)",
+      "assertions": [
+        {
+          "label": "consulta habilitada na entrada",
+          "ok": true,
+          "actual": true
+        },
+        {
+          "label": "nenhum orçamento em foco antes da consulta",
+          "ok": true,
+          "actual": false
+        },
+        {
+          "label": "identificador digitado",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "orçamento reaberto na tela",
+          "ok": true,
+          "actual": true
+        },
+        {
+          "label": "HTTP do GET de releitura",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "identificador interno na tela = banco",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "situação na tela = status do banco",
+          "ok": true,
+          "actual": {
+            "tela": "Rascunho",
+            "banco": "draft"
+          }
+        },
+        {
+          "label": "moeda do orçamento",
+          "ok": true,
+          "actual": {
+            "tela": "BRL",
+            "banco": "BRL"
+          }
+        },
+        {
+          "label": "contagem de itens na tela = banco",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "subtotal na tela = subtotal do banco",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "total na tela = total do banco",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "subtotal do banco = soma dos totais congelados",
+          "ok": true,
+          "actual": {
+            "subtotal": "118821.43",
+            "somaItens": "118821.43"
+          }
+        },
+        {
+          "label": "quantidade na tela = quantidade congelada",
+          "ok": true,
+          "actual": "1.000",
+          "expected": "1.000"
+        },
+        {
+          "label": "custo na tela = result.totals.total congelado",
+          "ok": true,
+          "actual": "R$ 91.401,10",
+          "expected": "R$ 91.401,10"
+        },
+        {
+          "label": "markup na tela = markup congelado",
+          "ok": true,
+          "actual": "30%",
+          "expected": "30%"
+        },
+        {
+          "label": "unitário na tela = preço congelado",
+          "ok": true,
+          "actual": "R$ 118,82143",
+          "expected": "R$ 118,82143"
+        },
+        {
+          "label": "total da linha na tela = preço congelado",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "sem erro na tela",
+          "ok": true,
+          "actual": null
+        }
+      ]
+    }
+  ],
+  "hygiene": {
+    "writes": [
+      "POST http://127.0.0.1:8090/api/v1/auth/login"
+    ],
+    "unexpectedWrites": [],
+    "consoleErrors": []
+  },
+  "totals": {
+    "assertions": 18,
+    "passed": 18,
+    "failed": 0,
+    "failedAssertions": []
+  }
+}

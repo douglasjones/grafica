@@ -1,0 +1,143 @@
+S1-01|GET /configurations sem token — status HTTP|401|401|pass
+S1-admin_a-http|GET /permissions (admin_a) — status HTTP|200|200|pass
+S1-admin_a-view|capacidade view de admin_a|true|true|pass
+S1-admin_a-create|capacidade create de admin_a|true|true|pass
+S1-admin_a-update|capacidade update de admin_a|true|true|pass
+S1-view_a-http|GET /permissions (view_a) — status HTTP|200|200|pass
+S1-view_a-view|capacidade view de view_a|true|true|pass
+S1-view_a-create|capacidade create de view_a|false|false|pass
+S1-view_a-update|capacidade update de view_a|false|false|pass
+S1-none_a-http|GET /permissions (none_a) — status HTTP|403|403|pass
+S1-08|POST /configurations sem create (view_a) — status HTTP|403|403|pass
+S1-09|GET /configurations sem view (none_a) — status HTTP|403|403|pass
+S1-10|POST /{id}/preview sem update (view_a) — status HTTP|403|403|pass
+S1-11|POST /{id}/copy sem create (none_a) — status HTTP|403|403|pass
+S1-12|GET /options sem view (none_a) — status HTTP|403|403|pass
+S2-01|GET /configurations antes de criar — status HTTP|200|200|pass
+S2-02|meta.total antes de criar|0|0|pass
+S2-03|data antes de criar|[]|[]|pass
+S2-04|GET /options — status HTTP|200|200|pass
+S2-05|itens configuráveis (sem o item sem ficha)|["FUNC01-A","FUNC01-D","FUNC01-Z"]|["FUNC01-A","FUNC01-D","FUNC01-Z"]|pass
+S2-06|versões ativas do item A|1|1|pass
+S2-07|versão que o POST vai pinar|15883|15883|pass
+S2-08|atributos do item A|5|5|pass
+S2-09|opções do atributo Acabamento|["Fosco","Brilhante"]|["Fosco","Brilhante"]|pass
+S2-10|Acabamento é obrigatório|true|true|pass
+S3-01|POST /configurations — status HTTP|201|201|pass
+S3-02|situação inicial|"draft"|"draft"|pass
+S3-03|vínculo com orçamento|false|false|pass
+S3-04|versão pinada (id)|15883|15883|pass
+S3-05|versão pinada difere do rascunho v2 (id 15884)|true|true|pass
+S3-06|número da versão pinada|1|1|pass
+S3-07|situação da versão pinada|"active"|"active"|pass
+S3-08|item configurado|"FUNC01-A"|"FUNC01-A"|pass
+S3-09|área derivada (0,9 × 0,5)|"0.4500"|"0.4500"|pass
+S3-10|escolhas gravadas|4|4|pass
+S3-11|valor da escolha por opção|"Fosco"|"Fosco"|pass
+S3-12|DB: empresa da configuração|42725|42725|pass
+S3-13|DB: versão pinada|15883|15883|pass
+S3-14|DB: situação|"draft"|"draft"|pass
+S3-15|POST item sem versão ativa — status HTTP|422|422|pass
+S3-16|código do item sem versão ativa|"configuration.item_without_active_version"|"configuration.item_without_active_version"|pass
+S3-17|POST item de outra empresa — status HTTP|404|404|pass
+S3-18|código do item de outra empresa|"configuration.item_not_found"|"configuration.item_not_found"|pass
+S3-19|POST sem escolha obrigatória — status HTTP|422|422|pass
+S3-20|código da escolha obrigatória ausente|"configuration.required_choice_missing"|"configuration.required_choice_missing"|pass
+S3-21|POST com opção de outro atributo — status HTTP|422|422|pass
+S3-22|código da opção estrangeira|"configuration.choice_foreign_option"|"configuration.choice_foreign_option"|pass
+S3-23|POST com medida inválida (camada 1) — status HTTP|422|422|pass
+S3-24|erro aponta o campo width_m|true|true|pass
+S3-25|DB: nenhuma configuração extra depois das recusas|1|1|pass
+S4-01|GET /{id} — status HTTP|200|200|pass
+S4-02|id devolvido|3494|3494|pass
+S4-03|escolhas devolvidas|4|4|pass
+S4-04|área derivada|"0.4500"|"0.4500"|pass
+S4-05|versão pinada no detalhe|15883|15883|pass
+S4-06|largura devolvida|"0.9000"|"0.9000"|pass
+S4-07|altura devolvida|"0.5000"|"0.5000"|pass
+S4-08|GET /{id} inexistente — status HTTP|404|404|pass
+S4-09|código da configuração inexistente|"configuration.not_found"|"configuration.not_found"|pass
+S5-01|PUT /{id} — status HTTP|200|200|pass
+S5-02|mensagem de alteração|"Configuração de item atualizada com sucesso."|"Configuração de item atualizada com sucesso."|pass
+S5-03|escolhas após substituição integral|2|2|pass
+S5-04|item não muda pelo payload|"FUNC01-A"|"FUNC01-A"|pass
+S5-05|versão pinada não muda pelo payload|15883|15883|pass
+S5-06|situação continua draft|"draft"|"draft"|pass
+S5-07|PUT com escolha incoerente — status HTTP|422|422|pass
+S5-08|código da escolha incoerente|"configuration.choice_foreign_option"|"configuration.choice_foreign_option"|pass
+S5-09|DB: versão pinada preservada|15883|15883|pass
+S5-10|DB: escolhas persistidas depois da recusa|2|2|pass
+S6-01|POST /configurations (acabamento Brilhante) — status HTTP|201|201|pass
+S6-02|POST /{id}/preview (Fosco, Q=1.000) — status HTTP|200|200|pass
+S6-03|ready|true|true|pass
+S6-04|situação da versão no envelope|"active"|"active"|pass
+S6-05|bloqueios|[]|[]|pass
+S6-06|versão usada|1|1|pass
+S6-07|quantidade calculada|"1000.0000"|"1000.0000"|pass
+S6-08|lotes de preparação|1|1|pass
+S6-09|material|"188.1000"|"188.1000"|pass
+S6-10|tempo|"1030.0000"|"1030.0000"|pass
+S6-11|preparação declarada|"20.0000"|"20.0000"|pass
+S6-12|total|"1238.1000"|"1238.1000"|pass
+S6-13|custo unitário|"1.238100"|"1.238100"|pass
+S6-14|nenhuma regra aplicada (Fosco)|[]|[]|pass
+S6-15|nenhuma substituição (Fosco)|[]|[]|pass
+S6-16|POST /{id}/preview (Fosco, Q=500) — status HTTP|200|200|pass
+S6-17|material em Q=500|"94.0500"|"94.0500"|pass
+S6-18|tempo em Q=500|"530.0000"|"530.0000"|pass
+S6-19|total em Q=500|"644.0500"|"644.0500"|pass
+S6-20|custo unitário em Q=500 (lote parcial)|"1.288100"|"1.288100"|pass
+S6-21|lotes em Q=500|1|1|pass
+S6-22|POST /{id}/preview (Fosco, Q=2.000) — status HTTP|200|200|pass
+S6-23|material em Q=2.000|"376.2000"|"376.2000"|pass
+S6-24|tempo em Q=2.000 (2 lotes)|"2060.0000"|"2060.0000"|pass
+S6-25|preparação em Q=2.000 (2 lotes)|"40.0000"|"40.0000"|pass
+S6-26|total em Q=2.000|"2476.2000"|"2476.2000"|pass
+S6-27|custo unitário em Q=2.000|"1.238100"|"1.238100"|pass
+S6-28|lotes em Q=2.000|2|2|pass
+S6-29|POST /{id}/preview (Brilhante, Q=1.000) — status HTTP|200|200|pass
+S6-30|regra condicional aplicada|["FUNC01-R1"]|["FUNC01-R1"]|pass
+S6-31|material substituído na composição|1|1|pass
+S6-32|material de origem da substituição|10414|10414|pass
+S6-33|material de destino da substituição|10415|10415|pass
+S6-34|material com o custo alternativo (R$ 100,00)|"220.0000"|"220.0000"|pass
+S6-35|total com o material alternativo|"1270.0000"|"1270.0000"|pass
+S6-36|custo unitário com o material alternativo|"1.270000"|"1.270000"|pass
+S6-37|envelope do motor devolve a substituição aplicada também em result|10415|10415|pass
+S6-38-configurations|prévia não altera configurations|2|2|pass
+S6-38-choices|prévia não altera choices|4|4|pass
+S6-38-snapshots|prévia não altera snapshots|0|0|pass
+S6-38-audit|prévia não altera audit|7|7|pass
+S6-38-stage_materials|prévia não altera stage_materials|4|4|pass
+S6-38-version_digest|prévia não altera version_digest|"bbc63d48c858f7e0487bb6762d61529b"|"bbc63d48c858f7e0487bb6762d61529b"|pass
+S6-38-configuration_digest|prévia não altera configuration_digest|"6e8c3b4f5c651c2e70e812f5cfa17a85"|"6e8c3b4f5c651c2e70e812f5cfa17a85"|pass
+S6-39|configuração segue draft depois das prévias|"draft"|"draft"|pass
+S6-40|escolhas intactas depois das prévias|2|2|pass
+S7-01|GET /{id} de A com token de B — status HTTP|404|404|pass
+S7-02|código do isolamento de leitura|"configuration.not_found"|"configuration.not_found"|pass
+S7-03|PUT /{id} de A com token de B — status HTTP|404|404|pass
+S7-04|POST /{id}/preview de A com token de B — status HTTP|404|404|pass
+S7-05|POST /{id}/copy de A com token de B — status HTTP|404|404|pass
+S7-06|GET /configurations com token de B — status HTTP|200|200|pass
+S7-07|listagem de B não vê configuração de A|0|0|pass
+S7-08|company_id na query não fura o isolamento|0|0|pass
+S7-09|POST com company_id forjado no corpo — status HTTP|201|201|pass
+S7-10|DB: empresa do token, não a do corpo|42725|42725|pass
+S7-11|DB: nenhuma configuração gravada na empresa B|0|0|pass
+S7-12|DB: escolhas da configuração de A intactas depois das tentativas|2|2|pass
+S8-01|POST /{id}/copy — status HTTP|201|201|pass
+S8-02|mensagem da cópia|"Configuração de item copiada com sucesso."|"Configuração de item copiada com sucesso."|pass
+S8-03|a cópia é um registro novo|true|true|pass
+S8-04|situação da cópia|"draft"|"draft"|pass
+S8-05|escolhas copiadas|2|2|pass
+S8-06|versão pinada herdada|15883|15883|pass
+S8-07|cópia sem vínculo com orçamento|false|false|pass
+S8-08|DB: uma configuração a mais|4|4|pass
+S8-09|auditoria da cópia registrada|true|true|pass
+S8-10|auditoria guarda a origem da cópia|3494|3494|pass
+S9-01|rotas publicadas|["GET api\/v1\/commercial\/configurations","GET api\/v1\/commercial\/configurations\/options","GET api\/v1\/commercial\/configurations\/permissions","GET api\/v1\/commercial\/configurations\/{id}","POST api\/v1\/commercial\/configurations","POST api\/v1\/commercial\/configurations\/{id}\/copy","POST api\/v1\/commercial\/configurations\/{id}\/preview","PUT api\/v1\/commercial\/configurations\/{id}"]|["GET api\/v1\/commercial\/configurations","GET api\/v1\/commercial\/configurations\/options","GET api\/v1\/commercial\/configurations\/permissions","GET api\/v1\/commercial\/configurations\/{id}","POST api\/v1\/commercial\/configurations","POST api\/v1\/commercial\/configurations\/{id}\/copy","POST api\/v1\/commercial\/configurations\/{id}\/preview","PUT api\/v1\/commercial\/configurations\/{id}"]|pass
+S9-02|POST /{id}/snapshot (fora de alcance) — status HTTP|404|404|pass
+S9-03|GET /{id}/snapshot (fora de alcance) — status HTTP|404|404|pass
+S9-04|GET /{id}/drift (fora de alcance) — status HTTP|404|404|pass
+S9-05|rotas comerciais observadas|"(observado)"|["GET api\/v1\/commercial\/configurations","GET api\/v1\/commercial\/configurations\/options","GET api\/v1\/commercial\/configurations\/permissions","GET api\/v1\/commercial\/configurations\/{id}","POST api\/v1\/commercial\/configurations","POST api\/v1\/commercial\/configurations\/{id}\/copy","POST api\/v1\/commercial\/configurations\/{id}\/preview","PUT api\/v1\/commercial\/configurations\/{id}"]|pass
+S9-06|nenhuma rota de snapshot, drift ou DELETE publicada|true|true|pass

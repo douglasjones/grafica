@@ -12,12 +12,23 @@ import {
 import IconActionButton from '@/components/ui/IconActionButton';
 import SearchableSelect, { type SearchableSelectOption } from '@/components/ui/SearchableSelect';
 import {
+  formatTechnicalSheetMoney,
   TECHNICAL_SHEET_CONSUMPTION_MODE_OPTIONS,
   technicalSheetUnitDimensionLabel,
   type TechnicalSheetCalculationBlocker,
   type TechnicalSheetConsumptionMode,
   type TechnicalSheetFormOptions,
+  type TechnicalSheetSetupCostMode,
 } from '@/services/technicalSheetService';
+import {
+  declaredSetupCostMoney,
+  normalizeSetupCostMode,
+  readSetupCostResources,
+  setupCostModeChargesDeclaredCost,
+  setupCostModeChargesResourceCost,
+  setupCostModeOptions,
+  type SetupCostResourceInput,
+} from './technicalSheetSetupCost';
 
 /**
  * Estado de edição de uma etapa do roteiro (SPEC GRAF-BASE-04.B, §6.4-B).
@@ -29,9 +40,17 @@ export type StageResourceRow = {
   key: string;
   id: number | null;
   productiveResourceId: string;
+  /** Multiplicidade do vínculo (quantas unidades do recurso por lote/execução). */
   quantity: string;
   isPrimary: boolean;
   notes: string;
+  /**
+   * GRAF-BASE-04.R13-F2: espelho de leitura do custo fixo de preparação que veio
+   * na versão carregada. `null` = recurso ainda não salvo (o valor é resolvido
+   * pela lista de opções). Não vai ao payload: o vínculo continua enviando só o
+   * id e a quantidade.
+   */
+  fixedSetupCost: string | null;
 };
 
 export type StageMaterialRow = {
@@ -63,6 +82,12 @@ export type StageFormState = {
   label: string;
   setupTimeMinutes: string;
   setupCost: string;
+  /**
+   * GRAF-BASE-04.R13-F2: origem do custo de preparação (`stage`, `resource`,
+   * `stage_plus_resource`). Sempre enviada; o padrão da etapa nova é `stage`,
+   * o mesmo legado que o servidor aplica a dado sem modalidade.
+   */
+  setupCostMode: TechnicalSheetSetupCostMode;
   runTimeMinutes: string;
   isParallelizable: boolean;
   isOutsourced: boolean;
@@ -208,6 +233,7 @@ export default function TechnicalSheetStageCard({
           quantity: '1',
           isPrimary: stage.resources.length === 0,
           notes: '',
+          fixedSetupCost: null,
         },
       ],
     });
@@ -237,6 +263,7 @@ export default function TechnicalSheetStageCard({
           quantity: '1',
           isPrimary: true,
           notes: '',
+          fixedSetupCost: null,
         },
       ],
     });
@@ -411,6 +438,116 @@ const plural = (count: number, singular: string, pluralForm: string): string =>
     ? stage.resources.findIndex((row) => row.key === primaryResource.key)
     : -1;
 
+  /**
+   * GRAF-BASE-04.R13-F2: a modalidade decide qual preparação entra no lote.
+   * `normalizeSetupCostMode` mantém resposta sem o campo exatamente como antes
+   * (`stage`), então versão antiga abre sem prometer cobrança nova.
+   */
+  const setupCostMode = normalizeSetupCostMode(stage.setupCostMode);
+  const chargesDeclaredSetupCost = setupCostModeChargesDeclaredCost(setupCostMode);
+  const chargesResourceSetupCost = setupCostModeChargesResourceCost(setupCostMode);
+
+  /**
+   * Custo fixo por lote dos vínculos: o espelho carregado da versão vence (um
+   * recurso hoje inativo continua legível) e a lista de ativos responde pelo
+   * vínculo novo. A multiplicidade é a do próprio vínculo — a mesma do motor.
+   */
+  const setupReading = readSetupCostResources(
+    stage.resources
+      .filter((row) => row.productiveResourceId !== '')
+      .map<SetupCostResourceInput>((row) => {
+        const option = options.resources.find(
+          (resource) => String(resource.id) === row.productiveResourceId,
+        );
+
+        return {
+          key: row.key,
+          name: option?.name ?? `Recurso #${row.productiveResourceId}`,
+          quantity: row.quantity,
+          fixedSetupCost: row.fixedSetupCost ?? option?.fixed_setup_cost ?? null,
+        };
+      }),
+  );
+
+  const setupZeroCostNames = setupReading.zeroCostRows.map((row) => row.name).join(', ');
+
+  /**
+   * Leitura por lote dos recursos vinculados. É apresentação: o total mostrado
+   * não é enviado à API e não substitui o cálculo do servidor (§9.5).
+   */
+  const setupCostResourcesBlock = (
+    <>
+      {stage.resources.length === 0 ? (
+        <p className="form-hint" style={{ margin: '14px 0 0' }}>
+          {chargesResourceSetupCost
+            ? 'Nenhum recurso vinculado: esta modalidade não soma custo de preparação de recurso ao lote.'
+            : 'Vincule o recurso principal para ver o custo fixo de preparação dele por lote.'}
+        </p>
+      ) : (
+        <div className="stage-setup-cost-resources">
+          <h6 className="stage-setup-cost-subtitle">
+            Custo fixo dos recursos por lote
+            <span className="stage-setup-cost-subtitle-hint">
+              {chargesResourceSetupCost
+                ? 'soma cobrada nesta modalidade'
+                : 'informativo — não cobrado nesta modalidade'}
+            </span>
+          </h6>
+
+          <ul className="stage-setup-cost-list">
+            {setupReading.rows.map((row) => (
+              <li key={row.key} className="stage-setup-cost-row">
+                <span className="stage-setup-cost-name">{row.name}</span>
+                {row.perBatch === null ? (
+                  <span className="stage-setup-cost-math">
+                    custo fixo de preparação não disponível
+                  </span>
+                ) : (
+                  <span className="stage-setup-cost-math">
+                    R$ {formatTechnicalSheetMoney(row.fixedSetupCost)} × {row.multiplicity} ={' '}
+                    <strong>R$ {formatTechnicalSheetMoney(row.perBatch)}</strong>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          {setupReading.rows.length === 0 ? (
+            <p className="form-hint" style={{ margin: '8px 0 0' }}>
+              Selecione o recurso para ver o custo fixo de preparação dele por lote.
+            </p>
+          ) : null}
+
+          {setupReading.rows.length > 1 && setupReading.perBatchTotal !== null ? (
+            <p className="stage-setup-cost-total">
+              Total dos recursos por lote:{' '}
+              <strong>R$ {formatTechnicalSheetMoney(setupReading.perBatchTotal)}</strong>
+            </p>
+          ) : null}
+
+          {setupReading.hasUnknownCost ? (
+            <p className="form-hint" style={{ margin: '8px 0 0' }}>
+              Recurso sem custo fixo conhecido (possivelmente inativo no cadastro): confira o
+              valor no cadastro do recurso.
+            </p>
+          ) : null}
+        </div>
+      )}
+
+      {chargesResourceSetupCost && setupReading.zeroCostRows.length > 0 ? (
+        <p className="stage-setup-cost-warning" role="status">
+          <ExclamationTriangleIcon className="bi" aria-hidden="true" />
+          <span>
+            {setupZeroCostNames}: custo fixo de preparação R$ 0,00 no cadastro do recurso —{' '}
+            {setupReading.zeroCostRows.length === 1
+              ? 'não acrescenta custo ao lote nesta modalidade.'
+              : 'não acrescentam custo ao lote nesta modalidade.'}
+          </span>
+        </p>
+      ) : null}
+    </>
+  );
+
   return (
     <div
       id={`stage-card-${stage.key}`}
@@ -551,26 +688,6 @@ const plural = (count: number, singular: string, pluralForm: string): string =>
           </div>
 
           <div className="form-group">
-            <label className="form-label" htmlFor={`stage-setup-cost-${stage.key}`}>
-              Custo fixo de preparação (R$)
-            </label>
-            <input
-              id={`stage-setup-cost-${stage.key}`}
-              type="text"
-              inputMode="decimal"
-              className="form-input"
-              value={stage.setupCost}
-              disabled={readOnly}
-              onChange={(event) => update({ setupCost: event.target.value })}
-            />
-            {errorFor('setup_cost') ? (
-              <span className="form-hint" style={{ color: 'var(--danger)' }}>
-                {errorFor('setup_cost')}
-              </span>
-            ) : null}
-          </div>
-
-          <div className="form-group">
             <label className="form-label" htmlFor={`stage-run-time-${stage.key}`}>
               Execução por unidade (min)
             </label>
@@ -590,6 +707,98 @@ const plural = (count: number, singular: string, pluralForm: string): string =>
               </span>
             ) : null}
           </div>
+        </div>
+
+        {/* GRAF-BASE-04.R13-F2: a modalidade decide qual custo de preparação entra no lote. */}
+        <div
+          className="stage-block"
+          id={`stage-setup-cost-block-${stage.key}`}
+          style={{ marginTop: '16px' }}
+        >
+          <div className="stage-block-header">
+            <h5 className="stage-block-title">Custo de preparação do lote</h5>
+            <span className="stage-block-meta">cobrado uma vez por lote</span>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-group">
+              <label className="form-label" htmlFor={`stage-setup-cost-mode-${stage.key}`}>
+                De onde sai o custo de preparação
+              </label>
+              <select
+                id={`stage-setup-cost-mode-${stage.key}`}
+                className="form-select"
+                value={setupCostMode}
+                disabled={readOnly}
+                onChange={(event) =>
+                  update({ setupCostMode: event.target.value as TechnicalSheetSetupCostMode })
+                }
+              >
+                {setupCostModeOptions(options).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <span className="form-hint" id={`stage-setup-cost-mode-hint-${stage.key}`}>
+                {chargesResourceSetupCost
+                  ? 'Soma o custo fixo cadastrado em cada recurso vinculado, multiplicado pela quantidade do vínculo.'
+                  : 'Usa somente o valor declarado aqui na etapa.'}
+              </span>
+              {errorFor('setup_cost_mode') ? (
+                <span className="form-hint" style={{ color: 'var(--danger)' }}>
+                  {errorFor('setup_cost_mode')}
+                </span>
+              ) : null}
+            </div>
+
+            {chargesDeclaredSetupCost ? (
+              <div className="form-group">
+                <label className="form-label" htmlFor={`stage-setup-cost-${stage.key}`}>
+                  Custo fixo da etapa (R$)
+                  <span className="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id={`stage-setup-cost-${stage.key}`}
+                  type="text"
+                  inputMode="decimal"
+                  className="form-input"
+                  value={stage.setupCost}
+                  disabled={readOnly}
+                  onChange={(event) => update({ setupCost: event.target.value })}
+                />
+                <span className="form-hint">
+                  Valor por lote. Exigido nesta modalidade: sem ele a etapa fica pendente de cálculo.
+                </span>
+                {errorFor('setup_cost') ? (
+                  <span className="form-hint" style={{ color: 'var(--danger)' }}>
+                    {errorFor('setup_cost')}
+                  </span>
+                ) : null}
+              </div>
+            ) : (
+              <div className="form-group">
+                <span className="form-label">Custo fixo da etapa (R$)</span>
+                <p
+                  className="form-hint"
+                  id={`stage-setup-cost-not-charged-${stage.key}`}
+                  style={{ margin: 0 }}
+                >
+                  Não cobrado nesta modalidade.{' '}
+                  {stage.setupCost.trim() === ''
+                    ? 'Nenhum valor declarado.'
+                    : `Valor declarado mantido em R$ ${formatTechnicalSheetMoney(declaredSetupCostMoney(stage.setupCost))} — volta a valer se a modalidade mudar.`}
+                </p>
+                {errorFor('setup_cost') ? (
+                  <span className="form-hint" style={{ color: 'var(--danger)' }}>
+                    {errorFor('setup_cost')}
+                  </span>
+                ) : null}
+              </div>
+            )}
+          </div>
+
+          {setupCostResourcesBlock}
         </div>
 
         <p className="form-hint" style={{ margin: '10px 0 0' }}>
@@ -628,6 +837,8 @@ const plural = (count: number, singular: string, pluralForm: string): string =>
                     onChange={(value) =>
                       updateResource(primaryResource.key, {
                         productiveResourceId: value === null ? '' : String(value),
+                        /** R13-F2: troca de recurso descarta o espelho do custo fixo. */
+                        fixedSetupCost: null,
                       })
                     }
                   />
@@ -912,6 +1123,8 @@ const plural = (count: number, singular: string, pluralForm: string): string =>
                                 updateResource(row.key, {
                                   productiveResourceId:
                                     value === null ? '' : String(value),
+                                  /** R13-F2: troca de recurso descarta o espelho do custo fixo. */
+                                  fixedSetupCost: null,
                                 })
                               }
                             />

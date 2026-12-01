@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "OK V0.login-real",
+    "OK V0.expectativa-da-api",
+    "OK V1.descricao-da-secao",
+    "OK V2.colunas-preservadas",
+    "OK V3.ids-distintos",
+    "OK V4.acao-textual-abrir",
+    "OK V5.abrir-leva-ao-id-correto",
+    "OK V6.detalhe-titulo-configuracao",
+    "OK V7.sem-copiada-de",
+    "OK V8.duas-linhas-duas-rotas",
+    "OK R1.nao-escreve-e-dados-preservados"
+  ],
+  "summary": {
+    "checks": 11,
+    "passed": 11,
+    "failed": []
+  },
+  "apiErrors": [],
+  "consoleErrors": []
+}

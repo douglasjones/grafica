@@ -1,0 +1,142 @@
+--- /tmp/p04/ItemCostRuleService.reversed.php	2026-11-10 14:07:06
++++ app/Modules/Commercial/Services/ItemCostRuleService.php	2026-11-10 14:07:01
+@@ -13,6 +13,7 @@
+ use App\Modules\TechnicalSheets\Models\TechnicalSheetStageMaterial;
+ use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
+ use App\Services\Audit\AuditLogService;
++use Illuminate\Database\QueryException;
+ use Illuminate\Http\Request;
+ use Illuminate\Support\Arr;
+ use Illuminate\Support\Facades\DB;
+@@ -76,6 +77,30 @@
+  * `PUT` **preserva** o estado lido do banco. Ligar/desligar é `CB1-E11`, com
+  * rota própria — aceitar o campo aqui criaria duas verdades sobre o mesmo
+  * estado.
++ *
++ * ## `P04` — a corrida de `precedence` não vira `500`
++ *
++ * A conferência de precedência do {@see CostRuleValidator} é um `EXISTS` **sem
++ * lock**: entre ela e o `INSERT`/`UPDATE` cabe outra requisição, e a garantia
++ * real é o índice `unique`
++ * `item_cost_effect_rules_company_item_version_precedence_unique`. Quando a
++ * segunda escrita chega ao índice, o `MySQL` devolve `1062` e o
++ * `Illuminate\Database\UniqueConstraintViolationException` subia sem tradução:
++ * `500` com `SQLSTATE` no corpo, para uma condição que §8.2 linha 15 e §11.1
++ * nomeiam (`422 configuration.rule_precedence_duplicated`).
++ *
++ * {@see self::saveOrPrecedenceConflict()} traduz **exatamente** essa violação —
++ * `SQLSTATE 23000` **e** o nome do índice de precedência na mensagem — e
++ * reescreve o código porque o serviço é o único ponto que conhece a
++ * precedência pedida (o validador já passou, então ele não tem como saber que
++ * falhou). Tudo o mais continua subindo: `P04-F01` registra que a duplicidade
++ * de `code`, por exemplo, segue sem tradução, e disfarçá-la de conflito de
++ * precedência mandaria o gestor corrigir o campo errado.
++ *
++ * Não é `409`: §11.1 reserva `409` a `locked` (versão ativa) e a
++ * `rule_conflict` pertence à **avaliação** (`D-7`). A condição aqui é a mesma
++ * do caminho sequencial que já responde `422` desde o F4-HTTP-02 — a única
++ * diferença é **quem** detectou.
+  */
+ class ItemCostRuleService
+ {
+@@ -88,6 +113,14 @@
+         'updated_by',
+     ];
+ 
++    /**
++     * Índice que garante a precedência única no escopo item+versão.
++     *
++     * Vem da migration `2026_11_05_120200_create_item_cost_effect_rules_table`;
++     * é o critério que separa **esta** violação de qualquer outra integridade.
++     */
++    private const PRECEDENCE_UNIQUE_INDEX = 'item_cost_effect_rules_company_item_version_precedence_unique';
++
+     public function __construct(
+         private readonly CostRuleValidator $validator,
+         private readonly AuditLogService $auditLogService,
+@@ -127,7 +160,7 @@
+         return DB::transaction(function () use ($companyId, $normalized, $scope, $optionIds, $userId, $request): ItemCostEffectRule {
+             $rule = new ItemCostEffectRule();
+             $rule->fill(array_merge($normalized, $scope, ['is_active' => true]));
+-            $rule->save();
++            $this->saveOrPrecedenceConflict($rule);
+ 
+             $this->syncOptions($rule, $optionIds);
+ 
+@@ -200,7 +233,7 @@
+ 
+         return DB::transaction(function () use ($companyId, $rule, $normalized, $optionIds, $userId, $request, $before): ItemCostEffectRule {
+             $rule->fill($normalized);
+-            $rule->save();
++            $this->saveOrPrecedenceConflict($rule);
+ 
+             $this->syncOptions($rule, $optionIds);
+ 
+@@ -481,8 +514,67 @@
+         }
+ 
+         return $existing === null || $this->integer($existing->{$field}) !== $id;
++    }
++
++    // ---------------------------------------------------------------------
++    // `P04` — corrida de `precedence` (violação do índice único)
++    // ---------------------------------------------------------------------
++
++    /**
++     * Persiste a regra traduzindo **apenas** a corrida de `precedence` (`P04`).
++     *
++     * O `INSERT`/`UPDATE` é a última linha de defesa da unicidade: o validador
++     * conferiu com `EXISTS` **sem lock** e a concorrência pode ter ocupado a
++     * precedência entre a conferência e a escrita. Quando o índice recusa, o
++     * erro chega aqui como `Illuminate\Database\UniqueConstraintViolationException`
++     * (subclasse de {@see QueryException}) e é reescrito no envelope de §11.3 —
++     * o **mesmo** `422 configuration.rule_precedence_duplicated` que o caminho
++     * sequencial devolve, com `errors.precedence` e a mensagem de §8.2 linha 15.
++     *
++     * A mensagem usa a precedência **pedida** (a do model, já preenchido), e não
++     * um id: é o valor que a tela precisa para destacar o campo.
++     *
++     * @throws ItemConfigurationException `422 configuration.rule_precedence_duplicated`
++     * @throws QueryException qualquer outra violação de integridade, intacta
++     */
++    private function saveOrPrecedenceConflict(ItemCostEffectRule $rule): void
++    {
++        try {
++            $rule->save();
++        } catch (QueryException $exception) {
++            if (! $this->isPrecedenceUniqueViolation($exception)) {
++                throw $exception;
++            }
++
++            throw ItemConfigurationException::forCode(
++                ItemCostCodes::RULE_PRECEDENCE_DUPLICATED,
++                'precedence',
++                ['{n}' => (string) $rule->precedence]
++            );
++        }
+     }
+ 
++    /**
++     * `true` **só** para `SQLSTATE 23000` do índice de precedência.
++     *
++     * Duas condições, ambas necessárias: o estado (`23000`, com recurso a
++     * `getCode()` porque `errorInfo` depende do driver) e o nome do índice na
++     * mensagem do MySQL (`for key '..._precedence_unique'`). Sem a segunda,
++     * qualquer chave duplicada — `code`, por exemplo — viraria “precedência
++     * repetida” e a tela apontaria o campo errado (`P04-F01`).
++     */
++    private function isPrecedenceUniqueViolation(QueryException $exception): bool
++    {
++        $sqlState = (string) ($exception->errorInfo[0] ?? '');
++
++        if ($sqlState === '') {
++            $sqlState = (string) $exception->getCode();
++        }
++
++        return $sqlState === '23000'
++            && str_contains($exception->getMessage(), self::PRECEDENCE_UNIQUE_INDEX);
++    }
++
+     // ---------------------------------------------------------------------
+     // `D-4` — conjunto de opções, persistência e auditoria
+     // ---------------------------------------------------------------------

@@ -1,0 +1,567 @@
+{
+  "spec": "GRAF-COM-B1-F7-H5",
+  "started_at": "2026-11-18T16:03:20.012Z",
+  "environment": {
+    "base_url": "http://localhost:8090",
+    "db_container": "gpros_grafica_dev_backend",
+    "item_id": 5,
+    "sheet_id": 32,
+    "version_id": 37
+  },
+  "etapa_a": {
+    "criterio": "H4-P07 — sonda automatizada identifica e valida o evento real de criação",
+    "piso_auditoria": 1789,
+    "novo_id": 16,
+    "eventos_na_janela": [
+      {
+        "id": 1790,
+        "action": "quote_item_configuration.created",
+        "entity": "quote_item_configuration",
+        "entity_id": 16,
+        "company_id": 2,
+        "origin": "api"
+      }
+    ],
+    "evento_validado": {
+      "id": 1790,
+      "company_id": 2,
+      "user_id": 2,
+      "action": "quote_item_configuration.created",
+      "entity": "quote_item_configuration",
+      "entity_id": 16,
+      "before_json": null,
+      "after_json": {
+        "status": "draft",
+        "choices": [],
+        "width_m": "0.8500",
+        "height_m": "0.4500",
+        "archived_at": null,
+        "catalog_item_id": 5,
+        "linked_to_quote_item": false,
+        "technical_sheet_version_id": 37
+      },
+      "origin": "api",
+      "created_at": "2026-11-18 13:03:21"
+    },
+    "veredito": "REPROVADO",
+    "falhas": []
+  },
+  "etapa_b": {
+    "criterio": "T-HM-03 — bloqueio real do motor exibido no caminho comercial",
+    "inventario": {
+      "configuracoes": [
+        {
+          "id": 15,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 14,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 13,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 12,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 11,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 10,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 9,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 8,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 7,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 6,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        },
+        {
+          "id": 1,
+          "company_id": null,
+          "catalog_item_id": null,
+          "technical_sheet_version_id": null,
+          "status": "draft"
+        }
+      ],
+      "versoes_pinadas": [
+        null
+      ],
+      "materiais_custo_zero_na_empresa": 0
+    },
+    "motor_por_versao": [
+      {
+        "version": null,
+        "sheet": null,
+        "status": 404,
+        "code": null,
+        "ready": false,
+        "desfecho": "erro",
+        "totals": null,
+        "blockers": []
+      }
+    ],
+    "previa_por_configuracao": [
+      {
+        "id": 1,
+        "version": 35,
+        "sheet": 30,
+        "note": "configuração mais antiga, sem medidas declaradas",
+        "status": 200,
+        "code": null,
+        "ready": true,
+        "status_label": "active",
+        "desfecho": "pronta",
+        "blockers": [],
+        "totals": {
+          "materials": "24.1741",
+          "time": "64.2937",
+          "setup": "35.0000",
+          "setup_stage": "35.0000",
+          "setup_resource": "0.0000",
+          "outsourced": "0.0000",
+          "total": "123.4678",
+          "unit_cost": "123.467767"
+        }
+      },
+      {
+        "id": 15,
+        "version": 37,
+        "sheet": 32,
+        "note": "rascunho criado na rodada válida do H4",
+        "status": 200,
+        "code": null,
+        "ready": true,
+        "status_label": "active",
+        "desfecho": "pronta",
+        "blockers": [],
+        "totals": {
+          "materials": "156.0600",
+          "time": "240.5000",
+          "setup": "60.0000",
+          "setup_stage": "60.0000",
+          "setup_resource": "0.0000",
+          "outsourced": "0.0000",
+          "total": "456.5600",
+          "unit_cost": "456.560000"
+        }
+      }
+    ],
+    "bloqueios_de_custo": [],
+    "erros_de_execucao": [
+      {
+        "origem": "GET cost",
+        "versao": null,
+        "status": 404,
+        "code": null
+      }
+    ],
+    "cenario_real": false,
+    "veredito": "BLOQUEADO_POR_DADOS",
+    "motivo": "nenhuma configuração existente produz bloqueio real: todas as versões pinadas respondem pronta (R-16 ok, D-2 sem insumo de custo zero)"
+  },
+  "checks": [
+    {
+      "group": "S0",
+      "label": "Login real devolveu token",
+      "ok": true,
+      "actual": "200 / token=true",
+      "expected": "200 com token"
+    },
+    {
+      "group": "B0",
+      "label": "Leitura do motor e prévia não alteraram nenhuma linha",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "group": "B1",
+      "label": "Cada versão pinada por configuração existente foi medida",
+      "ok": true,
+      "actual": [
+        "vNaN→404"
+      ],
+      "expected": "uma medida por versão pinada"
+    },
+    {
+      "group": "B2",
+      "label": "A listagem de configurações não veio vazia",
+      "ok": true,
+      "actual": 11,
+      "expected": "> 0"
+    },
+    {
+      "group": "B3",
+      "label": "Nenhuma medição terminou em erro inesperado",
+      "ok": false,
+      "actual": [
+        {
+          "origem": "GET cost",
+          "versao": null,
+          "status": 404,
+          "code": null
+        }
+      ],
+      "expected": []
+    },
+    {
+      "group": "A0",
+      "label": "Piso da sonda é o audit_log.id máximo do baseline (não o de depois)",
+      "ok": true,
+      "actual": 1789,
+      "expected": "inteiro > 0"
+    },
+    {
+      "group": "A1",
+      "label": "Criação real respondeu 201 e devolveu id",
+      "ok": true,
+      "actual": "201 / id=16",
+      "expected": "201 com id"
+    },
+    {
+      "group": "A2",
+      "label": "A coleção de auditoria NÃO está vazia (sonda não aprova nada vazio)",
+      "ok": true,
+      "actual": 1,
+      "expected": ">= 1"
+    },
+    {
+      "group": "A3",
+      "label": "Existe exatamente 1 evento quote_item_configuration.created na janela",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "group": "A4",
+      "label": "Nenhum outro evento na janela (nada além da criação)",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "group": "A5",
+      "label": "entity_id do evento é o novo rascunho",
+      "ok": true,
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "group": "A6",
+      "label": "entity do evento é quote_item_configuration",
+      "ok": true,
+      "actual": "quote_item_configuration",
+      "expected": "quote_item_configuration"
+    },
+    {
+      "group": "A7",
+      "label": "company_id do evento é o da configuração persistida",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "group": "A8",
+      "label": "origin do evento é api",
+      "ok": true,
+      "actual": "api",
+      "expected": "api"
+    },
+    {
+      "group": "A9",
+      "label": "before_json nulo (é criação, não alteração)",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "group": "A10",
+      "label": "after_json é objeto JSON válido",
+      "ok": true,
+      "actual": "object",
+      "expected": "object"
+    },
+    {
+      "group": "A11",
+      "label": "after_json traz o item configurado",
+      "ok": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "group": "A12",
+      "label": "after_json traz a versão pinada pelo servidor",
+      "ok": true,
+      "actual": 37,
+      "expected": 37
+    },
+    {
+      "group": "A13",
+      "label": "after_json traz as medidas gravadas",
+      "ok": true,
+      "actual": "0.8500 × 0.4500",
+      "expected": "0.8500 × 0.4500"
+    },
+    {
+      "group": "A14",
+      "label": "after_json traz estado draft e sem vínculo com orçamento",
+      "ok": true,
+      "actual": "draft / linked=false",
+      "expected": "draft / linked=false"
+    },
+    {
+      "group": "A15",
+      "label": "after_json traz archived_at nulo e escolhas vazias",
+      "ok": true,
+      "actual": "archived=null / choices=0",
+      "expected": "null / 0"
+    },
+    {
+      "group": "A16",
+      "label": "after_json é consistente com a linha do banco (item, versão, medidas, estado, vínculo, arquivamento)",
+      "ok": true,
+      "actual": {
+        "after": {
+          "status": "draft",
+          "choices": [],
+          "width_m": "0.8500",
+          "height_m": "0.4500",
+          "archived_at": null,
+          "catalog_item_id": 5,
+          "linked_to_quote_item": false,
+          "technical_sheet_version_id": 37
+        },
+        "db": {
+          "id": 16,
+          "company_id": 2,
+          "catalog_item_id": 5,
+          "technical_sheet_version_id": 37,
+          "status": "draft",
+          "width_m": "0.8500",
+          "height_m": "0.4500",
+          "linked_to_quote_item": 0,
+          "created_by": 2,
+          "updated_by": 2,
+          "archived_at": null,
+          "created_at": "2026-11-18 13:03:21",
+          "updated_at": "2026-11-18 13:03:21"
+        }
+      },
+      "expected": "campos idênticos"
+    },
+    {
+      "group": "A17",
+      "label": "after_json é consistente com a resposta GET do recurso criado",
+      "ok": false,
+      "actual": {
+        "get": {
+          "id": 16,
+          "catalog_item": {
+            "id": 5,
+            "code": "HML04B-LUM",
+            "name": "Letreiro luminoso em LED (04.B)",
+            "unit": "unit",
+            "unit_label": "Unidade",
+            "status": "active"
+          },
+          "technical_sheet": {
+            "id": 32,
+            "code": "HML04B-LUM-407447",
+            "name": "Letreiro luminoso em LED 407447",
+            "version_id": 37,
+            "version": 1,
+            "version_label": "v1",
+            "version_status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "unit"
+          },
+          "width_m": "0.8500",
+          "height_m": "0.4500",
+          "area_m2": "0.3825",
+          "choices": [],
+          "status": "draft",
+          "linked_to_quote_item": false,
+          "archived_at": null,
+          "created_at": "2026-11-18T13:03:21-03:00",
+          "updated_at": "2026-11-18T13:03:21-03:00"
+        },
+        "after": {
+          "status": "draft",
+          "choices": [],
+          "width_m": "0.8500",
+          "height_m": "0.4500",
+          "archived_at": null,
+          "catalog_item_id": 5,
+          "linked_to_quote_item": false,
+          "technical_sheet_version_id": 37
+        }
+      },
+      "expected": "campos idênticos"
+    },
+    {
+      "group": "C1",
+      "label": "Delta da criação restrito a configurações e auditoria",
+      "ok": true,
+      "actual": [
+        "agregados.audit_log_id_max",
+        "agregados.quote_item_configurations_updated_at_max",
+        "linha.quote_item_configurations.16",
+        "totais.audit_log",
+        "totais.quote_item_configurations"
+      ],
+      "expected": "apenas totais/linha de quote_item_configurations e audit_log"
+    },
+    {
+      "group": "C2",
+      "label": "Total de configurações = antes + 1",
+      "ok": true,
+      "actual": "11 → 12",
+      "expected": 12
+    },
+    {
+      "group": "C3",
+      "label": "Auditoria cresceu exatamente 1 linha",
+      "ok": true,
+      "actual": "195 → 196",
+      "expected": 196
+    },
+    {
+      "group": "C4",
+      "label": "Nenhum snapshot de custo criado (leitura e prévia não persistem)",
+      "ok": true,
+      "actual": "ausente",
+      "expected": "ausente"
+    },
+    {
+      "group": "C5",
+      "label": "Materiais intactos (soma de custo e contagem de custo zero)",
+      "ok": true,
+      "actual": {
+        "soma": "243.3060",
+        "zero": "0"
+      },
+      "expected": {
+        "soma": "243.3060",
+        "zero": "0"
+      }
+    },
+    {
+      "group": "C6",
+      "label": "Fichas e versões técnicas intactas",
+      "ok": true,
+      "actual": {
+        "fichas": "10",
+        "versoes": "12",
+        "etapas": "9"
+      },
+      "expected": {
+        "fichas": "10",
+        "versoes": "12",
+        "etapas": "9"
+      }
+    },
+    {
+      "group": "C7",
+      "label": "Rascunhos #13, #14 e #15 continuam byte a byte",
+      "ok": true,
+      "actual": [
+        "#13",
+        "#14",
+        "#15"
+      ],
+      "expected": "linhas presentes e idênticas"
+    },
+    {
+      "group": "C8",
+      "label": "Novo rascunho presente e nenhuma exclusão na rodada",
+      "ok": true,
+      "actual": 16,
+      "expected": "novo presente; protegidos presentes"
+    },
+    {
+      "group": "C9",
+      "label": "Regras e opções de efeito de custo não foram tocadas",
+      "ok": true,
+      "actual": "0 / 0",
+      "expected": "0 / 0"
+    }
+  ],
+  "escritas": [
+    {
+      "tipo": "negocio",
+      "metodo": "POST",
+      "rota": "/api/v1/commercial/configurations",
+      "status": 201,
+      "id": 16,
+      "finalidade": "validar H4-P07 (sonda de auditoria) — autorizada pela SPEC §5"
+    }
+  ],
+  "git": {
+    "antes": {
+      "total": 300
+    },
+    "depois": {
+      "total": 300
+    }
+  },
+  "result": "FAIL",
+  "session": {
+    "login_status": 200,
+    "me_status": 200,
+    "me_company_id": null
+  },
+  "finished_at": "2026-11-18T16:03:22.259Z",
+  "totals": {
+    "checks": 32,
+    "passed": 30,
+    "failed": 2,
+    "containment_failed": [
+      "Nenhuma medição terminou em erro inesperado"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+--- a/docs/reports/evidence/GRAF-BASE-04.C1/gpros-base04c1-qa.mjs
++++ b/docs/reports/evidence/GRAF-BASE-04.C1/gpros-base04c1-qa.mjs
+@@ -494,9 +494,9 @@ record('c2', 'C2 — pendências reais do motor (422) apresentadas no painel', [
+     label: 'lista de pendências exibida',
+     ok: blockersShown && !!panelBlocked.blockers,
+     actual: blockersShown,
+   },
+   {
+     label: 'mensagem de bloqueio do backend',
+-    ok: /não está pronta para o cálculo de custo/i.test(panelBlocked.error ?? ''),
++    ok: /não pode ser estimado enquanto houver material ou recurso com custo zero/i.test(panelBlocked.error ?? ''),
+     actual: panelBlocked.error,
+   },

@@ -1,0 +1,27 @@
+{
+    "rule_id": 943,
+    "config_id": 3498,
+    "before": {
+        "status": 200,
+        "codes": [
+            "FUNC01-R1"
+        ],
+        "total": "1270.0000",
+        "substitutions": 1
+    },
+    "mutated": {
+        "status": 200,
+        "codes": [],
+        "total": "1238.1000",
+        "substitutions": 0
+    },
+    "after": {
+        "status": 200,
+        "codes": [
+            "FUNC01-R1"
+        ],
+        "total": "1270.0000",
+        "substitutions": 1
+    },
+    "failures": 0
+}

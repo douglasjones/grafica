@@ -1,0 +1,863 @@
+{
+  "spec": "GRAF-COM-B2-ORC-02-HOM-01",
+  "generatedAt": "2026-11-25T18:49:40.329Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "database": {
+    "quote": [
+      "1",
+      "1",
+      "draft",
+      "BRL",
+      "118821.43",
+      "118821.43"
+    ],
+    "item": [
+      "1",
+      "3",
+      "1",
+      "131",
+      "1"
+    ],
+    "costSnapshot": [
+      "131",
+      "1000.0000",
+      "35",
+      "0",
+      "91401.1000",
+      "64"
+    ],
+    "priceSnapshot": [
+      "1",
+      "3",
+      "30.0000",
+      "policy_default",
+      "118821.43",
+      "118.821430",
+      "NULL",
+      "64",
+      "64"
+    ],
+    "recomputed": {
+      "fromCost": "2833434.10",
+      "unitFromTotal": "118.821430"
+    }
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "derivedFromDatabase": {
+    "configuration": {
+      "id": 1,
+      "catalogItem": {
+        "code": "HML04B-DIG",
+        "name": "Cartao de visita 4/4 - impressao digital (04.B)"
+      },
+      "sheetVersionId": 35
+    },
+    "pricingPolicy": {
+      "id": 2,
+      "versionId": 3,
+      "version": 2,
+      "defaultMarkupPercent": "30.0000"
+    },
+    "customer": {
+      "id": 1,
+      "name": "Douglas Jones Lopes"
+    },
+    "quantity": "1000"
+  },
+  "quoteId": 1,
+  "ui": {
+    "created": {
+      "panelTitle": "Orçamento #1",
+      "status": "Rascunho",
+      "factStatus": "Rascunho",
+      "factCustomer": "Douglas Jones Lopes",
+      "factCurrency": "BRL",
+      "count": "0",
+      "internalId": "1",
+      "subtotal": "R$ 0,00",
+      "total": "R$ 0,00",
+      "emptyState": true,
+      "itemError": null,
+      "lookupError": null,
+      "quoteError": null,
+      "restricted": false,
+      "headers": [],
+      "rows": []
+    },
+    "afterItem": {
+      "panelTitle": "Orçamento #1",
+      "status": "Rascunho",
+      "factStatus": "Rascunho",
+      "factCustomer": "Douglas Jones Lopes",
+      "factCurrency": "BRL",
+      "count": "1",
+      "internalId": "1",
+      "subtotal": "R$ 118.821,43",
+      "total": "R$ 118.821,43",
+      "emptyState": false,
+      "itemError": null,
+      "lookupError": null,
+      "quoteError": null,
+      "restricted": false,
+      "headers": [
+        "Item",
+        "Quantidade",
+        "Custo",
+        "Markup",
+        "Preço unitário",
+        "Total"
+      ],
+      "rows": [
+        [
+          "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)Configuração #1 · custo congelado #131",
+          "1.000",
+          "R$ 91.401,10",
+          "30%",
+          "R$ 118,82143",
+          "R$ 118.821,43"
+        ]
+      ]
+    },
+    "reopened": {
+      "panelTitle": "Orçamento #1",
+      "status": "Rascunho",
+      "factStatus": "Rascunho",
+      "factCustomer": "Douglas Jones Lopes",
+      "factCurrency": "BRL",
+      "count": "1",
+      "internalId": "1",
+      "subtotal": "R$ 118.821,43",
+      "total": "R$ 118.821,43",
+      "emptyState": false,
+      "itemError": null,
+      "lookupError": null,
+      "quoteError": null,
+      "restricted": false,
+      "headers": [
+        "Item",
+        "Quantidade",
+        "Custo",
+        "Markup",
+        "Preço unitário",
+        "Total"
+      ],
+      "rows": [
+        [
+          "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)Configuração #1 · custo congelado #131",
+          "1.000",
+          "R$ 91.401,10",
+          "30%",
+          "R$ 118,82143",
+          "R$ 118.821,43"
+        ]
+      ]
+    }
+  },
+  "api": {
+    "createStatus": 201,
+    "itemStatus": 201,
+    "createBody": {
+      "id": 1,
+      "customer_id": 1,
+      "status": "draft",
+      "currency": "BRL",
+      "subtotal": "0.00",
+      "total": "0.00",
+      "created_at": "2026-11-25T15:49:30-03:00",
+      "updated_at": "2026-11-25T15:49:30-03:00",
+      "items": []
+    },
+    "itemBody": {
+      "quote": {
+        "id": 1,
+        "customer_id": 1,
+        "status": "draft",
+        "currency": "BRL",
+        "subtotal": "118821.43",
+        "total": "118821.43",
+        "created_at": "2026-11-25T15:49:30-03:00",
+        "updated_at": "2026-11-25T15:49:34-03:00",
+        "items": [
+          {
+            "id": 1,
+            "catalog_item_id": 3,
+            "quote_item_configuration_id": 1,
+            "quote_item_cost_snapshot_id": 131,
+            "quote_item_price_snapshot_id": 1,
+            "quantity": "1000.0000",
+            "cost_hash": "f6ec3be8b8c0cbc0146fa5a940e1338b67e1ea7fb17623c2dc48780f4ee13d21",
+            "price_hash": "884b43d9905ad4d24b4bc89ed61eb0c00855446f87f3f63f6fcae924dfd4567b",
+            "pricing_policy_version_id": 3,
+            "markup_percent": "30.0000",
+            "markup_source": "policy_default",
+            "total_price": "118821.43",
+            "unit_price": "118.821430",
+            "commercial_unit_price": null
+          }
+        ]
+      },
+      "item": {
+        "id": 1,
+        "catalog_item_id": 3,
+        "quote_item_configuration_id": 1,
+        "quote_item_cost_snapshot_id": 131,
+        "quote_item_price_snapshot_id": 1,
+        "quantity": "1000.0000",
+        "cost_hash": "f6ec3be8b8c0cbc0146fa5a940e1338b67e1ea7fb17623c2dc48780f4ee13d21",
+        "price_hash": "884b43d9905ad4d24b4bc89ed61eb0c00855446f87f3f63f6fcae924dfd4567b",
+        "pricing_policy_version_id": 3,
+        "markup_percent": "30.0000",
+        "markup_source": "policy_default",
+        "total_price": "118821.43",
+        "unit_price": "118.821430",
+        "commercial_unit_price": null
+      }
+    },
+    "responseBodies": [
+      {
+        "step": "login",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/auth/login",
+        "body": "{\"data\":{\"token\":\"<redacted>\",\"user\":{\"id\":2,\"pk\":2,\"company_id\":2,\"group_id\":2,\"name\":\"Administrador de Teste\",\"ds_usuario\":\"Administrador de Teste\",\"email\":\"admin@gpros-grafica.test\",\"role\":\"admin\"},\"company\":{\"id\":2,\"company_id\":2,\"name\":\"GPROS Gr\\u00e1fica (Teste)\",\"cnpj\":\"11222333000181\",\"plan\":\"Essencial\",\"status\":\"active\",\"is_default\":true},\"needsPasswordChange\":false}}"
+      },
+      {
+        "step": "v2-abrir",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes",
+        "body": "{\"data\":{\"id\":1,\"customer_id\":1,\"status\":\"draft\",\"currency\":\"BRL\",\"subtotal\":\"0.00\",\"total\":\"0.00\",\"created_at\":\"2026-11-25T15:49:30-03:00\",\"updated_at\":\"2026-11-25T15:49:30-03:00\",\"items\":[]},\"message\":\"Or\\u00e7amento criado em rascunho.\"}"
+      },
+      {
+        "step": "v3-item",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/1/items",
+        "body": "{\"data\":{\"quote\":{\"id\":1,\"customer_id\":1,\"status\":\"draft\",\"currency\":\"BRL\",\"subtotal\":\"118821.43\",\"total\":\"118821.43\",\"created_at\":\"2026-11-25T15:49:30-03:00\",\"updated_at\":\"2026-11-25T15:49:34-03:00\",\"items\":[{\"id\":1,\"catalog_item_id\":3,\"quote_item_configuration_id\":1,\"quote_item_cost_snapshot_id\":131,\"quote_item_price_snapshot_id\":1,\"quantity\":\"1000.0000\",\"cost_hash\":\"f6ec3be8b8c0cbc0146fa5a940e1338b67e1ea7fb17623c2dc48780f4ee13d21\",\"price_hash\":\"884b43d9905ad4d24b4bc89ed61eb0c00855446f87f3f63f6fcae924dfd4567b\",\"pricing_policy_version_id\":3,\"markup_percent\":\"30.0000\",\"markup_source\":\"policy_default\",\"total_price\":\"118821.43\",\"unit_price\":\"118.821430\",\"commercial_unit_price\":null}]},\"item\":{\"id\":1,\"catalog_item_id\":3,\"quote_item_configuration_id\":1,\"quote_item_cost_snapshot_id\":131,\"quote_item_price_snapshot_id\":1,\"quantity\":\"1000.0000\",\"cost_hash\":\"f6ec3be8b8c0cbc0146fa5a940e1338b67e1ea7fb17623c2dc48780f4ee13d21\",\"price_hash\":\"884b43d9905ad4d24b4bc89ed61eb0c00855446f87f3f63f6fcae924dfd4567b\",\"pricing_policy_version_id\":3,\"markup_percent\":\"30.0000\",\"markup_source\":\"policy_default\",\"total_price\":\"118821.43\",\"unit_price\":\"118.821430\",\"commercial_unit_price\":null}},\"message\":\"Item inclu\\u00eddo no or\\u00e7amento.\"}"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "step": "v1",
+      "title": "V1 — entrada do orçamento carrega com as dependências de formulário",
+      "assertions": [
+        {
+          "label": "título da página",
+          "ok": true,
+          "actual": "Orçamentos",
+          "expected": "Orçamentos"
+        },
+        {
+          "label": "botão de abertura habilitado",
+          "ok": true,
+          "actual": "habilitado"
+        },
+        {
+          "label": "seletor de cliente habilitado (clientes carregados)",
+          "ok": true,
+          "actual": "habilitado"
+        },
+        {
+          "label": "seletor de configuração habilitado (configurações carregadas)",
+          "ok": false,
+          "actual": "ausente"
+        },
+        {
+          "label": "consulta por identificador presente",
+          "ok": true,
+          "actual": "habilitado"
+        },
+        {
+          "label": "nenhum orçamento em foco ainda",
+          "ok": true,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "step": "v2",
+      "title": "V2 — POST /commercial/quotes abre o rascunho (cliente opcional informado)",
+      "assertions": [
+        {
+          "label": "cliente escolhido no seletor",
+          "ok": true,
+          "actual": "Douglas Jones Lopes277.457.258-44▾",
+          "expected": "Douglas Jones Lopes"
+        },
+        {
+          "label": "HTTP do POST",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "envelope de criação traz o orçamento",
+          "ok": true,
+          "actual": [
+            "data",
+            "message"
+          ],
+          "expected": "data.id"
+        },
+        {
+          "label": "identificação interna publicada na tela",
+          "ok": true,
+          "actual": "1"
+        },
+        {
+          "label": "id da API igual ao id da tela",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "situação do rascunho na tela",
+          "ok": true,
+          "actual": "Rascunho",
+          "expected": "Rascunho"
+        },
+        {
+          "label": "situação publicada pela API",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        },
+        {
+          "label": "cliente vinculado na tela",
+          "ok": true,
+          "actual": "Douglas Jones Lopes",
+          "expected": "Douglas Jones Lopes"
+        },
+        {
+          "label": "cliente vinculado na API",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "moeda do orçamento",
+          "ok": true,
+          "actual": "BRL",
+          "expected": "BRL"
+        },
+        {
+          "label": "sem itens",
+          "ok": true,
+          "actual": {
+            "count": "0",
+            "empty": true
+          },
+          "expected": {
+            "count": "0",
+            "empty": true
+          }
+        },
+        {
+          "label": "subtotal zero",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        }
+      ]
+    },
+    {
+      "step": "v3",
+      "title": "V3 — POST /commercial/quotes/{id}/items inclui o item",
+      "assertions": [
+        {
+          "label": "configuração escolhida",
+          "ok": true,
+          "actual": "Cartao de visita 4/4 - impressao digital (04.B)HML04B-DIG · Rascunho▾",
+          "expected": "Cartao de visita 4/4 - impressao digital (04.B)"
+        },
+        {
+          "label": "política escolhida com a versão mais recente",
+          "ok": true,
+          "actual": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32v2▾",
+          "expected": "v2"
+        },
+        {
+          "label": "quantidade digitada",
+          "ok": true,
+          "actual": "1000",
+          "expected": "1000"
+        },
+        {
+          "label": "HTTP do POST de item",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "envelope devolve orçamento e item",
+          "ok": true,
+          "actual": {
+            "item": true,
+            "quote": true
+          },
+          "expected": {
+            "item": true,
+            "quote": true
+          }
+        },
+        {
+          "label": "quantidade congelada na escala do contrato",
+          "ok": true,
+          "actual": "1000.0000",
+          "expected": "1000.0000"
+        },
+        {
+          "label": "markup congelado igual ao da política (banco)",
+          "ok": true,
+          "actual": "30.0000",
+          "expected": "30.0000"
+        },
+        {
+          "label": "preço unitário coerente com o total congelado",
+          "ok": true,
+          "actual": "118.821430",
+          "expected": "118.821430"
+        },
+        {
+          "label": "contagem de itens na tela",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "subtotal da tela igual ao da API",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "total da tela igual ao da API",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "colunas publicadas pelo grid",
+          "ok": true,
+          "actual": "Item | Quantidade | Custo | Markup | Preço unitário | Total"
+        },
+        {
+          "label": "linha do item no grid",
+          "ok": true,
+          "actual": 6,
+          "expected": 6
+        },
+        {
+          "label": "item identificado pelo código e nome do catálogo",
+          "ok": true,
+          "actual": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)Configuração #1 · custo congelado #131",
+          "expected": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)"
+        },
+        {
+          "label": "configuração e snapshot de custo na linha",
+          "ok": true,
+          "actual": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)Configuração #1 · custo congelado #131",
+          "expected": "Configuração #1"
+        },
+        {
+          "label": "quantidade na tela",
+          "ok": true,
+          "actual": "1.000",
+          "expected": "1.000"
+        },
+        {
+          "label": "custo congelado publicado pela tela",
+          "ok": true,
+          "actual": "R$ 91.401,10"
+        },
+        {
+          "label": "markup na tela",
+          "ok": true,
+          "actual": "30%",
+          "expected": "30%"
+        },
+        {
+          "label": "preço unitário na tela",
+          "ok": true,
+          "actual": "R$ 118,82143",
+          "expected": "R$ 118,82143"
+        },
+        {
+          "label": "total da linha na tela",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        }
+      ]
+    },
+    {
+      "step": "v4",
+      "title": "V4 — releitura pelo identificador interno devolve o mesmo orçamento",
+      "assertions": [
+        {
+          "label": "consulta habilitada na entrada",
+          "ok": true,
+          "actual": true
+        },
+        {
+          "label": "nenhum orçamento em foco antes da consulta",
+          "ok": true,
+          "actual": false
+        },
+        {
+          "label": "identificador digitado",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "orçamento reaberto na tela",
+          "ok": true,
+          "actual": true
+        },
+        {
+          "label": "HTTP do GET de releitura",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "mesmo identificador interno",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "situação preservada",
+          "ok": true,
+          "actual": "Rascunho",
+          "expected": "Rascunho"
+        },
+        {
+          "label": "cliente preservado",
+          "ok": true,
+          "actual": "Douglas Jones Lopes",
+          "expected": "Douglas Jones Lopes"
+        },
+        {
+          "label": "contagem de itens preservada",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "subtotal preservado",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "total preservado",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "linha do item preservada",
+          "ok": true,
+          "actual": [
+            "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)Configuração #1 · custo congelado #131",
+            "1.000",
+            "R$ 91.401,10",
+            "30%",
+            "R$ 118,82143",
+            "R$ 118.821,43"
+          ],
+          "expected": [
+            "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)Configuração #1 · custo congelado #131",
+            "1.000",
+            "R$ 91.401,10",
+            "30%",
+            "R$ 118,82143",
+            "R$ 118.821,43"
+          ]
+        },
+        {
+          "label": "sem erro de item na releitura",
+          "ok": true,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "step": "v5",
+      "title": "V5 — banco DEV concorda com a tela e com o mecanismo de precificação",
+      "assertions": [
+        {
+          "label": "orçamento gravado como rascunho em BRL",
+          "ok": true,
+          "actual": {
+            "status": "draft",
+            "currency": "BRL"
+          },
+          "expected": {
+            "status": "draft",
+            "currency": "BRL"
+          }
+        },
+        {
+          "label": "cliente gravado",
+          "ok": true,
+          "actual": "1",
+          "expected": 1
+        },
+        {
+          "label": "exatamente um item no orçamento",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "item aponta a configuração escolhida",
+          "ok": true,
+          "actual": "1",
+          "expected": 1
+        },
+        {
+          "label": "item aponta o item de catálogo da configuração",
+          "ok": true,
+          "actual": "3",
+          "expected": "3"
+        },
+        {
+          "label": "item referencia os dois snapshots",
+          "ok": true,
+          "actual": {
+            "cost": "131",
+            "price": "1"
+          }
+        },
+        {
+          "label": "snapshot de custo na versão da configuração",
+          "ok": true,
+          "actual": "35",
+          "expected": 35
+        },
+        {
+          "label": "quantidade congelada no snapshot de custo",
+          "ok": true,
+          "actual": "1000.0000",
+          "expected": "1000.0000"
+        },
+        {
+          "label": "snapshot de custo sem bloqueio do motor",
+          "ok": true,
+          "actual": {
+            "blockers": "0",
+            "total": "91401.1000"
+          }
+        },
+        {
+          "label": "custo congelado tem hash de 64 caracteres",
+          "ok": true,
+          "actual": "64",
+          "expected": "64"
+        },
+        {
+          "label": "preço congelado na versão da política mais recente",
+          "ok": true,
+          "actual": "3",
+          "expected": 3
+        },
+        {
+          "label": "markup congelado igual ao da política",
+          "ok": true,
+          "actual": "30.0000",
+          "expected": "30.0000"
+        },
+        {
+          "label": "origem do markup declarada",
+          "ok": true,
+          "actual": "policy_default"
+        },
+        {
+          "label": "total = HALF_UP(custo × (1 + markup/100), 2)",
+          "ok": false,
+          "actual": {
+            "db": "118821.43",
+            "recalculado": "2833434.10",
+            "custo": "91401.1000",
+            "markup": "30.0000"
+          }
+        },
+        {
+          "label": "unitário = HALF_UP(total / quantidade, 6)",
+          "ok": true,
+          "actual": {
+            "db": "118.821430",
+            "recalculado": "118.821430"
+          }
+        },
+        {
+          "label": "hashes de política e de preço com 64 caracteres",
+          "ok": true,
+          "actual": {
+            "policy": "64",
+            "price": "64"
+          }
+        },
+        {
+          "label": "subtotal do orçamento = total do item",
+          "ok": true,
+          "actual": {
+            "subtotal": "118821.43",
+            "item": "118821.43"
+          }
+        },
+        {
+          "label": "total do orçamento = total do item",
+          "ok": true,
+          "actual": {
+            "total": "118821.43",
+            "item": "118821.43"
+          }
+        },
+        {
+          "label": "subtotal da tela = subtotal do banco",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "total da tela = total do banco",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "total da linha na tela = preço congelado",
+          "ok": true,
+          "actual": "R$ 118.821,43",
+          "expected": "R$ 118.821,43"
+        },
+        {
+          "label": "unitário na tela = preço congelado",
+          "ok": true,
+          "actual": "R$ 118,82143",
+          "expected": "R$ 118,82143"
+        },
+        {
+          "label": "markup na tela = markup congelado",
+          "ok": true,
+          "actual": "30%",
+          "expected": "30%"
+        },
+        {
+          "label": "quantidade na tela = quantidade congelada",
+          "ok": true,
+          "actual": "1.000",
+          "expected": "1.000"
+        }
+      ]
+    },
+    {
+      "step": "v5b",
+      "title": "V5b — coluna Custo exibe o total do snapshot congelado (sem recálculo na tela)",
+      "assertions": [
+        {
+          "label": "custo da linha na tela = result.totals.total do banco",
+          "ok": true,
+          "actual": "R$ 91.401,10",
+          "expected": "R$ 91.401,10"
+        },
+        {
+          "label": "custo do lote publicado pelo motor",
+          "ok": true,
+          "actual": "91401.1000"
+        }
+      ]
+    },
+    {
+      "step": "v6",
+      "title": "V6 — nenhuma escrita fora do rascunho e do item, nenhuma falha de API",
+      "assertions": [
+        {
+          "label": "escritas não previstas",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "exatamente três escritas (login + rascunho + item)",
+          "ok": true,
+          "actual": [
+            "POST /api/v1/auth/login",
+            "POST /api/v1/commercial/quotes",
+            "POST /api/v1/commercial/quotes/1/items"
+          ],
+          "expected": 3
+        },
+        {
+          "label": "um único POST de rascunho",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "um único POST de item",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "releitura do orçamento pelo GET com 200",
+          "ok": true,
+          "actual": [
+            200
+          ]
+        },
+        {
+          "label": "nenhuma resposta de API com erro",
+          "ok": true,
+          "actual": []
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "steps": 7,
+    "assertions": 84,
+    "passed": 82,
+    "failed": 2,
+    "failedAssertions": [
+      {
+        "label": "seletor de configuração habilitado (configurações carregadas)",
+        "ok": false,
+        "actual": "ausente"
+      },
+      {
+        "label": "total = HALF_UP(custo × (1 + markup/100), 2)",
+        "ok": false,
+        "actual": {
+          "db": "118821.43",
+          "recalculado": "2833434.10",
+          "custo": "91401.1000",
+          "markup": "30.0000"
+        }
+      }
+    ]
+  },
+  "hygiene": {
+    "unexpectedWrites": [],
+    "apiErrors": [],
+    "consoleErrors": [],
+    "writes": [
+      "POST http://127.0.0.1:8090/api/v1/auth/login",
+      "POST http://127.0.0.1:8090/api/v1/commercial/quotes",
+      "POST http://127.0.0.1:8090/api/v1/commercial/quotes/1/items"
+    ]
+  }
+}

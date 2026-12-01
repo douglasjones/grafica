@@ -1,0 +1,295 @@
+{
+  "spec": "GRAF-COM-B1-ACEITE-01",
+  "generated_at": "2026-11-23T11:10:39.733Z",
+  "base_url": "http://localhost:8090",
+  "item": {
+    "id": 3,
+    "code": "HML04B-DIG"
+  },
+  "checks": {
+    "V1": {
+      "title": "Login real pela tela",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "saiu de /login",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "token persistido na sessão",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "destino autenticado",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": null
+        }
+      ]
+    },
+    "V2a": {
+      "title": "Catálogo oferece \"Configurar\" ao item ativo",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "ação Configurar do item presente",
+          "ok": true,
+          "actual": "Configurar item Cartao de visita 4/4 - impressao digital (04.B)",
+          "expected": null
+        },
+        {
+          "label": "linha do item listada",
+          "ok": true,
+          "actual": "Cartao de visita 4/4 - impressao digital (04.B) HML04B-DIG · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Milheiro 2 caract",
+          "expected": null
+        }
+      ]
+    },
+    "V2b": {
+      "title": "Tela de configuração carrega o item e a ficha pinada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "rota de criação com o item",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/nova?item=3",
+          "expected": null
+        },
+        {
+          "label": "identidade mostra o item",
+          "ok": true,
+          "actual": "Identificação Cartao de visita 4/4 - impressao digital (04.B) · nada aqui é digitado na tela: a ficha e a versão são fixadas pelo servidor na criação. Novo rascunho Empresa GPROS G",
+          "expected": null
+        },
+        {
+          "label": "características do item listadas",
+          "ok": true,
+          "actual": "Acabamento: Brilhante Ver resumo #11 18/11/2026 08",
+          "expected": null
+        }
+      ]
+    },
+    "V3": {
+      "title": "Rascunhos existentes do item oferecidos na criação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "lista de configurações salvas do item",
+          "ok": true,
+          "actual": {
+            "rows": 6,
+            "first": "#12\t18/11/2026 08:46\tHML04B-DIG-407447 · v1\tMedidas não informadas\tAcabamento: Brilhante\t Ver resumo"
+          },
+          "expected": null
+        },
+        {
+          "label": "tela de criação pronta",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        }
+      ]
+    },
+    "V4": {
+      "title": "Retomada do rascunho abre a edição com valores gravados",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "navegou para o rascunho",
+          "ok": true,
+          "actual": {
+            "id": 12,
+            "path": "/configuracoes-comerciais/12"
+          },
+          "expected": null
+        },
+        {
+          "label": "situação do rascunho exibida",
+          "ok": true,
+          "actual": "Rascunho",
+          "expected": null
+        },
+        {
+          "label": "ação de copiar disponível (não acionada)",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "seção de regras de custo renderizada",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        }
+      ]
+    },
+    "V5": {
+      "title": "Prévia de custo responde pela tela",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel respondeu",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "prévia pronta (sem bloqueio)",
+          "ok": true,
+          "actual": {
+            "ready": true,
+            "error": null,
+            "code": null,
+            "blockers": null
+          },
+          "expected": null
+        },
+        {
+          "label": "total calculado exibido",
+          "ok": true,
+          "actual": "91.401,10",
+          "expected": null
+        },
+        {
+          "label": "regra de custo aplicada listada",
+          "ok": true,
+          "actual": "Regras de custo aplicadasTESTE-CUSTO-01 — Teste de preparação - 10 minutos — (precedência 1)",
+          "expected": null
+        },
+        {
+          "label": "detalhamento técnico abre na prévia",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        }
+      ]
+    },
+    "V6": {
+      "title": "Seção de regras de custo lista a regra do item/versão",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "seção presente",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "painel de regras abre",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        },
+        {
+          "label": "regra existente listada",
+          "ok": true,
+          "actual": "Regras de custo Regras que o motor aplica sobre a ficha técnica quando a configuração corresponde à condição. Manutenção opcional: consultar o custo não exige abrir esta área. O motor aplica as regras ativas da menor para a maior precedência; em caso de empate decidem o tipo de efeito e o identificador da regra. Recolher manutenção Atualizar Nova regra Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) 1 regra · 1 ativa(s) — Regras não são excluídas: inativar mantém o histórico e suspende o efeito. O cálculo e a prévia são do motor (ficha técnica) e não acontecem nesta tela. 1 registro(s) REGRA QUANDO SE APLICA O QUE ALTERA SITUAÇÃO AÇÕES Teste de preparação - 10 minutos código TESTE-CUSTO-01 · precedência 1 Sempre Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 10 min Ativa ",
+          "expected": null
+        },
+        {
+          "label": "administração oferecida (sem negação)",
+          "ok": true,
+          "actual": {
+            "create": true,
+            "denied": false
+          },
+          "expected": null
+        }
+      ]
+    },
+    "V8": {
+      "title": "Tela de políticas de precificação disponível",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "tela carregou a listagem",
+          "ok": true,
+          "actual": "Políticas de precificação Markup é acréscimo sobre o custo: preço = custo × (1 + markup ÷ 100). O nome é o único identificador da política: não existe código, e nomes podem se repetir. 2 registro(s) POLÍTICA ↕ ÚLTIMA VERSÃO ↕ MARKUP PADRÃO ↕ SITUAÇÃO ↕ PUBLICADA ↕ HOMOLOG B2-DEV-05 - 20/11/2026 11:30 v1 25,0000 % Completa 20/11/2026 HOMOLOG B2-DEV-05 - 20/11/2026 11:32 v2 30,0000 % Completa 20/11/",
+          "expected": null
+        },
+        {
+          "label": "sem erro nem negação de acesso",
+          "ok": true,
+          "actual": {
+            "error": null,
+            "restricted": false
+          },
+          "expected": null
+        },
+        {
+          "label": "estado vazio ou políticas listadas",
+          "ok": true,
+          "actual": {
+            "empty": false,
+            "rows": 2
+          },
+          "expected": null
+        },
+        {
+          "label": "ação de nova política oferecida",
+          "ok": true,
+          "actual": true,
+          "expected": null
+        }
+      ]
+    },
+    "V7": {
+      "title": "Execução sem escrita de negócio",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "nenhuma escrita fora da prévia",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "prévia executada pela rota do contrato",
+          "ok": true,
+          "actual": [
+            {
+              "step": "previa",
+              "method": "POST",
+              "url": "/api/v1/commercial/configurations/12/preview"
+            }
+          ],
+          "expected": null
+        },
+        {
+          "label": "zero erros de console",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        }
+      ]
+    }
+  },
+  "summary": {
+    "checks": 9,
+    "passed": 9,
+    "failed": [],
+    "assertions": 30,
+    "unexpectedWrites": 0,
+    "consoleErrors": 0
+  },
+  "observability": {
+    "draftOpened": 12,
+    "nonGet": [
+      {
+        "step": "login",
+        "method": "POST",
+        "url": "/api/v1/auth/login"
+      },
+      {
+        "step": "previa",
+        "method": "POST",
+        "url": "/api/v1/commercial/configurations/12/preview"
+      }
+    ],
+    "consoleErrors": []
+  }
+}

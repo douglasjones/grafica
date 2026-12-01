@@ -1,0 +1,36 @@
+=== nc1 (backend/app/Modules/Commercial/Routes/api.php) exit=1
+sha before=b5bc2f7d50abf740e34b98456ddf50446ded0540169c6a0336ce01413fef7e9f
+sha after =b5bc2f7d50abf740e34b98456ddf50446ded0540169c6a0336ce01413fef7e9f
+restaurado: diff vazio
+FAILURES!
+Tests: 1, Assertions: 4, Failures: 1.
+1) Tests\Feature\PricingPolicyHttpTest::test_nova_versao_exige_update_e_nao_atravessa_a_empresa
+
+=== nc2 (backend/app/Modules/Commercial/Support/Pricing/PricingHasher.php) exit=1
+sha before=147ebd2fcb494ac58f65a1333f51114047ae134f6315a817b3d8ac9b1bd92412
+sha after =147ebd2fcb494ac58f65a1333f51114047ae134f6315a817b3d8ac9b1bd92412
+restaurado: diff vazio
+FAILURES!
+Tests: 2, Assertions: 29, Failures: 2.
+1) Tests\Feature\PricingPolicyHttpTest::test_cb1_e15_cria_politica_e_versao_um_na_mesma_transacao
+2) Tests\Feature\PricingPolicyHttpTest::test_cb1_e16_cria_versao_nova_sem_editar_a_anterior
+
+=== nc3 (backend/app/Modules/Commercial/Services/PricingPolicyService.php) exit=1
+sha before=31ce7931adcd9abc1a58dca9faee9589d866ff8902d1c4f7aebca6f43904b573
+sha after =31ce7931adcd9abc1a58dca9faee9589d866ff8902d1c4f7aebca6f43904b573
+restaurado: diff vazio
+FAILURES!
+Tests: 2, Assertions: 24, Failures: 2.
+1) Tests\Feature\PricingPolicyHttpTest::test_cb1_e15_cria_politica_e_versao_um_na_mesma_transacao
+2) Tests\Feature\PricingPolicyHttpTest::test_auditoria_obrigatoria_desfaz_a_escrita_inteira
+
+=== nc4 (backend/app/Modules/Commercial/Controllers/PricingPolicyController.php) exit=1
+sha before=f7815c0958bedc7a1f496e35fb628494abc5841edc395fed88d4cfe59432d90b
+sha after =f7815c0958bedc7a1f496e35fb628494abc5841edc395fed88d4cfe59432d90b
+restaurado: diff vazio
+FAILURES!
+Tests: 1, Assertions: 5, Failures: 1.
+1) Tests\Feature\PricingPolicyHttpTest::test_cb1_e12_capacidades_com_delete_sempre_falso
+
+=== restaurado / estado final exit=0
+OK (17 tests, 207 assertions)

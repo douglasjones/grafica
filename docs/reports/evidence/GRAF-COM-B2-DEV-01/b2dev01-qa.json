@@ -1,0 +1,584 @@
+{
+  "generatedAt": "2026-11-19T17:42:01.103Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginPreenchimento": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24,
+      "submissaoUnica": true
+    },
+    "sessao": {
+      "submissoesDeLogin": 1,
+      "sonda": {
+        "status": 200,
+        "ok": true
+      },
+      "pathnameAposLogin": "/meu-trabalho",
+      "hasToken": true
+    },
+    "contratoReal": {
+      "permissoes": {
+        "status": 403,
+        "data": null
+      },
+      "lista": {
+        "status": 403,
+        "itens": null
+      }
+    },
+    "atalho": {
+      "rotulo": "Precificação",
+      "pathname": "/configuracoes-comerciais/precificacao",
+      "chamadas": [
+        "GET /api/v1/commercial/pricing-policies/permissions",
+        "GET /api/v1/commercial/pricing-policies/permissions"
+      ]
+    },
+    "capturas": [
+      "01-estado-real-restrito.png",
+      "02-listagem-injetada.png",
+      "03-busca-local.png",
+      "04-estado-restrito.png",
+      "05-falha-fechada.png"
+    ],
+    "injecoes": [
+      {
+        "step": "V3-listagem-injetada",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V3-listagem-injetada",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V3-listagem-injetada",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies"
+      },
+      {
+        "step": "V5-restrito-403",
+        "status": 403,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V5-restrito-403",
+        "status": 403,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V6-falha-fechada",
+        "status": 500,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V6-falha-fechada",
+        "status": 500,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V7-403-na-lista",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V7-403-na-lista",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V7-403-na-lista",
+        "status": 403,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies"
+      },
+      {
+        "step": "V8-erro-da-lista",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V8-erro-da-lista",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "V8-erro-da-lista",
+        "status": 500,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies"
+      },
+      {
+        "step": "capturas",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "capturas",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "capturas",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies"
+      },
+      {
+        "step": "capturas",
+        "status": 403,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "capturas",
+        "status": 403,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "capturas",
+        "status": 500,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      },
+      {
+        "step": "capturas",
+        "status": 500,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+      }
+    ],
+    "higiene": {
+      "requisicoes": 413,
+      "metodosNaoSeguros": [
+        "login POST /api/v1/auth/login"
+      ],
+      "errosDeConsole": 16,
+      "chamadasDePrecificacao": 26,
+      "reautenticacoes": 0
+    }
+  },
+  "checks": [
+    {
+      "id": "V0.contrato-real",
+      "ok": true,
+      "detail": {
+        "pathnameAposLogin": "/meu-trabalho",
+        "hasToken": true,
+        "sessaoProvada": {
+          "status": 200,
+          "ok": true
+        },
+        "estadoDoPortao": "restrito (403)",
+        "permissoes": {
+          "status": 403
+        },
+        "lista": {
+          "status": 403,
+          "itens": null
+        },
+        "camposDoLogin": {
+          "emailConfere": true,
+          "submissoes": 1
+        }
+      }
+    },
+    {
+      "id": "V1.atalho-do-catalogo",
+      "ok": true,
+      "detail": {
+        "atalhoPresente": true,
+        "rotulo": "Precificação",
+        "navegou": true,
+        "tentativaRepetida": false,
+        "caminhoFinal": "/configuracoes-comerciais/precificacao",
+        "telaPronta": true,
+        "cabecalho": {
+          "h1": "Precificação",
+          "subtitulo": "Defina markup sobre o custo. A política não contém preço.",
+          "trilha": true
+        },
+        "chamadasDePrecificacao": 2,
+        "reautenticacoes": 0
+      }
+    },
+    {
+      "id": "V2.estado-real-de-acordo-com-a-api",
+      "ok": true,
+      "detail": {
+        "estadoDoPortao": "restrito (403)",
+        "chamadasDoPortao": 2,
+        "chamadasDaLista": 0,
+        "estado": {
+          "lista": false,
+          "vazio": false,
+          "grade": false,
+          "restrito": true,
+          "atualizar": false,
+          "notaMargem": false
+        },
+        "vazioTexto": null,
+        "linhasNaTela": null,
+        "linhasEsperadas": [],
+        "escritasNaTela": 0
+      }
+    },
+    {
+      "id": "V3.listagem-injetada",
+      "ok": true,
+      "detail": {
+        "injecoes": {
+          "portao": 2,
+          "lista": 1
+        },
+        "cabecalhosNaTela": [
+          "Política",
+          "Última versão",
+          "Markup padrão",
+          "Situação",
+          "Publicada"
+        ],
+        "linhasNaTela": [
+          [
+            "ábaco",
+            "v4",
+            "1.234,5000 %",
+            "Completa",
+            "18/11/2026"
+          ],
+          [
+            "Acabamento",
+            "v1",
+            "—",
+            "Incompleta",
+            "30/06/2026"
+          ],
+          [
+            "Sem versão",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Zebra",
+            "v2",
+            "7,5000 %",
+            "Completa",
+            "09/03/2026"
+          ]
+        ],
+        "linhasEsperadas": [
+          [
+            "ábaco",
+            "v4",
+            "1.234,5000 %",
+            "Completa",
+            "18/11/2026"
+          ],
+          [
+            "Acabamento",
+            "v1",
+            "—",
+            "Incompleta",
+            "30/06/2026"
+          ],
+          [
+            "Sem versão",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Zebra",
+            "v2",
+            "7,5000 %",
+            "Completa",
+            "09/03/2026"
+          ]
+        ],
+        "placeholder": "Buscar por nome",
+        "selos": [
+          {
+            "text": "Completa",
+            "className": "badge badge-active"
+          },
+          {
+            "text": "Incompleta",
+            "className": "badge badge-suspended"
+          },
+          {
+            "text": "Completa",
+            "className": "badge badge-active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3.selos-da-situacao",
+      "ok": true,
+      "detail": {
+        "selos": [
+          {
+            "text": "Completa",
+            "className": "badge badge-active"
+          },
+          {
+            "text": "Incompleta",
+            "className": "badge badge-suspended"
+          },
+          {
+            "text": "Completa",
+            "className": "badge badge-active"
+          }
+        ],
+        "linhaSemVersao": [
+          "Sem versão",
+          "—",
+          "—",
+          "—",
+          "—"
+        ]
+      }
+    },
+    {
+      "id": "V4.busca-local-sem-requisicao",
+      "ok": true,
+      "detail": {
+        "filtroAcab": [
+          [
+            "Acabamento",
+            "v1",
+            "—",
+            "Incompleta",
+            "30/06/2026"
+          ]
+        ],
+        "semCorrespondencia": [
+          [
+            "Nenhuma política corresponde à busca."
+          ]
+        ],
+        "restaurado": [
+          [
+            "ábaco",
+            "v4",
+            "1.234,5000 %",
+            "Completa",
+            "18/11/2026"
+          ],
+          [
+            "Acabamento",
+            "v1",
+            "—",
+            "Incompleta",
+            "30/06/2026"
+          ],
+          [
+            "Sem versão",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Zebra",
+            "v2",
+            "7,5000 %",
+            "Completa",
+            "09/03/2026"
+          ]
+        ],
+        "requisicoesDuranteBusca": 0
+      }
+    },
+    {
+      "id": "V5.restrito-por-403",
+      "ok": true,
+      "detail": {
+        "titulo": "Acesso restrito",
+        "texto": "Acesso restritoSeu perfil não tem permissão para ver a precificação desta empresa.A política de markup é definida pelo gestor comercial.Precisa de acesso? Solicite ao administrador a permissão \"Precificação\" (commercial.pricing_policies).Voltar ao catálogo",
+        "botaoVoltar": true,
+        "chamadasDaLista": 0,
+        "injecoesDoPasso": [
+          {
+            "step": "V5-restrito-403",
+            "status": 403,
+            "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+          },
+          {
+            "step": "V5-restrito-403",
+            "status": 403,
+            "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V6.falha-fechada",
+      "ok": true,
+      "detail": {
+        "texto": "Permissões não verificadasFalha injetada ao consultar permissões.A tela não assume acesso liberado: enquanto as permissões não puderem ser lidas, nenhuma política é exibida. Tentar novamente",
+        "botaoTentarNovamente": true,
+        "chamadasDaLista": 0
+      }
+    },
+    {
+      "id": "V6.recuperacao-apos-falha",
+      "ok": true,
+      "detail": {
+        "clicou": true,
+        "recuperou": true,
+        "estado": {
+          "lista": false,
+          "restrito": true,
+          "esperado": "restrito (403 real)"
+        }
+      }
+    },
+    {
+      "id": "V7.403-na-lista-volta-ao-restrito",
+      "ok": true,
+      "detail": {
+        "restrito": true,
+        "grade": false,
+        "lista": false,
+        "chamadasDaLista": 1
+      }
+    },
+    {
+      "id": "V8.erro-da-lista",
+      "ok": true,
+      "detail": {
+        "texto": "Falha injetada ao listar políticas.Código: pricing.policy_unavailable Tentar novamente",
+        "botaoTentarNovamente": true
+      }
+    },
+    {
+      "id": "V8.recuperacao-da-lista",
+      "ok": true,
+      "detail": {
+        "clicou": true,
+        "recuperou": true,
+        "estado": {
+          "lista": false,
+          "restrito": true,
+          "erroDaLista": false,
+          "esperado": "restrito (403 real)"
+        }
+      }
+    },
+    {
+      "id": "V9.somente-leitura",
+      "ok": true,
+      "detail": {
+        "escritasForaDoLogin": [],
+        "escritasNaPrecificacao": 0,
+        "requisicoesObservadas": 298
+      }
+    },
+    {
+      "id": "V9.higiene",
+      "ok": true,
+      "detail": {
+        "errosDeConsoleInesperados": [],
+        "respostasReaisComErro": [],
+        "injecoes": 13
+      }
+    },
+    {
+      "id": "V9.sessao-estavel",
+      "ok": true,
+      "detail": {
+        "quedas401": [],
+        "reautenticacoes": 0,
+        "submissoesDeLogin": 1,
+        "sondaFinal": {
+          "status": 200,
+          "ok": true
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "01-estado-real-restrito.png",
+    "02-listagem-injetada.png",
+    "03-busca-local.png",
+    "04-estado-restrito.png",
+    "05-falha-fechada.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "V0-contrato-real",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V0-contrato-real",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V1-atalho-do-catalogo",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V1-atalho-do-catalogo",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V5-restrito-403",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V5-restrito-403",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V6-falha-fechada",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "V6-falha-fechada",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "V6-recuperacao",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V7-403-na-lista",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "V8-erro-da-lista",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "V8-recuperacao",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "capturas",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "capturas",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "capturas",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "capturas",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ],
+  "notes": [],
+  "aborted": null,
+  "summary": {
+    "checks": 15,
+    "passed": 15,
+    "failed": [],
+    "veredito": "APROVADO",
+    "requests": 413,
+    "aborted": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-11-23T19:38:33.142Z",
+  "baseUrl": "http://localhost:8090",
+  "user": "admin@gpros-grafica.test",
+  "steps": [
+    {
+      "name": "login",
+      "status": 200,
+      "expected": 200,
+      "ok": true,
+      "tokenRecebido": true
+    },
+    {
+      "name": "me-antes-do-logout",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "name": "logout",
+      "status": 200,
+      "expected": [
+        200,
+        204
+      ],
+      "ok": true
+    },
+    {
+      "name": "me-depois-do-logout",
+      "status": 401,
+      "expected": 401,
+      "ok": true
+    }
+  ],
+  "revogacaoComprovada": true,
+  "veredito": "REVOGACAO COMPROVADA"
+}

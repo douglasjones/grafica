@@ -1,0 +1,1700 @@
+{
+  "generatedAt": "2026-10-26T18:32:12.121Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "date": "2026-10-26",
+  "resource": {
+    "before": {
+      "code": "HML-BASE02",
+      "hourly": "192.4000",
+      "setup": "0.0000",
+      "date": "2026-10-20"
+    },
+    "typed": {
+      "hourly": "192,4000",
+      "setup": "22,7500"
+    },
+    "after": {
+      "code": "HML-BASE02",
+      "hourly": "192.4000",
+      "setup": "22.7500",
+      "date": "2026-10-26"
+    },
+    "history": {
+      "header": "Impressora digital HML (HML-BASE02) · hora-máquina 192,40 · preparação fixa 22,75 · vigência 26/10/2026",
+      "rows": 3,
+      "first": "26/10/2026 Preparação fixa 192,40 → 192,40 0,00 → 22,75 0,00% Administrador de Teste 26/10/2026"
+    },
+    "writeStatus": 200
+  },
+  "sheets": {
+    "S1": {
+      "title": "f31/v36 · placa ACM 3 mm",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 302,7803",
+            "setup": "R$ 40,00",
+            "setupStage": "R$ 40,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Comunicacao visual — placa ACM 3mm 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 40,00 Cobrado R$ 40,00 por lote × 1 lote(s) R$ 22,75 Informativo 1 recurso vinculado · R$ 22,75 por lote × 1 lote(s) R$ 40,00 R$ 22,75"
+          },
+          "api": {
+            "status": 200,
+            "total": "302.7803",
+            "setup": "40.0000",
+            "setupStage": "40.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "22.7500",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "22.7500",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 605,5606",
+            "setup": "R$ 80,00",
+            "setupStage": "R$ 80,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Comunicacao visual — placa ACM 3mm 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 80,00 Cobrado R$ 40,00 por lote × 2 lote(s) R$ 45,50 Informativo 1 recurso vinculado · R$ 22,75 por lote × 2 lote(s) R$ 80,00 R$ 45,50"
+          },
+          "api": {
+            "status": 200,
+            "total": "605.5606",
+            "setup": "80.0000",
+            "setupStage": "80.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "45.5000",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "45.5000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ]
+    },
+    "S2": {
+      "title": "f32/v37 · letreiro em LED",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 456,56",
+            "setup": "R$ 60,00",
+            "setupStage": "R$ 60,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Letreiro luminoso em LED 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 60,00 Cobrado R$ 60,00 por lote × 1 lote(s) R$ 22,75 Informativo 1 recurso vinculado · R$ 22,75 por lote × 1 lote(s) R$ 60,00 R$ 22,75"
+          },
+          "api": {
+            "status": 200,
+            "total": "456.5600",
+            "setup": "60.0000",
+            "setupStage": "60.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "22.7500",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "22.7500",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 913,12",
+            "setup": "R$ 120,00",
+            "setupStage": "R$ 120,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Letreiro luminoso em LED 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 120,00 Cobrado R$ 60,00 por lote × 2 lote(s) R$ 45,50 Informativo 1 recurso vinculado · R$ 22,75 por lote × 2 lote(s) R$ 120,00 R$ 45,50"
+          },
+          "api": {
+            "status": 200,
+            "total": "913.1200",
+            "setup": "120.0000",
+            "setupStage": "120.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "45.5000",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "45.5000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ]
+    },
+    "S3": {
+      "title": "f33/v38 · adesivação veicular",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 580,6447",
+            "setup": "R$ 35,00",
+            "setupStage": "R$ 35,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Adesivacao veicular completa 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 35,00 Cobrado R$ 35,00 por lote × 1 lote(s) R$ 22,75 Informativo 1 recurso vinculado · R$ 22,75 por lote × 1 lote(s) R$ 35,00 R$ 22,75"
+          },
+          "api": {
+            "status": 200,
+            "total": "580.6447",
+            "setup": "35.0000",
+            "setupStage": "35.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "22.7500",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "22.7500",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 1.161,2893",
+            "setup": "R$ 70,00",
+            "setupStage": "R$ 70,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Adesivacao veicular completa 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 70,00 Cobrado R$ 35,00 por lote × 2 lote(s) R$ 45,50 Informativo 1 recurso vinculado · R$ 22,75 por lote × 2 lote(s) R$ 70,00 R$ 45,50"
+          },
+          "api": {
+            "status": 200,
+            "total": "1161.2893",
+            "setup": "70.0000",
+            "setupStage": "70.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "45.5000",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "45.5000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ]
+    },
+    "S4": {
+      "title": "f30/v35 · cartão de visita",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 123,4678",
+            "setup": "R$ 35,00",
+            "setupStage": "R$ 35,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Impressao digital — cartao de visita 4/4 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 35,00 Cobrado R$ 35,00 por lote × 1 lote(s) R$ 22,75 Informativo 1 recurso vinculado · R$ 22,75 por lote × 1 lote(s) R$ 35,00 R$ 22,75"
+          },
+          "api": {
+            "status": 200,
+            "total": "123.4678",
+            "setup": "35.0000",
+            "setupStage": "35.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "22.7500",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "22.7500",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 246,9355",
+            "setup": "R$ 70,00",
+            "setupStage": "R$ 70,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Impressao digital — cartao de visita 4/4 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 70,00 Cobrado R$ 35,00 por lote × 2 lote(s) R$ 45,50 Informativo 1 recurso vinculado · R$ 22,75 por lote × 2 lote(s) R$ 70,00 R$ 45,50"
+          },
+          "api": {
+            "status": 200,
+            "total": "246.9355",
+            "setup": "70.0000",
+            "setupStage": "70.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "45.5000",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "45.5000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ]
+    },
+    "S5": {
+      "title": "f28/v32 · ficha 04.B (base 1.000 un)",
+      "cases": [
+        {
+          "quantity": "1000",
+          "ui": {
+            "total": "R$ 73.596,3833",
+            "setup": "R$ 25,50",
+            "setupStage": "R$ 25,50",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Etapa 1 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 25,50 Cobrado R$ 25,50 por lote × 1 lote(s) R$ 22,75 Informativo 1 recurso vinculado · R$ 22,75 por lote × 1 lote(s) R$ 25,50 R$ 22,75"
+          },
+          "api": {
+            "status": 200,
+            "total": "73596.3833",
+            "setup": "25.5000",
+            "setupStage": "25.5000",
+            "setupResource": "0.0000",
+            "resourceAmount": "22.7500",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "22.7500",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2000",
+          "ui": {
+            "total": "R$ 147.192,7667",
+            "setup": "R$ 51,00",
+            "setupStage": "R$ 51,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "breakdownRows": 1,
+            "breakdownText": "1 · Etapa 1 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 51,00 Cobrado R$ 25,50 por lote × 2 lote(s) R$ 45,50 Informativo 1 recurso vinculado · R$ 22,75 por lote × 2 lote(s) R$ 51,00 R$ 45,50"
+          },
+          "api": {
+            "status": 200,
+            "total": "147192.7667",
+            "setup": "51.0000",
+            "setupStage": "51.0000",
+            "setupResource": "0.0000",
+            "resourceAmount": "45.5000",
+            "resourceCharged": false,
+            "resourcePerBatch": "22.7500",
+            "notChargedTotal": "45.5000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ]
+    },
+    "resource": {
+      "before": {
+        "code": "HML-BASE02",
+        "hourly": "192.4000",
+        "setup": "0.0000",
+        "date": "2026-10-20"
+      },
+      "typed": {
+        "hourly": "192,4000",
+        "setup": "22,7500"
+      },
+      "after": {
+        "code": "HML-BASE02",
+        "hourly": "192.4000",
+        "setup": "22.7500",
+        "date": "2026-10-26"
+      },
+      "history": {
+        "header": "Impressora digital HML (HML-BASE02) · hora-máquina 192,40 · preparação fixa 22,75 · vigência 26/10/2026",
+        "rows": 3,
+        "first": "26/10/2026 Preparação fixa 192,40 → 192,40 0,00 → 22,75 0,00% Administrador de Teste 26/10/2026"
+      },
+      "writeStatus": 200
+    }
+  },
+  "checks": {
+    "B3-LOGIN": {
+      "title": "Login real na aplicação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "saiu de /login",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": null
+        },
+        {
+          "label": "token da sessão para GET direto",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "S1-q1": {
+      "title": "f31/v36 · placa ACM 3 mm · 1 — com R1, total continua 302.7803",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.7803"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.7803"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "40.0000",
+          "expected": "40.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "40.0000",
+          "expected": "40.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Comunicacao visual — placa ACM 3mm 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da eta",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Comunicacao visual — placa ACM 3mm 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da eta",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "22,75",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.7803"
+        }
+      ]
+    },
+    "S1-q2": {
+      "title": "f31/v36 · placa ACM 3 mm · 2 — com R1, total continua 605.5606",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "605.5606",
+          "expected": "605.5606"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "605.5606",
+          "expected": "605.5606"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "80.0000",
+          "expected": "80.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "80.0000",
+          "expected": "80.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": false,
+          "actual": "45.5000",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "45.5000",
+          "expected": "45.5000"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Comunicacao visual — placa ACM 3mm 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da eta",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Comunicacao visual — placa ACM 3mm 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da eta",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "45,50",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "605.5606",
+          "expected": "605.5606"
+        }
+      ]
+    },
+    "S2-q1": {
+      "title": "f32/v37 · letreiro em LED · 1 — com R1, total continua 456.5600",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "60.0000",
+          "expected": "60.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "60.0000",
+          "expected": "60.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Letreiro luminoso em LED 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 60,0",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Letreiro luminoso em LED 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 60,0",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "22,75",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        }
+      ]
+    },
+    "S2-q2": {
+      "title": "f32/v37 · letreiro em LED · 2 — com R1, total continua 913.1200",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "913.1200",
+          "expected": "913.1200"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "913.1200",
+          "expected": "913.1200"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "120.0000",
+          "expected": "120.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "120.0000",
+          "expected": "120.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": false,
+          "actual": "45.5000",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "45.5000",
+          "expected": "45.5000"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Letreiro luminoso em LED 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 120,",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Letreiro luminoso em LED 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 120,",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "45,50",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "913.1200",
+          "expected": "913.1200"
+        }
+      ]
+    },
+    "S3-q1": {
+      "title": "f33/v38 · adesivação veicular · 1 — com R1, total continua 580.6447",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.6447"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.6447"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Adesivacao veicular completa 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ ",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Adesivacao veicular completa 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ ",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "22,75",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.6447"
+        }
+      ]
+    },
+    "S3-q2": {
+      "title": "f33/v38 · adesivação veicular · 2 — com R1, total continua 1161.2893",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "1161.2893",
+          "expected": "1161.2893"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "1161.2893",
+          "expected": "1161.2893"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": false,
+          "actual": "45.5000",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "45.5000",
+          "expected": "45.5000"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Adesivacao veicular completa 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ ",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Adesivacao veicular completa 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ ",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "45,50",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "1161.2893",
+          "expected": "1161.2893"
+        }
+      ]
+    },
+    "S4-q1": {
+      "title": "f30/v35 · cartão de visita · 1 — com R1, total continua 123.4678",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.4678"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.4678"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Impressao digital — cartao de visita 4/4 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo ",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Impressao digital — cartao de visita 4/4 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo ",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "22,75",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.4678"
+        }
+      ]
+    },
+    "S4-q2": {
+      "title": "f30/v35 · cartão de visita · 2 — com R1, total continua 246.9355",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "246.9355",
+          "expected": "246.9355"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "246.9355",
+          "expected": "246.9355"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": false,
+          "actual": "45.5000",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "45.5000",
+          "expected": "45.5000"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Impressao digital — cartao de visita 4/4 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo ",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Impressao digital — cartao de visita 4/4 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo ",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "45,50",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "246.9355",
+          "expected": "246.9355"
+        }
+      ]
+    },
+    "S5-q1000": {
+      "title": "f28/v32 · ficha 04.B (base 1.000 un) · 1000 — com R1, total continua 73596.3833",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "73596.3833",
+          "expected": "73596.3833"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "73596.3833",
+          "expected": "73596.3833"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "25.5000",
+          "expected": "25.5000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "25.5000",
+          "expected": "25.5000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Etapa 1 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 25,50 Cobrado R$ 25,5",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Etapa 1 1 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 25,50 Cobrado R$ 25,5",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "22,75",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "73596.3833",
+          "expected": "73596.3833"
+        }
+      ]
+    },
+    "S5-q2000": {
+      "title": "f28/v32 · ficha 04.B (base 1.000 un) · 2000 — com R1, total continua 147192.7667",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "painel sem pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · total inalterado pela R1",
+          "ok": true,
+          "actual": "147192.7667",
+          "expected": "147192.7667"
+        },
+        {
+          "label": "API · total igual ao de antes da R1",
+          "ok": true,
+          "actual": "147192.7667",
+          "expected": "147192.7667"
+        },
+        {
+          "label": "UI · preparação cobrada (só etapa)",
+          "ok": true,
+          "actual": "51.0000",
+          "expected": "51.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos não é cobrada",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup_resource = 0",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · totals.setup = parcela da etapa",
+          "ok": true,
+          "actual": "51.0000",
+          "expected": "51.0000"
+        },
+        {
+          "label": "API · parcela de recurso por lote = 22,7500",
+          "ok": false,
+          "actual": "45.5000",
+          "expected": "22.7500"
+        },
+        {
+          "label": "API · parcela de recurso marcada como não cobrada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "API · fora do total = 22,75 × lotes",
+          "ok": true,
+          "actual": "45.5000",
+          "expected": "45.5000"
+        },
+        {
+          "label": "UI · tabela de decomposição mostra 1 etapa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela marca a parcela como Informativo",
+          "ok": true,
+          "actual": "1 · Etapa 1 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 51,00 Cobrado R$ 25,5",
+          "expected": null
+        },
+        {
+          "label": "UI · aviso de parcela fora do total",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "UI · tabela mostra R$ 22,75 por lote",
+          "ok": true,
+          "actual": "1 · Etapa 1 2 lote(s) pagos na preparação Somente custo da etapa Cobra só o custo fixo da etapa R$ 51,00 Cobrado R$ 25,5",
+          "expected": null
+        },
+        {
+          "label": "UI · tabela mostra o valor fora do total",
+          "ok": true,
+          "actual": "45,50",
+          "expected": null
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "147192.7667",
+          "expected": "147192.7667"
+        }
+      ]
+    },
+    "B3-R1": {
+      "title": "R1 — recurso 1 passa a ter preparação fixa de R$ 22,75 por lote",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "custo/hora inicial preservado em 192,4000",
+          "ok": true,
+          "actual": "192.4000",
+          "expected": null
+        },
+        {
+          "label": "custo fixo inicial era 0,0000",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": null
+        },
+        {
+          "label": "campo recebeu 22,7500",
+          "ok": true,
+          "actual": "22,7500",
+          "expected": "22,7500"
+        },
+        {
+          "label": "custo/hora reenviado igual (192,4000)",
+          "ok": true,
+          "actual": "192,4000",
+          "expected": null
+        },
+        {
+          "label": "salvamento voltou para a lista",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "lista confirmou “Recurso atualizado com sucesso”",
+          "ok": false,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "PUT /productive-resources/1 respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "tela relida mostra 22,75 de preparação",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "custo/hora continua 192,4000",
+          "ok": true,
+          "actual": "192.4000",
+          "expected": null
+        },
+        {
+          "label": "vigência gravada é a data informada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código do recurso não mudou",
+          "ok": true,
+          "actual": "HML-BASE02",
+          "expected": "HML-BASE02"
+        },
+        {
+          "label": "histórico de custo ganhou linha",
+          "ok": true,
+          "actual": 3,
+          "expected": null
+        },
+        {
+          "label": "histórico exibe a preparação fixa",
+          "ok": true,
+          "actual": "26/10/2026 Preparação fixa 192,40 → 192,40 0,00 → 22,75 0,00% Administrador de Teste 26/10/2026",
+          "expected": null
+        }
+      ]
+    },
+    "B3-ESCRITAS": {
+      "title": "Uma única escrita autorizada nesta seção",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "exatamente 1 PUT, no recurso 1",
+          "ok": true,
+          "actual": "PUT http://localhost:8090/api/v1/productive-resources/1 -> 200",
+          "expected": "PUT /productive-resources/1 -> 200"
+        },
+        {
+          "label": "nenhuma escrita em fichas, etapas, materiais ou versões",
+          "ok": true,
+          "actual": "PUT http://localhost:8090/api/v1/productive-resources/1",
+          "expected": null
+        },
+        {
+          "label": "nenhum erro de API inesperado",
+          "ok": true,
+          "actual": "",
+          "expected": 0
+        }
+      ]
+    }
+  },
+  "summary": {
+    "checks": 13,
+    "checksPassed": 7,
+    "assertions": 202,
+    "assertionsFailed": 6
+  },
+  "writes": [
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "payload": "{\"email\":\"admin@gpros-grafica.test\",\"password\":\"***REDACTED***\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "B3-R1",
+      "method": "PUT",
+      "url": "http://localhost:8090/api/v1/productive-resources/1",
+      "payload": "{\"code\":\"HML-BASE02\",\"name\":\"Impressora digital HML\",\"description\":\"Equipamento criado na homologação GRAF-BASE-02.2\",\"type\":\"digital_printing\",\"manufacturer\":\"Ricoh\",\"model\":\"Pro C7200\",\"serial_number\":\"HML-0002\",\"max_width_mm\":null,\"max_height_mm\":null,\"nominal_speed\":null,\"speed_unit\":null,\"setup_time_minutes\":null,\"hourly_cost\":192.4,\"fixed_setup_cost\":22.75,\"cost_updated_at\":\"2026-10-26\",\"status\":\"active\",\"notes\":\"Registro HML-BASE02 — homologação funcional do menu Recursos produtivos.\"}",
+      "status": 200
+    }
+  ],
+  "apiErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01-b3-recurso-antes.png",
+    "02-b3-recurso-preenchido.png",
+    "03-b3-recurso-salvo.png",
+    "04-b3-recurso-depois.png",
+    "05-b3-recurso-historico.png",
+    "06-b3-s1-q1.png",
+    "07-b3-s1-q2.png",
+    "08-b3-s2-q1.png",
+    "09-b3-s2-q2.png",
+    "10-b3-s3-q1.png",
+    "11-b3-s3-q2.png",
+    "12-b3-s4-q1.png",
+    "13-b3-s4-q2.png",
+    "14-b3-s5-q1000.png",
+    "15-b3-s5-q2000.png"
+  ]
+}

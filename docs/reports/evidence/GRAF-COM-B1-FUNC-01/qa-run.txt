@@ -1,0 +1,12 @@
+[boot] connection=mysql host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[qa] 143 checks, 0 failed
+[PASS] S1 — Sessão e autorização por funcionalidade (CB1-08, D-B1-07): 15 checks, 0 falhas
+[PASS] S2 — Listagem e opções de configuração (CB1-08): 10 checks, 0 falhas
+[PASS] S3 — Criação da configuração e pin da versão ativa (CB1-09): 25 checks, 0 falhas
+[PASS] S4 — Detalhe da configuração (CB1-10): 9 checks, 0 falhas
+[PASS] S5 — Alteração do rascunho (CB1-11): 10 checks, 0 falhas
+[PASS] S6 — Prévia de custo pelo motor (CB1-E07): 46 checks, 0 falhas
+[PASS] S7 — Isolamento multiempresa (§8.4): 12 checks, 0 falhas
+[PASS] S8 — Cópia da configuração (CB1-E06): 10 checks, 0 falhas
+[PASS] S9 — Superfície de rotas de configuração (§5.2): 6 checks, 0 falhas

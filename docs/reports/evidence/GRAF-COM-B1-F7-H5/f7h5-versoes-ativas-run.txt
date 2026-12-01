@@ -1,0 +1,2 @@
+Versões ativas medidas: 8 · desfechos {"pronta":8}
+Cenário de bloqueio alcançável pela interface: false

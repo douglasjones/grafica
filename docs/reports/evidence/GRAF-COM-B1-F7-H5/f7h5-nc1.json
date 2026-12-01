@@ -1,0 +1,68 @@
+{
+  "spec": "GRAF-COM-B1-F7-H5 · NC-1",
+  "descricao": "Contraprova do piso da sonda: com o piso do defeito a coleção é vazia e a sonda antiga aprovava; com o piso do baseline o evento real aparece e é validado",
+  "audit_id_max": 1792,
+  "piso_do_defeito": 1792,
+  "piso_correto": 1791,
+  "linhas_piso_defeito": 0,
+  "linhas_piso_correto": 1,
+  "evento_real": {
+    "id": 1792,
+    "action": "quote_item_configuration.created",
+    "entity": "quote_item_configuration",
+    "entity_id": 18,
+    "company_id": 2,
+    "origin": "api"
+  },
+  "checks": [
+    {
+      "label": "NC1-1 · piso do defeito devolve coleção vazia",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "label": "NC1-2 · sonda antiga aprovaria sem executar nenhuma asserção da Etapa A",
+      "ok": true,
+      "actual": {
+        "executadas": 0,
+        "colecao": 0
+      },
+      "expected": {
+        "executadas": 0,
+        "colecao": 0
+      }
+    },
+    {
+      "label": "NC1-3 · regra nova (A2) reprova a coleção vazia",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "label": "NC1-4 · piso do baseline encontra o evento real",
+      "ok": true,
+      "actual": 1792,
+      "expected": 1792
+    },
+    {
+      "label": "NC1-5 · evento encontrado é a criação do rascunho esperado",
+      "ok": true,
+      "actual": "quote_item_configuration.created#18",
+      "expected": "quote_item_configuration.created#18"
+    },
+    {
+      "label": "NC1-6 · evento encontrado tem empresa e origem corretas",
+      "ok": true,
+      "actual": "2/api",
+      "expected": "2/api"
+    }
+  ],
+  "totals": {
+    "checks": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "result": "PASS",
+  "finished_at": "2026-11-18T16:17:08.132Z"
+}

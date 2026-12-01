@@ -1,0 +1,5 @@
+H4-P07: REPROVADO · piso=1789 · novo id=16 · eventos na janela=1
+T-HM-03: BLOQUEADO_POR_DADOS · nenhuma configuração existente produz bloqueio real: todas as versões pinadas respondem pronta (R-16 ok, D-2 sem insumo de custo zero)
+Asserções: 30/32 · falhas=2
+Escritas: POST /api/v1/commercial/configurations → 201 (id 16)
+RESULTADO FAIL

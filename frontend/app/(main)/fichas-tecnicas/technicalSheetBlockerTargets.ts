@@ -48,7 +48,8 @@ const FIELD_LABELS: Record<string, string> = {
   stages: 'Roteiro da versão',
   productive_operation_id: 'Operação da etapa',
   setup_time_minutes: 'Tempo de preparação',
-  setup_cost: 'Custo fixo de preparação',
+  setup_cost_mode: 'Modalidade do custo de preparação',
+  setup_cost: 'Custo fixo da etapa',
   run_time_minutes: 'Tempo de execução por unidade',
   resources: 'Recursos da etapa',
   'resources.productive_resource_id': 'Recurso da etapa',
@@ -172,6 +173,7 @@ export const resolveBlockerTarget = (
   const byField: Record<string, string[]> = {
     productive_operation_id: [`stage-operation-${stage.key}`],
     setup_time_minutes: [`stage-setup-time-${stage.key}`],
+    setup_cost_mode: [`stage-setup-cost-mode-${stage.key}`],
     setup_cost: [`stage-setup-cost-${stage.key}`],
     run_time_minutes: [`stage-run-time-${stage.key}`],
     outsourced_cost: [`stage-outsourced-cost-${stage.key}`],

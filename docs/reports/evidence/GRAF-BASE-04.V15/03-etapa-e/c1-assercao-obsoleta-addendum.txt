@@ -1,0 +1,42 @@
+# Adendo à Etapa E — varredura precisa do texto antigo (rodada 2, 2026-10-26)
+
+O arquivo `c1-assercao-obsoleta.txt` (rodada 1) registrou "0 ocorrências do texto antigo fora do
+roteiro". Revarredura feita na rodada 2, com escopo explícito, para eliminar ambiguidade:
+
+## 1) Código do produto
+
+```
+$ grep -rn 'não está pronta para o cálculo' frontend backend
+backend/app/Modules/TechnicalSheets/Controllers/TechnicalSheetController.php:237:
+  'message' => 'A versão não está pronta para o cálculo de custo.',
+```
+
+| Escopo | Ocorrências | Leitura |
+|---|---|---|
+| `frontend/` | **0** | o texto do painel foi trocado pela correção A01 (`TechnicalSheetCostPanel.tsx:208`) |
+| `backend/` | **1** | `TechnicalSheetController.php:237` — mensagem do **portão de aptidão (04.B)**, não do bloqueio D-2 |
+
+Conclusão: o texto antigo **não** existe mais na interface. A frase do backend é *outra* mensagem
+(gate de aptidão) e permanece correta. A asserção antiga do roteiro C1 era enganosa porque a regex
+`/não está pronta para o cálculo de custo/i` casaria com essa mensagem de aptidão caso o painel a
+exibisse — o painel exibe a mensagem de D-2, logo a asserção falhava.
+
+## 2) Outros roteiros que citam a frase (não obsoletos)
+
+```
+docs/reports/evidence/GRAF-BASE-04.C1.A01/gpros-base04c1a01-qa.mjs:558
+  && !/não está pronta para o cálculo de custo/i.test(panelZeroCost.error ?? ''),
+docs/reports/evidence/GRAF-BASE-04.C1.A01/gpros-base04c1a01-qa.mjs:224
+  message: 'A versão não está pronta para o cálculo de custo.',   // payload interceptado (mock)
+docs/reports/evidence/GRAF-BASE-04.C1.H01/gpros-base04c1h01-qa.mjs:528
+  ok: /não está pronta para o cálculo de custo|não pode ser estimado enquanto houver material ou recurso com custo zero/i.test(panel.error ?? ''),
+```
+
+- **A01:558** é asserção **negativa** (exige ausência) → continua válida.
+- **H01:528** usa **alternância** (aceita as duas mensagens) → continua válida.
+- **A01:224** é payload de interceptação, não expectativa de tela.
+
+## 3) Escopo da correção aplicada
+
+Somente `docs/reports/evidence/GRAF-BASE-04.C1/gpros-base04c1-qa.mjs:497`. Nenhum outro roteiro foi
+alterado — não havia outra asserção obsoleta.

@@ -1,0 +1,57 @@
+21a22
+>  M backend/tests/Feature/ItemCostSnapshotTest.php
+39a41
+>  M frontend/tsconfig.json
+41a44
+> ?? backend/app/Modules/Commercial/Controllers/CostSnapshotController.php
+46a50
+> ?? backend/app/Modules/Commercial/Presenters/CostSnapshotPresenter.php
+49a54
+> ?? backend/app/Modules/Commercial/Requests/StoreCostSnapshotRequest.php
+62a68
+> ?? backend/database/migrations-core/2026_11_20_120000_provision_commercial_pricing_scope.php
+64a71
+> ?? backend/tests/Feature/CostSnapshotHttpTest.php
+67a75
+> ?? backend/tests/Feature/ItemCostHomologationTest.php
+84a93
+> ?? docs/reports/GRAF-COM-B1-DEV-01-relatorio.md
+102a112
+> ?? docs/reports/GRAF-COM-B1-F7-H5-relatorio.md
+119a130,139
+> ?? docs/reports/GRAF-COM-B2-DEV-01-FIX-01-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-01-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-02-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-03-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-04-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-05-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-06-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-07-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-DEV-08-relatorio.md
+> ?? docs/reports/GRAF-COM-B2-UX-01-proposta-experiencia-formacao-preco.md
+128a149,152
+> ?? docs/reports/GRAF-UX-02-relatorio.md
+> ?? docs/reports/GRAF-UX-COM-B1-IMP-01-relatorio.md
+> ?? docs/reports/GRAF-UX-COM-B1-IMP-02-relatorio.md
+> ?? docs/reports/GRAF-UX-COM-B1-IMP-03-relatorio.md
+214a239
+> ?? docs/reports/evidence/GRAF-COM-B1-F7-FINAL-01/
+233a259,265
+> ?? docs/reports/evidence/GRAF-COM-B2-DEV-01-FIX-01/
+> ?? docs/reports/evidence/GRAF-COM-B2-DEV-01/
+> ?? docs/reports/evidence/GRAF-COM-B2-DEV-02/
+> ?? docs/reports/evidence/GRAF-COM-B2-DEV-03/
+> ?? docs/reports/evidence/GRAF-COM-B2-DEV-04/
+> ?? docs/reports/evidence/GRAF-COM-B2-DEV-05/
+> ?? docs/reports/evidence/GRAF-COM-B2-DEV-07/
+289a322,324
+> ?? docs/reports/evidence/GRAF-UX-COM-B1-IMP-01/
+> ?? docs/reports/evidence/GRAF-UX-COM-B1-IMP-02/
+> ?? docs/reports/evidence/GRAF-UX-COM-B1-IMP-03/
+296a332,335
+> ?? frontend/lib/pricingPolicy.ts
+> ?? frontend/lib/pricingPolicyCreate.ts
+> ?? frontend/lib/pricingPolicyDetail.ts
+> ?? frontend/lib/pricingPolicyVersion.ts
+299a339
+> ?? frontend/services/pricingPolicyService.ts

@@ -1,0 +1,458 @@
+{
+  "spec": "GRAF-COM-B2-DEV-03 (E15)",
+  "executedAt": "2026-11-19T20:26:30.901Z",
+  "baseUrl": "http://localhost:8090",
+  "credentials": {
+    "email": "admin@gpros-grafica.test"
+  },
+  "login": {
+    "submissions": 1,
+    "probe": {
+      "status": 200,
+      "ok": true
+    }
+  },
+  "checks": [
+    {
+      "id": "S0-01",
+      "ok": true,
+      "detail": {
+        "sonda": {
+          "status": 200,
+          "ok": true
+        },
+        "submissoes": 1,
+        "pathname": "/login"
+      }
+    },
+    {
+      "id": "S1-01",
+      "ok": true,
+      "detail": {
+        "pathname": "/configuracoes-comerciais/precificacao",
+        "headerCta": "Nova política",
+        "emptyTitle": "Nenhuma política de precificação ainda.",
+        "emptyCta": "Criar a primeira política",
+        "ownerHint": "",
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "S1-02",
+      "ok": true,
+      "detail": {
+        "permissions": 200,
+        "lista": 200
+      }
+    },
+    {
+      "id": "S2-01",
+      "ok": true,
+      "detail": {
+        "pathname": "/configuracoes-comerciais/precificacao/nova",
+        "title": "Nova política de precificação",
+        "policySection": "Política",
+        "versionSection": "Versão 1",
+        "itemsSection": "Markups por item opcional",
+        "nameLabel": "Nome da política *",
+        "defaultMarkupLabel": "Markup padrão (%)",
+        "submit": "Criar política",
+        "noMarkup": "Sem markup padrão e sem markup por item, esta versão não precifica nenhum item: a precificação do item responde que falta markup.",
+        "pricingNote": "Markup não é margem: incide sobre o custo, não sobre o preço.",
+        "itemsEmpty": "Nenhum markup por item: todos os itens usam o markup padrão.",
+        "addItem": "Adicionar item",
+        "catalogLoading": false,
+        "restricted": false
+      }
+    },
+    {
+      "id": "S2-02",
+      "ok": true,
+      "detail": {
+        "catalogo": 200,
+        "notaSemMarkup": "Sem markup padrão e sem markup por item, esta versão não precifica nenhum item: a precificação do item responde que falta markup.",
+        "notaVocabulario": "Markup não é margem: incide sobre o custo, não sobre o preço."
+      }
+    },
+    {
+      "id": "S3-01",
+      "ok": true,
+      "detail": {
+        "nameError": "Informe o nome da política de precificação.",
+        "review": "Revise os campos indicados e tente novamente.",
+        "failureBanner": false,
+        "nameInvalid": "true",
+        "focusId": "pricing_policy_name",
+        "itemsNoteVisible": true,
+        "escritas": 0
+      }
+    },
+    {
+      "id": "S4-01",
+      "ok": true,
+      "detail": {
+        "error": "O markup não pode ser negativo.",
+        "focusId": "pricing_policy_default_markup",
+        "nameError": false,
+        "escritas": 0
+      }
+    },
+    {
+      "id": "S4-02",
+      "ok": true,
+      "detail": {
+        "error": "Use no máximo 4 casas decimais.",
+        "value": "35,12345",
+        "escritas": 0
+      }
+    },
+    {
+      "id": "S5-01",
+      "ok": true,
+      "detail": {
+        "rowId": "pricing_policy_item_row-1_catalog_item",
+        "focusId": "pricing_policy_item_row-1_catalog_item",
+        "rows": 1,
+        "opcoes": 5,
+        "primeiroRotulo": "Adesivacao veicular completa (04.B)HML04B-ADE · Unidade",
+        "selecionado": "Adesivacao veicular completa (04.B)HML04B-ADE · Unidade▾"
+      }
+    },
+    {
+      "id": "S5-02",
+      "ok": true,
+      "detail": {
+        "removido": "pricing_policy_item_row-1_remove",
+        "blocoVazio": true
+      }
+    },
+    {
+      "id": "S6-01",
+      "ok": true,
+      "detail": {
+        "title": "Descartar esta política?",
+        "body": "As regras preenchidas serão perdidas.",
+        "buttons": [
+          "Continuar editando",
+          "Descartar"
+        ],
+        "pathname": "/configuracoes-comerciais/precificacao/nova",
+        "aposContinuar": {
+          "name": "QA E15 — política de validação",
+          "markup": "35,5",
+          "pathname": "/configuracoes-comerciais/precificacao/nova"
+        }
+      }
+    },
+    {
+      "id": "S6-02",
+      "ok": true,
+      "detail": {
+        "pathname": "/configuracoes-comerciais/precificacao",
+        "formPresent": false
+      }
+    },
+    {
+      "id": "S7-01",
+      "ok": true,
+      "detail": {
+        "postsInterceptados": 1,
+        "chaves": [
+          "default_markup_percent",
+          "item_markups",
+          "name"
+        ],
+        "payload": {
+          "name": "QA E15 — política de smoke",
+          "default_markup_percent": "35.5",
+          "item_markups": []
+        }
+      }
+    },
+    {
+      "id": "S7-02",
+      "ok": true,
+      "detail": {
+        "esperado": "/configuracoes-comerciais/precificacao/999999?version=1",
+        "observado": "/configuracoes-comerciais/precificacao/999999?version=1",
+        "avisoNaTela": "Política de precificação criada com sucesso.",
+        "chaveConsumida": true
+      }
+    },
+    {
+      "id": "S8-01",
+      "ok": true,
+      "detail": {
+        "headerCta": false,
+        "emptyCta": false,
+        "ownerHint": "Peça ao gestor comercial para criar a política.",
+        "reloadCta": true
+      }
+    },
+    {
+      "id": "S8-02",
+      "ok": true,
+      "detail": {
+        "title": "Acesso restrito",
+        "text": "Seu perfil não pode criar política de precificação.",
+        "help": "Para criar políticas, o perfil precisa da permissão de criação no escopo \"Precificação\" (commercial.pricing_policies, create).",
+        "form": false,
+        "backCta": true
+      }
+    },
+    {
+      "id": "S9-01",
+      "ok": true,
+      "detail": {
+        "restricted": true,
+        "title": "Acesso restrito",
+        "form": false,
+        "pathname": "/configuracoes-comerciais/precificacao/nova",
+        "postsInterceptados": 1
+      }
+    },
+    {
+      "id": "S10-01",
+      "ok": true,
+      "detail": {
+        "banner": "Os dados informados são inválidos. Código: validation.failed",
+        "fieldError": "Já existe uma política com este nome nesta empresa.",
+        "nameInvalid": "true",
+        "nameValue": "QA E15 — 422 do servidor",
+        "focusId": "pricing_policy_name",
+        "restricted": false
+      }
+    },
+    {
+      "id": "S11-01",
+      "ok": true,
+      "detail": {
+        "forbidden": [],
+        "noteText": "Markup não é margem: incide sobre o custo, não sobre o preço.",
+        "noteCount": 1,
+        "headings": [
+          "Política",
+          "Versão 1",
+          "Markups por item opcional"
+        ]
+      }
+    },
+    {
+      "id": "S11-02",
+      "ok": true,
+      "detail": {
+        "forbidden": [],
+        "noteText": "Markup não é margem: incide sobre o custo, não sobre o preço.",
+        "noteCount": 1,
+        "headings": [
+          "Política",
+          "Versão 1",
+          "Markups por item opcional"
+        ]
+      }
+    },
+    {
+      "id": "R1-01",
+      "ok": true,
+      "detail": {
+        "listaStatus": 200,
+        "politicas": 0,
+        "escritas": [
+          {
+            "step": "login",
+            "method": "POST",
+            "url": "/api/v1/auth/login",
+            "status": 200,
+            "fulfilledByInjection": false,
+            "flaggedByCdpSession": false
+          },
+          {
+            "step": "S7",
+            "method": "POST",
+            "url": "/api/v1/commercial/pricing-policies",
+            "status": 201,
+            "fulfilledByInjection": true,
+            "flaggedByCdpSession": false
+          },
+          {
+            "step": "S9",
+            "method": "POST",
+            "url": "/api/v1/commercial/pricing-policies",
+            "status": 403,
+            "fulfilledByInjection": true,
+            "flaggedByCdpSession": false
+          },
+          {
+            "step": "S10",
+            "method": "POST",
+            "url": "/api/v1/commercial/pricing-policies",
+            "status": 422,
+            "fulfilledByInjection": true,
+            "flaggedByCdpSession": false
+          }
+        ],
+        "escritasReaisDeNegocio": 0
+      }
+    },
+    {
+      "id": "R1-02",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "expectedHttpErrors": [
+          {
+            "step": "S7",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "status": "404"
+          },
+          {
+            "step": "S7",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "status": "404"
+          },
+          {
+            "step": "S9",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+            "status": "403"
+          },
+          {
+            "step": "S10",
+            "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)",
+            "status": "422"
+          }
+        ],
+        "pageErrors": []
+      }
+    }
+  ],
+  "summary": {
+    "passed": 22,
+    "total": 22,
+    "failed": []
+  },
+  "injections": [
+    {
+      "step": "S7",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/commercial/pricing-policies",
+      "status": 201,
+      "body": "{\"name\":\"QA E15 — política de smoke\",\"default_markup_percent\":\"35.5\",\"item_markups\":[]}"
+    },
+    {
+      "step": "S8",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S8",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S8",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S8",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S9",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/commercial/pricing-policies",
+      "status": 403,
+      "body": "{\"name\":\"QA E15 — 403 no POST\",\"default_markup_percent\":\"10\",\"item_markups\":[]}"
+    },
+    {
+      "step": "S10",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/commercial/pricing-policies",
+      "status": 422,
+      "body": "{\"name\":\"QA E15 — 422 do servidor\",\"default_markup_percent\":\"10\",\"item_markups\":[]}"
+    }
+  ],
+  "writes": [
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "status": 200,
+      "fulfilledByInjection": false,
+      "flaggedByCdpSession": false
+    },
+    {
+      "step": "S7",
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 201,
+      "fulfilledByInjection": true,
+      "flaggedByCdpSession": false
+    },
+    {
+      "step": "S9",
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 403,
+      "fulfilledByInjection": true,
+      "flaggedByCdpSession": false
+    },
+    {
+      "step": "S10",
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 422,
+      "fulfilledByInjection": true,
+      "flaggedByCdpSession": false
+    }
+  ],
+  "consoleErrors": [],
+  "expectedHttpErrors": [
+    {
+      "step": "S7",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "status": "404"
+    },
+    {
+      "step": "S7",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "status": "404"
+    },
+    {
+      "step": "S9",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "403"
+    },
+    {
+      "step": "S10",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)",
+      "status": "422"
+    }
+  ],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "screenshots": [
+    "01-lista-cta.png",
+    "02-form-vazio.png",
+    "03-validacao-vazia.png",
+    "04-markup-invalido.png",
+    "05-seletor-item.png",
+    "06-linha-removida.png",
+    "07-dialogo-descarte.png",
+    "08-detalhe-apos-201.png",
+    "09-acesso-restrito.png",
+    "10-403-no-post.png",
+    "11-422-servidor.png",
+    "12-vocabulario.png"
+  ],
+  "aborted": null
+}

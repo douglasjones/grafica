@@ -1,0 +1,25 @@
+# Impacto em dados existentes — leitura somente (SELECT)
+
+Ambiente: `gpros_grafica_dev` (container `gpros_grafica_dev_mysql`), consulta
+**somente leitura**, nenhum DDL/DML. Data: 2026-11-09.
+
+A validação de leitura nova só pode mudar o desfecho de **regras já gravadas**.
+Sem as tabelas do comercial de custo, não há regra alguma para reavaliar:
+
+```
+$ docker exec gpros_grafica_dev_mysql sh -lc 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" \
+    -N -B gpros_grafica_dev -e "SHOW TABLES;"' | grep -i "item_cost|quote_item|item_configur"
+(exit=1 — nenhuma linha)
+
+$ ... -e "SELECT COUNT(*) FROM quote_item_configurations;"
+ERROR 1146 (42S02): Table 'gpros_grafica_dev.quote_item_configurations' doesn't exist
+```
+
+Conclusão: `item_cost_effect_rules`, `item_cost_effect_rule_options` e
+`quote_item_configurations` **não existem** no banco `dev` — as migrations do
+comercial não foram aplicadas lá (aplicação é ato de deploy). Portanto o
+impacto da recusa nova em dados existentes é **zero** neste ambiente; a medição
+em homologação/produção continua sendo etapa de deploy (pendência herdada).
+
+O banco oficial de testes, que é migrado, tem as tabelas — e é lá que os testes
+rodam (`DatabaseTransactions`, nada persistido).

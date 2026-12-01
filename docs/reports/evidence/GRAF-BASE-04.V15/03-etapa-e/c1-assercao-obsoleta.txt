@@ -1,0 +1,32 @@
+# Etapa E — assercao textual obsoleta do roteiro C1 — 2026-10-26T11:22:05Z
+
+## 1) assercao antiga presente no roteiro C1
+497:    ok: /não está pronta para o cálculo de custo/i.test(panelBlocked.error ?? ''),
+
+## 2) texto atual do produto (A01, validado)
+frontend/app/(main)/fichas-tecnicas/TechnicalSheetCostPanel.tsx:208:              ? 'O custo não pode ser estimado enquanto houver material ou recurso com custo zero cadastrado (D-2).'
+
+## 3) nenhuma ocorrencia do texto antigo fora do roteiro
+       0
+
+## 4) contexto (linhas 493-512)
+record('c2', 'C2 — pendências reais do motor (422) apresentadas no painel', [
+  { label: 'lista de pendências exibida', ok: blockersShown && !!panelBlocked.blockers, actual: blockersShown },
+  {
+    label: 'mensagem de bloqueio do backend',
+    ok: /não está pronta para o cálculo de custo/i.test(panelBlocked.error ?? ''),
+    actual: panelBlocked.error,
+  },
+  {
+    label: 'pendência de custo zero do material',
+    ok: /custo unitário zero/i.test(panelBlocked.blockers ?? ''),
+    actual: (panelBlocked.blockers ?? '').slice(0, 160),
+  },
+  {
+    label: 'reuso somente leitura (sem CTA "Ir para o campo")',
+    ok: panelBlocked.blockerButtons === 0,
+    actual: panelBlocked.blockerButtons,
+  },
+  { label: 'nenhum total exibido com pendência', ok: panelBlocked.hasTotals === false, actual: panelBlocked.hasTotals },
+  { label: 'HTTP 422 registrado no /cost', ok: cost422.length === 1, actual: cost422.length },
+])

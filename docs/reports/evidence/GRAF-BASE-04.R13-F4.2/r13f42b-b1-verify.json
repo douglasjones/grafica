@@ -1,0 +1,419 @@
+{
+  "generatedAt": "2026-10-26T18:21:01.826Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "date": "2026-10-26",
+  "targets": [
+    {
+      "id": 2,
+      "code": "HML04B-PAPEL",
+      "expected": "2.3470"
+    },
+    {
+      "id": 3,
+      "code": "HML04B-ACM",
+      "expected": "187.4500"
+    },
+    {
+      "id": 4,
+      "code": "HML04B-LED",
+      "expected": "12.7500"
+    },
+    {
+      "id": 5,
+      "code": "HML04B-ADESIVO",
+      "expected": "38.9000"
+    }
+  ],
+  "results": {
+    "2": {
+      "code": "HML04B-PAPEL",
+      "apiStatus": 200,
+      "apiCost": "2.3470",
+      "apiDate": "2026-10-26",
+      "formCost": "2.3470",
+      "formDate": "2026-10-26",
+      "header": "Papel couche 300g (04.B) (HML04B-PAPEL) · custo atual 2,347 · vigência 26/10/2026",
+      "row": "26/10/2026 0,00 2,347 - Administrador de Teste 26/10/2026",
+      "rows": 1
+    },
+    "3": {
+      "code": "HML04B-ACM",
+      "apiStatus": 200,
+      "apiCost": "187.4500",
+      "apiDate": "2026-10-26",
+      "formCost": "187.4500",
+      "formDate": "2026-10-26",
+      "header": "Placa ACM 3mm (04.B) (HML04B-ACM) · custo atual 187,45 · vigência 26/10/2026",
+      "row": "26/10/2026 0,00 187,45 - Administrador de Teste 26/10/2026",
+      "rows": 1
+    },
+    "4": {
+      "code": "HML04B-LED",
+      "apiStatus": 200,
+      "apiCost": "12.7500",
+      "apiDate": "2026-10-26",
+      "formCost": "12.7500",
+      "formDate": "2026-10-26",
+      "header": "Modulo LED branco (04.B) (HML04B-LED) · custo atual 12,75 · vigência 26/10/2026",
+      "row": "26/10/2026 0,00 12,75 - Administrador de Teste 26/10/2026",
+      "rows": 1
+    },
+    "5": {
+      "code": "HML04B-ADESIVO",
+      "apiStatus": 200,
+      "apiCost": "38.9000",
+      "apiDate": "2026-10-26",
+      "formCost": "38.9000",
+      "formDate": "2026-10-26",
+      "header": "Adesivo vinilico (04.B) (HML04B-ADESIVO) · custo atual 38,90 · vigência 26/10/2026",
+      "row": "26/10/2026 0,00 38,90 - Administrador de Teste 26/10/2026",
+      "rows": 1
+    }
+  },
+  "aborted": null,
+  "checks": {
+    "B1V-LOGIN": {
+      "title": "Login real e leitura do token da própria sessão",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "saiu de /login",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": null
+        },
+        {
+          "label": "token disponível para GET",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "B1V-M2": {
+      "title": "M2 — HML04B-PAPEL persistido em 2.3470",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET /materials/{id} respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "API devolve o custo alvo",
+          "ok": true,
+          "actual": "2.3470",
+          "expected": "2.3470"
+        },
+        {
+          "label": "vigência da API é a data da escrita",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "formulário mostra o custo alvo",
+          "ok": true,
+          "actual": "2.3470",
+          "expected": "2.3470"
+        },
+        {
+          "label": "formulário mostra a vigência gravada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código do material preservado",
+          "ok": true,
+          "actual": "HML04B-PAPEL",
+          "expected": "HML04B-PAPEL"
+        },
+        {
+          "label": "nome do material preservado",
+          "ok": true,
+          "actual": "Papel couche 300g (04.B)",
+          "expected": null
+        },
+        {
+          "label": "histórico com 1 linha nova",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "linha do histórico: anterior 0,00 → novo custo",
+          "ok": true,
+          "actual": "26/10/2026 0,00 2,347 - Administrador de Teste 26/10/2026",
+          "expected": "2,347"
+        },
+        {
+          "label": "cabeçalho do histórico com custo e vigência",
+          "ok": true,
+          "actual": "Papel couche 300g (04.B) (HML04B-PAPEL) · custo atual 2,347 · vigência 26/10/2026",
+          "expected": null
+        }
+      ]
+    },
+    "B1V-M3": {
+      "title": "M3 — HML04B-ACM persistido em 187.4500",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET /materials/{id} respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "API devolve o custo alvo",
+          "ok": true,
+          "actual": "187.4500",
+          "expected": "187.4500"
+        },
+        {
+          "label": "vigência da API é a data da escrita",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "formulário mostra o custo alvo",
+          "ok": true,
+          "actual": "187.4500",
+          "expected": "187.4500"
+        },
+        {
+          "label": "formulário mostra a vigência gravada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código do material preservado",
+          "ok": true,
+          "actual": "HML04B-ACM",
+          "expected": "HML04B-ACM"
+        },
+        {
+          "label": "nome do material preservado",
+          "ok": true,
+          "actual": "Placa ACM 3mm (04.B)",
+          "expected": null
+        },
+        {
+          "label": "histórico com 1 linha nova",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "linha do histórico: anterior 0,00 → novo custo",
+          "ok": true,
+          "actual": "26/10/2026 0,00 187,45 - Administrador de Teste 26/10/2026",
+          "expected": "187,45"
+        },
+        {
+          "label": "cabeçalho do histórico com custo e vigência",
+          "ok": true,
+          "actual": "Placa ACM 3mm (04.B) (HML04B-ACM) · custo atual 187,45 · vigência 26/10/2026",
+          "expected": null
+        }
+      ]
+    },
+    "B1V-M4": {
+      "title": "M4 — HML04B-LED persistido em 12.7500",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET /materials/{id} respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "API devolve o custo alvo",
+          "ok": true,
+          "actual": "12.7500",
+          "expected": "12.7500"
+        },
+        {
+          "label": "vigência da API é a data da escrita",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "formulário mostra o custo alvo",
+          "ok": true,
+          "actual": "12.7500",
+          "expected": "12.7500"
+        },
+        {
+          "label": "formulário mostra a vigência gravada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código do material preservado",
+          "ok": true,
+          "actual": "HML04B-LED",
+          "expected": "HML04B-LED"
+        },
+        {
+          "label": "nome do material preservado",
+          "ok": true,
+          "actual": "Modulo LED branco (04.B)",
+          "expected": null
+        },
+        {
+          "label": "histórico com 1 linha nova",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "linha do histórico: anterior 0,00 → novo custo",
+          "ok": true,
+          "actual": "26/10/2026 0,00 12,75 - Administrador de Teste 26/10/2026",
+          "expected": "12,75"
+        },
+        {
+          "label": "cabeçalho do histórico com custo e vigência",
+          "ok": true,
+          "actual": "Modulo LED branco (04.B) (HML04B-LED) · custo atual 12,75 · vigência 26/10/2026",
+          "expected": null
+        }
+      ]
+    },
+    "B1V-M5": {
+      "title": "M5 — HML04B-ADESIVO persistido em 38.9000",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET /materials/{id} respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "API devolve o custo alvo",
+          "ok": true,
+          "actual": "38.9000",
+          "expected": "38.9000"
+        },
+        {
+          "label": "vigência da API é a data da escrita",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "formulário mostra o custo alvo",
+          "ok": true,
+          "actual": "38.9000",
+          "expected": "38.9000"
+        },
+        {
+          "label": "formulário mostra a vigência gravada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código do material preservado",
+          "ok": true,
+          "actual": "HML04B-ADESIVO",
+          "expected": "HML04B-ADESIVO"
+        },
+        {
+          "label": "nome do material preservado",
+          "ok": true,
+          "actual": "Adesivo vinilico (04.B)",
+          "expected": null
+        },
+        {
+          "label": "histórico com 1 linha nova",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "linha do histórico: anterior 0,00 → novo custo",
+          "ok": true,
+          "actual": "26/10/2026 0,00 38,90 - Administrador de Teste 26/10/2026",
+          "expected": "38,90"
+        },
+        {
+          "label": "cabeçalho do histórico com custo e vigência",
+          "ok": true,
+          "actual": "Adesivo vinilico (04.B) (HML04B-ADESIVO) · custo atual 38,90 · vigência 26/10/2026",
+          "expected": null
+        }
+      ]
+    },
+    "B1V-LISTA": {
+      "title": "Listagem de materiais reflete os 4 custos",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "nenhuma escrita nesta rodada (somente GET e leitura de tela)",
+          "ok": false,
+          "actual": [
+            "POST http://localhost:8090/api/v1/auth/login"
+          ],
+          "expected": []
+        },
+        {
+          "label": "nenhum erro de API",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "listagem renderizada com as 4 linhas",
+          "ok": true,
+          "actual": "pagina inicial da listagem",
+          "expected": null
+        }
+      ]
+    }
+  },
+  "summary": {
+    "checks": 6,
+    "checksPassed": 5,
+    "assertions": 45,
+    "assertionsFailed": 1
+  },
+  "writes": [
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "payload": "{\"email\":\"admin@gpros-grafica.test\",\"password\":\"***REDACTED***\",\"company_id\":1}",
+      "status": 200
+    }
+  ],
+  "apiErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01-b1v-material-2.png",
+    "02-b1v-material-2-historico.png",
+    "03-b1v-material-3.png",
+    "04-b1v-material-3-historico.png",
+    "05-b1v-material-4.png",
+    "06-b1v-material-4-historico.png",
+    "07-b1v-material-5.png",
+    "08-b1v-material-5-historico.png",
+    "09-b1v-lista-materiais.png"
+  ]
+}

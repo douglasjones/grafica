@@ -50,9 +50,9 @@ use Tests\TestCase;
  *    §11.3 (`code` + `errors.precedence` + `422`), nunca como `500`;
  * 3. a transação **reverte** — nada da regra, do pivot de opções ou da
  *    auditoria sobrevive à falha;
- * 4. a tradução é **estreita**: outra violação de integridade (o índice de
- *    `code`) continua distinguível e **não** é rotulada como conflito de
- *    precedência (`P04-F01`, lacuna fora do escopo deste fix).
+ * 4. a tradução é **estreita**: ela dispara pelo **nome do índice**, nunca pelo
+ *    `SQLSTATE` sozinho — o índice de `code` tem o seu próprio código
+ *    (`T-RL-19`) e o escopo item+versão do índice é respeitado (`T-RL-20`).
  *
  * ## Matriz
  *
@@ -60,7 +60,8 @@ use Tests\TestCase;
  * | --- | --- |
  * | `T-RL-17` | `POST` com `precedence` violada **no índice** (conferência prévia já passou) ⇒ `422 rule_precedence_duplicated` e rollback total |
  * | `T-RL-18` | `PUT` com `precedence` violada **no índice** ⇒ `422` e regra/pivot/auditoria **intactos** |
- * | `T-RL-19` | Violação de integridade **não relacionada** (`code` único) ⇒ não é mascarada como conflito de precedência |
+ * | `T-RL-19` | `code` duplicado no escopo item+versão ⇒ `422 rule_code_duplicated` com `errors.code`, sem `SQLSTATE`, sem virar conflito de precedência (`CORR-01`/`A`) |
+ * | `T-RL-20` | O **mesmo** `code` em outro item da empresa é aceito ⇒ o índice (e a tradução) respeitam o escopo item+versão |
  *
  * ## O listener se **desarma** (achado da suíte `full`)
  *
@@ -248,14 +249,18 @@ class ItemCostRulePrecedenceConflictTest extends TestCase
     }
 
     /**
-     * `T-RL-19` — controle de **estreiteza**.
+     * `T-RL-19` (`CORR-01`/`A`) — a duplicidade de `code` tem o **seu** código.
      *
-     * A duplicidade de `code` **não** é conferida por ninguém (`P04-F01`): quem
+     * A duplicidade de `code` **não** é conferida por `SELECT` nenhum: quem
      * decide é o índice `item_cost_effect_rules_company_item_version_code_unique`.
-     * Esse `23000` **não** pode ser rotulado como `rule_precedence_duplicated`;
-     * se fosse, a tela mandaria o gestor corrigir um campo que não é o culpado.
+     * Até a `CORR-01` esse `23000` escapava como `500` com `SQLSTATE` no corpo
+     * (defeito `P04-F01`), e este caso só garantia que ele **não** fosse
+     * rotulado como conflito de precedência. Agora o índice é traduzido para o
+     * código que §8.2 linha 19 nomeia — `configuration.rule_code_duplicated`,
+     * `422`, ancorado em `errors.code` —, sem perder a estreiteza: o índice de
+     * `precedence` continua com o código dele (`T-RL-17`/`T-RL-18`).
      */
-    public function test_t_rl_19_unrelated_integrity_violation_is_not_masked(): void
+    public function test_t_rl_19_duplicated_code_is_translated_to_its_own_code(): void
     {
         $scene = $this->ruleScene('Índice de código');
         $code = 'REGRA-CODIGO-' . strtoupper(uniqid());
@@ -267,28 +272,73 @@ class ItemCostRulePrecedenceConflictTest extends TestCase
         $response = $this->costAsUser($scene['token'])
             ->postJson(self::ROUTE, $this->rulePayload($scene, ['code' => $code, 'precedence' => 2]));
 
-        $this->assertGreaterThanOrEqual(
-            500,
-            $response->status(),
-            'Integridade fora do escopo do fix segue como erro do servidor (P04-F01).'
-        );
+        $expected = ItemCostCodes::message(ItemCostCodes::RULE_CODE_DUPLICATED);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('code', ItemCostCodes::RULE_CODE_DUPLICATED)
+            ->assertJsonPath('message', $expected)
+            ->assertJsonPath('errors.code.0', $expected);
+
+        $body = (string) $response->getContent();
+
+        $this->assertStringNotContainsString('SQLSTATE', $body, 'Nenhum vazamento de banco na resposta.');
+        $this->assertStringNotContainsString(self::CODE_INDEX, $body, 'O nome do índice não é publicado.');
         $this->assertStringNotContainsString(
             ItemCostCodes::RULE_PRECEDENCE_DUPLICATED,
-            (string) $response->getContent(),
-            'Nenhuma outra integridade vira conflito de precedência.'
+            $body,
+            'A violação do índice de `code` não vira conflito de precedência.'
         );
-
-        if (config('app.debug')) {
-            $this->assertStringContainsString(
-                self::CODE_INDEX,
-                (string) $response->getContent(),
-                'O índice violado é o de `code` — a tradução não dispara para ele.'
-            );
-        }
 
         $this->assertSame(1, $this->sceneRules($scene), 'A inserção recusada não deixa regra pela metade.');
         $this->assertSame(1, $this->auditCount($scene, 'item_cost_rule.created'), 'Uma auditoria, da regra que existe.');
     }
+
+    /**
+     * `T-RL-20` — o escopo do índice, e portanto da tradução, é item+versão.
+     *
+     * O caso existe para provar que a tradução não **superdispara**: o mesmo
+     * `code` em outro item da mesma empresa é escrita legítima (`201`). Sem
+     * esta prova, um `23000` qualquer do banco poderia ser aceito como
+     * duplicidade de `code` sem que ninguém notasse.
+     */
+    public function test_t_rl_20_code_is_unique_only_within_item_and_version(): void
+    {
+        $scene = $this->ruleScene('Escopo do código');
+        $code = 'REGRA-ESCOPO-' . strtoupper(uniqid());
+
+        $this->costAsUser($scene['token'])
+            ->postJson(self::ROUTE, $this->rulePayload($scene, ['code' => $code]))
+            ->assertCreated();
+
+        $otherItem = $this->costItem($scene['company']);
+        $otherScene = array_merge($scene, ['item' => $otherItem], $this->costSheet(array_merge($scene, [
+            'item' => $otherItem,
+        ])));
+
+        $this->costAsUser($scene['token'])
+            ->postJson(self::ROUTE, $this->rulePayload($otherScene, ['code' => $code]))
+            ->assertCreated()
+            ->assertJsonPath('data.code', $code)
+            ->assertJsonPath('data.catalog_item.id', (int) $otherItem->id);
+
+        // Duas regras com o mesmo `code`, uma por item — o índice é do par
+        // item+versão, então nada foi sobrescrito nem recusado.
+        $sameCode = ItemCostEffectRule::query()
+            ->forCompany((int) $scene['company']->id)
+            ->where('code', $code)
+            ->get();
+
+        $this->assertCount(2, $sameCode, 'Uma regra por item, com o mesmo código.');
+
+        $items = $sameCode->pluck('catalog_item_id')->map(static fn ($id): int => (int) $id)->sort()->values()->all();
+        $expected = [(int) $scene['item']->id, (int) $otherItem->id];
+        sort($expected);
+
+        $this->assertSame($expected, $items, 'Cada item guardou a sua regra.');
+        $this->assertSame(2, $sameCode->pluck('technical_sheet_version_id')->unique()->count(), 'Cada regra na versão do seu item.');
+        $this->assertSame(1, $this->sceneRules($scene), 'O escopo do cenário continua com uma regra.');
+    }
+
 
     // ---------------------------------------------------------------------
     // Cenário, payload e leitura do estado

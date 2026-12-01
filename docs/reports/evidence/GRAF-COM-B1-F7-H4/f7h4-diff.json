@@ -1,0 +1,30 @@
+{
+  "sinceCreate": [],
+  "sinceBaseline": [
+    {
+      "key": "agregados.audit_log_id_max",
+      "before": "1788",
+      "after": "1789"
+    },
+    {
+      "key": "agregados.quote_item_configurations_updated_at_max",
+      "before": "2026-11-18 12:28:01",
+      "after": "2026-11-18 12:35:03"
+    },
+    {
+      "key": "linha.quote_item_configurations.15",
+      "before": null,
+      "after": "{\"id\":15,\"company_id\":2,\"catalog_item_id\":5,\"technical_sheet_version_id\":37,\"status\":\"draft\",\"width_m\":\"0.9000\",\"height_m\":\"0.5000\",\"linked_to_quote_item\":0,\"created_by\":2,\"updated_by\":2,\"archived_at\":null,\"created_at\":\"2026-11-18 12:35:03\",\"updated_at\":\"2026-11-18 12:35:03\"}"
+    },
+    {
+      "key": "totais.audit_log",
+      "before": "194",
+      "after": "195"
+    },
+    {
+      "key": "totais.quote_item_configurations",
+      "before": "10",
+      "after": "11"
+    }
+  ]
+}

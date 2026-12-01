@@ -66,7 +66,8 @@ $DC exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USER" -D "$
 | Revisão | Data | Conteúdo | Situação |
 |---|---|---|---|
 | **R0** | 2026-11-05 | primeira emissão: 9 fichas (§1–§9), gabarito (§10) e limites (§11), a partir de F2-08/R2, F3-02/R1, F3/R2 e das duas migrations | substituída pela R1 |
-| **R1** | 2026-11-05 | **correção documental** dos defeitos **D-01…D-11** da auditoria **F3-SC-R01**, sob a SPEC **F3-SC-R02**. Onde a R0 descrevia **errado** o comportamento existente, o texto foi corrigido; onde o comportamento existente é um **risco**, ele foi registrado como risco (§1.6) — nenhuma decisão funcional nova e nenhuma alteração de código, teste, migration ou permissão | vigente |
+| **R1** | 2026-11-05 | **correção documental** dos defeitos **D-01…D-11** da auditoria **F3-SC-R01**, sob a SPEC **F3-SC-R02**. Onde a R0 descrevia **errado** o comportamento existente, o texto foi corrigido; onde o comportamento existente é um **risco**, ele foi registrado como risco (§1.6) — nenhuma decisão funcional nova e nenhuma alteração de código, teste, migration ou permissão | substituída pela R2 |
+| **R2** | 2026-11-16 | **errata** `ERRATA ERR-01 — C-04`/`C-07` (SPEC `GRAF-COM-B1-F7-H2-D3-ERR-01`): **§4.4** e **§10** passam a descrever o comportamento **pós-`FIX-01`** (M-A bootstrappa a raiz e loga; M-B **lança** sem a raiz; gabarito dos cenários 3/4/5 corrigido) e **§5.4** ganha o conflito norma × seeder (`CoreProvisionSeeder` revive concessões revogadas). **Nenhuma** decisão funcional nova, **nenhum** código, migration ou permissão tocados; **§1.6** e **§11.2** **não** foram revisados (pertencem a `F3-SC-R06`/`R06-P01`, outra autorização) | vigente |
 
 **IDs que não se confundem:** `F3-SC-R01` e `F3-SC-R02` identificam, aqui, **revisões do documento** (auditoria do R0 e esta correção). As pendências de §11.2 mantêm os IDs da R0 (`F3-SC-R01…R05`), ampliados com `R06…R08` na R1 — são **pendências**, não revisões.
 
@@ -455,14 +456,14 @@ Formato das linhas (exemplo):
 
 | Anomalia | Significado | M-B continua? | Ação |
 |---|---|---|---|
-| `parent_module_absent` | o módulo `commercial` **não existe** | **não** (retorna na hora) | catálogo incompleto: provisionar o catálogo e reaplicar (§1.1, §9) |
+| ~~`parent_module_absent`~~ **`RuntimeException`** | o módulo `commercial` **não existe** quando a M-B roda: ela **lança** `RuntimeException` e o `migrate` aborta (`2026_11_04_120100:103-110`) — **não** há retorno silencioso | **sim** (aborta o deploy) | corrigir a causa (M-A é a dona da raiz) e reaplicar (§4.5, §9) — `[ERRATA ERR-01 — C-04]` |
 | `parent_level_anomalous` | `commercial` com `level ≠ 2` | sim | registrar; revisar catálogo |
 | `scope_modules_absent` | M-A **não** aplicada (ou escopos ausentes) | **não** (nenhuma concessão órfã) | aplicar **M-A antes** de M-B (§9) |
 | `no_manager_group` | existem grupos, nenhum passou no predicado | sim | conferir nomes/templates (§2.1) |
 | `manager_without_parent_row` | ≥ 1 gestor sem linha viva em `commercial` | sim (pula o gestor) | conceder `commercial` ao perfil; ver §2.5 |
 | `manager_foreign_template` | ≥ 1 nome protegido com template ≠ `admin` | sim (pula o gestor) | §3 (**DP-SC-04**) |
 
-**[FATO] Silêncio proposital (não é falha):** as duas migrations fazem *early return* **sem log** quando a tabela `modules` está **vazia** (base recém-migrada, antes de qualquer `seed`). Nesse caso: nenhuma linha `gpros.provision.*` **e** `modules` com 0 registros. Depois do `gpros:provision-core` (ou do seed do catálogo), a migration já está registrada em `migrations` e **não** roda sozinha — o catálogo fica **sem** os dois escopos até que se aplique de novo por rodada autorizada (§9).
+**[FATO] Silêncio proposital — revisto na R2 (`ERRATA ERR-01 — C-04`, 2026-11-16):** o *early return* **sem log** só existe para `modules` com **zero** registros, e esse estado **não é alcançado por `migrate`**: a migration `2026_10_20_160300` roda antes e já deixou `productive` no catálogo. No fluxo real (`migrate` em base nova) a **M-A cria** a raiz `commercial` + os dois escopos (§4.3) e emite **duas** linhas — `INFO gpros.provision.commercial_navigation` com `modules_created = 2` e `parent_module_created = 1`, **e** `WARNING … commercial_navigation_anomaly` com `["parent_module_bootstrapped"]` (`2026_11_04_120000:193-214`). Depois dela os escopos **existem**; não há “catálogo sem os dois escopos esperando nova rodada”. A **M-B** não tem desfecho silencioso: sem a raiz ela **lança** (§4.5); com a raiz e sem os escopos, retorna com a anomalia `scope_modules_absent`. *Texto anterior preservado em `GRAF-COM-B1-F7-H2-D3-ERR-01-errata-contratual.md` §5.4.*
 
 ### 4.5 Quando a migration **falha** (`throw`) — o deploy para
 
@@ -552,6 +553,8 @@ LIMIT 200;
 | **não** tocar a camada 2 já existente | **sim** (R5) |
 
 Sem um novo deploy (ou rodada autorizada de migration), **nada disso acontece**: `migrate` não reexecuta (§2.4).
+
+**[ERRATA ERR-01 — C-07 — 2026-11-16]** O quadro acima descreve a **M-B**, e nele a revogação é respeitada (R3). **O `gpros:provision-core` não respeita.** `CoreProvisionSeeder::provisionGroupPermissions` (`:226-257`) usa `withTrashed()->updateOrCreate([...], ['deleted_at' => null])` e, com isso, **revive toda concessão revogada** do grupo — o **oposto** de `F3-SC-R06`/`R07` e do invariante `I-3`. **Norma vigente:** a revogação **prevalece**; nada é ressuscitado por provisionamento, e “reviver” é ato explícito e auditável. **Consequência operacional imediata em desenvolvimento:** rodar `gpros:provision-core` **desfaz** revogações feitas por Perfis/API — registre a revogação **depois** do provisionamento, ou reaproveite a rodada. Em produção o problema não existe pelo caminho de catálogo (`DG-01`), mas qualquer comando que rode esse seeder herda o defeito. O ajuste (`firstOrCreate` **sem** tocar `deleted_at`) pertence à fase de implementação (`ERR-01-P03`) e **não** é feito aqui: esta é uma entrega documental.
 
 ---
 
@@ -830,9 +833,11 @@ Após qualquer novo deploy que contenha M-A/M-B (ex.: a mesma base recebendo out
 |---|---|---|---|---|---|
 | 1 | **Primeiro deploy saudável** (catálogo com `commercial`, 1 gestor **com linha viva em `commercial`**, sem concessão prévia nos escopos) | `created 2`, `updated 0`, `reactivated 0` | `2` / `total 1`, `granted 2` (`E = 0`), `skipped_no_parent 0`, `skipped_foreign_template 0` | nenhuma | provisionamento completo |
 | 2 | **Reexecução** (rodada autorizada, nada mudou) | `created 0`, `updated 2`, `reactivated 0` | `0` / `total 1`, `granted 0`, `skipped 0` | nenhuma | idempotente (R5/R6) |
-| 3 | **Base recém-migrada** (`modules` vazia) | sem linha de log (`early return`) | sem linha de log (`early return`) | — | nada a provisionar; ver §4.4 |
-| 4 | **Catálogo sem `commercial`** (não vazio) | `RuntimeException` — migration **não** registrada | não chega a rodar (batch para) | — | §4.5 |
-| 5 | **M-B antes de M-A** | — | M-B retorna sem conceder | `scope_modules_absent` | §4.4 — ordem de batch |
+| 3 | **Primeira instalação por `migrate`** (catálogo só com o que as migrations criam: `productive`, sem testemunhas) | `created 2`, `updated 0`, `reactivated 0`, `parent_module_created 1` | `0` / `total 0` (sem templates e sem grupos) | `parent_module_bootstrapped` | **os escopos são criados aqui** — `[ERRATA ERR-01 — C-04]`; o catálogo comercial **completo** só depois do seeder (`DG-05`) |
+| 4 | **Catálogo provisionado que perdeu `commercial`** (testemunhas `dashboard`/`adm`/`cpanel` presentes) | `RuntimeException` — migration **não** registrada, nada escrito | não chega a rodar (batch para) | — | §4.5 |
+| 4b | **Catálogo sem `commercial` e sem testemunhas** (≠ cenário 4) | bootstrappa a raiz: `created 2`, `parent_module_created 1` | `0` / `total 0` | `parent_module_bootstrapped` | mesmo desfecho do cenário 3 — a distinção é feita pelas **testemunhas**, não pelo “catálogo não vazio” |
+| 5 | **M-B executada antes de M-A** | — | **`RuntimeException`** (não retorna sem conceder) | — | `2026_11_04_120100:104-111` — `[ERRATA ERR-01 — C-04]` |
+| 5b | **`commercial` existe e os escopos não** (único silêncio real da M-B) | — | `0` / depende do catálogo | `scope_modules_absent` | `2026_11_04_120100:120-124`; provisionar o catálogo e reaplicar (§4.4, §9) |
 | 6 | **Gestor sem linha em `commercial`** | normal | `granted 0`, `skipped_no_parent 1` | `manager_without_parent_row` | §2.5 |
 | 7 | **Nome protegido + template estrangeiro** (único grupo da base) | normal | `total 0`, `granted 0`, `skipped_foreign_template 1` | `manager_foreign_template` **e** `no_manager_group` (porque `managers_total = 0` com `groups` não vazio) | §3 (DP-SC-04) + §4.3 item 5 |
 | 8 | **Base sem nenhum grupo** | normal | `total 0`, `granted 0` | **nenhuma** (`no_manager_group` só aparece com `groups` não vazio) | nada a fazer |
@@ -847,7 +852,7 @@ Após qualquer novo deploy que contenha M-A/M-B (ex.: a mesma base recebendo out
 - Cenário 8 vs. 7: `no_manager_group` só aparece quando **existe** grupo vivo na base (`groups` não vazio); base sem grupos = `total 0` **sem** anomalia.
 - Cenário 10: a linha revogada conta como existente (`E`), logo `granted 0` e **nada** é ressuscitado (R3).
 
-**Assinatura de um deploy saudável:** duas linhas `INFO` com `migration` `"M-A"` e `"M-B"` (nessa ordem), `modules_reactivated = 0` nas duas, nenhuma linha `WARNING … commercial_navigation_anomaly`, e §1.1/§1.2/§1.3 fechando exatamente com o gabarito.
+**Assinatura de um deploy saudável:** duas linhas `INFO` com `migration` `"M-A"` e `"M-B"` (nessa ordem), `modules_reactivated = 0` nas duas, nenhuma linha `WARNING … commercial_navigation_anomaly`, e §1.1/§1.2/§1.3 fechando exatamente com o gabarito. **Exceção — primeira instalação (cenário 3):** o `WARNING` com `["parent_module_bootstrapped"]` é **esperado** e é o registro de que a raiz `commercial` nasceu ali (M-A `2026_11_04_120000:193-205`), não um sinal de catálogo inconsistente — `[ERRATA ERR-01 — C-04]`.
 
 ---
 

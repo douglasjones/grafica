@@ -1,0 +1,12 @@
+# GRAF-BASE-04.R13-F4.2-B3 - conferencia de nao-escrita ao fim da rodada
+# gerado em: 2026-10-27 09:23:36 -0300
+# (somente SELECT; comparar com r13f42b-b3-inventory.txt de 2026-10-27 09:18)
+
+fichas_r13f42	4
+versoes_r13f42	4
+etapas_r13f42	3
+max_updated_versoes	2026-10-26 16:30:14
+max_updated_etapas	2026-10-26 16:30:14
+max_updated_fichas	2026-10-26 16:30:14
+max_audit_id	1748
+max_audit_at	2026-10-26 16:30:14

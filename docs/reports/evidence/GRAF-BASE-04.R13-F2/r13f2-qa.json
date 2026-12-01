@@ -1,0 +1,633 @@
+{
+  "generatedAt": "2026-10-26T15:40:49.332Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "target": {
+    "sheetId": 28,
+    "versionId": 43,
+    "stageId": 36,
+    "storedSetupCostMode": "stage",
+    "storedSetupCost": "25.5000",
+    "primaryResource": 1
+  },
+  "apiExpectation": {
+    "setupCostModes": [
+      {
+        "value": "stage",
+        "label": "Somente custo da etapa"
+      },
+      {
+        "value": "resource",
+        "label": "Somente custo dos recursos"
+      },
+      {
+        "value": "stage_plus_resource",
+        "label": "Etapa + recursos"
+      }
+    ],
+    "zeroCostResource": {
+      "id": 1,
+      "name": "Impressora digital HML",
+      "fixed": "0.0000"
+    },
+    "costedResource": {
+      "id": 9,
+      "name": "Impressora digital HML 02.1",
+      "fixed": "45.9000"
+    },
+    "expectedNotChargedText": "Não cobrado nesta modalidade. Valor declarado mantido em R$ 25,50 — volta a valer se a modalidade mudar.",
+    "expectedZeroWarning": "Impressora digital HML: custo fixo de preparação R$ 0,00 no cadastro do recurso — não acrescenta custo ao lote nesta modalidade.",
+    "expectedPerBatchMath": "R$ 45,90 × 2 = R$ 91,80",
+    "editedQuantity": "2"
+  },
+  "injected": [
+    {
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/43",
+      "step": "v5-hydration"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/43",
+      "step": "v5-hydration"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/43",
+      "step": "v5-payload"
+    }
+  ],
+  "savedPayloadStage": {
+    "setup_cost_mode": "stage_plus_resource",
+    "setup_cost": 25.5,
+    "resources": [
+      {
+        "id": 36,
+        "productive_resource_id": 1,
+        "quantity": 1,
+        "is_primary": true,
+        "notes": null
+      }
+    ]
+  },
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "totals": {
+    "checks": 8,
+    "checksPassed": 8,
+    "assertions": 50,
+    "assertionsPassed": 50,
+    "costRequests": 0,
+    "writes": 1,
+    "unexpectedWrites": 0,
+    "unexpectedApiErrors": 0,
+    "unexpectedConsoleErrors": 0,
+    "consoleErrors": 0
+  },
+  "checks": {
+    "v1": {
+      "title": "V1 — contrato de /options e modalidade gravada da etapa",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "etapa aberta é a da versão (1 etapa carregada)",
+          "ok": true,
+          "actual": {
+            "stageCount": 1,
+            "stageKey": "stage-26"
+          },
+          "expected": {
+            "stageCount": 1
+          }
+        },
+        {
+          "label": "/options expõe as 3 modalidades do servidor",
+          "ok": true,
+          "actual": [
+            {
+              "value": "stage",
+              "label": "Somente custo da etapa"
+            },
+            {
+              "value": "resource",
+              "label": "Somente custo dos recursos"
+            },
+            {
+              "value": "stage_plus_resource",
+              "label": "Etapa + recursos"
+            }
+          ],
+          "expected": [
+            "stage",
+            "resource",
+            "stage_plus_resource"
+          ]
+        },
+        {
+          "label": "seletor renderiza exatamente o vocabulário e os rótulos do servidor",
+          "ok": true,
+          "actual": [
+            {
+              "value": "stage",
+              "text": "Somente custo da etapa"
+            },
+            {
+              "value": "resource",
+              "text": "Somente custo dos recursos"
+            },
+            {
+              "value": "stage_plus_resource",
+              "text": "Etapa + recursos"
+            }
+          ],
+          "expected": [
+            {
+              "value": "stage",
+              "label": "Somente custo da etapa"
+            },
+            {
+              "value": "resource",
+              "label": "Somente custo dos recursos"
+            },
+            {
+              "value": "stage_plus_resource",
+              "label": "Etapa + recursos"
+            }
+          ]
+        },
+        {
+          "label": "seletor abre na modalidade gravada (setup_cost_mode da versão)",
+          "ok": true,
+          "actual": {
+            "rendered": "stage",
+            "api": "stage"
+          },
+          "expected": {
+            "rendered": "stage",
+            "api": "stage"
+          }
+        },
+        {
+          "label": "campo \"Custo fixo da etapa\" exigido e com o valor declarado",
+          "ok": true,
+          "actual": {
+            "present": true,
+            "value": "25,5"
+          },
+          "expected": {
+            "present": true,
+            "value": "25,5"
+          }
+        },
+        {
+          "label": "custo da etapa é cobrado nesta modalidade (sem texto de dispensa)",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "bloco de recursos marcado como informativo em \"stage\"",
+          "ok": true,
+          "actual": "informativo — não cobrado nesta modalidade",
+          "expected": "informativo — não cobrado nesta modalidade"
+        },
+        {
+          "label": "leitura por lote do vínculo real (custo fixo × multiplicidade)",
+          "ok": true,
+          "actual": [
+            {
+              "name": "Impressora digital HML",
+              "math": "R$ 0,00 × 1 = R$ 0,00"
+            }
+          ],
+          "expected": "R$ 0,00 × 1 = R$ 0,00"
+        },
+        {
+          "label": "nenhum aviso de custo zero enquanto só a etapa é cobrada",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "recurso com custo fixo real conhecido (dado de dev)",
+          "ok": true,
+          "actual": {
+            "zero": {
+              "id": 1,
+              "fixed": "0.0000"
+            },
+            "costed": {
+              "id": 9,
+              "fixed": "45.9000"
+            }
+          },
+          "expected": "recurso 1 com custo fixo 0 e recurso 9 com custo fixo > 0"
+        }
+      ]
+    },
+    "v2": {
+      "title": "V2 — modalidade \"resource\" dispensa o custo declarado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "seletor assume a modalidade escolhida",
+          "ok": true,
+          "actual": {
+            "afterChange": "resource",
+            "rendered": "resource"
+          },
+          "expected": "resource"
+        },
+        {
+          "label": "campo \"Custo fixo da etapa\" sai de cena",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "valor declarado preservado e anunciado como informativo",
+          "ok": true,
+          "actual": "Não cobrado nesta modalidade. Valor declarado mantido em R$ 25,50 — volta a valer se a modalidade mudar.",
+          "expected": "Não cobrado nesta modalidade. Valor declarado mantido em R$ 25,50 — volta a valer se a modalidade mudar."
+        },
+        {
+          "label": "bloco de recursos passa a ser cobrado",
+          "ok": true,
+          "actual": "soma cobrada nesta modalidade",
+          "expected": "soma cobrada nesta modalidade"
+        },
+        {
+          "label": "dica da modalidade explica a soma por recurso",
+          "ok": true,
+          "actual": "Soma o custo fixo cadastrado em cada recurso vinculado, multiplicado pela quantidade do vínculo.",
+          "expected": "Soma o custo fixo cadastrado em cada recurso vinculado, multiplicado pela quantidade do vínculo."
+        },
+        {
+          "label": "aviso de custo zero do recurso vinculado",
+          "ok": true,
+          "actual": {
+            "text": "Impressora digital HML: custo fixo de preparação R$ 0,00 no cadastro do recurso — não acrescenta custo ao lote nesta modalidade.",
+            "role": "status"
+          },
+          "expected": {
+            "text": "Impressora digital HML: custo fixo de preparação R$ 0,00 no cadastro do recurso — não acrescenta custo ao lote nesta modalidade.",
+            "role": "status"
+          }
+        }
+      ]
+    },
+    "v3": {
+      "title": "V3 — custo fixo do recurso por lote (custo fixo × multiplicidade)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "troca do recurso principal pelo seletor com busca",
+          "ok": true,
+          "actual": "Impressora digital HML 02.1HML-021A▾",
+          "expected": "texto contendo \"Impressora digital HML 02.1\""
+        },
+        {
+          "label": "multiplicidade digitada preservada no campo",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "linha por lote calculada na escala de 4 casas",
+          "ok": true,
+          "actual": [
+            {
+              "name": "Impressora digital HML 02.1",
+              "math": "R$ 45,90 × 2 = R$ 91,80"
+            }
+          ],
+          "expected": "R$ 45,90 × 2 = R$ 91,80"
+        },
+        {
+          "label": "nome do recurso custeado na linha",
+          "ok": true,
+          "actual": "Impressora digital HML 02.1",
+          "expected": "Impressora digital HML 02.1"
+        },
+        {
+          "label": "aviso de custo zero desaparece com o vínculo custeado",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "sem total parcial para um único vínculo",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "nenhuma dica de custo desconhecido",
+          "ok": true,
+          "actual": [
+            "Soma o custo fixo cadastrado em cada recurso vinculado, multiplicado pela quantidade do vínculo.",
+            "Não cobrado nesta modalidade. Valor declarado mantido em R$ 25,50 — volta a valer se a modalidade mudar."
+          ],
+          "expected": "sem a dica de custo desconhecido"
+        }
+      ]
+    },
+    "v4": {
+      "title": "V4 — modalidade \"Etapa + recursos\" e etapa nova",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "seletor assume \"Etapa + recursos\"",
+          "ok": true,
+          "actual": {
+            "afterChange": "stage_plus_resource",
+            "rendered": "stage_plus_resource"
+          },
+          "expected": "stage_plus_resource"
+        },
+        {
+          "label": "campo declarado volta com o valor preservado (não foi apagado)",
+          "ok": true,
+          "actual": {
+            "present": true,
+            "value": "25,5"
+          },
+          "expected": {
+            "present": true,
+            "value": "25,5"
+          }
+        },
+        {
+          "label": "sem texto de dispensa nesta modalidade",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "soma dos recursos cobrada junto do valor declarado",
+          "ok": true,
+          "actual": {
+            "hint": "soma cobrada nesta modalidade",
+            "rows": [
+              {
+                "name": "Impressora digital HML 02.1",
+                "math": "R$ 45,90 × 2 = R$ 91,80"
+              }
+            ]
+          },
+          "expected": {
+            "hint": "soma cobrada nesta modalidade",
+            "math": "R$ 45,90 × 2 = R$ 91,80"
+          }
+        },
+        {
+          "label": "nenhum aviso de custo zero com o recurso custeado",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "v4b": {
+      "title": "V4b — etapa nova nasce na modalidade legada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "etapa nova aparece no editor",
+          "ok": true,
+          "actual": [
+            {
+              "key": "stage-26",
+              "value": "stage_plus_resource",
+              "options": [
+                "stage",
+                "resource",
+                "stage_plus_resource"
+              ]
+            },
+            {
+              "key": "stage-32",
+              "value": "stage",
+              "options": [
+                "stage",
+                "resource",
+                "stage_plus_resource"
+              ]
+            }
+          ],
+          "expected": "2 etapas"
+        },
+        {
+          "label": "etapa nova começa em \"stage\" (comportamento anterior preservado)",
+          "ok": true,
+          "actual": "stage",
+          "expected": "stage"
+        },
+        {
+          "label": "etapa nova oferece as 3 modalidades",
+          "ok": true,
+          "actual": [
+            "stage",
+            "resource",
+            "stage_plus_resource"
+          ],
+          "expected": [
+            "stage",
+            "resource",
+            "stage_plus_resource"
+          ]
+        },
+        {
+          "label": "etapa existente mantém a modalidade escolhida",
+          "ok": true,
+          "actual": "stage_plus_resource",
+          "expected": "stage_plus_resource"
+        },
+        {
+          "label": "seletor da etapa 1 continua sendo o lido pelo roteiro",
+          "ok": true,
+          "actual": {
+            "stageKey": "stage-26",
+            "stageCount": 2
+          },
+          "expected": {
+            "stageKey": "stage-26",
+            "stageCount": 2
+          }
+        }
+      ]
+    },
+    "v5a": {
+      "title": "V5a — modalidade lida do contrato da versão (hidratação)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "seletor abre na modalidade que o servidor devolveu",
+          "ok": true,
+          "actual": {
+            "rendered": "resource",
+            "injected": "resource",
+            "stored": "stage"
+          },
+          "expected": "resource"
+        },
+        {
+          "label": "campo declarado dispensado nessa modalidade",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "valor gravado continua legível como informativo",
+          "ok": true,
+          "actual": "Não cobrado nesta modalidade. Valor declarado mantido em R$ 25,50 — volta a valer se a modalidade mudar.",
+          "expected": "Não cobrado nesta modalidade. Valor declarado mantido em R$ 25,50 — volta a valer se a modalidade mudar."
+        },
+        {
+          "label": "bloco de recursos cobrado pela modalidade hidratada",
+          "ok": true,
+          "actual": "soma cobrada nesta modalidade",
+          "expected": "soma cobrada nesta modalidade"
+        },
+        {
+          "label": "GET da versão respondido no navegador (o dev pode repetir o efeito)",
+          "ok": true,
+          "actual": 2,
+          "expected": 1
+        }
+      ]
+    },
+    "v5b": {
+      "title": "V5b — payload do editor carrega a modalidade (PUT respondido no navegador)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "PUT do editor capturado antes de chegar ao servidor",
+          "ok": true,
+          "actual": "capturado",
+          "expected": "capturado"
+        },
+        {
+          "label": "payload envia setup_cost_mode explícito",
+          "ok": true,
+          "actual": "stage_plus_resource",
+          "expected": "stage_plus_resource"
+        },
+        {
+          "label": "valor declarado da etapa viaja como número",
+          "ok": true,
+          "actual": 25.5,
+          "expected": 25.5
+        },
+        {
+          "label": "vínculo do recurso principal preservado no payload",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "custo fixo do recurso (leitura de tela) não é enviado à API",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "uma única etapa no payload",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "estado antes do clique: legado \"stage\" e depois a modalidade escolhida",
+          "ok": true,
+          "actual": {
+            "afterChange": "stage_plus_resource",
+            "inicial": "stage"
+          },
+          "expected": {
+            "afterChange": "stage_plus_resource",
+            "inicial": "stage"
+          }
+        }
+      ]
+    },
+    "v6": {
+      "title": "V6 — somente leitura e ausência de erro inesperado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "login real validado",
+          "ok": true,
+          "actual": {
+            "loggedIn": true,
+            "hasToken": true
+          },
+          "expected": {
+            "loggedIn": true,
+            "hasToken": true
+          }
+        },
+        {
+          "label": "única escrita foi o PUT respondido no navegador",
+          "ok": true,
+          "actual": {
+            "writes": 1,
+            "unexpected": []
+          },
+          "expected": {
+            "writes": 1,
+            "unexpected": []
+          }
+        },
+        {
+          "label": "respostas injetadas: 1 PUT de payload e ao menos 1 GET de hidratação",
+          "ok": true,
+          "actual": [
+            "GET",
+            "GET",
+            "PUT"
+          ],
+          "expected": [
+            "GET",
+            "PUT"
+          ]
+        },
+        {
+          "label": "nenhum erro de API inesperado",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "erros de console apenas 4xx esperados do motor de custo",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-v1-modalidade-stage.png",
+    "02-v2-modalidade-resource.png",
+    "03-v3-custo-por-lote.png",
+    "04-v4-modalidade-etapa-mais-recursos.png",
+    "05-v4b-etapa-nova-stage.png",
+    "06-v5a-hidratacao-resource.png",
+    "07-v5b-antes-de-salvar.png"
+  ],
+  "consoleErrors": [],
+  "apiErrors": [],
+  "writes": [
+    {
+      "step": "v5-payload",
+      "method": "PUT",
+      "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/43",
+      "type": "XHR"
+    }
+  ]
+}

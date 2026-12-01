@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-11-10T12:11:11+00:00",
+  "migrations": 103,
+  "companies": 1,
+  "users": 1,
+  "groups": 1,
+  "user_company_access": 1,
+  "group_module_permissions": 20,
+  "personal_access_tokens": 0,
+  "audit_log": 0,
+  "catalog_items": 0,
+  "quote_item_configurations": 0,
+  "quote_item_configuration_choices": 0,
+  "technical_sheets": 0,
+  "technical_sheet_versions": 0,
+  "max_id": {
+    "companies": 1,
+    "users": 1,
+    "groups": 1,
+    "user_company_access": 1,
+    "group_module_permissions": 40462,
+    "personal_access_tokens": 0,
+    "audit_log": 0,
+    "catalog_items": 0,
+    "quote_item_configurations": 0,
+    "quote_item_configuration_choices": 0,
+    "technical_sheets": 0,
+    "technical_sheet_versions": 0
+  }
+}

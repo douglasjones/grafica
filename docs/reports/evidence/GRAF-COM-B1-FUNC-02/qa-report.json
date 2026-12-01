@@ -1,0 +1,1412 @@
+{
+  "checks": 133,
+  "failures": 0,
+  "scenarios": [
+    {
+      "id": "L0",
+      "name": "Pré-condição de transporte: login real dos quatro atores",
+      "requirement": "FUNC-02 §4 — só há validação se a autenticação funciona",
+      "checks": [
+        {
+          "check": "L0-admin_a",
+          "desc": "login admin_a — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L0-admin_a-t",
+          "desc": "login admin_a devolve token",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L0-view_a",
+          "desc": "login view_a — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L0-view_a-t",
+          "desc": "login view_a devolve token",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L0-none_a",
+          "desc": "login none_a — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L0-none_a-t",
+          "desc": "login none_a devolve token",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L0-admin_b",
+          "desc": "login admin_b — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L0-admin_b-t",
+          "desc": "login admin_b devolve token",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Massa de trabalho criada pelo endpoint oficial (POST)",
+      "requirement": "FUNC-02 §4 — a listagem é provada sobre linhas reais, não injetadas",
+      "checks": [
+        {
+          "check": "S-a1_fosco",
+          "desc": "POST /commercial/configurations a1_fosco — status HTTP",
+          "expected": 201,
+          "actual": 201,
+          "pass": true
+        },
+        {
+          "check": "S-a1_fosco-id",
+          "desc": "id criado para a1_fosco",
+          "expected": "(observado)",
+          "actual": 3678,
+          "pass": true
+        },
+        {
+          "check": "S-a1_brilhante",
+          "desc": "POST /commercial/configurations a1_brilhante — status HTTP",
+          "expected": 201,
+          "actual": 201,
+          "pass": true
+        },
+        {
+          "check": "S-a1_brilhante-id",
+          "desc": "id criado para a1_brilhante",
+          "expected": "(observado)",
+          "actual": 3679,
+          "pass": true
+        },
+        {
+          "check": "S-a2_mate",
+          "desc": "POST /commercial/configurations a2_mate — status HTTP",
+          "expected": 201,
+          "actual": 201,
+          "pass": true
+        },
+        {
+          "check": "S-a2_mate-id",
+          "desc": "id criado para a2_mate",
+          "expected": "(observado)",
+          "actual": 3680,
+          "pass": true
+        },
+        {
+          "check": "S-b1_lisa",
+          "desc": "POST /commercial/configurations b1_lisa — status HTTP",
+          "expected": 201,
+          "actual": 201,
+          "pass": true
+        },
+        {
+          "check": "S-b1_lisa-id",
+          "desc": "id criado para b1_lisa",
+          "expected": "(observado)",
+          "actual": 3681,
+          "pass": true
+        },
+        {
+          "check": "S-ids",
+          "desc": "ids criados por HTTP",
+          "expected": "(observado)",
+          "actual": {
+            "a1_fosco": 3678,
+            "a1_brilhante": 3679,
+            "a2_mate": 3680,
+            "b1_lisa": 3681
+          },
+          "pass": true
+        },
+        {
+          "check": "S-preseeded",
+          "desc": "linhas criadas direto no banco (ready/archived)",
+          "expected": "(observado)",
+          "actual": {
+            "ready": 3676,
+            "archived": 3677
+          },
+          "pass": true
+        },
+        {
+          "check": "S-total-a",
+          "desc": "linhas da empresa A no banco",
+          "expected": 5,
+          "actual": 5,
+          "pass": true
+        },
+        {
+          "check": "S-total-b",
+          "desc": "linhas da empresa B no banco",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "check": "S-disjunto",
+          "desc": "ids de A e B são disjuntos",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "S-snapshot",
+          "desc": "estado antes das leituras",
+          "expected": "(observado)",
+          "actual": {
+            "configurations": 6,
+            "max_updated_at": "2026-11-10 12:11:12",
+            "sum_width": "3.7500",
+            "audit_log": 7,
+            "choices": 4
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "name": "Listagem: contrato, conteúdo e ordenação",
+      "requirement": "FUNC-02 §3 L1 — GET /commercial/configurations devolve a página da empresa do token, com o contrato de §5.3",
+      "checks": [
+        {
+          "check": "L1-01",
+          "desc": "GET listagem como admin da empresa A — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L1-02",
+          "desc": "envelope com exatamente data e meta",
+          "expected": [
+            "data",
+            "meta"
+          ],
+          "actual": [
+            "data",
+            "meta"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-03",
+          "desc": "data é lista",
+          "expected": "list",
+          "actual": "list",
+          "pass": true
+        },
+        {
+          "check": "L1-04",
+          "desc": "quantidade de itens da página",
+          "expected": 5,
+          "actual": 5,
+          "pass": true
+        },
+        {
+          "check": "L1-05",
+          "desc": "ids e ordem iguais ao banco (created_at desc, id desc)",
+          "expected": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "actual": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-06",
+          "desc": "meta completo",
+          "expected": {
+            "current_page": 1,
+            "per_page": 15,
+            "total": 5,
+            "last_page": 1,
+            "from": 1,
+            "to": 5
+          },
+          "actual": {
+            "current_page": 1,
+            "per_page": 15,
+            "total": 5,
+            "last_page": 1,
+            "from": 1,
+            "to": 5
+          },
+          "pass": true
+        },
+        {
+          "check": "L1-07",
+          "desc": "campos de cada item (contrato §5.3)",
+          "expected": [
+            "archived_at",
+            "area_m2",
+            "catalog_item",
+            "choices",
+            "created_at",
+            "height_m",
+            "id",
+            "linked_to_quote_item",
+            "status",
+            "technical_sheet",
+            "updated_at",
+            "width_m"
+          ],
+          "actual": [
+            "archived_at",
+            "area_m2",
+            "catalog_item",
+            "choices",
+            "created_at",
+            "height_m",
+            "id",
+            "linked_to_quote_item",
+            "status",
+            "technical_sheet",
+            "updated_at",
+            "width_m"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-08",
+          "desc": "nenhum campo interno vaza (company_id/created_by/updated_by/versão crua)",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "check": "L1-09-3678",
+          "desc": "area_m2 da configuração 3678",
+          "expected": "0.2400",
+          "actual": "0.2400",
+          "pass": true
+        },
+        {
+          "check": "L1-10-3678",
+          "desc": "width_m/height_m como string decimal de 4 casas — 3678",
+          "expected": [
+            "0.4000",
+            "0.6000"
+          ],
+          "actual": [
+            "0.4000",
+            "0.6000"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-09-3679",
+          "desc": "area_m2 da configuração 3679",
+          "expected": "3.0000",
+          "actual": "3.0000",
+          "pass": true
+        },
+        {
+          "check": "L1-10-3679",
+          "desc": "width_m/height_m como string decimal de 4 casas — 3679",
+          "expected": [
+            "1.5000",
+            "2.0000"
+          ],
+          "actual": [
+            "1.5000",
+            "2.0000"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-09-3680",
+          "desc": "area_m2 da configuração 3680",
+          "expected": "0.0625",
+          "actual": "0.0625",
+          "pass": true
+        },
+        {
+          "check": "L1-10-3680",
+          "desc": "width_m/height_m como string decimal de 4 casas — 3680",
+          "expected": [
+            "0.2500",
+            "0.2500"
+          ],
+          "actual": [
+            "0.2500",
+            "0.2500"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-09-3676",
+          "desc": "area_m2 da configuração 3676",
+          "expected": "0.3500",
+          "actual": "0.3500",
+          "pass": true
+        },
+        {
+          "check": "L1-10-3676",
+          "desc": "width_m/height_m como string decimal de 4 casas — 3676",
+          "expected": [
+            "0.5000",
+            "0.7000"
+          ],
+          "actual": [
+            "0.5000",
+            "0.7000"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-09-3677",
+          "desc": "area_m2 da configuração 3677",
+          "expected": "0.1200",
+          "actual": "0.1200",
+          "pass": true
+        },
+        {
+          "check": "L1-10-3677",
+          "desc": "width_m/height_m como string decimal de 4 casas — 3677",
+          "expected": [
+            "0.3000",
+            "0.4000"
+          ],
+          "actual": [
+            "0.3000",
+            "0.4000"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L1-11",
+          "desc": "catalog_item do item configurado",
+          "expected": {
+            "id": 14257,
+            "code": "FUNC02-A1",
+            "name": "Placa FUNC02-A1",
+            "unit": "thousand",
+            "unit_label": "Milheiro",
+            "status": "active"
+          },
+          "actual": {
+            "id": 14257,
+            "code": "FUNC02-A1",
+            "name": "Placa FUNC02-A1",
+            "unit": "thousand",
+            "unit_label": "Milheiro",
+            "status": "active"
+          },
+          "pass": true
+        },
+        {
+          "check": "L1-12",
+          "desc": "escolha serializada com atributo, opção e valor",
+          "expected": {
+            "id": 6865,
+            "catalog_item_attribute_id": 31930,
+            "attribute": "Acabamento",
+            "value_type": "single_select",
+            "value_type_label": "Seleção única",
+            "option_id": 23110,
+            "option": "Fosco",
+            "value": "Fosco"
+          },
+          "actual": {
+            "id": 6865,
+            "catalog_item_attribute_id": 31930,
+            "attribute": "Acabamento",
+            "value_type": "single_select",
+            "value_type_label": "Seleção única",
+            "option_id": 23110,
+            "option": "Fosco",
+            "value": "Fosco"
+          },
+          "pass": true
+        },
+        {
+          "check": "L1-13",
+          "desc": "versão pinada exposta com estado ativo (não a última versão)",
+          "expected": {
+            "id": 11576,
+            "code": "FT-FUNC02-A1",
+            "name": "Ficha FT-FUNC02-A1",
+            "version_id": 16394,
+            "version": 1,
+            "version_label": "v1",
+            "version_status": "active",
+            "base_quantity": "1000.0000",
+            "base_unit": "thousand"
+          },
+          "actual": {
+            "id": 11576,
+            "code": "FT-FUNC02-A1",
+            "name": "Ficha FT-FUNC02-A1",
+            "version_id": 16394,
+            "version": 1,
+            "version_label": "v1",
+            "version_status": "active",
+            "base_quantity": "1000.0000",
+            "base_unit": "thousand"
+          },
+          "pass": true
+        },
+        {
+          "check": "L1-14",
+          "desc": "rascunho v2 nunca é pinado",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Paginação: tamanho, limites e páginas vazias",
+      "requirement": "FUNC-02 §3 L2 — per_page entre 1 e 100, page >= 1, meta coerente e paginação sem sobreposição nem lacuna",
+      "checks": [
+        {
+          "check": "L2-01",
+          "desc": "per_page=2 página 1 — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L2-02",
+          "desc": "página 1 com 2 itens",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "check": "L2-03",
+          "desc": "meta da página 1",
+          "expected": {
+            "current_page": 1,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": 1,
+            "to": 2
+          },
+          "actual": {
+            "current_page": 1,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": 1,
+            "to": 2
+          },
+          "pass": true
+        },
+        {
+          "check": "L2-04",
+          "desc": "ids da página 1 conferem com o banco",
+          "expected": [
+            3680,
+            3679
+          ],
+          "actual": [
+            3680,
+            3679
+          ],
+          "pass": true
+        },
+        {
+          "check": "L2-05",
+          "desc": "ids da página 2 conferem com o banco",
+          "expected": [
+            3678,
+            3677
+          ],
+          "actual": [
+            3678,
+            3677
+          ],
+          "pass": true
+        },
+        {
+          "check": "L2-06",
+          "desc": "meta da página 2",
+          "expected": {
+            "current_page": 2,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": 3,
+            "to": 4
+          },
+          "actual": {
+            "current_page": 2,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": 3,
+            "to": 4
+          },
+          "pass": true
+        },
+        {
+          "check": "L2-07",
+          "desc": "ids da página 3 conferem com o banco",
+          "expected": [
+            3676
+          ],
+          "actual": [
+            3676
+          ],
+          "pass": true
+        },
+        {
+          "check": "L2-08",
+          "desc": "meta da página 3 (última parcial)",
+          "expected": {
+            "current_page": 3,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": 5,
+            "to": 5
+          },
+          "actual": {
+            "current_page": 3,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": 5,
+            "to": 5
+          },
+          "pass": true
+        },
+        {
+          "check": "L2-09",
+          "desc": "page=4 além da última (per_page=2) — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L2-10",
+          "desc": "página além do fim devolve lista vazia",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "check": "L2-11",
+          "desc": "meta da página vazia mantém total e anula from/to",
+          "expected": {
+            "current_page": 4,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": null,
+            "to": null
+          },
+          "actual": {
+            "current_page": 4,
+            "per_page": 2,
+            "total": 5,
+            "last_page": 3,
+            "from": null,
+            "to": null
+          },
+          "pass": true
+        },
+        {
+          "check": "L2-12",
+          "desc": "as três páginas cobrem exatamente as 5 linhas, sem repetição",
+          "expected": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "actual": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "pass": true
+        },
+        {
+          "check": "L2-13",
+          "desc": "per_page=100 (teto aceito) — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L2-14",
+          "desc": "per_page do teto respeitado",
+          "expected": 100,
+          "actual": 100,
+          "pass": true
+        },
+        {
+          "check": "L2-15",
+          "desc": "per_page=101 (acima do teto) — status HTTP",
+          "expected": 422,
+          "actual": 422,
+          "pass": true
+        },
+        {
+          "check": "L2-16",
+          "desc": "erro nomeia o campo per_page",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L2-17",
+          "desc": "per_page=0 — status HTTP",
+          "expected": 422,
+          "actual": 422,
+          "pass": true
+        },
+        {
+          "check": "L2-18",
+          "desc": "erro nomeia o campo per_page",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L2-19",
+          "desc": "page=0 — status HTTP",
+          "expected": 422,
+          "actual": 422,
+          "pass": true
+        },
+        {
+          "check": "L2-20",
+          "desc": "erro nomeia o campo page",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L2-21",
+          "desc": "per_page não numérico — status HTTP",
+          "expected": 422,
+          "actual": 422,
+          "pass": true
+        },
+        {
+          "check": "L2-22",
+          "desc": "erro nomeia o campo per_page",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L2-23",
+          "desc": "per_page omitido usa o padrão 15",
+          "expected": 15,
+          "actual": 15,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Filtros: catalog_item_id, status, combinação e inválidos",
+      "requirement": "FUNC-02 §3 L3 — os dois filtros do contrato recortam a página, combinam entre si e recusam valor fora do domínio",
+      "checks": [
+        {
+          "check": "L3-01",
+          "desc": "filtro catalog_item_id=A1 — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-02",
+          "desc": "total do filtro catalog_item_id=A1",
+          "expected": 4,
+          "actual": 4,
+          "pass": true
+        },
+        {
+          "check": "L3-03",
+          "desc": "ids do filtro catalog_item_id=A1",
+          "expected": [
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "actual": [
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-04",
+          "desc": "todos os itens da página são do item filtrado",
+          "expected": [
+            14257
+          ],
+          "actual": [
+            14257
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-05",
+          "desc": "total do filtro catalog_item_id=A2",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "check": "L3-06",
+          "desc": "ids do filtro catalog_item_id=A2",
+          "expected": [
+            3680
+          ],
+          "actual": [
+            3680
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-07-draft",
+          "desc": "filtro status=draft — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-08-draft",
+          "desc": "total do filtro status=draft",
+          "expected": 3,
+          "actual": 3,
+          "pass": true
+        },
+        {
+          "check": "L3-09-draft",
+          "desc": "ids do filtro status=draft",
+          "expected": [
+            3680,
+            3679,
+            3678
+          ],
+          "actual": [
+            3680,
+            3679,
+            3678
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-10-draft",
+          "desc": "nenhuma linha com outra situação",
+          "expected": [
+            "draft"
+          ],
+          "actual": [
+            "draft"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-07-ready",
+          "desc": "filtro status=ready — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-08-ready",
+          "desc": "total do filtro status=ready",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "check": "L3-09-ready",
+          "desc": "ids do filtro status=ready",
+          "expected": [
+            3676
+          ],
+          "actual": [
+            3676
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-10-ready",
+          "desc": "nenhuma linha com outra situação",
+          "expected": [
+            "ready"
+          ],
+          "actual": [
+            "ready"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-07-archived",
+          "desc": "filtro status=archived — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-08-archived",
+          "desc": "total do filtro status=archived",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "check": "L3-09-archived",
+          "desc": "ids do filtro status=archived",
+          "expected": [
+            3677
+          ],
+          "actual": [
+            3677
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-10-archived",
+          "desc": "nenhuma linha com outra situação",
+          "expected": [
+            "archived"
+          ],
+          "actual": [
+            "archived"
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-11",
+          "desc": "linha arquivada expõe archived_at preenchido",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L3-12",
+          "desc": "arquivada não está vinculada a orçamento",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "check": "L3-13",
+          "desc": "combinação item × situação (A1 + draft)",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "check": "L3-14",
+          "desc": "ids da combinação A1 + draft",
+          "expected": [
+            3679,
+            3678
+          ],
+          "actual": [
+            3679,
+            3678
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-15",
+          "desc": "combinação sem resultado (A2 + ready) — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-16",
+          "desc": "combinação sem resultado devolve lista vazia e total 0",
+          "expected": [
+            [],
+            0
+          ],
+          "actual": [
+            [],
+            0
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-17",
+          "desc": "status em maiúsculas (DRAFT) — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-18",
+          "desc": "status normalizado para minúsculas antes do filtro",
+          "expected": 3,
+          "actual": 3,
+          "pass": true
+        },
+        {
+          "check": "L3-19",
+          "desc": "status com espaços é aparado",
+          "expected": 3,
+          "actual": 3,
+          "pass": true
+        },
+        {
+          "check": "L3-20",
+          "desc": "status fora do domínio — status HTTP",
+          "expected": 422,
+          "actual": 422,
+          "pass": true
+        },
+        {
+          "check": "L3-21",
+          "desc": "erro nomeia o campo status",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L3-22",
+          "desc": "catalog_item_id não numérico — status HTTP",
+          "expected": 422,
+          "actual": 422,
+          "pass": true
+        },
+        {
+          "check": "L3-23",
+          "desc": "erro nomeia o campo catalog_item_id",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L3-24",
+          "desc": "catalog_item_id=0 — status HTTP",
+          "expected": 422,
+          "actual": 422,
+          "pass": true
+        },
+        {
+          "check": "L3-25",
+          "desc": "erro nomeia o campo catalog_item_id",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "check": "L3-26",
+          "desc": "filtro com item de outra empresa — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-27",
+          "desc": "item alheio não revela linha alguma (lista vazia, total 0)",
+          "expected": [
+            [],
+            0
+          ],
+          "actual": [
+            [],
+            0
+          ],
+          "pass": true
+        },
+        {
+          "check": "L3-28",
+          "desc": "filtro com item inexistente — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L3-29",
+          "desc": "item inexistente também devolve lista vazia",
+          "expected": [
+            [],
+            0
+          ],
+          "actual": [
+            [],
+            0
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "name": "Isolamento multiempresa e company_id forjado",
+      "requirement": "FUNC-02 §3 L4 — T-IS-02: a listagem só traz a empresa do token e `company_id` na query é ignorado",
+      "checks": [
+        {
+          "check": "L4-01",
+          "desc": "listagem como admin da empresa B — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L4-02",
+          "desc": "empresa B vê apenas a própria linha",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "check": "L4-03",
+          "desc": "ids da empresa B iguais ao banco",
+          "expected": [
+            3681
+          ],
+          "actual": [
+            3681
+          ],
+          "pass": true
+        },
+        {
+          "check": "L4-04",
+          "desc": "nenhum id da empresa A aparece para B",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "check": "L4-05",
+          "desc": "total do meta é o de B",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "check": "L4-06",
+          "desc": "B tenta forçar company_id de A — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L4-07",
+          "desc": "company_id forjado não troca o escopo do token",
+          "expected": [
+            3681
+          ],
+          "actual": [
+            3681
+          ],
+          "pass": true
+        },
+        {
+          "check": "L4-08",
+          "desc": "total continua o de B",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "check": "L4-09",
+          "desc": "nenhuma linha de A vaza pelo parâmetro",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "check": "L4-10",
+          "desc": "A tenta forçar company_id de B — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L4-11",
+          "desc": "A continua vendo somente A",
+          "expected": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "actual": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "pass": true
+        },
+        {
+          "check": "L4-12",
+          "desc": "nenhuma linha de B vaza para A",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "check": "L4-13",
+          "desc": "varredura completa de B não traz id de A",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "check": "L4-14",
+          "desc": "B pede o detalhe de uma configuração de A — status HTTP",
+          "expected": 404,
+          "actual": 404,
+          "pass": true
+        },
+        {
+          "check": "L4-15",
+          "desc": "A pede o próprio detalhe (controle) — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L4-16",
+          "desc": "detalhe do dono devolve a mesma linha da listagem",
+          "expected": 3678,
+          "actual": 3678,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "Autorização: 401 sem token, 403 sem permissão, 200 com view",
+      "requirement": "FUNC-02 §3 L5 — middleware module.permission:commercial.configurations,view",
+      "checks": [
+        {
+          "check": "L5-01",
+          "desc": "sem cabeçalho de autenticação — status HTTP",
+          "expected": 401,
+          "actual": 401,
+          "pass": true
+        },
+        {
+          "check": "L5-02",
+          "desc": "token inválido — status HTTP",
+          "expected": 401,
+          "actual": 401,
+          "pass": true
+        },
+        {
+          "check": "L5-03",
+          "desc": "perfil somente leitura (view) — status HTTP",
+          "expected": 200,
+          "actual": 200,
+          "pass": true
+        },
+        {
+          "check": "L5-04",
+          "desc": "leitura vê o mesmo conjunto do admin",
+          "expected": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "actual": [
+            3680,
+            3679,
+            3678,
+            3677,
+            3676
+          ],
+          "pass": true
+        },
+        {
+          "check": "L5-05",
+          "desc": "perfil sem a funcionalidade — status HTTP",
+          "expected": 403,
+          "actual": 403,
+          "pass": true
+        },
+        {
+          "check": "L5-06",
+          "desc": "sem permissão mesmo forçando company_id — status HTTP",
+          "expected": 403,
+          "actual": 403,
+          "pass": true
+        },
+        {
+          "check": "L5-07",
+          "desc": "erro 403 do middleware não devolve dados",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "name": "Regressão: a leitura não escreve",
+      "requirement": "FUNC-02 §3 R1 — GET não altera estado nem gera auditoria",
+      "checks": [
+        {
+          "check": "R-01",
+          "desc": "nenhuma linha de configuração foi criada ou removida",
+          "expected": 6,
+          "actual": 6,
+          "pass": true
+        },
+        {
+          "check": "R-02",
+          "desc": "nenhum updated_at foi tocado",
+          "expected": "2026-11-10 12:11:12",
+          "actual": "2026-11-10 12:11:12",
+          "pass": true
+        },
+        {
+          "check": "R-03",
+          "desc": "nenhuma medida foi alterada (soma das larguras)",
+          "expected": "3.7500",
+          "actual": "3.7500",
+          "pass": true
+        },
+        {
+          "check": "R-04",
+          "desc": "nenhuma escolha foi criada ou removida",
+          "expected": 4,
+          "actual": 4,
+          "pass": true
+        },
+        {
+          "check": "R-05",
+          "desc": "GET não gerou linha de auditoria",
+          "expected": 7,
+          "actual": 7,
+          "pass": true
+        },
+        {
+          "check": "R-snapshot",
+          "desc": "estado após as leituras",
+          "expected": "(observado)",
+          "actual": {
+            "configurations": 6,
+            "max_updated_at": "2026-11-10 12:11:12",
+            "sum_width": "3.7500",
+            "audit_log": 7,
+            "choices": 4
+          },
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-11-10T12:11:12+00:00",
+  "manifest": {
+    "created_at": "2026-11-10T12:11:12+00:00",
+    "password": "<redacted>",
+    "module_id": 202,
+    "companies": {
+      "a": 43677,
+      "b": 43678
+    },
+    "actors": {
+      "admin_a": {
+        "id": 39514,
+        "email": "func02-admin-alfa-6af309dfba8de@example.com"
+      },
+      "view_a": {
+        "id": 39515,
+        "email": "func02-view-alfa-6af309dfbd203@example.com"
+      },
+      "none_a": {
+        "id": 39516,
+        "email": "func02-none-alfa-6af309dfbeaa4@example.com"
+      },
+      "admin_b": {
+        "id": 39517,
+        "email": "func02-admin-beta-6af309dfc0def@example.com"
+      }
+    },
+    "items": {
+      "a1": 14257,
+      "a2": 14258,
+      "b1": 14259
+    },
+    "attributes": {
+      "a1": 31930,
+      "a2": 31931,
+      "b1": 31932
+    },
+    "options": {
+      "a1_fosco": 23110,
+      "a1_brilhante": 23111,
+      "a2_mate": 23112,
+      "a2_brilho": 23113,
+      "b1_lisa": 23114,
+      "b1_texturizada": 23115
+    },
+    "sheets": {
+      "a1": {
+        "sheet_id": 11576,
+        "version_id": 16394,
+        "draft_version_id": 16395
+      },
+      "a2": {
+        "sheet_id": 11577,
+        "version_id": 16396,
+        "draft_version_id": 16397
+      },
+      "b1": {
+        "sheet_id": 11578,
+        "version_id": 16398,
+        "draft_version_id": 16399
+      }
+    },
+    "preseeded": {
+      "ready": 3676,
+      "archived": 3677
+    }
+  },
+  "created_ids": {
+    "a1_fosco": 3678,
+    "a1_brilhante": 3679,
+    "a2_mate": 3680,
+    "b1_lisa": 3681
+  }
+}

@@ -1,0 +1,3 @@
+No syntax errors detected in app/Modules/Commercial/Support/Cost/CostRuleConditionEvaluator.php
+No syntax errors detected in app/Modules/Commercial/Services/CostRuleValidator.php
+No syntax errors detected in tests/Feature/ItemCostRuleEvaluationTest.php

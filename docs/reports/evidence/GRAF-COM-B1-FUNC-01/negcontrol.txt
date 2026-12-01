@@ -1,0 +1,19 @@
+[boot] connection=mysql host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[nc] POST configuração Brilhante (NC)             OK    esperado=201 observado=201
+[nc] antes: status da prévia                       OK    esperado=200 observado=200
+[nc] antes: regra aplicada                          OK    esperado=["FUNC01-R1"] observado=["FUNC01-R1"]
+[nc] antes: total homologado                        OK    esperado="1270.0000" observado="1270.0000"
+[nc] mutação aplicada: item_cost_effect_rules.is_active = 0 (id 943)
+[nc] mutado: nenhuma regra aplicada                 OK    esperado=[] observado=[]
+[nc] mutado: total volta ao valor sem regra         OK    esperado="1238.1000" observado="1238.1000"
+[nc] mutado: nenhuma substituição                 OK    esperado=0 observado=0
+[nc] não-tautologia: expectativa reprova o mutante OK    esperado=false observado=false
+[nc] mutação revertida: item_cost_effect_rules.is_active = 1
+[nc] depois: status da prévia                      OK    esperado=200 observado=200
+[nc] depois: regra aplicada novamente               OK    esperado=["FUNC01-R1"] observado=["FUNC01-R1"]
+[nc] depois: total idêntico ao original            OK    esperado="1270.0000" observado="1270.0000"
+[nc] depois: substituição idêntica à original   OK    esperado=1 observado=1
+[nc] contadores ao final                            {"configurations":5,"choices":9,"snapshots":0}
+
+[nc] falhas=0

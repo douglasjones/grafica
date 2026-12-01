@@ -1,0 +1,449 @@
+{
+  "spec": "GRAF-COM-B1-F7-H3",
+  "criterion": "CB1-E07 — prévia de custo do item comercial",
+  "baseUrl": "http://localhost:8090",
+  "configPath": "/configuracoes-comerciais/1",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "loggedIn": true,
+    "pathname": "/meu-trabalho",
+    "hasToken": true
+  },
+  "envelopeFromApi": {
+    "technical_sheet_id": 30,
+    "technical_sheet_version_id": 35,
+    "version": 1,
+    "status": "active",
+    "quantity": "1.0000",
+    "totals": {
+      "materials": "24.1741",
+      "time": "64.2937",
+      "setup": "35.0000",
+      "setup_stage": "35.0000",
+      "setup_resource": "0.0000",
+      "outsourced": "0.0000",
+      "total": "123.4678",
+      "unit_cost": "123.467767"
+    },
+    "stages": 1
+  },
+  "checks": {
+    "V1": {
+      "title": "painel da prévia montado na configuração, sem chamar o motor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel presente",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "título",
+          "ok": true,
+          "actual": "Prévia de custo",
+          "expected": "Prévia de custo"
+        },
+        {
+          "label": "nota de somente leitura",
+          "ok": true,
+          "actual": "Somente leitura: o custo é calculado pelo motor e exibido exatamente como o servidor devolveu. Esta prévia não calcula, não arredonda, não grava e não altera a configuração.",
+          "expected": null
+        },
+        {
+          "label": "selo da versão pinada",
+          "ok": true,
+          "actual": "v1",
+          "expected": null
+        },
+        {
+          "label": "rótulo do campo não vaza código de unidade",
+          "ok": true,
+          "actual": "Quantidade a produzir (unidade base)",
+          "expected": "sem código cru de unidade"
+        },
+        {
+          "label": "quantidade inicial = lote base",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "rótulo usa unidade base antes do motor responder",
+          "ok": true,
+          "actual": "Quantidade a produzir (unidade base)",
+          "expected": "Quantidade a produzir (unidade base)"
+        },
+        {
+          "label": "botão de cálculo",
+          "ok": true,
+          "actual": "Calcular prévia",
+          "expected": null
+        },
+        {
+          "label": "sem resultado antes do clique",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "sem erro antes do clique",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "sem botão Limpar ocioso",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "nota de ausência de preço",
+          "ok": true,
+          "actual": "A prévia é de custo: não há preço, margem ou desconto — precificação é outra operação.",
+          "expected": null
+        }
+      ]
+    },
+    "V2": {
+      "title": "clique em Calcular prévia executa o motor real e exibe o envelope",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "resposta chegou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "uma única chamada à prévia",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "seção pronta visível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sem alerta de erro",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "versão calculada = servidor",
+          "ok": true,
+          "actual": "v1 · Ativa",
+          "expected": "v1 · Ativa"
+        },
+        {
+          "label": "ficha e versão do servidor",
+          "ok": true,
+          "actual": "Ficha 30 · versão 35",
+          "expected": null
+        },
+        {
+          "label": "quantidade devolvida com unidade base",
+          "ok": true,
+          "actual": "1 Milheiro",
+          "expected": "1 Milheiro"
+        },
+        {
+          "label": "total igual ao do servidor",
+          "ok": true,
+          "actual": "Total123,4678",
+          "expected": "123,4678"
+        },
+        {
+          "label": "custo unitário igual ao do servidor",
+          "ok": true,
+          "actual": "Custo unitário123,4678",
+          "expected": "123,4678"
+        },
+        {
+          "label": "materiais iguais ao do servidor",
+          "ok": true,
+          "actual": "Materiais24,1741",
+          "expected": "24,1741"
+        },
+        {
+          "label": "preparação igual à do servidor",
+          "ok": true,
+          "actual": "Preparação35,00",
+          "expected": "35,00"
+        },
+        {
+          "label": "uma linha por etapa do servidor",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "medidas do motor no formato da tela",
+          "ok": true,
+          "actual": "— × — m · área — m²",
+          "expected": null
+        },
+        {
+          "label": "nota de cálculo no servidor",
+          "ok": true,
+          "actual": "Calculado pelo servidor em 17/11/2026, 17:35. Nenhum valor desta prévia foi gravado na configuração.",
+          "expected": null
+        },
+        {
+          "label": "botão Limpar disponível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "rótulo do campo passa a usar a unidade do motor",
+          "ok": true,
+          "actual": "Quantidade a produzir (Milheiro)",
+          "expected": "Quantidade a produzir (Milheiro)"
+        },
+        {
+          "label": "nota de ausência de preço mantida",
+          "ok": true,
+          "actual": "A prévia é de custo: não há preço, margem ou desconto — precificação é outra operação.",
+          "expected": null
+        }
+      ]
+    },
+    "V3": {
+      "title": "quantidade inválida é recusada na tela, sem chamar o servidor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "mensagem de campo",
+          "ok": true,
+          "actual": "Informe a quantidade a produzir.",
+          "expected": null
+        },
+        {
+          "label": "nenhuma requisição",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "resultado anterior descartado",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    "V4": {
+      "title": "422 cost.blocked lista as pendências do motor com código e caminho",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "alerta de erro",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "código do servidor exibido",
+          "ok": true,
+          "actual": "cost.blocked",
+          "expected": "cost.blocked"
+        },
+        {
+          "label": "HTTP 422 no alerta",
+          "ok": true,
+          "actual": "O custo do item não pode ser calculado: há pendências na ficha técnica.Código do servidor: cost.blocked · HTTP 422",
+          "expected": null
+        },
+        {
+          "label": "uma pendência",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "código da pendência",
+          "ok": true,
+          "actual": [
+            "material.zero_cost",
+            "stages.0.materials.0.material_id"
+          ],
+          "expected": null
+        },
+        {
+          "label": "mensagem do motor preservada",
+          "ok": true,
+          "actual": "A causa de cada pendência vem do motor; o código e o caminho são exibidos como o servidor enviou.material.zero_costEtapa 1: o material \"Papel couche 300g\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: stages.0.materials.0.material_id",
+          "expected": null
+        },
+        {
+          "label": "caminho do campo exibido",
+          "ok": true,
+          "actual": "A causa de cada pendência vem do motor; o código e o caminho são exibidos como o servidor enviou.material.zero_costEtapa 1: o material \"Papel couche 300g\" está com custo unitário zero. Atualize o custo do material para calcular.Campo: stages.0.materials.0.material_id",
+          "expected": null
+        },
+        {
+          "label": "sem seção de totais",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    "V5": {
+      "title": "409 version.not_active explica a versão pinada sem prometer correção",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "código do servidor",
+          "ok": true,
+          "actual": "version.not_active",
+          "expected": "version.not_active"
+        },
+        {
+          "label": "HTTP 409 no alerta",
+          "ok": true,
+          "actual": "A versão pinada da configuração não está ativa.Código do servidor: version.not_active · HTTP 409A versão pinada desta configuração não está mais ativa. Ative a versão ou pine outra na ficha técnica — a prévia não altera a configuração.",
+          "expected": null
+        },
+        {
+          "label": "orientação ao usuário",
+          "ok": true,
+          "actual": "A versão pinada da configuração não está ativa.Código do servidor: version.not_active · HTTP 409A versão pinada desta configuração não está mais ativa. Ative a versão ou pine outra na ficha técnica — a prévia não altera a configuração.",
+          "expected": null
+        },
+        {
+          "label": "sem pendências do motor",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "sem totais",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    "V6": {
+      "title": "403 explicita a habilidade exigida, sem esconder o código do servidor",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "código do servidor",
+          "ok": true,
+          "actual": "authorization.forbidden",
+          "expected": null
+        },
+        {
+          "label": "HTTP 403 no alerta",
+          "ok": true,
+          "actual": "Você não tem permissão para executar esta ação.Código do servidor: authorization.forbidden · HTTP 403Seu perfil não tem a habilidade de alteração nesta funcionalidade (commercial.configurations).",
+          "expected": null
+        },
+        {
+          "label": "habilidade citada",
+          "ok": true,
+          "actual": "Você não tem permissão para executar esta ação.Código do servidor: authorization.forbidden · HTTP 403Seu perfil não tem a habilidade de alteração nesta funcionalidade (commercial.configurations).",
+          "expected": null
+        },
+        {
+          "label": "sem totais",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    "V7": {
+      "title": "nenhuma escrita e nenhuma chamada inesperada durante o roteiro",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "requisições não seguras apenas login + prévia",
+          "ok": true,
+          "actual": [
+            "POST /api/v1/auth/login",
+            "POST /api/v1/commercial/configurations/1/preview",
+            "POST /api/v1/commercial/configurations/1/preview",
+            "POST /api/v1/commercial/configurations/1/preview",
+            "POST /api/v1/commercial/configurations/1/preview"
+          ],
+          "expected": [
+            "POST /api/v1/auth/login",
+            "POST /api/v1/commercial/configurations/1/preview"
+          ]
+        },
+        {
+          "label": "todas as chamadas de prévia são POST no endpoint do contrato",
+          "ok": true,
+          "actual": [
+            {
+              "method": "POST",
+              "path": "/api/v1/commercial/configurations/1/preview",
+              "search": ""
+            },
+            {
+              "method": "POST",
+              "path": "/api/v1/commercial/configurations/1/preview",
+              "search": ""
+            },
+            {
+              "method": "POST",
+              "path": "/api/v1/commercial/configurations/1/preview",
+              "search": ""
+            },
+            {
+              "method": "POST",
+              "path": "/api/v1/commercial/configurations/1/preview",
+              "search": ""
+            }
+          ],
+          "expected": null
+        },
+        {
+          "label": "sem erro de console não relacionado a 4xx",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "sem API 4xx inesperada",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        }
+      ]
+    }
+  },
+  "totals": {
+    "checks": 7,
+    "passedChecks": 7,
+    "assertions": 53
+  },
+  "previewCalls": 4,
+  "nonSafeRequests": [
+    "POST /api/v1/auth/login",
+    "POST /api/v1/commercial/configurations/1/preview",
+    "POST /api/v1/commercial/configurations/1/preview",
+    "POST /api/v1/commercial/configurations/1/preview",
+    "POST /api/v1/commercial/configurations/1/preview"
+  ],
+  "unexpectedWrites": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01-f7h3-idle.png",
+    "02-f7h3-ready.png",
+    "03-f7h3-validacao.png",
+    "04-f7h3-bloqueado.png",
+    "05-f7h3-versao-inativa.png",
+    "06-f7h3-sem-permissao.png"
+  ],
+  "finishedAt": "2026-11-17T20:35:30.106Z"
+}

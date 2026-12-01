@@ -58,6 +58,7 @@ const emptyOptions = (): TechnicalSheetFormOptions => ({
   materials: [],
   units: [],
   attributes: [],
+  setup_cost_modes: [],
 });
 
 /** Rascunho tem prioridade na abertura; sem ele, a versão vigente (§6.3). */
@@ -70,6 +71,21 @@ const resolveDefaultVersionId = (detail: TechnicalSheetDetail): number | null =>
   const ordered = [...detail.versions].sort((left, right) => right.version - left.version);
 
   return ordered[0]?.id ?? null;
+}
+
+/**
+ * FIX-02-B — retorno ao fluxo comercial. Quem chega de "Configurar item"
+ * (`?retorno=comercial&item=<id>`) volta à configuração daquele item; o
+ * parâmetro só orienta a navegação, não muda nada da ficha.
+ */
+const readOriginItemId = (searchParams: URLSearchParams): number | null => {
+  const raw = searchParams.get('item');
+
+  if (raw === null || raw.trim() === '') return null;
+
+  const parsed = Number(raw);
+
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
 };
 
 export default function FichaTecnicaDetalhePage() {
@@ -103,6 +119,14 @@ function FichaTecnicaDetalheContent() {
 
   /** `?tab=` explícito vence qualquer padrão (deep link/refresh de F1). */
   const requestedTabParam = searchParams.get('tab');
+
+  /**
+   * FIX-02-B — retorno ao fluxo comercial: a ficha foi aberta a partir da
+   * configuração de um item. O aviso diz o que falta e devolve à tela de
+   * origem; sem o parâmetro, nada muda.
+   */
+  const returnsToCommercial = searchParams.get('retorno') === 'comercial';
+  const requestedOriginItemId = returnsToCommercial ? readOriginItemId(searchParams) : null;
 
   const [detail, setDetail] = useState<TechnicalSheetDetail | null>(null);
   const [versions, setVersions] = useState<TechnicalSheetVersionSummary[]>([]);
@@ -495,6 +519,12 @@ function FichaTecnicaDetalheContent() {
     },
   ];
 
+  /**
+   * FIX-02-B: item de origem da volta ao comercial. Vem do parâmetro quando
+   * existe e, na falta dele, do próprio vínculo da ficha.
+   */
+  const commercialOriginItemId = requestedOriginItemId ?? detail.catalog_item_id;
+
   return (
     <>
       <ContextualBreadcrumbBar
@@ -570,7 +600,12 @@ function FichaTecnicaDetalheContent() {
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={() => router.push('/fichas-tecnicas')}
+            id="fichas-tecnicas-detail-back"
+            onClick={() => router.push(
+              returnsToCommercial
+                ? `/fichas-tecnicas?catalog_item_id=${commercialOriginItemId}&retorno=comercial`
+                : '/fichas-tecnicas',
+            )}
           >
             Voltar
           </button>
@@ -579,6 +614,26 @@ function FichaTecnicaDetalheContent() {
 
       {successMessage ? <div className="alert alert-success">{successMessage}</div> : null}
       {pageError ? <div className="alert alert-danger">{pageError}</div> : null}
+
+      {returnsToCommercial ? (
+        <div className="alert alert-info" id="sheet-detail-commercial-return">
+          <span>
+            Você chegou aqui para resolver a ficha técnica do item
+            {' '}
+            {detail.catalog_item_code || detail.catalog_item_name || `#${detail.catalog_item_id}`}.
+            {' '}
+            A configuração comercial do item é liberada quando existir uma única versão ativa.
+          </span>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            id="sheet-detail-commercial-return-link"
+            onClick={() => router.push(`/configuracoes-comerciais/nova?item=${commercialOriginItemId}`)}
+          >
+            Voltar à configuração comercial
+          </button>
+        </div>
+      ) : null}
 
       {draftVersion ? (
         <div className="alert alert-info">

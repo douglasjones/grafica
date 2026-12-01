@@ -66,7 +66,14 @@ final class CompositionHasher
     /**
      * `cost_hash` — dinheiro apenas (`quantity` + `totals` + `insumos[].unit_cost`).
      *
-     * @param  string  $quantity  quantidade comercial da execução (`result.quantity`)
+     * **`quantity` é a quantidade na UNIDADE BASE** (`result.quantity`), não a
+     * quantidade comercial (`result.commercial_quantity`, que é `Q ÷ f_c` e é
+     * `null` quando não há fator). A distinção é a errata `P-B1-21`/`ACH-01`: o
+     * envelope publica as duas grandezas e tratá-las como a mesma produz erro
+     * silencioso de **1.000×** com fator milheiro. `snapshot.quantity` repete a
+     * mesma grandeza (base), porque é a coluna que o Comercial congela.
+     *
+     * @param  string  $quantity  quantidade **na unidade base** da execução (`result.quantity`)
      * @param  array<string, string|int|null>  $totals  `result.totals` do envelope do motor
      * @param  array<int, array{type?: string, id?: int, unit_cost?: string|null}>  $insumos
      *                                                                                       custos unitários usados na execução (material/recurso), em qualquer ordem

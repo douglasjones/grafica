@@ -1,0 +1,84 @@
+# Controles negativos — GRAF-COM-B1 F4-P02/P03/P04 (2026-11-09)
+
+Objetivo: provar que os novos testes **não** são tautológicos — que falham
+quando a barreira de produto é neutralizada, e que a restauração é byte a byte.
+
+Protocolo (o mesmo das fases anteriores): backup em `/tmp/f4p02-nc/` →
+`shasum -a 256` antes → **uma** mutação por vez → `php -l` → execução do
+artefato com o log de falha **coletado antes** de restaurar (o defeito D-2 da
+F3 não se repetiu) → `cp` de volta → `shasum -a 256` depois + `diff` vazio →
+reexecução para provar o retorno ao verde.
+
+## NC-1 — validação de leitura neutralizada
+
+Arquivo: `backend/app/Modules/Commercial/Support/Cost/CostRuleConditionEvaluator.php`
+Mutação: em `matches()`, a chamada `$this->assertConditionData($rule, $condition);`
+(linha 129) foi comentada. Nada mais mudou.
+
+Log: `nc-1-leitura-neutralizada.log`
+
+```
+..............F.                                                  16 / 16 (100%)
+
+There was 1 failure:
+
+1) Tests\Feature\ItemCostRuleEvaluationTest::test_t_rl_11_incomplete_condition_data_is_rejected_on_read
+Regra com faixa sem limite superior deveria ser recusada na leitura com 422.
+
+/var/www/html/tests/Feature/ItemCostRuleEvaluationTest.php:1085
+
+FAILURES!
+Tests: 16, Assertions: 154, Failures: 1.
+```
+
+A falha é exatamente o defeito que o teste existe para pegar: sem a barreira,
+`min` sem `max` passa a ser "sempre satisfeita" e nenhum `422` é emitido.
+
+## NC-2 — checagem de pertencimento do cadastro neutralizada
+
+Arquivo: `backend/app/Modules/Commercial/Services/CostRuleValidator.php`
+Mutação: em `assertConditionValues()`, a chamada
+`$this->assertConditionBelonging($condition, $payload);` (linha 379) foi
+comentada. NC-1 já estava restaurado quando este controle rodou.
+
+Log: `nc-2-escrita-neutralizada.log`
+
+```
+...............F                                                  16 / 16 (100%)
+
+There was 1 failure:
+
+1) Tests\Feature\ItemCostRuleEvaluationTest::test_t_vl_03_validator_rejects_foreign_attribute_and_option
+O payload deveria ser recusado com configuration.rule_condition_invalid em "catalog_item_attribute_id".
+
+/var/www/html/tests/Feature/ItemCostRuleEvaluationTest.php:1763
+/var/www/html/tests/Feature/ItemCostRuleEvaluationTest.php:1167
+
+FAILURES!
+Tests: 16, Assertions: 161, Failures: 1.
+```
+
+Sem a checagem, atributo de outro item — ou de outro tenant — entra em silêncio
+e produz regra que nunca se aplica.
+
+## Restauração
+
+`sha256` antes × depois **idênticos** e `diff` vazio nos dois arquivos
+(`sha256-antes-dos-controles.txt` / `sha256-depois-dos-controles.txt`):
+
+```
+805e01c3792c5e6e5ff67bda67ea6b34967cf2096db7c4bb98b9f843e17be069  CostRuleConditionEvaluator.php
+6da6ed39422ea497a78aff2b6e90447bf242e9d5f3657b2edcb115343a7e1783  CostRuleValidator.php
+DIFF_VAZIO (os dois)
+```
+
+Reexecução com os arquivos restaurados: `OK (16 tests, 179 assertions)` e suítes
+oficiais novamente `EXIT=0` (31/410 · 353/6.457 · 384/6.867 —
+`suites-run-final.log`).
+
+## Rodada combinada anterior
+
+`negative-controls.log` registra uma rodada em que as **duas** mutações estavam
+ativas ao mesmo tempo: `Failures: 2` (um por mutação, cada um em seu teste). Ela
+foi refeita isolada (acima), o que atribui cada falha à sua própria mutação; o
+arquivo permanece como registro histórico.

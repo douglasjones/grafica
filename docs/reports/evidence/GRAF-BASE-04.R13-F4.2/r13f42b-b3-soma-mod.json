@@ -1,0 +1,299 @@
+{
+  "generatedAt": "2026-10-27T12:23:26.566Z",
+  "kind": "soma-da-mo-dividida",
+  "note": "A MO autorizada é uma ficha única com três etapas; o backend rejeita recurso/material repetidos entre etapas (r13f42b-b3-validacao.txt). Este arquivo compara a soma das três fichas da execução anterior com a expectativa da ficha única.",
+  "sources": {
+    "expected": "r13f42-expected.json (modalitiesSheet.cases, fixed_setup_cost = 22,75)",
+    "observed": "r13f42b-b3-probe.json (GET /cost, leitura real)",
+    "split": [
+      "181:HML-R13F42-MOA",
+      "182:HML-R13F42-MOB",
+      "183:HML-R13F42-MOC"
+    ]
+  },
+  "cases": [
+    {
+      "quantity": "1",
+      "batches": 1,
+      "resourceFixedSetupCost": "22.75",
+      "expectedInformative": "82.7500",
+      "informativeCompared": false,
+      "stages": [
+        {
+          "sheetId": 181,
+          "code": "HML-R13F42-MOA",
+          "sequence": 1,
+          "mode": "stage",
+          "modeLabel": "stage",
+          "modeMatches": true,
+          "observed": {
+            "materials": "206.6636",
+            "time": "56.1167",
+            "setupStage": "40.0000",
+            "setupResource": "0.0000"
+          },
+          "expected": {
+            "materials": "206.6636",
+            "time": "56.1167",
+            "setupStage": "40.0000",
+            "setupResource": "0.0000"
+          },
+          "deltas": {
+            "materials": "0.0000",
+            "time": "0.0000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          "matches": true,
+          "sheetTotal": "302.7803"
+        },
+        {
+          "sheetId": 182,
+          "code": "HML-R13F42-MOB",
+          "sequence": 2,
+          "mode": "resource",
+          "modeLabel": "resource",
+          "modeMatches": true,
+          "observed": {
+            "materials": "187.4500",
+            "time": "240.5000",
+            "setupStage": "0.0000",
+            "setupResource": "22.7500"
+          },
+          "expected": {
+            "materials": "187.4500",
+            "time": "240.5000",
+            "setupStage": "0.0000",
+            "setupResource": "22.7500"
+          },
+          "deltas": {
+            "materials": "0.0000",
+            "time": "0.0000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          "matches": true,
+          "sheetTotal": "450.7000"
+        },
+        {
+          "sheetId": 183,
+          "code": "HML-R13F42-MOC",
+          "sequence": 3,
+          "mode": "stage_plus_resource",
+          "modeLabel": "stage_plus_resource",
+          "modeMatches": true,
+          "observed": {
+            "materials": "374.9000",
+            "time": "272.5667",
+            "setupStage": "35.0000",
+            "setupResource": "22.7500"
+          },
+          "expected": {
+            "materials": "374.9000",
+            "time": "272.5667",
+            "setupStage": "35.0000",
+            "setupResource": "22.7500"
+          },
+          "deltas": {
+            "materials": "0.0000",
+            "time": "0.0000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          "matches": true,
+          "sheetTotal": "705.2167"
+        }
+      ],
+      "totals": [
+        {
+          "field": "materials",
+          "observed": "769.0136",
+          "expected": "769.0136",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "time",
+          "observed": "569.1834",
+          "expected": "569.1833",
+          "delta": "0.0001",
+          "withinTolerance": true
+        },
+        {
+          "field": "setupStage",
+          "observed": "75.0000",
+          "expected": "75.0000",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "setupResource",
+          "observed": "45.5000",
+          "expected": "45.5000",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "setup",
+          "observed": "120.5000",
+          "expected": "120.5000",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "total",
+          "observed": "1458.6970",
+          "expected": "1458.6970",
+          "delta": "0.0000",
+          "withinTolerance": true
+        }
+      ],
+      "matches": true
+    },
+    {
+      "quantity": "3",
+      "batches": 3,
+      "resourceFixedSetupCost": "22.75",
+      "expectedInformative": "248.2500",
+      "informativeCompared": false,
+      "stages": [
+        {
+          "sheetId": 181,
+          "code": "HML-R13F42-MOA",
+          "sequence": 1,
+          "mode": "stage",
+          "modeLabel": "stage",
+          "modeMatches": true,
+          "observed": {
+            "materials": "619.9909",
+            "time": "168.3500",
+            "setupStage": "120.0000",
+            "setupResource": "0.0000"
+          },
+          "expected": {
+            "materials": "619.9909",
+            "time": "168.3500",
+            "setupStage": "120.0000",
+            "setupResource": "0.0000"
+          },
+          "deltas": {
+            "materials": "0.0000",
+            "time": "0.0000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          "matches": true,
+          "sheetTotal": "908.3409"
+        },
+        {
+          "sheetId": 182,
+          "code": "HML-R13F42-MOB",
+          "sequence": 2,
+          "mode": "resource",
+          "modeLabel": "resource",
+          "modeMatches": true,
+          "observed": {
+            "materials": "562.3500",
+            "time": "721.5000",
+            "setupStage": "0.0000",
+            "setupResource": "68.2500"
+          },
+          "expected": {
+            "materials": "562.3500",
+            "time": "721.5000",
+            "setupStage": "0.0000",
+            "setupResource": "68.2500"
+          },
+          "deltas": {
+            "materials": "0.0000",
+            "time": "0.0000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          "matches": true,
+          "sheetTotal": "1352.1000"
+        },
+        {
+          "sheetId": 183,
+          "code": "HML-R13F42-MOC",
+          "sequence": 3,
+          "mode": "stage_plus_resource",
+          "modeLabel": "stage_plus_resource",
+          "modeMatches": true,
+          "observed": {
+            "materials": "1124.7000",
+            "time": "817.7000",
+            "setupStage": "105.0000",
+            "setupResource": "68.2500"
+          },
+          "expected": {
+            "materials": "1124.7000",
+            "time": "817.7000",
+            "setupStage": "105.0000",
+            "setupResource": "68.2500"
+          },
+          "deltas": {
+            "materials": "0.0000",
+            "time": "0.0000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          "matches": true,
+          "sheetTotal": "2115.6500"
+        }
+      ],
+      "totals": [
+        {
+          "field": "materials",
+          "observed": "2307.0409",
+          "expected": "2307.0409",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "time",
+          "observed": "1707.5500",
+          "expected": "1707.5500",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "setupStage",
+          "observed": "225.0000",
+          "expected": "225.0000",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "setupResource",
+          "observed": "136.5000",
+          "expected": "136.5000",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "setup",
+          "observed": "361.5000",
+          "expected": "361.5000",
+          "delta": "0.0000",
+          "withinTolerance": true
+        },
+        {
+          "field": "total",
+          "observed": "4376.0909",
+          "expected": "4376.0909",
+          "delta": "0.0000",
+          "withinTolerance": true
+        }
+      ],
+      "matches": true
+    }
+  ],
+  "summary": {
+    "allMatches": true,
+    "perCase": [
+      "Q=1 => confere",
+      "Q=3 => confere"
+    ]
+  }
+}

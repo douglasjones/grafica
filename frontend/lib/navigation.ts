@@ -120,12 +120,24 @@ export const filterNavigationItems = (items: MenuItem[]): MenuItem[] =>
         : item,
     );
 
+/**
+ * Composição de navegação do shell: menu da API já sem os itens ocultos.
+ *
+ * SPEC GRAF-COM-B2-ORC-FIX-02 — **não há mais composição local**: o escopo
+ * `commercial.quotes` passou a ter rota própria (`/orcamentos`) por migration
+ * (`2026_11_25_120200`), então `MenuService::getUserMenu` publica o item em
+ * `GET /api/v1/me/modules` e a árvore da API é a única fonte de verdade para o
+ * menu lateral, o destaque do item ativo, o contexto de navegação e os acessos
+ * rápidos. Entradas sintéticas no frontend foram removidas.
+ */
+const composeNavigation = (items: MenuItem[]): MenuItem[] => filterNavigationItems(items);
+
 /** Divide o menu da API nas entradas arquiteturais do shell, sem os itens ocultos. */
 export const splitMenu = (items: MenuItem[]): MenuSplit => {
   const features: MenuItem[] = [];
   const administration: MenuItem[] = [];
 
-  filterNavigationItems(items).forEach((item) => {
+  composeNavigation(items).forEach((item) => {
     if (isAdministrationBranch(item)) {
       administration.push(item);
     } else {
@@ -212,7 +224,7 @@ export const findActiveNavigation = (
     });
   };
 
-  walk(filterNavigationItems(items), []);
+  walk(composeNavigation(items), []);
 
   return best;
 };

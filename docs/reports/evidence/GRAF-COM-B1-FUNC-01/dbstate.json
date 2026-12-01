@@ -1,0 +1,300 @@
+{
+    "companies": [
+        42725,
+        42726
+    ],
+    "configurations": [
+        {
+            "id": 3494,
+            "company_id": 42725,
+            "catalog_item_id": 13862,
+            "technical_sheet_version_id": 15883,
+            "status": "draft",
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "linked_to_quote_item": 0
+        },
+        {
+            "id": 3495,
+            "company_id": 42725,
+            "catalog_item_id": 13862,
+            "technical_sheet_version_id": 15883,
+            "status": "draft",
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "linked_to_quote_item": 0
+        },
+        {
+            "id": 3496,
+            "company_id": 42725,
+            "catalog_item_id": 13862,
+            "technical_sheet_version_id": 15883,
+            "status": "draft",
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "linked_to_quote_item": 0
+        },
+        {
+            "id": 3497,
+            "company_id": 42725,
+            "catalog_item_id": 13862,
+            "technical_sheet_version_id": 15883,
+            "status": "draft",
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "linked_to_quote_item": 0
+        },
+        {
+            "id": 3498,
+            "company_id": 42725,
+            "catalog_item_id": 13862,
+            "technical_sheet_version_id": 15883,
+            "status": "draft",
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "linked_to_quote_item": 0
+        }
+    ],
+    "choices": [
+        {
+            "id": 6623,
+            "quote_item_configuration_id": 3494,
+            "catalog_item_attribute_id": 31049,
+            "catalog_attribute_option_id": 22549,
+            "value_text": null,
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6624,
+            "quote_item_configuration_id": 3494,
+            "catalog_item_attribute_id": 31050,
+            "catalog_attribute_option_id": null,
+            "value_text": "alterado pela validação",
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6625,
+            "quote_item_configuration_id": 3495,
+            "catalog_item_attribute_id": 31049,
+            "catalog_attribute_option_id": 22550,
+            "value_text": null,
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6626,
+            "quote_item_configuration_id": 3495,
+            "catalog_item_attribute_id": 31050,
+            "catalog_attribute_option_id": null,
+            "value_text": "FUNC-01 brilhante",
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6627,
+            "quote_item_configuration_id": 3496,
+            "catalog_item_attribute_id": 31049,
+            "catalog_attribute_option_id": 22549,
+            "value_text": null,
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6628,
+            "quote_item_configuration_id": 3497,
+            "catalog_item_attribute_id": 31049,
+            "catalog_attribute_option_id": 22549,
+            "value_text": null,
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6629,
+            "quote_item_configuration_id": 3497,
+            "catalog_item_attribute_id": 31050,
+            "catalog_attribute_option_id": null,
+            "value_text": "alterado pela validação",
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6630,
+            "quote_item_configuration_id": 3498,
+            "catalog_item_attribute_id": 31049,
+            "catalog_attribute_option_id": 22550,
+            "value_text": null,
+            "value_number": null,
+            "value_boolean": null
+        },
+        {
+            "id": 6631,
+            "quote_item_configuration_id": 3498,
+            "catalog_item_attribute_id": 31050,
+            "catalog_attribute_option_id": null,
+            "value_text": "FUNC-01 controle negativo",
+            "value_number": null,
+            "value_boolean": null
+        }
+    ],
+    "versions": [
+        {
+            "id": 15883,
+            "company_id": 42725,
+            "technical_sheet_id": 11220,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1000.0000"
+        },
+        {
+            "id": 15884,
+            "company_id": 42725,
+            "technical_sheet_id": 11220,
+            "version": 2,
+            "status": "draft",
+            "base_quantity": "1000.0000"
+        },
+        {
+            "id": 15885,
+            "company_id": 42725,
+            "technical_sheet_id": 11221,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1000.0000"
+        },
+        {
+            "id": 15886,
+            "company_id": 42725,
+            "technical_sheet_id": 11221,
+            "version": 2,
+            "status": "draft",
+            "base_quantity": "1000.0000"
+        },
+        {
+            "id": 15887,
+            "company_id": 42725,
+            "technical_sheet_id": 11222,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1000.0000"
+        },
+        {
+            "id": 15888,
+            "company_id": 42725,
+            "technical_sheet_id": 11222,
+            "version": 2,
+            "status": "draft",
+            "base_quantity": "1000.0000"
+        },
+        {
+            "id": 15889,
+            "company_id": 42726,
+            "technical_sheet_id": 11223,
+            "version": 1,
+            "status": "active",
+            "base_quantity": "1000.0000"
+        },
+        {
+            "id": 15890,
+            "company_id": 42726,
+            "technical_sheet_id": 11223,
+            "version": 2,
+            "status": "draft",
+            "base_quantity": "1000.0000"
+        }
+    ],
+    "snapshots": 0,
+    "audit": [
+        {
+            "id": 47741,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "technical_sheet.created",
+            "entity": "technical_sheet",
+            "entity_id": 11220,
+            "origin": "api"
+        },
+        {
+            "id": 47742,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "technical_sheet.created",
+            "entity": "technical_sheet",
+            "entity_id": 11221,
+            "origin": "api"
+        },
+        {
+            "id": 47743,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "technical_sheet.created",
+            "entity": "technical_sheet",
+            "entity_id": 11222,
+            "origin": "api"
+        },
+        {
+            "id": 47744,
+            "company_id": 42726,
+            "user_id": 38695,
+            "action": "technical_sheet.created",
+            "entity": "technical_sheet",
+            "entity_id": 11223,
+            "origin": "api"
+        },
+        {
+            "id": 47745,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "quote_item_configuration.created",
+            "entity": "quote_item_configuration",
+            "entity_id": 3494,
+            "origin": "api"
+        },
+        {
+            "id": 47746,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "quote_item_configuration.updated",
+            "entity": "quote_item_configuration",
+            "entity_id": 3494,
+            "origin": "api"
+        },
+        {
+            "id": 47747,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "quote_item_configuration.created",
+            "entity": "quote_item_configuration",
+            "entity_id": 3495,
+            "origin": "api"
+        },
+        {
+            "id": 47748,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "quote_item_configuration.created",
+            "entity": "quote_item_configuration",
+            "entity_id": 3496,
+            "origin": "api"
+        },
+        {
+            "id": 47749,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "quote_item_configuration.copied",
+            "entity": "quote_item_configuration",
+            "entity_id": 3497,
+            "origin": "api"
+        },
+        {
+            "id": 47750,
+            "company_id": 42725,
+            "user_id": 38692,
+            "action": "quote_item_configuration.created",
+            "entity": "quote_item_configuration",
+            "entity_id": 3498,
+            "origin": "api"
+        }
+    ]
+}

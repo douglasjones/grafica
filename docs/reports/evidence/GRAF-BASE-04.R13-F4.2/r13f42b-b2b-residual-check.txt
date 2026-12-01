@@ -1,0 +1,9 @@
+r13f42b-b1-verify.json | writes=1 payloads=1 mascarados=1 residuos=0
+r13f42b-b1-qa.json | writes=5 payloads=5 mascarados=1 residuos=0
+r13f42b-b2.json | writes=1 payloads=1 mascarados=1 residuos=0
+r13f42b-b3.json | writes=2 payloads=2 mascarados=1 residuos=0
+r13f42b-b3b.json | writes=1 payloads=1 mascarados=1 residuos=0
+r13f42b-b4.json | writes=1 payloads=1 mascarados=1 residuos=0
+r13f42b-b4b.json | writes=1 payloads=1 mascarados=1 residuos=0
+r13f42b-b2b.json | writes=1 payloads=0 mascarados=0 residuos=0
+arquivos_com_residuo=0 payloads_invalidos=0

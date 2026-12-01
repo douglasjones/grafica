@@ -1,0 +1,752 @@
+{
+  "generatedAt": "2026-11-23T19:37:39.658Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginPreenchimento": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24,
+      "tentativas": 2,
+      "tentativaLogin": 1
+    },
+    "login": {
+      "hasToken": true,
+      "status": 200,
+      "pathname": "/login"
+    },
+    "apiExpectativa": {
+      "itemOrigem": {
+        "itemId": 511,
+        "configurable": false,
+        "activeVersionsCount": null,
+        "catalogStatus": "active",
+        "catalogCode": "ADES-FACH-001",
+        "catalogName": "Adesivação de fachada existente",
+        "catalogUnit": "square_meter",
+        "sheetsTotal": 0,
+        "sheetsActive": 0,
+        "sheets": [],
+        "expectedReason": "item_without_technical_sheet",
+        "expectedGuidance": null,
+        "statuses": {
+          "options": 200,
+          "catalogItem": 200,
+          "sheets": 200,
+          "activeSheets": 200
+        }
+      },
+      "itemAusente": {
+        "itemId": 999999,
+        "configurable": false,
+        "activeVersionsCount": null,
+        "catalogStatus": null,
+        "catalogCode": null,
+        "catalogName": null,
+        "catalogUnit": null,
+        "sheetsTotal": 0,
+        "sheetsActive": 0,
+        "sheets": [],
+        "expectedReason": "item_not_found",
+        "expectedGuidance": null,
+        "statuses": {
+          "options": 200,
+          "catalogItem": 404,
+          "sheets": 200,
+          "activeSheets": 200
+        }
+      },
+      "tentativas": []
+    },
+    "cenarioMultiplasVersoes": {
+      "itemId": 4,
+      "medida": {
+        "itemId": 4,
+        "configurable": true,
+        "activeVersionsCount": 4,
+        "catalogStatus": "active",
+        "catalogCode": "HML04B-ACM",
+        "catalogName": "Placa ACM 3mm sob medida (04.B)",
+        "catalogUnit": "square_meter",
+        "sheetsTotal": 5,
+        "sheetsActive": 4,
+        "sheets": [
+          {
+            "id": 181,
+            "code": "HML-R13F42-MOA",
+            "status": "active",
+            "version": "active"
+          },
+          {
+            "id": 182,
+            "code": "HML-R13F42-MOB",
+            "status": "active",
+            "version": "active"
+          },
+          {
+            "id": 183,
+            "code": "HML-R13F42-MOC",
+            "status": "active",
+            "version": "active"
+          },
+          {
+            "id": 180,
+            "code": "HML-R13F42-MOD",
+            "status": "draft",
+            "version": "draft"
+          },
+          {
+            "id": 31,
+            "code": "HML04B-ACM-407447",
+            "status": "active",
+            "version": "active"
+          }
+        ],
+        "expectedReason": "item_multiple_active_versions",
+        "expectedGuidance": "Há 4 versões ativas de ficha técnica para este item. Abra as fichas deste item e inative as versões excedentes, deixando uma única ativa.",
+        "statuses": {
+          "options": 200,
+          "catalogItem": 200,
+          "sheets": 200,
+          "activeSheets": 200
+        }
+      },
+      "ficha": {
+        "id": 181,
+        "code": "HML-R13F42-MOA"
+      }
+    },
+    "bloqueioMultiplasVersoes": {
+      "hasForm": true,
+      "submitDisabled": true,
+      "enabledControls": 0
+    },
+    "higiene": {
+      "requisicoes": 647,
+      "metodosNaoSeguros": [],
+      "consoleErrors": [
+        {
+          "step": "api-expectativa-itens",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "step": "V4-item-indisponivel",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "step": "V4-item-indisponivel",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "unexpectedConsole": []
+    }
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "title": "Lista abre filtrada pelo item de origem, com aviso e volta ao comercial",
+      "assertions": [
+        {
+          "label": "aviso de retorno ao fluxo comercial",
+          "actual": "Fichas do item de origem. A configuração comercial do item é liberada quando existir uma única versão ativa — crie a ficha, componha a versão e ative-a.Voltar à configuração comercial",
+          "expected": "Fichas do item de origem. A configuração comercial do item é liberada quando existir uma única versão ativa — crie a ficha, componha a versão e ative-a.",
+          "ok": true
+        },
+        {
+          "label": "filtro começa no item de origem",
+          "actual": "511",
+          "expected": "511",
+          "ok": true
+        },
+        {
+          "label": "botão de volta ao comercial",
+          "actual": "Voltar à configuração comercial",
+          "expected": "Voltar à configuração comercial",
+          "ok": true
+        },
+        {
+          "label": "filtros ativos oferecem limpeza",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "grid mostra as fichas medidas na API",
+          "actual": 1,
+          "expected": 1,
+          "ok": true
+        },
+        {
+          "label": "lista consultou a API",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "requisição da listagem levou catalog_item_id=511",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V2",
+      "title": "\"Nova ficha\" leva o item e o retorno ao formulário já preenchido",
+      "assertions": [
+        {
+          "label": "navegou para a criação com item e retorno",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "produto do item de origem já escolhido",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "valor do seletor de produto",
+          "actual": "511",
+          "expected": "511",
+          "ok": true
+        },
+        {
+          "label": "rótulo do produto é o nome medido na API",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "unidade base herda a do item",
+          "actual": "square_meter",
+          "expected": "square_meter",
+          "ok": true
+        },
+        {
+          "label": "código novo em branco",
+          "actual": "",
+          "expected": "",
+          "ok": true
+        },
+        {
+          "label": "aviso de disponibilidade do item de origem",
+          "actual": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.Voltar à configuração comercial",
+          "expected": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.",
+          "ok": true
+        },
+        {
+          "label": "aviso traz a volta ao comercial",
+          "actual": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.Voltar à configuração comercial",
+          "expected": "Voltar à configuração comercial",
+          "ok": true
+        },
+        {
+          "label": "formulário oferece a volta ao comercial",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "nenhuma escrita durante a criação",
+          "actual": 0,
+          "expected": 0,
+          "ok": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V3",
+      "title": "Deep link direto reproduz o formulário herdado, sem depender da lista",
+      "assertions": [
+        {
+          "label": "produto pré-selecionado por URL",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "estado idêntico ao alcançado pela lista",
+          "actual": {
+            "item": {
+              "value": "511",
+              "text": "Adesivação de fachada existente (Metro quadrado (m²))"
+            },
+            "baseUnit": {
+              "value": "square_meter",
+              "text": "Metro quadrado (m²)"
+            },
+            "code": "",
+            "notice": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.Voltar à configuração comercial"
+          },
+          "expected": {
+            "item": {
+              "value": "511",
+              "text": "Adesivação de fachada existente (Metro quadrado (m²))"
+            },
+            "baseUnit": {
+              "value": "square_meter",
+              "text": "Metro quadrado (m²)"
+            },
+            "code": "",
+            "notice": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.Voltar à configuração comercial"
+          },
+          "ok": true
+        },
+        {
+          "label": "nenhuma escrita no deep link",
+          "actual": 0,
+          "expected": 0,
+          "ok": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V4",
+      "title": "Item fora do catálogo mostra a cópia de indisponibilidade e permite voltar",
+      "assertions": [
+        {
+          "label": "API confirma que o item não existe",
+          "actual": null,
+          "expected": null,
+          "ok": true
+        },
+        {
+          "label": "aviso de item de origem indisponível",
+          "actual": "O item de origem não está disponível como produto de ficha (item inativo ou fora do seu acesso). Escolha o produto abaixo.Voltar à configuração comercial",
+          "expected": "O item de origem não está disponível como produto de ficha (item inativo ou fora do seu acesso). Escolha o produto abaixo.",
+          "ok": true
+        },
+        {
+          "label": "aviso traz a volta ao comercial",
+          "actual": "O item de origem não está disponível como produto de ficha (item inativo ou fora do seu acesso). Escolha o produto abaixo.Voltar à configuração comercial",
+          "expected": "Voltar à configuração comercial",
+          "ok": true
+        },
+        {
+          "label": "produto não é inventado",
+          "actual": "",
+          "expected": "",
+          "ok": true
+        },
+        {
+          "label": "item inexistente não entra nas opções",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "label": "nada foi gravado ao abrir o item ausente",
+          "actual": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "label": "volta leva à configuração do item pedido",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "condição medida na tela comercial",
+          "actual": "item_not_found",
+          "expected": "item_not_found",
+          "ok": true
+        },
+        {
+          "label": "título da condição",
+          "actual": "Item não encontrado",
+          "expected": "Item não encontrado",
+          "ok": true
+        },
+        {
+          "label": "sem ação de criar ficha para item ausente",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "label": "tela bloqueada, sem formulário",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V5",
+      "title": "Detalhe da ficha nomeia o item de origem e volta pela lista filtrada",
+      "assertions": [
+        {
+          "label": "aviso nomeia o item de origem",
+          "actual": "Você chegou aqui para resolver a ficha técnica do item HML04B-ACM. A configuração comercial do item é liberada quando existir uma única versão ativa.Voltar à configuração comercial",
+          "expected": "item HML04B-ACM",
+          "ok": true
+        },
+        {
+          "label": "aviso repete a regra da versão única",
+          "actual": "Você chegou aqui para resolver a ficha técnica do item HML04B-ACM. A configuração comercial do item é liberada quando existir uma única versão ativa.Voltar à configuração comercial",
+          "expected": "A configuração comercial do item é liberada quando existir uma única versão ativa.",
+          "ok": true
+        },
+        {
+          "label": "botão Voltar do detalhe",
+          "actual": "Voltar",
+          "expected": "Voltar",
+          "ok": true
+        },
+        {
+          "label": "ação de voltar ao comercial no detalhe",
+          "actual": "Voltar à configuração comercial",
+          "expected": "Voltar à configuração comercial",
+          "ok": true
+        },
+        {
+          "label": "Voltar leva à lista filtrada do item",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "filtro da lista herdado do item",
+          "actual": "4",
+          "expected": "4",
+          "ok": true
+        },
+        {
+          "label": "lista mostra as fichas medidas na API",
+          "actual": 5,
+          "expected": 5,
+          "ok": true
+        },
+        {
+          "label": "volta leva à configuração do item de origem",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "condição medida é a de 2+ fichas com versão ativa",
+          "actual": "item_multiple_active_versions",
+          "expected": "item_multiple_active_versions",
+          "ok": true
+        },
+        {
+          "label": "título nomeia a condição",
+          "actual": "O item tem mais de uma versão ativa",
+          "expected": "O item tem mais de uma versão ativa",
+          "ok": true
+        },
+        {
+          "label": "instrução usa a contagem de versões ativas medida na API",
+          "actual": "Há 4 versões ativas de ficha técnica para este item. Abra as fichas deste item e inative as versões excedentes, deixando uma única ativa.",
+          "expected": "Há 4 versões ativas de ficha técnica para este item. Abra as fichas deste item e inative as versões excedentes, deixando uma única ativa.",
+          "ok": true
+        },
+        {
+          "label": "criação bloqueada: nenhum caminho de gravação",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "bloqueio não deixa campo editável",
+          "actual": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "label": "sem ação de criar ficha quando já existem fichas",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "label": "ação de abrir as fichas do item",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V6",
+      "title": "Item sem ficha: diagnóstico nomeado, ações permitidas e ida à criação com retorno",
+      "assertions": [
+        {
+          "label": "condição medida é a ausência de ficha",
+          "actual": "item_without_technical_sheet",
+          "expected": "item_without_technical_sheet",
+          "ok": true
+        },
+        {
+          "label": "API confirma 0 fichas para o item",
+          "actual": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "label": "título nomeia a condição",
+          "actual": "Falta a ficha técnica do item",
+          "expected": "Falta a ficha técnica do item",
+          "ok": true
+        },
+        {
+          "label": "mensagem repete a regra contratual",
+          "actual": "O item não possui ficha técnica com versão ativa.",
+          "expected": "O item não possui ficha técnica com versão ativa.",
+          "ok": true
+        },
+        {
+          "label": "instrução diz o que fazer",
+          "actual": "Este item ainda não tem ficha técnica. Crie a ficha deste item, componha a versão (etapas, operação, tempos, recurso principal e materiais) e ative-a.",
+          "expected": "Este item ainda não tem ficha técnica.",
+          "ok": true
+        },
+        {
+          "label": "ações oferecidas: criar ficha, ver fichas e catálogo",
+          "actual": [
+            "configuration-eligibility-action-create-sheet",
+            "configuration-eligibility-action-open-sheets",
+            "configuration-eligibility-action-open-catalog"
+          ],
+          "expected": [
+            "configuration-eligibility-action-create-sheet",
+            "configuration-eligibility-action-open-sheets",
+            "configuration-eligibility-action-open-catalog"
+          ],
+          "ok": true
+        },
+        {
+          "label": "rótulos das ações",
+          "actual": [
+            "Criar ficha técnica deste item",
+            "Ver fichas deste item",
+            "Voltar ao catálogo"
+          ],
+          "expected": [
+            "Criar ficha técnica deste item",
+            "Ver fichas deste item",
+            "Voltar ao catálogo"
+          ],
+          "ok": true
+        },
+        {
+          "label": "tela bloqueada, sem formulário",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "label": "sem escrita na tela de diagnóstico",
+          "actual": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "label": "ação leva à criação da ficha do item, com retorno",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "item do diagnóstico já escolhido no formulário",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "aviso de retorno presente na criação",
+          "actual": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.Voltar à configuração comercial",
+          "expected": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.",
+          "ok": true
+        },
+        {
+          "label": "aviso da criação traz a volta ao comercial",
+          "actual": "Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.Voltar à configuração comercial",
+          "expected": "Voltar à configuração comercial",
+          "ok": true
+        },
+        {
+          "label": "volta fecha o ciclo no mesmo item",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "diagnóstico reaparece igual ao início do ciclo",
+          "actual": "item_without_technical_sheet",
+          "expected": "item_without_technical_sheet",
+          "ok": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V7",
+      "title": "Sem item/retorno (ou com parâmetro incompleto) as telas ficam como antes",
+      "assertions": [
+        {
+          "label": "lista sem aviso de retorno",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "label": "filtro de produto começa vazio",
+          "actual": "",
+          "expected": "",
+          "ok": true
+        },
+        {
+          "label": "lista sem filtro mostra as fichas da empresa",
+          "actual": 9,
+          "expected": 9,
+          "ok": true
+        },
+        {
+          "label": "ação de nova ficha segue disponível",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "retorno sem item não inventa aviso",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "label": "criação sem aviso de retorno",
+          "actual": null,
+          "expected": null,
+          "ok": true
+        },
+        {
+          "label": "criação sem produto pré-escolhido",
+          "actual": "",
+          "expected": "",
+          "ok": true
+        },
+        {
+          "label": "item sozinho ainda pré-seleciona o produto",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "sem retorno, nenhum aviso comercial",
+          "actual": null,
+          "expected": null,
+          "ok": true
+        },
+        {
+          "label": "detalhe sem aviso de retorno",
+          "actual": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "label": "configuração sem item pede a origem",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V8",
+      "title": "Rodada sem escrita de negócio e sem erro inesperado",
+      "assertions": [
+        {
+          "label": "nenhuma escrita de negócio",
+          "actual": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "label": "nenhum erro de console inesperado",
+          "actual": [],
+          "expected": [],
+          "ok": true
+        },
+        {
+          "label": "login respondeu 200 no navegador",
+          "actual": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "label": "itens do roteiro medidos pela API",
+          "actual": {
+            "origem": {
+              "options": 200,
+              "catalogItem": 200,
+              "sheets": 200,
+              "activeSheets": 200
+            },
+            "ausente": null
+          },
+          "expected": {
+            "origem": {
+              "options": 200,
+              "catalogItem": 200,
+              "sheets": 200,
+              "activeSheets": 200
+            },
+            "ausente": null
+          },
+          "ok": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "01-lista-retorno-511.png",
+    "02-nova-herda-item.png",
+    "03-deep-link-igual.png",
+    "04-nova-item-indisponivel.png",
+    "05-detalhe-retorno.png",
+    "06-comercial-multiplas-versoes.png",
+    "07-comercial-bloqueado-511.png",
+    "08-lista-sem-parametros.png",
+    "09-configuracao-sem-item.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "api-expectativa-itens",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "V4-item-indisponivel",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "V4-item-indisponivel",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "notes": [],
+  "containment": {
+    "profileRemoved": true,
+    "profilePathRemovedAfterRun": true
+  },
+  "finishedAt": "2026-11-23T19:38:25.443Z",
+  "summary": {
+    "checks": 8,
+    "checksPassed": 8,
+    "assertions": 76,
+    "assertionsPassed": 76,
+    "failed": [],
+    "profileRemoved": true,
+    "veredito": "APROVADO"
+  }
+}

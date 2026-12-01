@@ -1,0 +1,94 @@
+{
+  "spec": "GRAF-COM-B1-F7-H5 · versões ativas",
+  "descricao": "Toda versão ativa do DEV medida pelo motor de custo: decide se o cenário de bloqueio do T-HM-03 é alcançável pela interface",
+  "total_versoes_ativas": 8,
+  "resumo_desfechos": {
+    "pronta": 8
+  },
+  "versoes_com_bloqueio_de_custo": [],
+  "cenario_alcancavel": false,
+  "versoes": [
+    {
+      "sheet_id": 28,
+      "version_id": 32,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    },
+    {
+      "sheet_id": 30,
+      "version_id": 35,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    },
+    {
+      "sheet_id": 31,
+      "version_id": 36,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    },
+    {
+      "sheet_id": 32,
+      "version_id": 37,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    },
+    {
+      "sheet_id": 33,
+      "version_id": 38,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    },
+    {
+      "sheet_id": 181,
+      "version_id": 211,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    },
+    {
+      "sheet_id": 182,
+      "version_id": 212,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    },
+    {
+      "sheet_id": 183,
+      "version_id": 213,
+      "version_number": 1,
+      "company_id": 2,
+      "status": 200,
+      "code": null,
+      "desfecho": "pronta",
+      "blockers": []
+    }
+  ],
+  "result": "PASS",
+  "finished_at": "2026-11-18T16:12:52.551Z"
+}

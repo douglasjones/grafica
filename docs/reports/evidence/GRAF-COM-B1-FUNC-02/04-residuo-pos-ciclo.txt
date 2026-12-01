@@ -1,0 +1,3 @@
+[boot] env=testing connection=mysql(mysql) host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[verify] {"companies":1,"users":1,"groups_total":1,"user_company_access":1,"catalog_items":0,"configurations":0,"choices":0,"technical_sheets":0,"versions":0,"audit_log":0,"tokens":0,"max_company_id":1}

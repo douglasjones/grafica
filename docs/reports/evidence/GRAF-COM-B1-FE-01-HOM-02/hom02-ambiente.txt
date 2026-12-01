@@ -1,0 +1,24 @@
+== date ==
+2026-11-17T13:13:58-03:00
+== git ==
+20e2c6b
+      75
+      53
+      22
+== containers ==
+gpros_grafica_dev_nginx Up 2 hours
+gpros_grafica_dev_redis Up 2 hours (healthy)
+gpros_grafica_dev_worker Up 2 hours
+gpros_grafica_dev_scheduler Up 2 hours
+gpros_grafica_dev_backend Up 2 hours
+gpros_grafica_dev_frontend Up 2 hours
+gpros_grafica_dev_mysql Up 2 hours (healthy)
+== health ==
+200
+== versions ==
+PHP 8.3.35 (cli) (built: Oct  6 2026 01:30:28) (NTS)
+Laravel Framework 11.51.0
+mysql  Ver 8.0.46 for Linux on aarch64 (MySQL Community Server - GPL)
+v22.22.3
+== migrations aplicadas (contagem) ==
+100

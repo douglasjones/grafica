@@ -1,0 +1,352 @@
+{
+    "phase": "after-provision",
+    "database": "gpros_g2val_catalog",
+    "app_env": "testing",
+    "measured_at_utc": "2026-11-16T18:54:11+00:00",
+    "counts": {
+        "modules": 25,
+        "plans": 2,
+        "available_services": 0,
+        "group_templates": 2,
+        "group_template_permissions": 21,
+        "group_module_permissions": 0,
+        "companies": 0,
+        "users": 0,
+        "groups": 0,
+        "audit_log": 1
+    },
+    "modules_total": 25,
+    "module_slugs": [
+        "productive",
+        "productive.materials",
+        "productive.material_categories",
+        "productive.resources",
+        "productive.processes",
+        "productive.operations",
+        "productive.technical_sheets",
+        "commercial",
+        "commercial.configurations",
+        "commercial.cost_rules",
+        "commercial.pricing_policies",
+        "dashboard",
+        "adm",
+        "users",
+        "settings",
+        "cpanel",
+        "manage-companies",
+        "global-settings",
+        "users.cadastro",
+        "users.perfis",
+        "settings.empresa",
+        "settings.cnpjs",
+        "commercial.customers",
+        "commercial.catalog",
+        "commercial.categories"
+    ],
+    "modules_inactive": [],
+    "seeder_catalog": {
+        "source": "Database\\Seeders\\CoreModuleSeeder::moduleSlugs()",
+        "total": 22,
+        "slugs": [
+            "dashboard",
+            "commercial",
+            "productive",
+            "adm",
+            "users",
+            "settings",
+            "cpanel",
+            "manage-companies",
+            "global-settings",
+            "users.cadastro",
+            "users.perfis",
+            "settings.empresa",
+            "settings.cnpjs",
+            "commercial.customers",
+            "commercial.catalog",
+            "commercial.categories",
+            "productive.technical_sheets",
+            "productive.materials",
+            "productive.material_categories",
+            "productive.resources",
+            "productive.processes",
+            "productive.operations"
+        ],
+        "modules": 9,
+        "functionalities": 13,
+        "permissionable_total": 20,
+        "permissionable_slugs": [
+            "dashboard",
+            "commercial",
+            "productive",
+            "users",
+            "settings",
+            "manage-companies",
+            "global-settings",
+            "users.cadastro",
+            "users.perfis",
+            "settings.empresa",
+            "settings.cnpjs",
+            "commercial.customers",
+            "commercial.catalog",
+            "commercial.categories",
+            "productive.technical_sheets",
+            "productive.materials",
+            "productive.material_categories",
+            "productive.resources",
+            "productive.processes",
+            "productive.operations"
+        ]
+    },
+    "set_math": {
+        "migrate_slugs": [
+            "productive",
+            "productive.materials",
+            "productive.material_categories",
+            "productive.resources",
+            "productive.processes",
+            "productive.operations",
+            "productive.technical_sheets",
+            "commercial",
+            "commercial.configurations",
+            "commercial.cost_rules",
+            "commercial.pricing_policies"
+        ],
+        "migrate_total": 11,
+        "seeder_total": 22,
+        "intersection": [
+            "productive",
+            "productive.materials",
+            "productive.material_categories",
+            "productive.resources",
+            "productive.processes",
+            "productive.operations",
+            "productive.technical_sheets",
+            "commercial"
+        ],
+        "intersection_total": 8,
+        "migrate_only": [
+            "commercial.configurations",
+            "commercial.cost_rules",
+            "commercial.pricing_policies"
+        ],
+        "seeder_only": [
+            "dashboard",
+            "adm",
+            "users",
+            "settings",
+            "cpanel",
+            "manage-companies",
+            "global-settings",
+            "users.cadastro",
+            "users.perfis",
+            "settings.empresa",
+            "settings.cnpjs",
+            "commercial.customers",
+            "commercial.catalog",
+            "commercial.categories"
+        ],
+        "union": [
+            "productive",
+            "productive.materials",
+            "productive.material_categories",
+            "productive.resources",
+            "productive.processes",
+            "productive.operations",
+            "productive.technical_sheets",
+            "commercial",
+            "commercial.configurations",
+            "commercial.cost_rules",
+            "commercial.pricing_policies",
+            "dashboard",
+            "adm",
+            "users",
+            "settings",
+            "cpanel",
+            "manage-companies",
+            "global-settings",
+            "users.cadastro",
+            "users.perfis",
+            "settings.empresa",
+            "settings.cnpjs",
+            "commercial.customers",
+            "commercial.catalog",
+            "commercial.categories"
+        ],
+        "union_total": 25
+    },
+    "admin_template": {
+        "exists": true,
+        "row": {
+            "id": 1,
+            "slug": "admin",
+            "is_active": 1
+        },
+        "permissions_total": 21,
+        "permissions": {
+            "commercial": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "commercial.catalog": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "commercial.categories": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "commercial.configurations": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "commercial.cost_rules": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "commercial.customers": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "commercial.pricing_policies": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "dashboard": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "productive": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "productive.material_categories": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "productive.materials": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "productive.operations": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "productive.processes": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "productive.resources": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "productive.technical_sheets": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "settings": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "settings.cnpjs": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "settings.empresa": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "users": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "users.cadastro": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            },
+            "users.perfis": {
+                "can_view": true,
+                "can_create": true,
+                "can_update": true,
+                "can_delete": true
+            }
+        },
+        "required_total": 18,
+        "required_slugs": [
+            "dashboard",
+            "commercial",
+            "productive",
+            "users",
+            "settings",
+            "users.cadastro",
+            "users.perfis",
+            "settings.empresa",
+            "settings.cnpjs",
+            "commercial.customers",
+            "commercial.catalog",
+            "commercial.categories",
+            "productive.technical_sheets",
+            "productive.materials",
+            "productive.material_categories",
+            "productive.resources",
+            "productive.processes",
+            "productive.operations"
+        ],
+        "missing": [],
+        "granted_full_flags": 21,
+        "granted_without_full_flags": [],
+        "not_required_but_granted": [
+            "commercial.configurations",
+            "commercial.cost_rules",
+            "commercial.pricing_policies"
+        ],
+        "duplicate_rows": []
+    },
+    "audit": {
+        "provision_instance_rows": 1,
+        "first_at": "2026-11-16 18:54:10",
+        "last_at": "2026-11-16 18:54:10",
+        "origins": [
+            "system"
+        ]
+    }
+}

@@ -1,0 +1,4 @@
+internal=true driver=bridge membros=quirky_bouman gpros_grafica_tests_mysql 
+status=running health=healthy image=mysql:8.0 nets=gpros_grafica_tests_network  ports=map[]
+
+error: no such object: gpros_grafica_backend

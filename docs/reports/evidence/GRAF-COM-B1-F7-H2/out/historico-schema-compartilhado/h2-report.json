@@ -1,0 +1,171 @@
+{
+    "spec": "GRAF-COM-B1-F7 / H2 — conta numérica do cenário E-01",
+    "run_id": "20261113T181400",
+    "environment": {
+        "app_env": "testing",
+        "connection": "mysql",
+        "driver": "mysql",
+        "host": "gpros_grafica_tests_mysql",
+        "database": "gpros_grafica_tests",
+        "migrations": "108",
+        "php": "8.3.33",
+        "laravel": "11.51.0"
+    },
+    "ids": {
+        "company_id": 72771,
+        "catalog_item_id": 27210,
+        "quote_item_configuration_id": 8284,
+        "technical_sheet_version_id": 30340,
+        "item_cost_effect_rule_id": 5223,
+        "pricing_policy_version_id": 858,
+        "quote_item_cost_snapshot_id": 1393,
+        "quote_item_price_snapshot_id": 216
+    },
+    "inputs": {
+        "quantity": "2000",
+        "base_quantity": "1000",
+        "base_unit": "unit",
+        "item_unit": "thousand",
+        "commercial_unit_factor": "1000",
+        "material_reference_cost": "10.0000",
+        "material_link_quantity": "0.2500",
+        "material_waste_percent": "10.0000",
+        "material_unit": "unit",
+        "material_link_unit": "unit",
+        "resource_hourly_cost": "90.0000",
+        "resource_fixed_setup_cost": "12.5000",
+        "resource_multiplicity": "1",
+        "stage_setup_time_minutes": "20.0000",
+        "stage_run_time_minutes": "0.5000",
+        "stage_setup_cost": "30.0000",
+        "stage_setup_cost_mode": "stage",
+        "rule_value_quantity": "0.3000",
+        "rule_consumption_source": "fixed",
+        "markup_default_percent": "12.5000",
+        "markup_item_percent": "20.0000",
+        "currency": "BRL"
+    },
+    "cost_expected": {
+        "batches": "2",
+        "run_minutes": "1000.000000000000",
+        "setup_minutes": "40.000000000000",
+        "total_minutes": "1040.000000000000",
+        "hours": "17.333333333333",
+        "materials": "6600.0000",
+        "time": "1560.0000",
+        "setup": "60.0000",
+        "outsourced": "0.0000",
+        "total": "8220.0000",
+        "unit_cost": "4.110000"
+    },
+    "cost_actual": {
+        "totals": {
+            "time": "1560.0000",
+            "setup": "60.0000",
+            "total": "8220.0000",
+            "materials": "6600.0000",
+            "unit_cost": "4.110000",
+            "outsourced": "0.0000",
+            "setup_stage": "60.0000",
+            "setup_resource": "0.0000"
+        },
+        "setup_batches": 2,
+        "quantity": "2000.0000",
+        "base_quantity": "1000.0000",
+        "base_unit": "unit",
+        "commercial_unit_factor": "1000.000000",
+        "cost_hash": "c6006d337eaf256e0b3e5eab6f869ec7bd0d8e8934483059be772e41eb1e5416",
+        "composition_hash": "d39e92e5478a955b4b43a68f43f73c75aedcd8ff47eab0ef932d20a19f8e2155"
+    },
+    "cost_comparisons": {
+        "materials": {
+            "expected": "6600.0000",
+            "actual": "6600.0000",
+            "match": true
+        },
+        "time": {
+            "expected": "1560.0000",
+            "actual": "1560.0000",
+            "match": true
+        },
+        "setup": {
+            "expected": "60.0000",
+            "actual": "60.0000",
+            "match": true
+        },
+        "outsourced": {
+            "expected": "0.0000",
+            "actual": "0.0000",
+            "match": true
+        },
+        "total": {
+            "expected": "8220.0000",
+            "actual": "8220.0000",
+            "match": true
+        },
+        "unit_cost": {
+            "expected": "4.110000",
+            "actual": "4.110000",
+            "match": true
+        }
+    },
+    "price_expected": {
+        "markup_percent": "20.0000",
+        "markup_source": "item_override",
+        "markup_factor": "1.200000",
+        "total_price": "9864.00",
+        "unit_price": "4.932000",
+        "commercial_unit_price": "4932.000000",
+        "policy_hash": "f6a81af73745d5b4c19400cc0cdf4dc7fbe9d808795782f99aae5a50f4ac3119",
+        "price_hash": "5f43e1db1ee411e71aeb8769ab1369ab3e7475d502baac073d605605126c7e01"
+    },
+    "price_actual": {
+        "markup_percent": "20.0000",
+        "markup_source": "item_override",
+        "total_price": "9864.00",
+        "unit_price": "4.932000",
+        "commercial_unit_price": "4932.000000",
+        "policy_hash": "f6a81af73745d5b4c19400cc0cdf4dc7fbe9d808795782f99aae5a50f4ac3119",
+        "price_hash": "5f43e1db1ee411e71aeb8769ab1369ab3e7475d502baac073d605605126c7e01"
+    },
+    "price_comparisons": {
+        "markup_percent": {
+            "expected": "20.0000",
+            "actual": "20.0000",
+            "match": true
+        },
+        "markup_source": {
+            "expected": "item_override",
+            "actual": "item_override",
+            "match": true
+        },
+        "total_price": {
+            "expected": "9864.00",
+            "actual": "9864.00",
+            "match": true
+        },
+        "unit_price": {
+            "expected": "4.932000",
+            "actual": "4.932000",
+            "match": true
+        },
+        "commercial_unit_price": {
+            "expected": "4932.000000",
+            "actual": "4932.000000",
+            "match": true
+        },
+        "policy_hash": {
+            "expected": "f6a81af73745d5b4c19400cc0cdf4dc7fbe9d808795782f99aae5a50f4ac3119",
+            "actual": "f6a81af73745d5b4c19400cc0cdf4dc7fbe9d808795782f99aae5a50f4ac3119",
+            "match": true
+        },
+        "price_hash": {
+            "expected": "5f43e1db1ee411e71aeb8769ab1369ab3e7475d502baac073d605605126c7e01",
+            "actual": "5f43e1db1ee411e71aeb8769ab1369ab3e7475d502baac073d605605126c7e01",
+            "match": true
+        }
+    },
+    "failures": [],
+    "verdict": "APROVADO",
+    "created_at": "2026-11-13T18:18:05+00:00"
+}

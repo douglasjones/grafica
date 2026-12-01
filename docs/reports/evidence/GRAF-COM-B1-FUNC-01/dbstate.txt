@@ -1,0 +1,8 @@
+[boot] connection=mysql host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[dbstate] configuracoes=5 escolhas=9 versoes=8 snapshots=0 auditoria=10
+[dbstate] cfg=3494 empresa=42725 item=13862 versao=15883 status=draft medidas=0.9000x0.5000 vinculo=0
+[dbstate] cfg=3495 empresa=42725 item=13862 versao=15883 status=draft medidas=0.9000x0.5000 vinculo=0
+[dbstate] cfg=3496 empresa=42725 item=13862 versao=15883 status=draft medidas=0.9000x0.5000 vinculo=0
+[dbstate] cfg=3497 empresa=42725 item=13862 versao=15883 status=draft medidas=0.9000x0.5000 vinculo=0
+[dbstate] cfg=3498 empresa=42725 item=13862 versao=15883 status=draft medidas=0.9000x0.5000 vinculo=0

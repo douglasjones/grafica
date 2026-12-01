@@ -1,0 +1,844 @@
+{
+  "spec": "GRAF-COM-B2-DEV-04",
+  "baseUrl": "http://localhost:8090",
+  "policyId": 7,
+  "generatedAt": "2026-11-19T21:41:34.359Z",
+  "login": {
+    "email": "admin@gpros-grafica.test",
+    "submissions": 1
+  },
+  "totals": {
+    "checks": 36,
+    "passed": 36,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "S0-01",
+      "ok": true,
+      "detail": {
+        "sonda": {
+          "status": 200,
+          "ok": true
+        },
+        "submissoes": 1,
+        "pathname": "/login"
+      }
+    },
+    {
+      "id": "D1-01",
+      "ok": true,
+      "detail": {
+        "pronto": true,
+        "link": {
+          "tag": "A",
+          "text": "Nova versão",
+          "href": "/configuracoes-comerciais/precificacao/7/nova-versao"
+        },
+        "esperado": {
+          "text": "Nova versão",
+          "href": "/configuracoes-comerciais/precificacao/7/nova-versao"
+        }
+      }
+    },
+    {
+      "id": "D1-02",
+      "ok": true,
+      "detail": {
+        "nota": "A versão publicada não é editada nem excluída: alterar as regras é criar a próxima versão.",
+        "esperada": "A versão publicada não é editada nem excluída: alterar as regras é criar a próxima versão."
+      }
+    },
+    {
+      "id": "D1-03",
+      "ok": true,
+      "detail": {
+        "escritas": [],
+        "leituras": [
+          "GET /api/v1/commercial/pricing-policies/permissions",
+          "GET /api/v1/commercial/pricing-policies/7",
+          "GET /api/v1/commercial/pricing-policies/permissions",
+          "GET /api/v1/commercial/pricing-policies/7"
+        ],
+        "strictModeDuplicado": true
+      }
+    },
+    {
+      "id": "D2-01",
+      "ok": true,
+      "detail": {
+        "pronto": true,
+        "acaoVisivel": false,
+        "nota": "Seu perfil pode consultar esta política, mas não pode criar novas versões.",
+        "esperada": "Seu perfil pode consultar esta política, mas não pode criar novas versões."
+      }
+    },
+    {
+      "id": "N1-01",
+      "ok": true,
+      "detail": {
+        "pronto": true,
+        "titulo": "Nova versão da política",
+        "subtitulo": "Alterar as regras é criar a próxima versão: a publicada continua intacta.",
+        "politica": "Padrão 2026 · versão atual v3",
+        "esperado": {
+          "titulo": "Nova versão da política",
+          "subtitulo": "Alterar as regras é criar a próxima versão: a publicada continua intacta.",
+          "politica": "Padrão 2026 · versão atual v3"
+        }
+      }
+    },
+    {
+      "id": "N1-02",
+      "ok": true,
+      "detail": {
+        "pontoDePartida": "Ponto de partida",
+        "proximaVersao": "A próxima versão",
+        "nota": "O número da versão é atribuído ao publicar — a tela não escolhe número.",
+        "esperado": {
+          "pontoDePartida": "Ponto de partida",
+          "proximaVersao": "A próxima versão",
+          "nota": "O número da versão é atribuído ao publicar — a tela não escolhe número."
+        }
+      }
+    },
+    {
+      "id": "N1-03",
+      "ok": true,
+      "detail": {
+        "copia": true,
+        "branco": false,
+        "rotulo": "Copiar da v3",
+        "descricao": "Começa com os valores da v3, que você pode alterar antes de publicar.",
+        "resumoDaOrigem": "2 itens com markup · markup padrão 25,5000 % · publicada em 12/11/2026 — Copiar só preenche o formulário. A v3 não é alterada.",
+        "semOrigem": false,
+        "notaDaTroca": "Trocar o ponto de partida recarrega os campos: o que já foi digitado é substituído.",
+        "esperado": {
+          "resumoDaOrigem": "2 itens com markup · markup padrão 25,5000 % · publicada em 12/11/2026 — Copiar só preenche o formulário. A v3 não é alterada."
+        }
+      }
+    },
+    {
+      "id": "N1-04",
+      "ok": true,
+      "detail": {
+        "markupPadrao": "25,5000",
+        "linhas": [
+          "45,0000",
+          "12,7500"
+        ],
+        "tituloItens": "Markups por item (2) opcional",
+        "avisoIdentico": "Esta versão tem as mesmas regras da v3.",
+        "semMarkup": false,
+        "esperado": {
+          "markupPadrao": "25,5000",
+          "linhas": [
+            "45,0000",
+            "12,7500"
+          ]
+        }
+      }
+    },
+    {
+      "id": "N1-05",
+      "ok": true,
+      "detail": {
+        "enviar": "Publicar nova versão",
+        "permanencia": "Ao publicar, a versão se torna permanente. Correções exigem outra versão.",
+        "notaDePrecificacao": "Markup não é margem: incide sobre o custo, não sobre o preço.",
+        "cobertura": "Itens sem linha aqui usam o markup padrão."
+      }
+    },
+    {
+      "id": "N1-06",
+      "ok": true,
+      "detail": {
+        "escritas": [],
+        "detalheStatus": 200
+      }
+    },
+    {
+      "id": "S1-01",
+      "ok": true,
+      "detail": {
+        "estado": {
+          "defaultMarkup": "",
+          "rows": 0,
+          "itemsTitle": "Markups por item (0) opcional",
+          "emptyNote": "Nenhum markup por item: todos os itens usam o markup padrão.",
+          "noMarkup": "Esta versão não define markup padrão nem markup por item. Publicar assim deixa a política sem regra de formação de preço.",
+          "identical": false,
+          "copyNote": true,
+          "copyChecked": false,
+          "blankChecked": true
+        },
+        "esperado": {
+          "markupPadrao": "",
+          "linhas": 0,
+          "vazio": "Nenhum markup por item: todos os itens usam o markup padrão."
+        }
+      }
+    },
+    {
+      "id": "S1-02",
+      "ok": true,
+      "detail": {
+        "digitadoAntes": "77,0000",
+        "depoisDeCopiar": {
+          "defaultMarkup": "25,5000",
+          "rows": [
+            "45,0000",
+            "12,7500"
+          ],
+          "noMarkup": false,
+          "identical": "Esta versão tem as mesmas regras da v3."
+        }
+      }
+    },
+    {
+      "id": "S1-03",
+      "ok": true,
+      "detail": {
+        "defaultMarkup": "",
+        "rows": 0,
+        "review": false,
+        "failure": false
+      }
+    },
+    {
+      "id": "S1-04",
+      "ok": true,
+      "detail": {
+        "defaultMarkup": "25,5000",
+        "rows": [
+          "45,0000",
+          "12,7500"
+        ]
+      }
+    },
+    {
+      "id": "S1-05",
+      "ok": true,
+      "detail": {
+        "escritas": []
+      }
+    },
+    {
+      "id": "S2-01",
+      "ok": true,
+      "detail": {
+        "erro": "Use no máximo 4 casas decimais.",
+        "aviso": "Revise os campos indicados e tente novamente.",
+        "foco": "pricing_version_default_markup",
+        "dialogoAberto": false,
+        "esperado": {
+          "erro": "Use no máximo 4 casas decimais.",
+          "foco": "pricing_version_default_markup"
+        }
+      }
+    },
+    {
+      "id": "S2-02",
+      "ok": true,
+      "detail": {
+        "erro": "O markup não pode ser negativo.",
+        "foco": "pricing_version_default_markup",
+        "esperado": "O markup não pode ser negativo."
+      }
+    },
+    {
+      "id": "S2-03",
+      "ok": true,
+      "detail": {
+        "preenchimentoAceito": true,
+        "linhas": [
+          "pricing_version_item_version-row-9_markup",
+          "pricing_version_item_version-row-10_markup"
+        ],
+        "valoresAntesDeEnviar": {
+          "defaultMarkup": "25,5000",
+          "rows": [
+            {
+              "id": "pricing_version_item_version-row-9_markup",
+              "value": "1,23456"
+            },
+            {
+              "id": "pricing_version_item_version-row-10_markup",
+              "value": "12,7500"
+            }
+          ]
+        },
+        "errosPorLinha": [
+          [
+            "Use no máximo 4 casas decimais."
+          ],
+          []
+        ],
+        "classesDeErro": [
+          1,
+          0
+        ],
+        "foco": "pricing_version_item_version-row-9_markup",
+        "esperado": {
+          "linha0": "Use no máximo 4 casas decimais.",
+          "foco": "pricing_version_item_version-row-9_markup",
+          "linha1SemErro": true
+        }
+      }
+    },
+    {
+      "id": "S2-04",
+      "ok": true,
+      "detail": {
+        "escritas": []
+      }
+    },
+    {
+      "id": "S3-01",
+      "ok": true,
+      "detail": {
+        "dialogo": {
+          "title": "Publicar nova versão?",
+          "message": "A versão atual não é alterada: publicar cria a próxima. A versão publicada também não poderá ser editada depois.",
+          "buttons": [
+            "Cancelar",
+            "Publicar"
+          ]
+        },
+        "esperado": {
+          "titulo": "Publicar nova versão?",
+          "texto": "A versão atual não é alterada: publicar cria a próxima. A versão publicada também não poderá ser editada depois.",
+          "botoes": [
+            "Cancelar",
+            "Publicar"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S3-02",
+      "ok": true,
+      "detail": {
+        "dialog": false,
+        "defaultMarkup": "25,5000",
+        "rows": [
+          "45,0000",
+          "12,7500"
+        ]
+      }
+    },
+    {
+      "id": "S3-03",
+      "ok": true,
+      "detail": {
+        "envios": 1,
+        "status": 201,
+        "chaves": [
+          "default_markup_percent",
+          "item_markups"
+        ],
+        "payload": {
+          "default_markup_percent": "25.5000",
+          "item_markups": [
+            {
+              "catalog_item_id": 15,
+              "markup_percent": "45.0000"
+            },
+            {
+              "catalog_item_id": 21,
+              "markup_percent": "12.7500"
+            }
+          ]
+        },
+        "esperado": {
+          "chaves": [
+            "default_markup_percent",
+            "item_markups"
+          ],
+          "markupPadrao": "25.5000",
+          "linhas": [
+            [
+              15,
+              "45.0000"
+            ],
+            [
+              21,
+              "12.7500"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "S3-04",
+      "ok": true,
+      "detail": {
+        "navegou": true,
+        "destino": "/configuracoes-comerciais/precificacao/7?version=4",
+        "esperado": "/configuracoes-comerciais/precificacao/7?version=4",
+        "confirmacao": "Nova versão da política de precificação criada com sucesso.",
+        "formularioSaiu": true
+      }
+    },
+    {
+      "id": "S3-05",
+      "ok": true,
+      "detail": {
+        "politica": "Padrão 2026",
+        "versao": "v4 · 19/11/2026",
+        "markupPadrao": "30,0000 %",
+        "itensComMarkup": "2",
+        "esperado": {
+          "versao": "v4",
+          "markupPadrao": "30,0000 %",
+          "itensComMarkup": "2"
+        }
+      }
+    },
+    {
+      "id": "S3-06",
+      "ok": true,
+      "detail": {
+        "escritas": [
+          "POST /api/v1/commercial/pricing-policies/7/versions (201)"
+        ],
+        "injetadas": 1
+      }
+    },
+    {
+      "id": "S4-01",
+      "ok": true,
+      "detail": {
+        "pronto": true,
+        "falha": "Não foi possível numerar a nova versão. Nada foi gravado: publique novamente.Código: pricing.policy_version_invalidversion — A versão 4 já foi publicada.",
+        "codigo": "pricing.policy_version_invalid",
+        "avisoDeNaoConfirmado": false,
+        "esperado": {
+          "frase": "Não foi possível numerar a nova versão. Nada foi gravado: publique novamente.",
+          "codigo": "pricing.policy_version_invalid"
+        }
+      }
+    },
+    {
+      "id": "S4-02",
+      "ok": true,
+      "detail": {
+        "formularioNaTela": true,
+        "rota": "/configuracoes-comerciais/precificacao/7/nova-versao",
+        "markupPreservado": "25,5000",
+        "linhas": [
+          "45,0000",
+          "12,7500"
+        ]
+      }
+    },
+    {
+      "id": "S4-03",
+      "ok": true,
+      "detail": {
+        "envios": [
+          422
+        ]
+      }
+    },
+    {
+      "id": "S5-01",
+      "ok": true,
+      "detail": {
+        "pronto": true,
+        "titulo": "Acesso restrito",
+        "cartao": "Acesso restritoSeu perfil pode consultar a precificação, mas não pode criar novas versões.Criar versão exige a permissão de alteração em Comercial / Precificação (commercial.pricing_policies, update). Voltar para a política",
+        "formularioNaTela": false,
+        "rota": "/configuracoes-comerciais/precificacao/7/nova-versao"
+      }
+    },
+    {
+      "id": "S5-02",
+      "ok": true,
+      "detail": {
+        "envios": [
+          403
+        ]
+      }
+    },
+    {
+      "id": "S6-01",
+      "ok": true,
+      "detail": {
+        "pronto": true,
+        "titulo": "Não foi possível carregar a política",
+        "mensagem": "Falha interna ao carregar a política.",
+        "formularioNaTela": false,
+        "esperado": {
+          "titulo": "Não foi possível carregar a política",
+          "mensagem": "Falha interna ao carregar a política."
+        }
+      }
+    },
+    {
+      "id": "S7-01",
+      "ok": true,
+      "detail": {
+        "pronto": true,
+        "titulo": "Política não encontrada.",
+        "mensagem": "A política não existe ou não pertence a esta empresa. Nenhum dado de outra empresa é exibido.",
+        "formularioNaTela": false,
+        "esperado": "Política não encontrada."
+      }
+    },
+    {
+      "id": "Z1",
+      "ok": true,
+      "detail": {
+        "escritasReais": [],
+        "enviosInjetados": [
+          "S3:POST",
+          "S4:POST",
+          "S5:POST"
+        ]
+      }
+    },
+    {
+      "id": "Z2",
+      "ok": true,
+      "detail": {
+        "errosDeConsole": 4,
+        "inesperados": [],
+        "excecoesDePagina": []
+      }
+    },
+    {
+      "id": "Z3",
+      "ok": true,
+      "detail": {
+        "envios": [
+          "S3:201",
+          "S4:422",
+          "S5:403"
+        ],
+        "esperado": [
+          "S3:201",
+          "S4:422",
+          "S5:403"
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    "01-detalhe-acao-nova-versao.png",
+    "02-detalhe-sem-permissao.png",
+    "03-nova-versao-copia.png",
+    "04-ponto-de-partida-em-branco.png",
+    "05-nova-versao-copia-restaurada.png",
+    "06-validacao-local.png",
+    "07-confirmacao-publicar.png",
+    "08-detalhe-apos-publicar.png",
+    "09-erro-de-numeracao.png",
+    "10-acesso-restrito.png",
+    "11-falha-de-leitura-da-origem.png",
+    "12-politica-nao-encontrada.png"
+  ],
+  "injections": [
+    {
+      "step": "D1",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "D1",
+      "rule": "detail",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "D1",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "D1",
+      "rule": "detail",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "D2",
+      "rule": "permissions(update=false)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "D2",
+      "rule": "detail",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "D2",
+      "rule": "permissions(update=false)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "D2",
+      "rule": "detail",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "N1",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "N1",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "N1",
+      "rule": "detail",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "N1",
+      "rule": "catalog",
+      "method": "GET",
+      "url": "/api/v1/catalog/items?page=1&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S3",
+      "rule": "post(201)",
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies/7/versions",
+      "status": 201,
+      "body": "{\"default_markup_percent\":\"25.5000\",\"item_markups\":[{\"catalog_item_id\":15,\"markup_percent\":\"45.0000\"},{\"catalog_item_id\":21,\"markup_percent\":\"12.7500\"}]}"
+    },
+    {
+      "step": "S3",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S3",
+      "rule": "detail(version=4)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7?version=4",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S3",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S3",
+      "rule": "detail(version=4)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7?version=4",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S4",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S4",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S4",
+      "rule": "detail",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S4",
+      "rule": "catalog",
+      "method": "GET",
+      "url": "/api/v1/catalog/items?page=1&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S4",
+      "rule": "post(422 numbering)",
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies/7/versions",
+      "status": 422,
+      "body": "{\"default_markup_percent\":\"25.5000\",\"item_markups\":[{\"catalog_item_id\":15,\"markup_percent\":\"45.0000\"},{\"catalog_item_id\":21,\"markup_percent\":\"12.7500\"}]}"
+    },
+    {
+      "step": "S5",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S5",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S5",
+      "rule": "detail",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S5",
+      "rule": "catalog",
+      "method": "GET",
+      "url": "/api/v1/catalog/items?page=1&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S5",
+      "rule": "post(403)",
+      "method": "POST",
+      "url": "/api/v1/commercial/pricing-policies/7/versions",
+      "status": 403,
+      "body": "{\"default_markup_percent\":\"25.5000\",\"item_markups\":[{\"catalog_item_id\":15,\"markup_percent\":\"45.0000\"},{\"catalog_item_id\":21,\"markup_percent\":\"12.7500\"}]}"
+    },
+    {
+      "step": "S6",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S6",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S6",
+      "rule": "detail(500)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 500,
+      "body": null
+    },
+    {
+      "step": "S6",
+      "rule": "catalog",
+      "method": "GET",
+      "url": "/api/v1/catalog/items?page=1&per_page=100",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S7",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S7",
+      "rule": "permissions(update=true)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/permissions",
+      "status": 200,
+      "body": null
+    },
+    {
+      "step": "S7",
+      "rule": "detail(404)",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies/7",
+      "status": 404,
+      "body": null
+    },
+    {
+      "step": "S7",
+      "rule": "catalog",
+      "method": "GET",
+      "url": "/api/v1/catalog/items?page=1&per_page=100",
+      "status": 200,
+      "body": null
+    }
+  ],
+  "realWrites": [],
+  "consoleErrors": [
+    {
+      "step": "S4",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "S5",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "step": "S6",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "S7",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "consoleWarnings": [],
+  "pageErrors": []
+}

@@ -1,0 +1,26 @@
+# V15 — verificacao independente da aritmetica esperada (Node, double com toFixed(12))
+# executado em 2026-10-26T11:24:33Z — NAO e o motor PHP (BcMath); serve apenas para conferir a formula da Etapa C
+{
+ "lotes": 19,
+ "materiais": 873.2419,
+ "tempo": 1070.171,
+ "preparacao": 1425,
+ "total": 3368.4129,
+ "unit_cost": 185.587486,
+ "etapa1": {
+  "material": 601.6725,
+  "minutos": 229.452,
+  "tempo": 688.356,
+  "preparacao": 855,
+  "subtotal": 2145.0285
+ },
+ "etapa2": {
+  "material": 271.5694,
+  "minutos": 190.9075,
+  "tempo": 381.815,
+  "preparacao": 570,
+  "subtotal": 1223.3844
+ }
+}
+
+# confere com 02-etapa-c/cenario-planejado-nao-executado.md (secao 4): SIM

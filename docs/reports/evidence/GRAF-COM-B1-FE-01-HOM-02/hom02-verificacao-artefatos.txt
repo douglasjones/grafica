@@ -1,0 +1,15 @@
+gpros-fe01-hom02-qa-r1.mjs ocorrencias_credencial= 0 json= n/a bytes= 58611
+gpros-fe01-hom02-qa.mjs ocorrencias_credencial= 0 json= n/a bytes= 51264
+hom02-ambiente.txt ocorrencias_credencial= 0 json= n/a bytes= 606
+hom02-contencao.txt ocorrencias_credencial= 0 json= n/a bytes= 4785
+hom02-estado-persistido.json ocorrencias_credencial= 0 json= valido bytes= 1925
+hom02-qa-r1-run.log ocorrencias_credencial= 0 json= n/a bytes= 1582
+hom02-qa-r1.json ocorrencias_credencial= 0 json= valido bytes= 101758
+hom02-qa-r2-run.log ocorrencias_credencial= 0 json= n/a bytes= 413
+hom02-qa-r2-verificacoes.txt ocorrencias_credencial= 0 json= n/a bytes= 13393
+hom02-qa-r2.json ocorrencias_credencial= 0 json= valido bytes= 101961
+hom02-qa-run.log ocorrencias_credencial= 0 json= n/a bytes= 1866
+hom02-qa.json ocorrencias_credencial= 0 json= valido bytes= 146008
+hom02-verificacao-artefatos.txt ocorrencias_credencial= 0 json= n/a bytes= 848
+---
+arquivos_auditados= 13 ocorrencias_totais= 0 json_invalidos= 0

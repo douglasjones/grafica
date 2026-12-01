@@ -1,0 +1,11 @@
+# GRAF-BASE-04.R13-F1 — evidencia de migration (dev, aditiva)
+
+## migrate:status
+  2026_10_26_120000_add_setup_cost_mode_to_technical_sheet_stages ... [15] Ran  
+
+## coluna criada
+[{"Field":"setup_cost_mode","Type":"varchar(24)","Null":"NO","Key":"","Default":"stage","Extra":""}]
+
+## dados preservados (antes: 6 linhas, MAX(updated_at)=2026-10-21 16:40:51, soma setup_cost=221.0000)
+[{"total":6,"ultimo":"2026-10-21 16:40:51","soma":"221.0000"}]
+[{"setup_cost_mode":"stage","qtd":6}]

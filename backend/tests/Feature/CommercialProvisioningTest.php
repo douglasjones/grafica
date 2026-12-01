@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Modules\Auth\Models\Company;
+use App\Modules\Auth\Models\User;
 use App\Modules\Permissions\Models\Group;
+use App\Modules\Permissions\Services\MenuService;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Artisan;
@@ -41,9 +43,36 @@ class CommercialProvisioningTest extends TestCase
 
     private const MIGRATION_PERMISSIONS = '2026_11_04_120100_provision_commercial_cost_rules_permissions.php';
 
+    private const MIGRATION_PRICING_POLICIES = '2026_11_11_120100_provision_commercial_pricing_policies_permission.php';
+
+    /** GRAF-COM-B2-ORC-01 — escopo `commercial.quotes` (orçamento em rascunho). */
+    private const MIGRATION_QUOTES = '2026_11_25_120100_provision_commercial_quotes_permission.php';
+
+    /** GRAF-COM-B2-ORC-FIX-02 — publica o escopo no menu (`route = /orcamentos`). */
+    private const MIGRATION_QUOTES_NAVIGATION = '2026_11_25_120200_publish_commercial_quotes_navigation.php';
+
     private const LOG_EVENT = 'gpros.provision.commercial_navigation';
 
     private const LOG_ANOMALY_EVENT = 'gpros.provision.commercial_navigation_anomaly';
+
+    /**
+     * S11 (H2-P02/A1) — tamanho do **catálogo inicial**, medido em banco vazio
+     * após `php artisan migrate`: a árvore `productive` criada pelas migrations
+     * (`productive` + 6 funcionalidades) e mais nada. `commercial` e os três
+     * escopos comerciais ainda **não** existem; `dashboard`, `adm` e `cpanel`
+     * dependem do `CoreModuleSeeder`.
+     */
+    private const INITIAL_CATALOG_SIZE = 7;
+
+    /**
+     * **Testemunhas de provisionamento** (H2-P02/A1) — módulos criados
+     * exclusivamente pelo `CoreModuleSeeder`. Se alguma existe, o catálogo foi
+     * provisionado e a ausência de `commercial` é inconsistência, não instalação
+     * nova.
+     *
+     * @var array<int, string>
+     */
+    private const PROVISIONING_WITNESSES = ['dashboard', 'adm', 'cpanel'];
 
     /**
      * Instâncias das migrations, resolvidas uma vez por processo: o arquivo é
@@ -74,6 +103,39 @@ class CommercialProvisioningTest extends TestCase
     private function runPermissions(): void
     {
         $this->permissionsMigration()->up();
+    }
+
+    private function pricingPoliciesMigration(): Migration
+    {
+        return self::$migrations[self::MIGRATION_PRICING_POLICIES]
+            ??= require base_path('database/migrations-core/' . self::MIGRATION_PRICING_POLICIES);
+    }
+
+    private function runPricingPolicies(): void
+    {
+        $this->pricingPoliciesMigration()->up();
+    }
+
+    private function quotesMigration(): Migration
+    {
+        return self::$migrations[self::MIGRATION_QUOTES]
+            ??= require base_path('database/migrations-core/' . self::MIGRATION_QUOTES);
+    }
+
+    private function runQuotes(): void
+    {
+        $this->quotesMigration()->up();
+    }
+
+    private function quotesNavigationMigration(): Migration
+    {
+        return self::$migrations[self::MIGRATION_QUOTES_NAVIGATION]
+            ??= require base_path('database/migrations-core/' . self::MIGRATION_QUOTES_NAVIGATION);
+    }
+
+    private function runQuotesNavigation(): void
+    {
+        $this->quotesNavigationMigration()->up();
     }
 
     /**
@@ -259,6 +321,75 @@ class CommercialProvisioningTest extends TestCase
         DB::table('modules')->whereIn('id', $ids)->orderByDesc('level')->delete();
 
         $this->assertSame(0, DB::table('modules')->where('slug', $slug)->count());
+    }
+
+    /**
+     * S11 (H2-P02/A1) — **catálogo inicial**, o estado exato de um `migrate`
+     * sobre banco vazio: existem apenas os módulos criados pelas **migrations**
+     * (a árvore `productive`) e **nenhuma** testemunha de provisionamento —
+     * `dashboard`, `adm` e `cpanel` dependem do `CoreModuleSeeder`. A raiz
+     * `commercial` também não existe, e é justamente esse o caso que fazia
+     * `migrate` abortar antes do FIX-01.
+     *
+     * As FKs restringem o DELETE em `modules`, então as duas tabelas de
+     * permissão são limpas antes. A limpeza é DML dentro da transação de
+     * `DatabaseTransactions` e é desfeita no teardown.
+     */
+    private function reduceToInitialCatalog(): void
+    {
+        $keep = $this->productiveTreeIds();
+
+        $this->assertCount(
+            self::INITIAL_CATALOG_SIZE,
+            $keep,
+            'fixture S11: a árvore criada pelas migrations tem exatamente '
+            . self::INITIAL_CATALOG_SIZE . ' módulos.'
+        );
+
+        DB::table('group_template_permissions')->whereNotIn('module_id', $keep)->delete();
+        DB::table('group_module_permissions')->whereNotIn('module_id', $keep)->delete();
+        DB::table('modules')->whereNotIn('id', $keep)->delete();
+
+        $this->assertSame(
+            self::INITIAL_CATALOG_SIZE,
+            DB::table('modules')->count(),
+            'fixture S11: só a árvore `productive` permanece no catálogo.'
+        );
+        $this->assertSame(
+            0,
+            DB::table('modules')->where('slug', 'commercial')->count(),
+            'fixture S11: a raiz `commercial` deve estar ausente.'
+        );
+
+        foreach (self::PROVISIONING_WITNESSES as $witness) {
+            $this->assertSame(
+                0,
+                DB::table('modules')->where('slug', $witness)->count(),
+                sprintf('fixture S11: a testemunha "%s" não pode existir no catálogo inicial.', $witness)
+            );
+        }
+    }
+
+    /** @return array<int, int> `productive` + descendência (o catálogo que as migrations criam). */
+    private function productiveTreeIds(): array
+    {
+        $rootId = (int) DB::table('modules')->where('slug', 'productive')->value('id');
+
+        $this->assertGreaterThan(0, $rootId, 'fixture S11: a árvore `productive` é criada pelas migrations.');
+
+        $ids = [$rootId];
+
+        for ($depth = 0; $depth < 3; $depth++) {
+            $children = DB::table('modules')->whereIn('parent_id', $ids)->pluck('id')->all();
+
+            if ($children === []) {
+                break;
+            }
+
+            $ids = array_values(array_unique(array_merge($ids, array_map('intval', $children))));
+        }
+
+        return $ids;
     }
 
     /** @return array<int, int> */
@@ -818,6 +949,460 @@ class CommercialProvisioningTest extends TestCase
         );
 
         $this->assertStringNotContainsString('deleted_at', $navigation, 'M-A não pode referenciar `deleted_at`.');
+    }
+
+    /**
+     * T-PV-12 — **S11**: catálogo **inicial**, o estado de `migrate` sobre banco
+     * vazio (H2-P02/A1).
+     *
+     * Antes do FIX-01 este era o defeito A-1: a árvore `productive` já existe
+     * (migrations anteriores) e `commercial` só nasceria no `CoreModuleSeeder`,
+     * então P3 disparava e `php artisan migrate` abortava. Com A1 a raiz é
+     * criada aqui, canônica (nome/ícone/ordem do seeder), **sem rota** e ativa,
+     * e a criação fica registrada como `parent_module_bootstrapped` +
+     * `parent_module_created = 1` — observável no deploy.
+     */
+    public function test_t_pv_12_catalogo_inicial_cria_raiz_commercial_e_escopos(): void
+    {
+        $this->ensureCatalog();
+        $this->reduceToInitialCatalog();
+        $this->isolateManagers(null);
+
+        $spy = $this->spyLog();
+
+        $this->runNavigation();
+        $this->runPermissions();
+
+        $parent = $this->moduleRow('commercial');
+        $parentId = (int) $parent->id;
+
+        $this->assertSame(1, DB::table('modules')->where('slug', 'commercial')->count(), 'a raiz criada não pode duplicar o slug.');
+        $this->assertNull($parent->parent_id, 'a raiz `commercial` é de nível 2.');
+        $this->assertSame(2, (int) $parent->level);
+        $this->assertSame('Comercial', $parent->name);
+        $this->assertSame('commercial', $parent->icon);
+        $this->assertSame(2, (int) $parent->order);
+        $this->assertSame(1, (int) $parent->is_permissionable);
+        $this->assertNull($parent->route, 'a raiz não tem rota: o menu não muda (P-B1-23).');
+        $this->assertSame(1, (int) $parent->is_active);
+
+        foreach (['commercial.configurations' => 4, 'commercial.cost_rules' => 5] as $slug => $order) {
+            $scope = $this->moduleRow($slug);
+
+            $this->assertSame($parentId, (int) $scope->parent_id, sprintf('%s deve pender da raiz criada.', $slug));
+            $this->assertSame(3, (int) $scope->level);
+            $this->assertSame($order, (int) $scope->order);
+            $this->assertNull($scope->route);
+            $this->assertSame(1, (int) $scope->is_active);
+        }
+
+        $this->assertSame(
+            self::INITIAL_CATALOG_SIZE + 3,
+            DB::table('modules')->count(),
+            'S11: o bootstrap acrescenta exatamente a raiz e os dois escopos.'
+        );
+
+        $spy->shouldHaveReceived('info')->with(self::LOG_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'M-A'
+                && $context['modules_created'] === 2
+                && $context['modules_updated'] === 0
+                && $context['modules_reactivated'] === 0
+                && $context['parent_module_created'] === 1
+        ));
+
+        $spy->shouldHaveReceived('warning')->with(self::LOG_ANOMALY_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'M-A'
+                && $context['anomalies'] === ['parent_module_bootstrapped']
+                && $context['parent_module_created'] === 1
+        ));
+
+        // M-B roda sobre a raiz criada e provisiona a camada 2 (template `admin`),
+        // mas **não** inventa gestor: sem grupo gestor não há concessão.
+        $spy->shouldHaveReceived('info')->with(self::LOG_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'M-B'
+                && $context['template_rows'] === 2
+                && $context['managers_total'] === 0
+                && $context['managers_granted'] === 0
+        ));
+
+        $this->assertCount(2, $this->scopeIds());
+        $this->assertSame(
+            0,
+            DB::table('group_module_permissions')->whereIn('module_id', $this->scopeIds())->count(),
+            'camada 3: sem gestor na base, nenhuma concessão é criada.'
+        );
+    }
+
+
+    /**
+     * T-PV-13 — **S11 reaplicado**: o bootstrap é idempotente (H2-P02/A1).
+     *
+     * Na segunda execução a raiz já existe, portanto `parent_module_created = 0`
+     * e nada é criado nem duplicado — em particular o slug `commercial`, que é
+     * único global, e as linhas de `group_template_permissions` do escopo.
+     */
+    public function test_t_pv_13_bootstrap_nao_duplica_raiz_nem_escopos(): void
+    {
+        $this->ensureCatalog();
+        $this->reduceToInitialCatalog();
+        $this->isolateManagers(null);
+
+        $this->runNavigation();
+        $this->runPermissions();
+
+        $parentId = (int) $this->moduleRow('commercial')->id;
+        $scopeIds = $this->scopeIds();
+        $modulesAfterFirstRun = DB::table('modules')->count();
+        $templateRowsAfterFirstRun = DB::table('group_template_permissions')
+            ->whereIn('module_id', $scopeIds)
+            ->count();
+
+        $this->assertSame(self::INITIAL_CATALOG_SIZE + 3, $modulesAfterFirstRun);
+        $this->assertSame(2, $templateRowsAfterFirstRun);
+
+        $spy = $this->spyLog();
+
+        $this->runNavigation();
+        $this->runPermissions();
+
+        $root = $this->moduleRow('commercial');
+
+        $this->assertSame($modulesAfterFirstRun, DB::table('modules')->count(), 'reaplicar não cria módulo.');
+        $this->assertSame(1, DB::table('modules')->where('slug', 'commercial')->count());
+        $this->assertSame($parentId, (int) $root->id, 'a raiz existente não é recriada.');
+        $this->assertSame(2, (int) $root->level, 'a raiz existente não é reescrita.');
+        $this->assertSame(1, (int) $root->is_active, 'R6: `is_active` não é escrito em linha existente.');
+        $this->assertSame($scopeIds, $this->scopeIds(), 'os escopos são os mesmos, sem duplicata.');
+        $this->assertSame(
+            $templateRowsAfterFirstRun,
+            DB::table('group_template_permissions')->whereIn('module_id', $scopeIds)->count(),
+            'reaplicar não duplica a camada 2.'
+        );
+
+        $spy->shouldHaveReceived('info')->with(self::LOG_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'M-A'
+                && $context['modules_created'] === 0
+                && $context['modules_updated'] === 2
+                && $context['parent_module_created'] === 0
+        ));
+
+        $spy->shouldHaveReceived('info')->with(self::LOG_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'M-B'
+                && $context['template_rows'] === 0
+                && $context['managers_total'] === 0
+                && $context['managers_granted'] === 0
+        ));
+    }
+
+    /**
+     * T-PV-14 — **S11 → M-C**: `commercial.pricing_policies` nasce sobre a raiz
+     * criada no bootstrap (H2-P02/A1).
+     *
+     * É a terceira migration comercial no caminho de `migrate` sobre banco
+     * vazio: sem a raiz ela também abortava. Aqui se prova que, na ordem real
+     * (M-A cria a raiz; depois existem grupos), a camada 2 e a camada 3 (G-4R)
+     * são provisionadas com `can_delete = 0` — §5.7 não tem `DELETE` de
+     * política — e que a reaplicação não duplica nada.
+     */
+    public function test_t_pv_14_catalogo_inicial_provisiona_politicas_de_precificacao(): void
+    {
+        $this->ensureCatalog();
+        $this->reduceToInitialCatalog();
+
+        // `migrate` aplica M-A antes de M-C: a raiz vem do bootstrap.
+        $this->runNavigation();
+
+        $company = $this->company('S11-MC');
+        $manager = $this->group($company, 'Administrador', $this->adminTemplateId());
+        $this->grantParent($manager);
+        $this->isolateManagers($manager);
+
+        $spy = $this->spyLog();
+
+        $this->runPricingPolicies();
+
+        $parentId = (int) $this->moduleRow('commercial')->id;
+        $scope = $this->moduleRow('commercial.pricing_policies');
+        $scopeId = (int) $scope->id;
+
+        $this->assertSame($parentId, (int) $scope->parent_id);
+        $this->assertSame(3, (int) $scope->level);
+        $this->assertSame(6, (int) $scope->order, 'os três escopos comerciais ficam juntos (4, 5, 6).');
+        $this->assertNull($scope->route, 'sem item de menu antes do B2 (P-B1-23).');
+        $this->assertSame(1, (int) $scope->is_active);
+        $this->assertSame(
+            self::INITIAL_CATALOG_SIZE + 4,
+            DB::table('modules')->count(),
+            'S11 + M-C: raiz, dois escopos de custo e o escopo de políticas.'
+        );
+
+        $templateRow = DB::table('group_template_permissions')
+            ->where('group_template_id', $this->adminTemplateId())
+            ->where('module_id', $scopeId)
+            ->first();
+
+        $this->assertNotNull($templateRow, 'camada 2: o template `admin` recebe o escopo.');
+        $this->assertSame(1, (int) $templateRow->can_view);
+        $this->assertSame(0, (int) $templateRow->can_delete, '§5.7: não existe DELETE de política.');
+
+        $grant = DB::table('group_module_permissions')
+            ->where('group_id', $manager->id)
+            ->where('module_id', $scopeId)
+            ->first();
+
+        $this->assertNotNull($grant, 'camada 3: o gestor existente herda o escopo.');
+        $this->assertSame(1, (int) $grant->can_view);
+        $this->assertSame(0, (int) $grant->can_delete);
+
+        $spy->shouldHaveReceived('info')->with(self::LOG_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'M-C'
+                && $context['modules_created'] === 1
+                && $context['modules_updated'] === 0
+                && $context['template_rows'] === 1
+                && $context['managers_granted'] === 1
+        ));
+
+        $this->runPricingPolicies();
+
+        $this->assertSame(
+            1,
+            DB::table('modules')->where('slug', 'commercial.pricing_policies')->count(),
+            'reaplicar M-C não duplica o escopo.'
+        );
+        $this->assertSame($scopeId, (int) $this->moduleRow('commercial.pricing_policies')->id);
+        $this->assertSame(
+            1,
+            DB::table('group_module_permissions')->where('group_id', $manager->id)->where('module_id', $scopeId)->count(),
+            'reaplicar M-C não duplica a concessão.'
+        );
+        $this->assertSame(self::INITIAL_CATALOG_SIZE + 4, DB::table('modules')->count());
+    }
+
+    /**
+     * T-PV-15 — **S3 em M-B/M-C**: raiz ausente **não** é absorvida em silêncio.
+     *
+     * Extensão do diagnóstico H2-P02 exigida pela correção: antes, M-B e M-C
+     * registravam `parent_module_absent` e **retornavam** — a migration ficava
+     * gravada como aplicada com o escopo obrigatório ausente. Depois de A1 esse
+     * estado só existe em catálogo provisionado que perdeu `commercial`, e o
+     * desfecho é o mesmo de M-A: `RuntimeException` dentro da transação, nada
+     * escrito e migration não registrada.
+     */
+    public function test_t_pv_15_m_b_e_m_c_falham_alto_sem_a_raiz_commercial(): void
+    {
+        $this->ensureCatalog();
+        $this->removeModuleSubtree('commercial');
+
+        $modulesBefore = DB::table('modules')->count();
+
+        $this->assertSame([], $this->scopeIds(), 'pré-condição: escopos ausentes (setUp).');
+
+        $permissionsFailure = null;
+
+        try {
+            $this->runPermissions();
+        } catch (\RuntimeException $exception) {
+            $permissionsFailure = $exception;
+        }
+
+        $this->assertInstanceOf(\RuntimeException::class, $permissionsFailure, 'M-B sem a raiz deve falhar alto.');
+        $this->assertStringContainsString('não contém "commercial"', $permissionsFailure->getMessage());
+        $this->assertStringContainsString('M-A', $permissionsFailure->getMessage());
+
+        $pricingFailure = null;
+
+        try {
+            $this->runPricingPolicies();
+        } catch (\RuntimeException $exception) {
+            $pricingFailure = $exception;
+        }
+
+        $this->assertInstanceOf(\RuntimeException::class, $pricingFailure, 'M-C sem a raiz deve falhar alto.');
+        $this->assertStringContainsString('não contém "commercial"', $pricingFailure->getMessage());
+
+        $this->assertSame($modulesBefore, DB::table('modules')->count(), 'nada pode ser escrito pelas duas migrations.');
+        $this->assertDatabaseMissing('modules', ['slug' => 'commercial.pricing_policies']);
+        $this->assertSame([], $this->scopeIds());
+    }
+
+    /**
+     * T-PV-16 — **S11 → ORC-01**: `commercial.quotes` nasce sobre a raiz do
+     * bootstrap, com as flags da §9.6 e sem `DELETE`.
+     *
+     * O escopo do orçamento em rascunho é o quarto da árvore comercial e segue
+     * o mesmo mecanismo dos anteriores (R-1: escopo por migration, nunca por
+     * seeder). `can_create` cobre abrir o orçamento **e** adicionar item (os
+     * dois criam registro); `can_update` é provisionada e **reservada** para as
+     * fases seguintes; `can_delete` é sempre falso porque não existe `DELETE` de
+     * orçamento nesta fase.
+     */
+    public function test_t_pv_16_catalogo_inicial_provisiona_orcamentos(): void
+    {
+        $this->ensureCatalog();
+        $this->reduceToInitialCatalog();
+
+        // `migrate` aplica M-A antes de ORC-01: a raiz vem do bootstrap.
+        $this->runNavigation();
+
+        $company = $this->company('S11-ORC');
+        $manager = $this->group($company, 'Administrador', $this->adminTemplateId());
+        $this->grantParent($manager);
+        $this->isolateManagers($manager);
+
+        $spy = $this->spyLog();
+
+        $this->runQuotes();
+
+        $parentId = (int) $this->moduleRow('commercial')->id;
+        $scope = $this->moduleRow('commercial.quotes');
+        $scopeId = (int) $scope->id;
+
+        $this->assertSame($parentId, (int) $scope->parent_id);
+        $this->assertSame(3, (int) $scope->level);
+        $this->assertSame(8, (int) $scope->order, 'a sequência comercial continua (6 = políticas, 7 = preço).');
+        $this->assertNull($scope->route, 'sem item de menu: a superfície desta fase é HTTP.');
+        $this->assertSame(1, (int) $scope->is_active);
+        $this->assertSame(
+            self::INITIAL_CATALOG_SIZE + 4,
+            DB::table('modules')->count(),
+            'S11 + M-A + ORC-01: raiz, dois escopos de custo e o escopo de orçamentos.'
+        );
+
+        $templateRow = DB::table('group_template_permissions')
+            ->where('group_template_id', $this->adminTemplateId())
+            ->where('module_id', $scopeId)
+            ->first();
+
+        $this->assertNotNull($templateRow, 'camada 2: o template `admin` recebe o escopo.');
+        $this->assertSame(1, (int) $templateRow->can_view);
+        $this->assertSame(1, (int) $templateRow->can_create);
+        $this->assertSame(0, (int) $templateRow->can_delete, 'não existe DELETE de orçamento nesta fase.');
+
+        $grant = DB::table('group_module_permissions')
+            ->where('group_id', $manager->id)
+            ->where('module_id', $scopeId)
+            ->first();
+
+        $this->assertNotNull($grant, 'camada 3: o gestor existente herda o escopo.');
+        $this->assertSame(1, (int) $grant->can_view);
+        $this->assertSame(1, (int) $grant->can_create);
+        $this->assertSame(0, (int) $grant->can_delete);
+
+        $spy->shouldHaveReceived('info')->with(self::LOG_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'ORC-01'
+                && $context['modules_created'] === 1
+                && $context['modules_updated'] === 0
+                && $context['modules_reactivated'] === 0
+                && $context['template_rows'] === 1
+                && $context['managers_granted'] === 1
+        ));
+
+        $this->runQuotes();
+
+        $this->assertSame(
+            1,
+            DB::table('modules')->where('slug', 'commercial.quotes')->count(),
+            'reaplicar ORC-01 não duplica o escopo.'
+        );
+        $this->assertSame($scopeId, (int) $this->moduleRow('commercial.quotes')->id);
+        $this->assertSame(
+            1,
+            DB::table('group_module_permissions')->where('group_id', $manager->id)->where('module_id', $scopeId)->count(),
+            'reaplicar ORC-01 não duplica a concessão.'
+        );
+        $this->assertSame(self::INITIAL_CATALOG_SIZE + 4, DB::table('modules')->count());
+    }
+
+    /**
+     * T-PV-17 — **ORC-FIX-02**: `commercial.quotes` ganha rota própria e passa a
+     * ser publicado por `GET /api/v1/me/modules`, **sem** tocar permissões,
+     * hierarquia ou qualquer outro módulo.
+     *
+     * O `MenuService` publica nível 3 apenas com `route` não nula; por isso a
+     * FIX-02 é uma migration de navegação (UPDATE de `route`). O caso também
+     * prova idempotência e reversão segura (`down()` devolve `route = NULL`).
+     */
+    public function test_t_pv_17_publica_orcamentos_no_menu_sem_tocar_permissoes(): void
+    {
+        $this->ensureCatalog();
+        $this->runNavigation();
+
+        $company = $this->company('S11-FIX02');
+        $manager = $this->group($company, 'Administrador', $this->adminTemplateId());
+        $this->grantParent($manager);
+        $this->isolateManagers($manager);
+
+        // ORC-01 cria o escopo com rota nula — o estado de partida da FIX-02.
+        $this->runQuotes();
+
+        $scopeBefore = $this->moduleRow('commercial.quotes');
+        $parentBefore = $this->moduleRow('commercial');
+        $otherModulesBefore = DB::table('modules')->where('slug', '<>', 'commercial.quotes')->orderBy('id')->get()->toJson();
+        $grantsBefore = DB::table('group_module_permissions')->orderBy('id')->get()->toJson();
+        $templateBefore = DB::table('group_template_permissions')->orderBy('id')->get()->toJson();
+
+        $this->assertNull($scopeBefore->route, 'ORC-01 nasce sem item de menu.');
+
+        $spy = $this->spyLog();
+
+        $this->runQuotesNavigation();
+
+        $scope = $this->moduleRow('commercial.quotes');
+
+        $this->assertSame('/orcamentos', $scope->route, 'a API publica Orçamentos com a rota da tela.');
+        $this->assertSame((int) $scopeBefore->id, (int) $scope->id, 'a migration não recria o escopo.');
+        $this->assertSame((int) $scopeBefore->parent_id, (int) $scope->parent_id, 'hierarquia preservada.');
+        $this->assertSame((int) $scopeBefore->level, (int) $scope->level, 'nível preservado.');
+        $this->assertSame((int) $scopeBefore->order, (int) $scope->order, 'ordem preservada.');
+        $this->assertSame((int) $scopeBefore->is_active, (int) $scope->is_active, 'is_active não é reescrito.');
+        $this->assertSame($scopeBefore->name, $scope->name, 'nome preservado.');
+
+        $this->assertSame($otherModulesBefore, DB::table('modules')->where('slug', '<>', 'commercial.quotes')->orderBy('id')->get()->toJson(), 'nenhum outro módulo é alterado.');
+        $this->assertSame($grantsBefore, DB::table('group_module_permissions')->orderBy('id')->get()->toJson(), 'nenhuma concessão muda de valor ou de dono.');
+        $this->assertSame($templateBefore, DB::table('group_template_permissions')->orderBy('id')->get()->toJson(), 'nenhuma linha de template é tocada.');
+        $this->assertSame((int) $parentBefore->order, (int) $this->moduleRow('commercial')->order);
+
+        $spy->shouldHaveReceived('info')->with(self::LOG_EVENT, Mockery::on(
+            fn (array $context): bool => $context['migration'] === 'ORC-FIX-02'
+                && $context['route'] === '/orcamentos'
+                && $context['modules_updated'] === 1
+                && $context['modules_reactivated'] === 0
+        ));
+
+        // Idempotência: reaplicar não muda o estado nem duplica o escopo.
+        $this->runQuotesNavigation();
+
+        $this->assertSame('/orcamentos', $this->moduleRow('commercial.quotes')->route);
+        $this->assertSame(1, DB::table('modules')->where('slug', 'commercial.quotes')->count());
+        $this->assertSame($grantsBefore, DB::table('group_module_permissions')->orderBy('id')->get()->toJson());
+
+        // O efeito observável no contrato: `GET /api/v1/me/modules` publica o
+        // item no Comercial. `getUserMenu` é a mesma fonte da API, e a concessão
+        // é a única que existe (a migration não criou nenhuma).
+        app()->instance('company_id', (int) $company->id);
+
+        $viewer = new User([
+            'company_id' => $company->id,
+            'group_id' => $manager->id,
+            'role' => 'admin',
+        ]);
+
+        $menu = app(MenuService::class)->getUserMenu($viewer);
+        $commercialMenu = collect($menu)->firstWhere('slug', 'commercial');
+        $quoteItem = collect($commercialMenu['children'] ?? [])->firstWhere('slug', 'commercial.quotes');
+
+        $this->assertNotNull($commercialMenu, 'o Comercial continua no menu do gestor.');
+        $this->assertNotNull($quoteItem, 'Orçamentos é publicado como item de menu.');
+        $this->assertSame('Orçamentos', $quoteItem['name']);
+        $this->assertSame('/orcamentos', $quoteItem['route']);
+        $this->assertSame([], $quoteItem['children'], 'item de nível 3 não fabrica submenu.');
+
+
+        // Reversão segura: devolve a rota nula sem excluir linha alguma.
+        $this->quotesNavigationMigration()->down();
+
+        $this->assertNull($this->moduleRow('commercial.quotes')->route);
+        $this->assertSame($grantsBefore, DB::table('group_module_permissions')->orderBy('id')->get()->toJson());
     }
 
     /**

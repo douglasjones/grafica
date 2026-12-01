@@ -204,10 +204,24 @@ class ItemConfigurationService
     /**
      * Listagem paginada da empresa.
      *
-     * Filtros aceitos: `catalog_item_id`, `status` e `per_page`. Ordem
-     * determinística (`created_at` desc, `id` desc) porque o desempate por `id`
-     * é o que sustenta paginação estável quando duas configurações nascem no
-     * mesmo segundo.
+     * Filtros aceitos: `catalog_item_id`, `status`, `exclude_archived`, `page` e
+     * `per_page`. Ordem determinística (`created_at` desc, `id` desc) porque o
+     * desempate por `id` é o que sustenta paginação estável quando duas
+     * configurações nascem no mesmo segundo.
+     *
+     * ## `exclude_archived` é **opt-in** (`D-AUD-01`)
+     *
+     * O padrão desta listagem continua sendo o conjunto completo — arquivadas
+     * inclusive, porque é o que a tela de configurações e o histórico precisam.
+     * Quem **não** pode receber configuração arquivada é o seletor do orçamento,
+     * e ele pede a exclusão explicitamente (`?exclude_archived=1`):
+     *
+     * - `status = 'archived'` continua devolvendo só as arquivadas;
+     * - `status` informado vence `exclude_archived` (o estado pedido é explícito);
+     * - sem nenhum dos dois, a listagem é a de sempre.
+     *
+     * A recusa real do uso continua na escrita (`QuoteItemSourceGate`): esta
+     * flag é leitura, e leitura sozinha nunca foi a garantia.
      *
      * @param  array<string, mixed>  $filters
      */
@@ -223,6 +237,8 @@ class ItemConfigurationService
 
         if (! empty($filters['status'])) {
             $query->where('status', (string) $filters['status']);
+        } elseif (! empty($filters['exclude_archived'])) {
+            $query->where('status', '!=', QuoteItemConfiguration::STATUS_ARCHIVED);
         }
 
         $perPage = (int) ($filters['per_page'] ?? self::DEFAULT_PER_PAGE);

@@ -1,0 +1,21 @@
+{
+  "quoteId": 1,
+  "itemId": 1,
+  "costSnapshotId": 131,
+  "priceSnapshotId": 1,
+  "entradas": {
+    "costTotal": "91401.1000",
+    "markupPercent": "30.0000",
+    "quantity": "1000.0000"
+  },
+  "congelado": {
+    "totalPrice": "118821.43",
+    "unitPrice": "118.821430"
+  },
+  "recalculado": {
+    "totalPrice": "118821.43",
+    "unitPrice": "118.821430"
+  },
+  "totalOk": true,
+  "unitOk": true
+}

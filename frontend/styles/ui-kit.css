@@ -1219,6 +1219,40 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
 .stage-conversions legend { padding: 0; margin-bottom: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-secondary); }
 .stage-checkboxes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 
+/* --- Modalidade do custo de preparação (GRAF-BASE-04.R13-F2) ---
+   Leitura por lote dos recursos vinculados: custo fixo × multiplicidade.
+   Explica a modalidade escolhida; o total é de tela, não do motor. */
+.stage-setup-cost-resources {
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.stage-setup-cost-subtitle {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px;
+  margin: 0 0 2px; font-family: var(--font-body);
+  font-size: var(--fs-sm); font-weight: 600; color: var(--text-primary);
+}
+.stage-setup-cost-subtitle-hint { font-size: var(--fs-sm); font-weight: 400; color: var(--text-secondary); }
+.stage-setup-cost-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.stage-setup-cost-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  font-size: var(--fs-sm); color: var(--text-secondary);
+}
+.stage-setup-cost-name { color: var(--text-primary); font-weight: 500; }
+.stage-setup-cost-math { font-variant-numeric: tabular-nums; }
+.stage-setup-cost-total {
+  margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.stage-setup-cost-warning {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 12px 0 0; padding: 10px 12px;
+  border: 1px solid var(--warning-border); background: var(--warning-bg);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm); color: var(--text-secondary);
+}
+.stage-setup-cost-warning svg { width: 16px; height: 16px; color: var(--warning); flex: 0 0 auto; margin-top: 1px; }
+
 @media (max-width: 1024px) {
   .stage-primary-resource { grid-template-columns: 1fr; }
 }
@@ -1226,6 +1260,7 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
 @media (max-width: 640px) {
   .stage-complements-action { margin-left: 0; }
   .stage-block { padding: 12px; }
+  .stage-setup-cost-row { flex-direction: column; gap: 2px; }
 }
 
 /* ================================================================
@@ -1598,4 +1633,445 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
   --gpros-z-skip-link: 3000;
   --gpros-shell-breakpoint: 1024px;
 }
+
+
+/* ================================================================
+   [19] WORKSPACE DE CONFIGURAÇÃO COMERCIAL (GRAF-UX-COM-B1-IMP-02)
+   Duas colunas: dados de entrada à esquerda, leitura de custo à
+   direita. Só apresentação — nenhuma regra de negócio mora aqui.
+   ================================================================ */
+.config-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  gap: var(--sp-lg);
+  align-items: start;
+}
+
+/* Coluna única: preenchimento novo ainda não tem prévia a exibir. */
+.config-workspace.is-single-column { grid-template-columns: minmax(0, 1fr); }
+
+.config-workspace-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A prévia acompanha a rolagem: é o número que se confere enquanto se digita. */
+.config-workspace-aside {
+  position: sticky;
+  top: var(--sp-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  min-width: 0;
+}
+
+/* Destaques da prévia: parcelas em cartões curtos, total em cartão próprio. */
+.config-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--sp-sm);
+}
+
+.config-highlight-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  background: var(--bg-body);
+  min-width: 0;
+}
+
+.config-highlight-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.config-highlight-value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.config-total-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-md);
+  align-items: start;
+  margin-top: var(--sp-md);
+  padding: 14px 16px;
+  border: 1px solid var(--accent-light);
+  border-radius: var(--r-md);
+  background: var(--accent-light);
+}
+
+.config-total-value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.config-total-value-secondary {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Fronteira explícita: custo não é preço de venda. */
+.config-not-sale-price {
+  margin-top: var(--sp-md);
+  padding: 10px 12px;
+  border-left: 3px solid var(--warning);
+  border-radius: var(--r-sm);
+  background: var(--warning-bg);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+}
+
+.config-technical-details {
+  margin-top: var(--sp-md);
+  border-top: 1px solid var(--border-light);
+  padding-top: var(--sp-md);
+}
+
+.config-technical-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.config-technical-details > summary::-webkit-details-marker { display: none; }
+
+.config-technical-details > summary::before {
+  content: '▸';
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.config-technical-details[open] > summary::before { content: '▾'; }
+
+.config-technical-details > summary:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+.config-technical-details > .form-grid { margin-top: var(--sp-md); }
+
+@media (max-width: 1180px) {
+  .config-workspace,
+  .config-workspace.is-single-column { grid-template-columns: minmax(0, 1fr); }
+
+  .config-workspace-aside { position: static; }
+}
+
+/* ================================================================
+   [20] MANUTENÇÃO DAS REGRAS DE CUSTO (GRAF-UX-COM-B1-IMP-03)
+   Área secundária: recolhida por padrão, descrição funcional antes
+   do metadado técnico. Só apresentação — nada de regra de negócio.
+   ================================================================ */
+
+/* `hidden` vence o `display` do `form-card-body`: recolher não vaza conteúdo. */
+.cost-rules-panel[hidden] { display: none; }
+
+/* Nome da regra + observação + metadado técnico (código · precedência). */
+.cost-rule-name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cost-rule-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cost-rule-technical {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frase funcional da condição/efeito: é o que se lê primeiro. */
+.cost-rule-statement {
+  display: inline-block;
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+
+/* Grupos do cadastro: 1 Identificação · 2 Quando aplicar · 3 O que alterar. */
+.cost-rule-step { margin-top: var(--sp-md); }
+
+.cost-rule-step:first-of-type { margin-top: 0; }
+
+.cost-rule-step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: var(--sp-sm);
+}
+
+.cost-rule-step-head h4 {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--text-primary);
+}
+
+.cost-rule-step-head p { margin: 2px 0 0; }
+
+.cost-rule-step-index {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+
+/* ================================================================
+   [21] DETALHE DA POLÍTICA DE PRECIFICAÇÃO (GRAF-COM-B2-DEV-02)
+   `CB1-E14`: coluna de versões + coluna de conteúdo. Só apresentação —
+   nenhuma regra de precificação mora aqui.
+   ================================================================ */
+
+/* Link da listagem para o detalhe: o nome é a ação, sem coluna nova. */
+.pricing-policy-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pricing-policy-link:hover { text-decoration: underline; }
+
+.pricing-policy-link:focus-visible {
+  outline: none;
+  border-radius: var(--r-xs);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Duas colunas: histórico à esquerda, conteúdo da versão à direita. */
+.pricing-detail-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--sp-md);
+  align-items: start;
+}
+
+/* Lista de versões: botões empilhados, nunca uma tabela de leitura. */
+.pricing-version-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.pricing-version-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.pricing-version-item:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.pricing-version-item:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Seleção com preenchimento e acento à esquerda: não é só contorno. */
+.pricing-version-item[aria-current="true"] {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.pricing-version-item-number { font-weight: 700; }
+
+.pricing-version-item-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-version-item-marker {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Fatos da política: rótulo pequeno em cima, valor grande embaixo. */
+.pricing-detail-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-md);
+  margin: 0;
+}
+
+/* `dl` semântico: o reset evita o recuo padrão de `<dd>`. */
+.pricing-detail-facts dt,
+.pricing-detail-facts dd {
+  margin: 0;
+  padding: 0;
+}
+
+.pricing-detail-fact-label {
+  display: block;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.pricing-detail-fact-value {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cabeçalho do conteúdo: título da versão à esquerda, selo à direita. */
+.pricing-detail-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+}
+
+.pricing-detail-toolbar h4 {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--text-primary);
+}
+
+.pricing-detail-divider {
+  border: 0;
+  border-top: 1px solid var(--border-light);
+  margin: var(--sp-lg) 0 var(--sp-md);
+}
+
+/* `policy_hash` em monoespaçado: é identificador, não texto corrido. */
+.pricing-detail-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.pricing-detail-copy-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* Área de conteúdo durante a troca de versão: só ela pisca (L-UX-02). */
+.pricing-detail-content[aria-busy="true"] { opacity: 0.6; }
+
+@media (max-width: 1024px) {
+  .pricing-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  .pricing-version-list { max-height: 240px; }
+}
+
+/* ===========================================================================
+ * [22] Orçamento comercial — rascunho (SPEC GRAF-COM-B2-ORC-02)
+ * ===========================================================================
+ *
+ * Só o que o ui-kit ainda não oferece: a porta de entrada em duas colunas
+ * independentes (abrir rascunho / consultar por identificação interna), os
+ * fatos do orçamento — mesma geometria de `.pricing-detail-facts`, porque é o
+ * mesmo tipo de informação — e a célula de duas linhas do grid de itens.
+ */
+
+.quote-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--sp-lg);
+  align-items: start;
+}
+
+.quote-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-md);
+  margin: 0;
+}
+
+/* `dl` semântico: o reset evita o recuo padrão de `<dd>`. */
+.quote-facts dt,
+.quote-facts dd {
+  margin: 0;
+  padding: 0;
+}
+
+.quote-fact-label {
+  display: block;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.quote-fact-value {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Item do grid: rótulo em primeiro plano, identificadores como metadado. */
+.quote-item-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quote-item-meta {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
 

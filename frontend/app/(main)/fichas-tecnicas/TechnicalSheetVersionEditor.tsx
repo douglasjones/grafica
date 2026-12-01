@@ -40,6 +40,7 @@ import {
   READINESS_READY_LABEL,
   READINESS_READY_TITLE,
 } from './technicalSheetReadinessCopy';
+import { normalizeSetupCostMode } from './technicalSheetSetupCost';
 import {
   TECHNICAL_SHEET_MANUAL_VALUE_TYPE_OPTIONS,
   TECHNICAL_SHEET_VARIABLE_SOURCE_OPTIONS,
@@ -171,6 +172,8 @@ const buildFormState = (version: TechnicalSheetVersion): VersionFormState => ({
       label: stage.label ?? '',
       setupTimeMinutes: toDecimalDisplay(stage.setup_time_minutes),
       setupCost: toDecimalDisplay(stage.setup_cost),
+      /** R13-F2: modalidade gravada; ausente em resposta antiga cai em `stage`. */
+      setupCostMode: normalizeSetupCostMode(stage.setup_cost_mode),
       runTimeMinutes: toDecimalDisplay(stage.run_time_minutes),
       isParallelizable: stage.is_parallelizable,
       isOutsourced: stage.is_outsourced,
@@ -185,6 +188,8 @@ const buildFormState = (version: TechnicalSheetVersion): VersionFormState => ({
         quantity: toDecimalDisplay(resource.quantity),
         isPrimary: resource.is_primary,
         notes: resource.notes ?? '',
+        /** R13-F2: espelho do custo fixo por lote para a leitura da modalidade. */
+        fixedSetupCost: resource.fixed_setup_cost ?? null,
       })),
       materials: stage.materials.map((material) => ({
         key: nextRowKey('material'),
@@ -268,6 +273,8 @@ export const buildVersionPayload = (
       label: trimmedOrNull(stage.label),
       setup_time_minutes: toDecimalPayload(stage.setupTimeMinutes),
       setup_cost: toDecimalPayload(stage.setupCost),
+      /** R13-F2: modalidade sempre explícita — nunca depende do default do servidor. */
+      setup_cost_mode: stage.setupCostMode,
       run_time_minutes: toDecimalPayload(stage.runTimeMinutes),
       is_parallelizable: stage.isParallelizable,
       is_outsourced: stage.isOutsourced,
@@ -596,6 +603,8 @@ export default function TechnicalSheetVersionEditor({
           label: '',
           setupTimeMinutes: '',
           setupCost: '',
+          /** R13-F2: etapa nova nasce no legado `stage` (custo declarado na etapa). */
+          setupCostMode: 'stage',
           runTimeMinutes: '',
           isParallelizable: false,
           isOutsourced: false,
@@ -744,7 +753,12 @@ export default function TechnicalSheetVersionEditor({
             ...stage,
             resources: stage.resources.map((row, position) =>
               position === primaryIndex
-                ? { ...row, productiveResourceId: String(resource.id) }
+                ? {
+                  ...row,
+                  productiveResourceId: String(resource.id),
+                  /** R13-F2: custo fixo do recurso recém-criado, por lote. */
+                  fixedSetupCost: resource.fixed_setup_cost ?? null,
+                }
                 : row,
             ),
           };
@@ -761,6 +775,8 @@ export default function TechnicalSheetVersionEditor({
               quantity: '1',
               isPrimary: primaryIndex < 0,
               notes: '',
+              /** R13-F2: custo fixo do recurso recém-criado, por lote. */
+              fixedSetupCost: resource.fixed_setup_cost ?? null,
             },
           ],
         };

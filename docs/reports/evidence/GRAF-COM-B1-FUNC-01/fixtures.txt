@@ -1,0 +1,3 @@
+[boot] connection=mysql host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[fixtures] ok — {"companies":{"a":42725,"b":42726},"items":{"a":13862,"zero":13863,"draft":13864,"nosheet":13865,"b":13866},"rule":943}

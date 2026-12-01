@@ -28,6 +28,19 @@ import {
   type TechnicalSheetVersionSummary,
 } from '@/services/technicalSheetService';
 import TechnicalSheetBlockerList from './TechnicalSheetBlockerList';
+import {
+  isSetupAmountZero,
+  readSetupBreakdownRows,
+  readSetupBreakdownSummary,
+  SETUP_BREAKDOWN_SCOPE_NOTE,
+  SETUP_BREAKDOWN_ZERO_NOTE,
+  SETUP_CHARGED_LABEL,
+  SETUP_INFORMATIVE_LABEL,
+  setupModeRuleNote,
+  setupPerBatchNote,
+  setupResourceNote,
+  type SetupBreakdownRow,
+} from './technicalSheetSetupBreakdown';
 import { COST_READINESS_GATE_NOTE } from './technicalSheetReadinessCopy';
 
 type Props = {
@@ -95,6 +108,35 @@ const quantityWithUnit = (
   value: string | null | undefined,
   unitLabel: string | null | undefined,
 ): string => (unitLabel ? `${formatTechnicalSheetQuantity(value)} ${unitLabel}` : formatTechnicalSheetQuantity(value));
+
+/** Selo de parcela cobrada/informativa reaproveitado nas tabelas. */
+const ChargeBadge = ({ charged }: { charged: boolean }) => (
+  <span className={charged ? 'badge badge-active' : 'badge badge-suspended'}>
+    {charged ? SETUP_CHARGED_LABEL : SETUP_INFORMATIVE_LABEL}
+  </span>
+);
+
+/**
+ * Célula de parcela de preparação (R13-F3): valor oficial + selo do motor +
+ * nota de contexto. Nenhum número é derivado aqui — `amount` vem do payload.
+ */
+const SetupParcelCell = ({
+  amount,
+  charged,
+  note,
+}: {
+  amount: string | null;
+  charged: boolean;
+  note?: string | null;
+}) => (
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}>
+    <strong style={charged ? undefined : { color: 'var(--text-secondary)' }}>{money(amount)}</strong>
+    <ChargeBadge charged={charged} />
+    {note ? (
+      <span style={{ color: 'var(--text-secondary)', fontSize: '0.75rem' }}>{note}</span>
+    ) : null}
+  </div>
+);
 
 /**
  * SPEC GRAF-BASE-04.C1 §9.5 — bloco "Custo estimado" da ficha técnica.
@@ -244,6 +286,21 @@ export default function TechnicalSheetCostPanel({
   );
 
   /**
+   * GRAF-BASE-04.R13-F3: uma linha por etapa com as parcelas de preparação que o
+   * motor devolveu (`stages[].setup_breakdown`). A tela não soma nada — os
+   * totais chegam prontos em `totals.setup_stage`/`totals.setup_resource`.
+   */
+  const setupRows = useMemo<SetupBreakdownRow[]>(
+    () => readSetupBreakdownRows(result?.stages),
+    [result],
+  );
+
+  const setupSummary = useMemo(
+    () => readSetupBreakdownSummary(result?.totals, setupRows),
+    [result, setupRows],
+  );
+
+  /**
    * GRAF-BASE-04.C1.A01: `material.zero_cost` / `stage.resource_zero_cost` são
    * pendências de **cadastro**, fora da ficha — a orientação da lista muda
    * quando é esse o bloqueio. O `code` vem pronto do backend; nada é avaliado
@@ -382,7 +439,7 @@ export default function TechnicalSheetCostPanel({
     {
       key: 'stage',
       header: 'Etapa',
-      width: '22%',
+      width: '17%',
       render: (row) => (
         <span>
           <strong>{row.stageSequence}</strong> · {row.stageLabel}
@@ -392,7 +449,7 @@ export default function TechnicalSheetCostPanel({
     {
       key: 'resource',
       header: 'Recurso',
-      width: '30%',
+      width: '25%',
       render: (row) => (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
           <strong>{resourceName(row)}</strong>
@@ -406,21 +463,21 @@ export default function TechnicalSheetCostPanel({
     {
       key: 'multiplicity',
       header: 'Multiplicidade',
-      width: '13%',
+      width: '9%',
       align: 'right',
       render: (row) => formatTechnicalSheetQuantity(row.quantity),
     },
     {
       key: 'hourly_cost',
       header: 'Custo/hora (R$)',
-      width: '13%',
+      width: '11%',
       align: 'right',
       render: (row) => formatTechnicalSheetMoney(row.hourly_cost),
     },
     {
       key: 'minutes',
       header: 'Minutos',
-      width: '11%',
+      width: '9%',
       align: 'right',
       render: (row) => formatTechnicalSheetMinutes(row.minutes),
     },
@@ -430,6 +487,121 @@ export default function TechnicalSheetCostPanel({
       width: '11%',
       align: 'right',
       render: (row) => <strong>{formatTechnicalSheetMoney(row.cost)}</strong>,
+    },
+    {
+      /** R13-F3: `fixed_setup_cost × quantity` — preparação de um lote. */
+      key: 'setup_per_batch',
+      header: 'Preparação/lote (R$)',
+      width: '9%',
+      align: 'right',
+      render: (row) => formatTechnicalSheetMoney(row.setup_per_batch),
+    },
+    {
+      /** R13-F3: preparação do recurso no período; o selo diz se entrou no total. */
+      key: 'setup_cost',
+      header: 'Preparação (R$)',
+      width: '9%',
+      align: 'right',
+      render: (row) => (
+        <div
+          style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}
+        >
+          <strong
+            style={row.setup_cost_charged === false ? { color: 'var(--text-secondary)' } : undefined}
+          >
+            {formatTechnicalSheetMoney(row.setup_cost)}
+          </strong>
+          {typeof row.setup_cost_charged === 'boolean' ? (
+            <ChargeBadge charged={row.setup_cost_charged} />
+          ) : null}
+        </div>
+      ),
+    },
+  ];
+
+
+  /**
+   * Tabela “Preparação do lote” (R13-F3): modalidade da etapa, as duas parcelas
+   * com o selo do motor e o que ficou fora do total. Valores sempre do payload.
+   */
+  const setupColumns: Array<DataGridColumn<SetupBreakdownRow>> = [
+    {
+      key: 'stage',
+      header: 'Etapa',
+      width: '19%',
+      render: (row) => (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <strong>
+            {row.sequence} · {row.label}
+          </strong>
+          <span style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem' }}>
+            {row.batches === null
+              ? 'lotes não informados'
+              : `${row.batches} lote(s) pagos na preparação`}
+          </span>
+        </div>
+      ),
+    },
+    {
+      key: 'mode',
+      header: 'Modalidade',
+      width: '19%',
+      render: (row) => (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <strong>{row.modeLabel}</strong>
+          <span style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem' }}>
+            {setupModeRuleNote(row.mode)}
+          </span>
+        </div>
+      ),
+    },
+    {
+      key: 'stage_parcel',
+      header: 'Custo da etapa (R$)',
+      width: '17%',
+      align: 'right',
+      render: (row) => (
+        <SetupParcelCell
+          amount={row.stageAmount}
+          charged={row.stageCharged}
+          note={setupPerBatchNote(row.stagePerBatch, row.batches)}
+        />
+      ),
+    },
+    {
+      key: 'resource_parcel',
+      header: 'Custo dos recursos (R$)',
+      width: '17%',
+      align: 'right',
+      render: (row) => (
+        <SetupParcelCell
+          amount={row.resourceAmount}
+          charged={row.resourceCharged}
+          note={setupResourceNote(row)}
+        />
+      ),
+    },
+    {
+      key: 'charged_total',
+      header: 'Cobrado na etapa (R$)',
+      width: '14%',
+      align: 'right',
+      render: (row) => <strong>{money(row.chargedTotal)}</strong>,
+    },
+    {
+      key: 'not_charged_total',
+      header: 'Fora do total (R$)',
+      width: '14%',
+      align: 'right',
+      render: (row) => (
+        <span
+          style={{
+            color: !isSetupAmountZero(row.notChargedTotal) ? 'var(--warning)' : 'var(--text-secondary)',
+          }}
+        >
+          {money(row.notChargedTotal)}
+        </span>
+      ),
     },
   ];
 
@@ -441,7 +613,8 @@ export default function TechnicalSheetCostPanel({
           <h3>Custo estimado</h3>
           <p>
             Calculado pelo backend sobre a versão ativa: material, tempo de máquina, preparação
-            por lote inteiro e terceirizados. A interface não recalcula nenhum total.
+            por lote inteiro e terceirizados. A preparação é apresentada na modalidade de cada
+            etapa e a interface não recalcula nenhum total.
           </p>
         </div>
         {target ? (
@@ -572,7 +745,21 @@ export default function TechnicalSheetCostPanel({
                   </div>
                   <div className="form-group">
                     <span className="form-label">Preparação e custo fixo</span>
-                    <strong>{money(result.totals.setup)}</strong>
+                    <strong id="cost-setup-total">{money(result.totals.setup)}</strong>
+                    <span className="form-hint">Soma das parcelas marcadas como Cobrado.</span>
+                  </div>
+                  {/*
+                    GRAF-BASE-04.R13-F3: as duas parcelas também chegam prontas do
+                    motor (`totals.setup_stage` / `totals.setup_resource`). A tela
+                    não as recalcula a partir das etapas.
+                  */}
+                  <div className="form-group">
+                    <span className="form-label">Preparação da etapa</span>
+                    <strong id="cost-setup-stage">{money(result.totals.setup_stage)}</strong>
+                  </div>
+                  <div className="form-group">
+                    <span className="form-label">Preparação dos recursos</span>
+                    <strong id="cost-setup-resource">{money(result.totals.setup_resource)}</strong>
                   </div>
                   <div className="form-group">
                     <span className="form-label">Terceirizados</span>
@@ -606,6 +793,43 @@ export default function TechnicalSheetCostPanel({
                     A versão não declara fator comercial: o custo é apresentado na unidade base.
                   </p>
                 )}
+
+                {/*
+                  GRAF-BASE-04.R13-F3 — decomposição da preparação. A tabela usa
+                  apenas `stages[].setup_breakdown`/`setup_cost_charged`; uma
+                  resposta antiga (cache anterior ao R13-F1) não ganha linha nem
+                  valor inventado, só a leitura legada do `setup_cost`.
+                */}
+                <div id="cost-setup-breakdown" style={{ marginTop: '24px' }}>
+                  <h4 style={{ marginBottom: '4px' }}>Preparação do lote</h4>
+                  <p className="form-hint" id="cost-setup-breakdown-note">
+                    {SETUP_BREAKDOWN_SCOPE_NOTE}
+                  </p>
+                  <DataGrid
+                    data={setupRows}
+                    columns={setupColumns}
+                    rowKey={(row) => String(row.stageId)}
+                    showToolbar={false}
+                    paginate={setupRows.length > 10}
+                    initialPageSize={10}
+                    emptyMessage="A versão não possui etapas no roteiro."
+                  />
+                  <p className="form-hint" id="cost-setup-breakdown-legend">
+                    {SETUP_CHARGED_LABEL}: entra em “Preparação e custo fixo”.{' '}
+                    {SETUP_INFORMATIVE_LABEL}: fica só para conferência do cadastro.{' '}
+                    {SETUP_BREAKDOWN_ZERO_NOTE}
+                  </p>
+                  {setupSummary.hasInformativeAmount ? (
+                    <p
+                      className="form-hint"
+                      id="cost-setup-informative-note"
+                      style={{ color: 'var(--warning)' }}
+                    >
+                      Há parcela de preparação marcada como {SETUP_INFORMATIVE_LABEL}: ela existe no
+                      cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.
+                    </p>
+                  ) : null}
+                </div>
 
                 <div id="cost-stages" style={{ marginTop: '24px' }}>
                   <h4 style={{ marginBottom: '8px' }}>Composição por etapa</h4>

@@ -1,0 +1,21 @@
+# F7-PRE-06 — estado da arvore de trabalho e do Git (somente leitura)
+# data: 2026-11-13 14:47:49
+## HEAD
+20e2c6b docs(commercial): consolidate cost rule HTTP and fixes evidence (C2)
+
+## Contagens de git status --porcelain
+total           230
+backend          37
+frontend         18
+docs            174
+
+## Nenhuma escrita no Git nesta rodada
+comandos executados: git log/status/grep/ls/find/sed (nenhum add|commit|push|deploy)
+
+## Leitura das contagens (nota acrescentada ao final da rodada)
+total 230 desta captura = 229 herdadas (estado no inicio da rodada) + 1 entrada
+da pasta docs/reports/evidence/GRAF-COM-B1/ criada nesta rodada.
+Estado final, apos este relatorio: total 231 (docs 175, backend 37, frontend 18, AGENTS.md 1).
+=> delta integral desta rodada = 2 entradas (a pasta de evidencias e
+   docs/reports/GRAF-COM-B1-relatorio.md); as 229 herdadas seguem intocadas.
+

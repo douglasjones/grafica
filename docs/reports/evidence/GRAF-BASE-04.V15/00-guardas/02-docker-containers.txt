@@ -1,0 +1,19 @@
+# Docker — containers (inicial) 2026-10-26T11:21:40Z
+gpros_grafica_tests_mysql|running|Up 2 days (unhealthy)
+interno_web|exited|Exited (137) 4 days ago
+interno_db|exited|Exited (0) 4 days ago
+gpros_grafica_dev_worker|running|Up 2 days
+gpros_grafica_dev_scheduler|running|Up 2 days
+gpros_grafica_dev_backend|running|Up 2 days
+gpros_grafica_dev_nginx|running|Up 2 days
+gpros_grafica_dev_frontend|running|Up 2 days
+gpros_grafica_dev_redis|running|Up 2 days (unhealthy)
+gpros_grafica_dev_mysql|running|Up 2 days (healthy)
+G19-SEC-P2|exited|Exited (255) 12 days ago
+vistoriza-at-colaborador|exited|Exited (137) 2 weeks ago
+
+## inspect dev_mysql
+State=exited ExitCode=2 StartedAt=2026-10-23T18:19:52.775182919Z FinishedAt=2026-10-26T10:34:37.101388791Z RestartCount=0 Mounts=gpros_grafica_dev_mysql_data:/var/lib/mysql 
+## inspect tests_mysql
+State=running Health=unhealthy FailingStreak=280 StartedAt=2026-10-23T18:22:34.911435967Z Mounts=gpros_grafica_tests_mysql_data:/var/lib/mysql 
+## portas publicadas (tests mysql)

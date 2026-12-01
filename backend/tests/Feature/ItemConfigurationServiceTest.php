@@ -1051,15 +1051,21 @@ class ItemConfigurationServiceTest extends TestCase
     }
 
     /**
-     * 18 — §11.1: o catálogo de L2 tem os **18** códigos com status e mensagem, e
-     * este serviço **não** emite as nove linhas de §8.2 do `CostRuleValidator`
-     * (F4) — `measure_missing`, as seis `rule_*` e as duas acrescentadas pela
-     * `F4-HTTP-02` (`rule_not_found` por `D-2`, `reference_not_found` por `D-6`)
-     * —, que nascem no catálogo e são emitidas pela escrita da regra.
+     * 18 — §11.1: o catálogo de L2 tem os **19** códigos com status e mensagem, e
+     * este serviço **não** emite as dez linhas de §8.2 do `CostRuleValidator`/da
+     * escrita da regra (F4) — `measure_missing`, as seis `rule_*`, as duas
+     * acrescentadas pela `F4-HTTP-02` (`rule_not_found` por `D-2`,
+     * `reference_not_found` por `D-6`) e a décima nona da `CORR-01`
+     * (`rule_code_duplicated`, §8.2 linha 19) —, que nascem no catálogo e são
+     * emitidas pela escrita da regra.
+     *
+     * **[R6.3]** A contagem passa de **18** para **19** com o código da
+     * `GRAF-COM-B1-CORR-01`: o catálogo é a fonte única, e a fronteira continua
+     * sendo a mesma — configuração não emite código de regra.
      */
     public function test_catalog_has_all_sixteen_codes_and_service_does_not_emit_cost_rule_codes(): void
     {
-        $this->assertCount(18, ItemCostCodes::codes(), '§11.1 tem 18 códigos de L2.');
+        $this->assertCount(19, ItemCostCodes::codes(), '§11.1 tem 19 códigos de L2 (18 da R6.2 + `rule_code_duplicated` da R6.3).');
 
         $examples = ['{atributo}' => 'Acabamento', '{regra}' => 'Área', '{effect_type}' => 'x', '{n}' => 1];
 
@@ -1082,13 +1088,13 @@ class ItemConfigurationServiceTest extends TestCase
             static fn (mixed $value): bool => is_string($value) && str_starts_with($value, 'configuration.')
         ));
 
-        $this->assertCount(18, $names, 'Constantes de código em §11.1: 18, nem uma a mais.');
+        $this->assertCount(19, $names, 'Constantes de código em §11.1: 19, nem uma a mais.');
 
         foreach ($names as $name) {
             $this->assertContains($constants[$name], ItemCostCodes::codes(), "{$name} fora do catálogo.");
         }
 
-        // Fronteira de fase: as nove linhas de §8.2 do F4 vivem no catálogo, não
+        // Fronteira de fase: as dez linhas de §8.2 do F4 vivem no catálogo, não
         // no serviço de configuração.
         $l3 = [
             'MEASURE_MISSING',
@@ -1100,6 +1106,7 @@ class ItemConfigurationServiceTest extends TestCase
             'RULE_PRECEDENCE_DUPLICATED',
             'RULE_NOT_FOUND',
             'REFERENCE_NOT_FOUND',
+            'RULE_CODE_DUPLICATED',
         ];
 
         $file = (new \ReflectionClass(ItemConfigurationService::class))->getFileName();
@@ -1116,7 +1123,7 @@ class ItemConfigurationServiceTest extends TestCase
             $this->assertStringNotContainsString(
                 'ItemCostCodes::' . $name,
                 $source,
-                "{$name} é do `CostRuleValidator` (F4): este serviço não pode emiti-lo."
+                "{$name} é do `CostRuleValidator`/da escrita da regra (F4): este serviço não pode emiti-lo."
             );
         }
     }

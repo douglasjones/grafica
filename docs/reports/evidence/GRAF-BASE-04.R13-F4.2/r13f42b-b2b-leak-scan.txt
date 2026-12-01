@@ -1,0 +1,2 @@
+agulhas=1 raiz=.
+arquivos_com_ocorrencia=0

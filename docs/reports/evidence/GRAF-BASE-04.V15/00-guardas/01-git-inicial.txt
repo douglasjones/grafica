@@ -1,0 +1,17 @@
+# Guardas iniciais V15 — 2026-10-26T11:21:40Z
+## repositorio
+/Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica
+## branch
+main
+## HEAD
+30a1704a75c6d75e79cb7a4a242035e4984288e8
+## HEAD mensagem
+30a1704 2026-10-23 13:51:13 -0300 feat(fichas-tecnicas): consolida fichas tecnicas e motor de custos
+## remoto vs local
+0	10
+## git status --porcelain (total)
+      60
+## entradas rastreadas modificadas (nao-untracked)
+       0
+## stash
+       0

@@ -1,0 +1,42 @@
+# GRAF-BASE-04.R13-F4.2-B1 — verificacao somente leitura (2026-10-27 07:59:50)
+## Q1 materiais 2-5
+2	HML04B-PAPEL	sheet	2.3470	2026-10-26	2026-10-21 10:20:48	2026-10-26 15:18:21
+3	HML04B-ACM	square_meter	187.4500	2026-10-26	2026-10-21 10:20:48	2026-10-26 15:18:33
+4	HML04B-LED	unit	12.7500	2026-10-26	2026-10-21 10:20:48	2026-10-26 15:18:39
+5	HML04B-ADESIVO	square_meter	38.9000	2026-10-26	2026-10-21 10:20:48	2026-10-26 15:18:46
+## Q2 historico
+2	0.0000	2.3470	2	2026-10-26 15:18:21
+3	0.0000	187.4500	2	2026-10-26 15:18:33
+4	0.0000	12.7500	2	2026-10-26 15:18:39
+5	0.0000	38.9000	2	2026-10-26 15:18:46
+## Q3 contagem historico
+2	1
+3	1
+4	1
+5	1
+## Q4 materiais com custo alterado em 2026-10-26
+2	HML04B-PAPEL	2.3470	2026-10-26
+3	HML04B-ACM	187.4500	2026-10-26
+4	HML04B-LED	12.7500	2026-10-26
+5	HML04B-ADESIVO	38.9000	2026-10-26
+## Q5 auditoria material.updated 2026-10-26
+1734	2	material.updated	material	2	api	2026-10-26 15:18:21
+1735	2	material.updated	material	3	api	2026-10-26 15:18:33
+1736	2	material.updated	material	4	api	2026-10-26 15:18:39
+1737	2	material.updated	material	5	api	2026-10-26 15:18:46
+## Q6 versoes/etapas (marcas de tempo)
+12	2026-10-26 16:30:14
+9	2026-10-26 16:30:14
+## Q7 janela de auditoria da execucao B1 (15:17:00-15:19:30)
+1734	2	material.updated	material	2	2026-10-26 15:18:21
+1735	2	material.updated	material	3	2026-10-26 15:18:33
+1736	2	material.updated	material	4	2026-10-26 15:18:39
+1737	2	material.updated	material	5	2026-10-26 15:18:46
+## Q8 entidades tecnicas com updated_at em 2026-10-26
+210	180	draft	2026-10-26 16:00:11
+211	181	active	2026-10-26 16:30:14
+212	182	active	2026-10-26 16:30:14
+213	183	active	2026-10-26 16:30:14
+205	211	stage	2026-10-26 16:30:14
+206	212	resource	2026-10-26 16:30:14
+207	213	stage_plus_resource	2026-10-26 16:30:14

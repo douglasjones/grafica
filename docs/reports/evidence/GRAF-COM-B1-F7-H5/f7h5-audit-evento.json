@@ -1,0 +1,26 @@
+{
+  "audit_floor": 1791,
+  "rows": [
+    {
+      "id": 1792,
+      "company_id": 2,
+      "user_id": 2,
+      "action": "quote_item_configuration.created",
+      "entity": "quote_item_configuration",
+      "entity_id": 18,
+      "before_json": null,
+      "after_json": {
+        "status": "draft",
+        "choices": [],
+        "width_m": "0.8500",
+        "height_m": "0.4500",
+        "archived_at": null,
+        "catalog_item_id": 5,
+        "linked_to_quote_item": false,
+        "technical_sheet_version_id": 37
+      },
+      "origin": "api",
+      "created_at": "2026-11-18 13:10:37"
+    }
+  ]
+}

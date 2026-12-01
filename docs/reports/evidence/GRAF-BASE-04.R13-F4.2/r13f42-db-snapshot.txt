@@ -1,0 +1,59 @@
+=== 1. FICHAS (28,30,31,32,33) ===
+28	HML04B-407447	Ficha homologacao 04.B 407447	7	2026-10-21 11:36:51	2026-10-21 16:40:51
+30	HML04B-DIG-407447	Impressao digital — cartao de visita 4/4 407447	2	2026-10-21 11:37:08	2026-10-21 16:50:03
+31	HML04B-ACM-407447	Comunicacao visual — placa ACM 3mm 407447	1	2026-10-21 11:37:08	2026-10-21 11:37:08
+32	HML04B-LUM-407447	Letreiro luminoso em LED 407447	1	2026-10-21 11:37:08	2026-10-21 11:37:08
+33	HML04B-ADE-407447	Adesivacao veicular completa 407447	1	2026-10-21 11:37:09	2026-10-21 11:37:09
+=== 2. VERSOES das fichas acima ===
+32	28	1	active	1000.0000	unit	NULL	2026-10-21 11:36:54	NULL	2026-10-21 11:36:51	2026-10-21 11:36:54
+43	28	7	draft	1000.0000	unit	NULL	NULL	NULL	2026-10-21 16:40:51	2026-10-21 16:40:51
+35	30	1	active	1.0000	thousand	NULL	2026-10-21 11:37:09	NULL	2026-10-21 11:37:08	2026-10-21 11:37:09
+44	30	2	draft	1.0000	thousand	NULL	NULL	NULL	2026-10-21 16:50:03	2026-10-21 16:50:03
+36	31	1	active	1.0000	square_meter	NULL	2026-10-21 11:37:09	NULL	2026-10-21 11:37:08	2026-10-21 11:37:09
+37	32	1	active	1.0000	unit	NULL	2026-10-21 11:37:09	NULL	2026-10-21 11:37:08	2026-10-21 11:37:09
+38	33	1	active	1.0000	unit	NULL	2026-10-21 11:37:09	NULL	2026-10-21 11:37:09	2026-10-21 11:37:09
+=== 3. ETAPAS dessas versoes ===
+26	32	1	NULL	25.5000	stage	30.00	2.0000	0	NULL	2026-10-21 11:36:54
+28	35	1	Impressao digital — cartao de visita 4/4	35.0000	stage	20.00	0.0500	0	NULL	2026-10-21 11:37:08
+29	36	1	Comunicacao visual — placa ACM 3mm	40.0000	stage	15.00	2.5000	0	NULL	2026-10-21 11:37:08
+30	37	1	Letreiro luminoso em LED	60.0000	stage	30.00	45.0000	0	NULL	2026-10-21 11:37:08
+31	38	1	Adesivacao veicular completa	35.0000	stage	25.00	60.0000	0	NULL	2026-10-21 11:37:09
+36	43	1	NULL	25.5000	stage	30.00	2.0000	0	NULL	2026-10-21 16:40:51
+=== 4. VINCULOS DE MATERIAL dessas etapas ===
+26	5	per_unit	1.0500	square_meter	NULL	NULL	5.00
+26	2	per_unit	10.0000	sheet	NULL	4.000000	3.00
+28	2	per_unit	10.0000	sheet	NULL	100.000000	3.00
+29	3	per_unit	1.0500	square_meter	NULL	NULL	5.00
+30	4	per_unit	12.0000	unit	NULL	NULL	2.00
+31	5	per_unit	6.5000	square_meter	NULL	NULL	8.00
+36	5	per_unit	1.0500	square_meter	NULL	NULL	5.00
+36	2	per_unit	10.0000	sheet	NULL	4.000000	3.00
+=== 5. VINCULOS DE RECURSO dessas etapas ===
+26	1	1.0000	1
+28	1	1.0000	1
+29	1	1.0000	1
+30	1	1.0000	1
+31	1	1.0000	1
+36	1	1.0000	1
+=== 6. MATERIAIS vinculados (custo de referencia) ===
+2	HML04B-PAPEL	Papel couche 300g (04.B)	sheet	paper	0.0000	2026-10-21	active	2026-10-21 10:20:48
+3	HML04B-ACM	Placa ACM 3mm (04.B)	square_meter	flexible_substrate	0.0000	2026-10-21	active	2026-10-21 10:20:48
+4	HML04B-LED	Modulo LED branco (04.B)	unit	other	0.0000	2026-10-21	active	2026-10-21 10:20:48
+5	HML04B-ADESIVO	Adesivo vinilico (04.B)	square_meter	flexible_substrate	0.0000	2026-10-21	active	2026-10-21 10:20:48
+=== 7. RECURSOS vinculados (custo horario e preparacao fixa) ===
+1	HML-BASE02	Impressora digital HML	192.4000	0.0000	NULL	1	2026-10-20	active	2026-10-20 14:47:59
+=== 8. USO DE CADA MATERIAL (fichas / versoes / vinculos) ===
+2	HML04B-PAPEL	2	3	3	f28/v1#32(active),f30/v1#35(active),f28/v7#43(draft)
+3	HML04B-ACM	1	1	1	f31/v1#36(active)
+4	HML04B-LED	1	1	1	f32/v1#37(active)
+5	HML04B-ADESIVO	2	3	3	f28/v1#32(active),f33/v1#38(active),f28/v7#43(draft)
+=== 9. USO DO RECURSO 1 e do recurso 9 ===
+1	5	6	6
+=== 10. MARCAS DE TEMPO PARA PROVAR NAO-ESCRITA ===
+materials	5	2026-10-21 10:20:48
+productive_resources	3	2026-10-20 16:15:18
+technical_sheets	6	2026-10-21 16:50:03
+technical_sheet_versions	8	2026-10-21 16:50:03
+technical_sheet_stages	6	2026-10-21 16:40:51
+technical_sheet_stage_materials	8	2026-10-21 16:40:51
+technical_sheet_stage_resources	6	2026-10-21 16:40:51

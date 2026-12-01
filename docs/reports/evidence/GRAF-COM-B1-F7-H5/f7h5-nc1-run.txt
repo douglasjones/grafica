@@ -1,0 +1,2 @@
+NC1: piso do defeito (1792) → 0 linha(s); piso do baseline (1791) → 1 linha(s)
+Asserções: 6/6 · resultado PASS

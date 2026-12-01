@@ -1,0 +1,10 @@
+
+   INFO  Running migrations.  
+
+  2026_11_04_120000_provision_commercial_cost_scopes_navigation [2026-11-16 16:32:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":0,"modules_updated":2,"modules_reactivated":0,"parent_module_created":0} 
+. 30.09ms DONE
+  2026_11_04_120100_provision_commercial_cost_rules_permissions .. 5.33ms DONE
+[2026-11-16 16:32:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":0,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+  2026_11_11_120100_provision_commercial_pricing_policies_permission [2026-11-16 16:32:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-C","modules_reactivated":0,"modules_created":0,"modules_updated":1,"template_rows":0,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+ 6.62ms DONE
+

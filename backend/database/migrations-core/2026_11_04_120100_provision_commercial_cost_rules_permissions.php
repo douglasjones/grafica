@@ -94,11 +94,20 @@ return new class extends Migration
         DB::transaction(function () use (&$counters, &$anomalies): void {
             $parent = DB::table('modules')->where('slug', self::PARENT_SLUG)->first();
 
-            // Sem o agrupador não há pai de onde herdar as flags (P6, no limite).
+            // H2-P02/A1 (FIX-01) — sem o agrupador não há pai de onde herdar as
+            // flags, e **não** existe desfecho silencioso aceitável aqui: depois
+            // do bootstrap de M-A este estado só é alcançável em catálogo
+            // provisionado que perdeu a raiz, e registrar a migration como
+            // aplicada com os dois escopos ausentes é exatamente o defeito que
+            // o contrato proíbe (§3.2). Falha alto, dentro da transação: nada é
+            // escrito e a migration não é registrada.
             if ($parent === null) {
-                $anomalies[] = 'parent_module_absent';
-
-                return;
+                throw new RuntimeException(
+                    'GRAF-COM-B1 (M-B): o catálogo de módulos não contém "' . self::PARENT_SLUG . '" '
+                    . 'e por isso não há pai de onde herdar as flags de ' . implode(' e ', self::SCOPES) . '. '
+                    . 'Aplique antes a migration 2026_11_04_120000 (M-A), que provisiona a raiz '
+                    . '(ver docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md §4.2/P6).'
+                );
             }
 
             if ((int) $parent->level !== self::PARENT_LEVEL) {

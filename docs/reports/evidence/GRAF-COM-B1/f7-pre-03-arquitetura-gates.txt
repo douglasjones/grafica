@@ -1,0 +1,40 @@
+# F7-PRE-03 — gates da arquitetura R7 aplicaveis a F7 (somente leitura)
+# data: 2026-11-13 14:47:37
+# fonte: docs/reports/GRAF-COM-B1-ARQ-02.md
+---
+## §10.3 — linha F7 (gate por fase)
+| **F7** | **Fases anteriores concluídas**, **evidências** produzidas (§13) **e homologação** do Gerente + autorização específica |
+
+## §18 — registro de P-B1-07
+| `P-B1-07` | `B1-P03` | homologação **numérica** no dev depende de material custeado (`E-01`/D-2) | **bloqueia F7** | pedir `E-01` ao Gerente antes de F7 |
+
+## §19 — linha F7 da sequencia
+| **F7** | homologação em navegador | **fases anteriores concluídas + evidências + homologação** + `P-B1-07` (`E-01`) + **autorização específica** | T-HM (5 verificações) + suíte completa verde |
+
+## §19.1 — gates H1/H2/H3
+| Gate | O que homologa | Pré-requisito | Evidência exigida | O que **não** prova |
+| --- | --- | --- | --- | --- |
+| **H1 — motor** | o **mecanismo**: fórmula, arredondamento único, hashes, erros, determinismo e isolamento | **F6-A** implementada + `T-PZ-01…09` verdes com política de **fixture** + `P-B1-21` corrigida | suíte da fase verde, `T-PZ-*` nomeados e teste de arquitetura (`T-PZ-04`) | **não** prova operação: fixture não é configuração real e nenhum gestor criou política |
+| **H2 — custo real** | o cálculo sobre **custo real** do motor, com número conferido contra o envelope de custo | **F5** verde + `E-01`/`P-B1-07` resolvidos (material custeado, sem bloqueio de D-2) | execução real com `cost_snapshot_id` rastreável, `total_price` reproduzido por cálculo manual e `price_hash` estável | **não** prova configuração: o número pode ter sido obtido com política de teste |
+| **H3 — operação** | **configuração humana** completa: criação, versionamento, auditoria e precificação operacional | **F6-B** implementada + **H1** verde + política **real** criada pelo gestor com `commercial.pricing_policies` | `CB1-E15`/`CB1-E16` exercitados por API/navegador com auditoria gravada (`origin`, `user_id`, `company_id`), versão antiga ainda referida por snapshot, `403` de permissão e `deny` de agente | **não** dispensa H2: operação com custo bloqueado não é precificação |
+
+| Regra | Detalhe |
+| --- | --- |
+| Ordem | **H1 → H2 → H3** é a ordem natural, mas **H2** pode rodar antes de H3 quando já existir política real; nenhum gate pode ser **declarado** sem a evidência própria |
+| Fixtures não bastam para H3 | é a `R7-02`: configuração **real** é pré-requisito da homologação **operacional** |
+| Sem H2, sem número oficial | enquanto `E-01`/`P-B1-07` não forem resolvidos, **nenhum** valor de preço pode ser apresentado como homologado |
+| Registro | cada gate entra no relatório da F6 com evidência e data; "**F6 concluída**" exige **os três** |
+
+## §13.8 — verificacoes T-HM
+### 13.8 Homologação em navegador
+
+| ID | Cenário | Evidência |
+| --- | --- | --- |
+| T-HM-01 | abrir item do catálogo → criar configuração → `preview` com dados reais | captura + JSON do roteiro |
+| T-HM-02 | regra de área altera consumo (expectativa derivada da API, não escrita à mão) | JSON comparado |
+| T-HM-03 | bloqueio real do motor (D-2) exibido no caminho comercial | captura do `blockers` |
+| T-HM-04 | zero escrita: contagem de métodos não seguros = só `POST` de login | `unexpectedWrites = 0` |
+| T-HM-05 | `consoleErrors = 0` / `unexpectedApiErrors = 0` | log do roteiro |
+
+**[FATO]** O runner oficial é `infrastructure/tests/run-suites.sh suites` (ambiente MySQL 8.0 exclusivo em Docker, rede `internal`, execução serial por lock). **[RECOMENDAÇÃO]** as evidências de T-HM seguem o padrão das fases anteriores (Chrome headless + CDP, 1600 × 1000, login real, saída em `docs/reports/evidence/GRAF-COM-B1/`).
+

@@ -1,0 +1,53 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: /var/www/html/phpunit.xml
+
+............................................................[2026-11-20 18:21:35] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:21:35] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:35] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.  63 / 486 ( 12%)
+[2026-11-20 18:21:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:36] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-B","anomalies":["no_manager_group"],"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:21:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:36] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:37] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-B","anomalies":["no_manager_group"],"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:37] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":3,"managers_granted":6,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.......[2026-11-20 18:21:39] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:39] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+...[2026-11-20 18:21:40] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:21:40] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:40] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+..[2026-11-20 18:21:40] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-A","anomalies":["parent_module_bootstrapped"],"modules_created":2,"modules_updated":0,"parent_module_created":1} 
+[2026-11-20 18:21:40] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":1} 
+[2026-11-20 18:21:40] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":0,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:40] testing.WARNING: gpros.provision.commercial_navigation_anomaly {"migration":"M-A","anomalies":["parent_module_bootstrapped"],"modules_created":2,"modules_updated":0,"parent_module_created":1} 
+[2026-11-20 18:21:40] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":1} 
+..[2026-11-20 18:21:41] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:41] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":1,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:41] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:41] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:41] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:42] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:21:42] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":0,"managers_total":2,"managers_granted":2,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:42] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:43] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:21:43] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":0,"managers_total":2,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.[2026-11-20 18:21:43] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+.[2026-11-20 18:21:43] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":2,"modules_updated":0,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:43] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":2,"managers_total":2,"managers_granted":4,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+[2026-11-20 18:21:43] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-A","modules_created":0,"modules_updated":2,"modules_reactivated":0,"parent_module_created":0} 
+[2026-11-20 18:21:43] testing.INFO: gpros.provision.commercial_navigation {"migration":"M-B","modules_reactivated":0,"template_rows":0,"managers_total":2,"managers_granted":0,"managers_skipped_no_parent":0,"managers_skipped_foreign_template":0} 
+.................................. 126 / 486 ( 25%)

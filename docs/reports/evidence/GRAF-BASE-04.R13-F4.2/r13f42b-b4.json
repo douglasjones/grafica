@@ -1,0 +1,1376 @@
+{
+  "generatedAt": "2026-10-26T19:00:38.787Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "date": "2026-10-26",
+  "prereq": {
+    "optionsStatus": 200,
+    "catalogItem": {
+      "code": "HML04B-ACM",
+      "unit": "square_meter"
+    },
+    "material": {
+      "code": "HML04B-ACM",
+      "unit": "square_meter"
+    },
+    "resource": {
+      "code": "HML-BASE02",
+      "type": "digital_printing",
+      "fixedSetupCost": "22.7500"
+    },
+    "resourceDetailStatus": 200,
+    "resourceDetail": {
+      "status": "active",
+      "hourlyCost": "192.4000",
+      "fixedSetupCost": "22.7500"
+    },
+    "operation": {
+      "id": 5
+    },
+    "modeCodes": [
+      "stage",
+      "resource",
+      "stage_plus_resource"
+    ],
+    "existingSameCode": 0
+  },
+  "creation": {
+    "status": 201,
+    "message": "Ficha técnica cadastrada com sucesso.",
+    "sheetId": 180,
+    "code": "HML-R13F42-MOD"
+  },
+  "draft": {
+    "status": 200,
+    "baseQuantity": "1.0000",
+    "baseUnit": "square_meter",
+    "versionStatus": "draft",
+    "versionNumber": 1,
+    "versionId": 210,
+    "stages": 0
+  },
+  "draftCost": {
+    "status": 409,
+    "code": "version.not_active",
+    "message": "Somente versões ativas podem ser usadas no cálculo de custo.",
+    "hasData": false
+  },
+  "persisted": {
+    "status": 422,
+    "message": "O recurso está repetido na etapa. (and 5 more errors)",
+    "stages": [],
+    "calculationReady": null,
+    "blockers": []
+  },
+  "activation": {
+    "status": 422,
+    "message": "A versão não está pronta para ser ativada.",
+    "versionStatus": null,
+    "versionStatusLabel": null,
+    "activeVersionId": 210,
+    "activeVersionStatus": "draft",
+    "isEditable": true,
+    "calculationReady": false,
+    "blockers": [
+      "version.no_stages"
+    ],
+    "activatedAt": null
+  },
+  "cases": {
+    "Q1": {
+      "quantity": null,
+      "notChargedSum": "0.0000",
+      "status": 409,
+      "baseQuantity": null,
+      "setupBatches": null,
+      "totals": {
+        "materials": null,
+        "time": null,
+        "setup": null,
+        "setupStage": null,
+        "setupResource": null,
+        "total": null,
+        "unitCost": null
+      },
+      "stages": []
+    },
+    "Q3": {
+      "quantity": null,
+      "notChargedSum": "0.0000",
+      "status": 409,
+      "baseQuantity": null,
+      "setupBatches": null,
+      "totals": {
+        "materials": null,
+        "time": null,
+        "setup": null,
+        "setupStage": null,
+        "setupResource": null,
+        "total": null,
+        "unitCost": null
+      },
+      "stages": []
+    }
+  },
+  "database": {},
+  "apiCalls": [
+    {
+      "method": "GET",
+      "path": "/technical-sheets/options",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?search=HML-R13F42-MOD&per_page=5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/productive-resources/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/technical-sheets",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180/versions/210/cost?quantity=1",
+      "status": 409
+    },
+    {
+      "method": "PUT",
+      "path": "/technical-sheets/180/versions/210",
+      "status": 422
+    },
+    {
+      "method": "PATCH",
+      "path": "/technical-sheets/180/versions/210/status",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180/versions/210/cost?quantity=1",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180/versions/210/cost?quantity=3",
+      "status": 409
+    }
+  ],
+  "aborted": "tela não ficou pronta em /fichas-tecnicas/180?tab=visao-geral&version=210 [passo: B5-UI]",
+  "checks": {
+    "B4-LOGIN": {
+      "title": "Login real na aplicação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "saiu de /login",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": null
+        },
+        {
+          "label": "token da sessão para as chamadas diretas",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "B4-PREREQ": {
+      "title": "Referências da MO existem e o código está livre",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET /technical-sheets/options respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "item de catálogo 4 (HML04B-ACM) listado em m²",
+          "ok": true,
+          "actual": "HML04B-ACM/square_meter",
+          "expected": "HML04B-ACM/square_meter"
+        },
+        {
+          "label": "material 3 (HML04B-ACM) listado em m²",
+          "ok": true,
+          "actual": "HML04B-ACM/square_meter",
+          "expected": "HML04B-ACM/square_meter"
+        },
+        {
+          "label": "recurso 1 (HML-BASE02) listado para a ficha",
+          "ok": true,
+          "actual": "HML-BASE02",
+          "expected": "HML-BASE02"
+        },
+        {
+          "label": "R1 visível em /options: fixed_setup_cost = 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "GET /productive-resources/1 respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "R1 ativo com custo/hora 192,4000 e preparação 22,7500",
+          "ok": true,
+          "actual": "active/192.4000/22.7500",
+          "expected": "active/192.4000/22.7500"
+        },
+        {
+          "label": "operação 5 (da MO) listada",
+          "ok": true,
+          "actual": 5,
+          "expected": 5
+        },
+        {
+          "label": "as 3 modalidades são oferecidas pelo servidor",
+          "ok": true,
+          "actual": "stage,resource,stage_plus_resource",
+          "expected": "stage,resource,stage_plus_resource"
+        },
+        {
+          "label": "rótulos das modalidades vêm do servidor",
+          "ok": true,
+          "actual": "Somente custo da etapa | Somente custo dos recursos | Etapa + recursos",
+          "expected": "Somente custo da etapa | Somente custo dos recursos | Etapa + recursos"
+        },
+        {
+          "label": "código HML-R13F42-MOD ainda não existe",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    "B4-CRIACAO": {
+      "title": "Ficha MO criada em rascunho (POST /technical-sheets)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "POST respondeu 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "ficha criada com id",
+          "ok": true,
+          "actual": 180,
+          "expected": null
+        },
+        {
+          "label": "código devolvido = código enviado",
+          "ok": true,
+          "actual": "HML-R13F42-MOD",
+          "expected": "HML-R13F42-MOD"
+        },
+        {
+          "label": "mensagem de criação do servidor",
+          "ok": true,
+          "actual": "Ficha técnica cadastrada com sucesso.",
+          "expected": null
+        }
+      ]
+    },
+    "B4-RASCUNHO": {
+      "title": "Versão 1 nasce em rascunho, com o lote base declarado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET da ficha respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "versão corrente é a 1",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "versão em rascunho (não ativa)",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        },
+        {
+          "label": "lote base = 1 m²",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": "1.0000"
+        },
+        {
+          "label": "unidade base = square_meter",
+          "ok": true,
+          "actual": "square_meter",
+          "expected": "square_meter"
+        },
+        {
+          "label": "ficha nasce sem etapas",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    "B4-D5": {
+      "title": "Rascunho não é calculável: 409 version.not_active (D-5)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "/cost do rascunho respondeu 409",
+          "ok": true,
+          "actual": 409,
+          "expected": 409
+        },
+        {
+          "label": "código do erro = version.not_active",
+          "ok": true,
+          "actual": "version.not_active",
+          "expected": "version.not_active"
+        },
+        {
+          "label": "nenhum total é devolvido no bloqueio",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        }
+      ]
+    },
+    "B4-ETAPAS": {
+      "title": "As três modalidades ficam gravadas na versão",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "PUT da versão respondeu 200",
+          "ok": false,
+          "actual": 422,
+          "expected": 200
+        },
+        {
+          "label": "versão ficou com 3 etapas",
+          "ok": false,
+          "actual": 0,
+          "expected": 3
+        },
+        {
+          "label": "etapa 1 · modalidade gravada = stage",
+          "ok": false,
+          "actual": null,
+          "expected": "stage"
+        },
+        {
+          "label": "etapa 1 · rótulo do servidor = Somente custo da etapa",
+          "ok": false,
+          "actual": null,
+          "expected": "Somente custo da etapa"
+        },
+        {
+          "label": "etapa 1 · setup_cost = 40",
+          "ok": false,
+          "actual": null,
+          "expected": "40"
+        },
+        {
+          "label": "etapa 1 · preparação 15 min · execução 2.5 min",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "15/2.5"
+        },
+        {
+          "label": "etapa 1 · 1 recurso e 1 material vinculados",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "1/1"
+        },
+        {
+          "label": "etapa 1 · material 1.05 m² · perda 5%",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "1.05/5"
+        },
+        {
+          "label": "etapa 1 · recurso 1 com quantidade 1,0000",
+          "ok": false,
+          "actual": null,
+          "expected": "1.0000"
+        },
+        {
+          "label": "etapa 2 · modalidade gravada = resource",
+          "ok": false,
+          "actual": null,
+          "expected": "resource"
+        },
+        {
+          "label": "etapa 2 · rótulo do servidor = Somente custo dos recursos",
+          "ok": false,
+          "actual": null,
+          "expected": "Somente custo dos recursos"
+        },
+        {
+          "label": "etapa 2 · setup_cost = 60",
+          "ok": false,
+          "actual": null,
+          "expected": "60"
+        },
+        {
+          "label": "etapa 2 · preparação 30 min · execução 45 min",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "30/45"
+        },
+        {
+          "label": "etapa 2 · 1 recurso e 1 material vinculados",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "1/1"
+        },
+        {
+          "label": "etapa 2 · material 1 m² · perda 0%",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "1/0"
+        },
+        {
+          "label": "etapa 2 · recurso 1 com quantidade 1,0000",
+          "ok": false,
+          "actual": null,
+          "expected": "1.0000"
+        },
+        {
+          "label": "etapa 3 · modalidade gravada = stage_plus_resource",
+          "ok": false,
+          "actual": null,
+          "expected": "stage_plus_resource"
+        },
+        {
+          "label": "etapa 3 · rótulo do servidor = Etapa + recursos",
+          "ok": false,
+          "actual": null,
+          "expected": "Etapa + recursos"
+        },
+        {
+          "label": "etapa 3 · setup_cost = 35",
+          "ok": false,
+          "actual": null,
+          "expected": "35"
+        },
+        {
+          "label": "etapa 3 · preparação 25 min · execução 60 min",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "25/60"
+        },
+        {
+          "label": "etapa 3 · 1 recurso e 1 material vinculados",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "1/1"
+        },
+        {
+          "label": "etapa 3 · material 2 m² · perda 0%",
+          "ok": false,
+          "actual": "undefined/undefined",
+          "expected": "2/0"
+        },
+        {
+          "label": "etapa 3 · recurso 1 com quantidade 1,0000",
+          "ok": false,
+          "actual": null,
+          "expected": "1.0000"
+        },
+        {
+          "label": "versão fica apta ao cálculo (sem pendências)",
+          "ok": false,
+          "actual": "null · sem pendências",
+          "expected": "true · sem pendências"
+        }
+      ]
+    },
+    "B4-ATIVACAO": {
+      "title": "Versão ativada pelo fluxo normal e pronta para calcular",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "PATCH de status respondeu 200",
+          "ok": false,
+          "actual": 422,
+          "expected": 200
+        },
+        {
+          "label": "resposta do PATCH traz a versão ativa",
+          "ok": false,
+          "actual": null,
+          "expected": "active"
+        },
+        {
+          "label": "mensagem de ativação do servidor",
+          "ok": true,
+          "actual": "A versão não está pronta para ser ativada.",
+          "expected": null
+        },
+        {
+          "label": "GET da ficha confirma a mesma versão ativa",
+          "ok": true,
+          "actual": 210,
+          "expected": 210
+        },
+        {
+          "label": "versão ativa não é editável (somente leitura)",
+          "ok": false,
+          "actual": true,
+          "expected": false
+        },
+        {
+          "label": "versão ativa apta ao cálculo",
+          "ok": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "label": "sem pendências de cadastro",
+          "ok": false,
+          "actual": 1,
+          "expected": 0
+        },
+        {
+          "label": "data de ativação registrada",
+          "ok": false,
+          "actual": null,
+          "expected": "2026-10-26"
+        }
+      ]
+    },
+    "B4-Q1": {
+      "title": "MO · 1 m² — Etapa A §6.3 (1458.6970)",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "GET /cost respondeu 200",
+          "ok": false,
+          "actual": 409,
+          "expected": 200
+        },
+        {
+          "label": "quantidade devolvida = 1",
+          "ok": false,
+          "actual": null,
+          "expected": "1"
+        },
+        {
+          "label": "lotes que pagam preparação = 1",
+          "ok": false,
+          "actual": null,
+          "expected": 1
+        },
+        {
+          "label": "total da versão = 1458.6970 (Etapa A §6.3)",
+          "ok": false,
+          "actual": null,
+          "expected": "1458.6970"
+        },
+        {
+          "label": "preparação cobrada = 120.5000",
+          "ok": false,
+          "actual": null,
+          "expected": "120.5000"
+        },
+        {
+          "label": "preparação da etapa = 75.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "75.0000"
+        },
+        {
+          "label": "preparação dos recursos = 45.5000",
+          "ok": false,
+          "actual": null,
+          "expected": "45.5000"
+        },
+        {
+          "label": "sem dupla cobrança · setup = etapa + recursos",
+          "ok": false,
+          "actual": "null + null",
+          "expected": null
+        },
+        {
+          "label": "materiais = 769.0136",
+          "ok": false,
+          "actual": null,
+          "expected": "769.0136"
+        },
+        {
+          "label": "tempo = 569.1833",
+          "ok": false,
+          "actual": null,
+          "expected": "569.1833"
+        },
+        {
+          "label": "fora do total = 82.7500 (soma das parcelas informativas)",
+          "ok": false,
+          "actual": "0.0000",
+          "expected": "82.7500"
+        },
+        {
+          "label": "versão calculada tem as 3 etapas",
+          "ok": false,
+          "actual": 0,
+          "expected": 3
+        },
+        {
+          "label": "etapa 1 (stage) · modalidade e rótulo",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "stage · Somente custo da etapa"
+        },
+        {
+          "label": "etapa 1 (stage) · total = 302.7803",
+          "ok": false,
+          "actual": null,
+          "expected": "302.7803"
+        },
+        {
+          "label": "etapa 1 (stage) · materiais = 206.6636",
+          "ok": false,
+          "actual": null,
+          "expected": "206.6636"
+        },
+        {
+          "label": "etapa 1 (stage) · tempo = 56.1167",
+          "ok": false,
+          "actual": null,
+          "expected": "56.1167"
+        },
+        {
+          "label": "etapa 1 (stage) · preparação cobrada = 40.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "40.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · setup declarado = 40.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "40.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · parcela da etapa = 40.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "40.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · parcela dos recursos = 0.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "0.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · lotes da decomposição = 1",
+          "ok": false,
+          "actual": null,
+          "expected": 1
+        },
+        {
+          "label": "etapa 1 (stage) · cobrado na etapa = 40.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "40.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · etapa: 40.0000 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "40.0000 · true"
+        },
+        {
+          "label": "etapa 1 (stage) · etapa por lote = 40.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "40.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · recursos: 22.7500 (informativo)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · false"
+        },
+        {
+          "label": "etapa 1 (stage) · recurso por lote = R$ 22,75 (R1) · 1 recurso",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · 1"
+        },
+        {
+          "label": "etapa 1 (stage) · fora do total = 22.7500",
+          "ok": false,
+          "actual": null,
+          "expected": "22.7500"
+        },
+        {
+          "label": "etapa 1 (stage) · grade do recurso: fixo/período/lote coerentes",
+          "ok": false,
+          "actual": "undefined · undefined · undefined",
+          "expected": "22.7500 · 22.7500 · 22.7500"
+        },
+        {
+          "label": "etapa 1 (stage) · grade do recurso marca informativo",
+          "ok": false,
+          "actual": null,
+          "expected": false
+        },
+        {
+          "label": "etapa 2 (resource) · modalidade e rótulo",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "resource · Somente custo dos recursos"
+        },
+        {
+          "label": "etapa 2 (resource) · total = 450.7000",
+          "ok": false,
+          "actual": null,
+          "expected": "450.7000"
+        },
+        {
+          "label": "etapa 2 (resource) · materiais = 187.4500",
+          "ok": false,
+          "actual": null,
+          "expected": "187.4500"
+        },
+        {
+          "label": "etapa 2 (resource) · tempo = 240.5000",
+          "ok": false,
+          "actual": null,
+          "expected": "240.5000"
+        },
+        {
+          "label": "etapa 2 (resource) · preparação cobrada = 22.7500",
+          "ok": false,
+          "actual": null,
+          "expected": "22.7500"
+        },
+        {
+          "label": "etapa 2 (resource) · setup declarado = 60.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "60.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · parcela da etapa = 0.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "0.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · parcela dos recursos = 22.7500",
+          "ok": false,
+          "actual": null,
+          "expected": "22.7500"
+        },
+        {
+          "label": "etapa 2 (resource) · lotes da decomposição = 1",
+          "ok": false,
+          "actual": null,
+          "expected": 1
+        },
+        {
+          "label": "etapa 2 (resource) · cobrado na etapa = 22.7500",
+          "ok": false,
+          "actual": null,
+          "expected": "22.7500"
+        },
+        {
+          "label": "etapa 2 (resource) · etapa: 60.0000 (informativo)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "60.0000 · false"
+        },
+        {
+          "label": "etapa 2 (resource) · etapa por lote = 60.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "60.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · recursos: 22.7500 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · true"
+        },
+        {
+          "label": "etapa 2 (resource) · recurso por lote = R$ 22,75 (R1) · 1 recurso",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · 1"
+        },
+        {
+          "label": "etapa 2 (resource) · fora do total = 60.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "60.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · grade do recurso: fixo/período/lote coerentes",
+          "ok": false,
+          "actual": "undefined · undefined · undefined",
+          "expected": "22.7500 · 22.7500 · 22.7500"
+        },
+        {
+          "label": "etapa 2 (resource) · grade do recurso marca cobrado",
+          "ok": false,
+          "actual": null,
+          "expected": true
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · modalidade e rótulo",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "stage_plus_resource · Etapa + recursos"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · total = 705.2167",
+          "ok": false,
+          "actual": null,
+          "expected": "705.2167"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · materiais = 374.9000",
+          "ok": false,
+          "actual": null,
+          "expected": "374.9000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · tempo = 272.5667",
+          "ok": false,
+          "actual": null,
+          "expected": "272.5667"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · preparação cobrada = 57.7500",
+          "ok": false,
+          "actual": null,
+          "expected": "57.7500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · setup declarado = 35.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "35.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · parcela da etapa = 35.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "35.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · parcela dos recursos = 22.7500",
+          "ok": false,
+          "actual": null,
+          "expected": "22.7500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · lotes da decomposição = 1",
+          "ok": false,
+          "actual": null,
+          "expected": 1
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · cobrado na etapa = 57.7500",
+          "ok": false,
+          "actual": null,
+          "expected": "57.7500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · etapa: 35.0000 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "35.0000 · true"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · etapa por lote = 35.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "35.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · recursos: 22.7500 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · true"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · recurso por lote = R$ 22,75 (R1) · 1 recurso",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · 1"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · fora do total = 0.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "0.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · grade do recurso: fixo/período/lote coerentes",
+          "ok": false,
+          "actual": "undefined · undefined · undefined",
+          "expected": "22.7500 · 22.7500 · 22.7500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · grade do recurso marca cobrado",
+          "ok": false,
+          "actual": null,
+          "expected": true
+        },
+        {
+          "label": "soma das colunas ≈ total do motor (±0,0002)",
+          "ok": false,
+          "actual": "0.0000",
+          "expected": null
+        }
+      ]
+    },
+    "B4-Q3": {
+      "title": "MO · 3 m² — Etapa A §6.3 (4376.0909)",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "GET /cost respondeu 200",
+          "ok": false,
+          "actual": 409,
+          "expected": 200
+        },
+        {
+          "label": "quantidade devolvida = 3",
+          "ok": false,
+          "actual": null,
+          "expected": "3"
+        },
+        {
+          "label": "lotes que pagam preparação = 3",
+          "ok": false,
+          "actual": null,
+          "expected": 3
+        },
+        {
+          "label": "total da versão = 4376.0909 (Etapa A §6.3)",
+          "ok": false,
+          "actual": null,
+          "expected": "4376.0909"
+        },
+        {
+          "label": "preparação cobrada = 361.5000",
+          "ok": false,
+          "actual": null,
+          "expected": "361.5000"
+        },
+        {
+          "label": "preparação da etapa = 225.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "225.0000"
+        },
+        {
+          "label": "preparação dos recursos = 136.5000",
+          "ok": false,
+          "actual": null,
+          "expected": "136.5000"
+        },
+        {
+          "label": "sem dupla cobrança · setup = etapa + recursos",
+          "ok": false,
+          "actual": "null + null",
+          "expected": null
+        },
+        {
+          "label": "materiais = 2307.0409",
+          "ok": false,
+          "actual": null,
+          "expected": "2307.0409"
+        },
+        {
+          "label": "tempo = 1707.5500",
+          "ok": false,
+          "actual": null,
+          "expected": "1707.5500"
+        },
+        {
+          "label": "fora do total = 248.2500 (soma das parcelas informativas)",
+          "ok": false,
+          "actual": "0.0000",
+          "expected": "248.2500"
+        },
+        {
+          "label": "versão calculada tem as 3 etapas",
+          "ok": false,
+          "actual": 0,
+          "expected": 3
+        },
+        {
+          "label": "etapa 1 (stage) · modalidade e rótulo",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "stage · Somente custo da etapa"
+        },
+        {
+          "label": "etapa 1 (stage) · total = 908.3409",
+          "ok": false,
+          "actual": null,
+          "expected": "908.3409"
+        },
+        {
+          "label": "etapa 1 (stage) · materiais = 619.9909",
+          "ok": false,
+          "actual": null,
+          "expected": "619.9909"
+        },
+        {
+          "label": "etapa 1 (stage) · tempo = 168.3500",
+          "ok": false,
+          "actual": null,
+          "expected": "168.3500"
+        },
+        {
+          "label": "etapa 1 (stage) · preparação cobrada = 120.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "120.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · setup declarado = 40.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "40.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · parcela da etapa = 120.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "120.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · parcela dos recursos = 0.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "0.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · lotes da decomposição = 3",
+          "ok": false,
+          "actual": null,
+          "expected": 3
+        },
+        {
+          "label": "etapa 1 (stage) · cobrado na etapa = 120.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "120.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · etapa: 120.0000 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "120.0000 · true"
+        },
+        {
+          "label": "etapa 1 (stage) · etapa por lote = 40.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "40.0000"
+        },
+        {
+          "label": "etapa 1 (stage) · recursos: 68.2500 (informativo)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "68.2500 · false"
+        },
+        {
+          "label": "etapa 1 (stage) · recurso por lote = R$ 22,75 (R1) · 1 recurso",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · 1"
+        },
+        {
+          "label": "etapa 1 (stage) · fora do total = 68.2500",
+          "ok": false,
+          "actual": null,
+          "expected": "68.2500"
+        },
+        {
+          "label": "etapa 1 (stage) · grade do recurso: fixo/período/lote coerentes",
+          "ok": false,
+          "actual": "undefined · undefined · undefined",
+          "expected": "22.7500 · 22.7500 · 68.2500"
+        },
+        {
+          "label": "etapa 1 (stage) · grade do recurso marca informativo",
+          "ok": false,
+          "actual": null,
+          "expected": false
+        },
+        {
+          "label": "etapa 2 (resource) · modalidade e rótulo",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "resource · Somente custo dos recursos"
+        },
+        {
+          "label": "etapa 2 (resource) · total = 1352.1000",
+          "ok": false,
+          "actual": null,
+          "expected": "1352.1000"
+        },
+        {
+          "label": "etapa 2 (resource) · materiais = 562.3500",
+          "ok": false,
+          "actual": null,
+          "expected": "562.3500"
+        },
+        {
+          "label": "etapa 2 (resource) · tempo = 721.5000",
+          "ok": false,
+          "actual": null,
+          "expected": "721.5000"
+        },
+        {
+          "label": "etapa 2 (resource) · preparação cobrada = 68.2500",
+          "ok": false,
+          "actual": null,
+          "expected": "68.2500"
+        },
+        {
+          "label": "etapa 2 (resource) · setup declarado = 60.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "60.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · parcela da etapa = 0.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "0.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · parcela dos recursos = 68.2500",
+          "ok": false,
+          "actual": null,
+          "expected": "68.2500"
+        },
+        {
+          "label": "etapa 2 (resource) · lotes da decomposição = 3",
+          "ok": false,
+          "actual": null,
+          "expected": 3
+        },
+        {
+          "label": "etapa 2 (resource) · cobrado na etapa = 68.2500",
+          "ok": false,
+          "actual": null,
+          "expected": "68.2500"
+        },
+        {
+          "label": "etapa 2 (resource) · etapa: 180.0000 (informativo)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "180.0000 · false"
+        },
+        {
+          "label": "etapa 2 (resource) · etapa por lote = 60.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "60.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · recursos: 68.2500 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "68.2500 · true"
+        },
+        {
+          "label": "etapa 2 (resource) · recurso por lote = R$ 22,75 (R1) · 1 recurso",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · 1"
+        },
+        {
+          "label": "etapa 2 (resource) · fora do total = 180.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "180.0000"
+        },
+        {
+          "label": "etapa 2 (resource) · grade do recurso: fixo/período/lote coerentes",
+          "ok": false,
+          "actual": "undefined · undefined · undefined",
+          "expected": "22.7500 · 22.7500 · 68.2500"
+        },
+        {
+          "label": "etapa 2 (resource) · grade do recurso marca cobrado",
+          "ok": false,
+          "actual": null,
+          "expected": true
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · modalidade e rótulo",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "stage_plus_resource · Etapa + recursos"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · total = 2115.6500",
+          "ok": false,
+          "actual": null,
+          "expected": "2115.6500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · materiais = 1124.7000",
+          "ok": false,
+          "actual": null,
+          "expected": "1124.7000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · tempo = 817.7000",
+          "ok": false,
+          "actual": null,
+          "expected": "817.7000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · preparação cobrada = 173.2500",
+          "ok": false,
+          "actual": null,
+          "expected": "173.2500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · setup declarado = 35.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "35.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · parcela da etapa = 105.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "105.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · parcela dos recursos = 68.2500",
+          "ok": false,
+          "actual": null,
+          "expected": "68.2500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · lotes da decomposição = 3",
+          "ok": false,
+          "actual": null,
+          "expected": 3
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · cobrado na etapa = 173.2500",
+          "ok": false,
+          "actual": null,
+          "expected": "173.2500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · etapa: 105.0000 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "105.0000 · true"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · etapa por lote = 35.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "35.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · recursos: 68.2500 (cobrado)",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "68.2500 · true"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · recurso por lote = R$ 22,75 (R1) · 1 recurso",
+          "ok": false,
+          "actual": "undefined · undefined",
+          "expected": "22.7500 · 1"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · fora do total = 0.0000",
+          "ok": false,
+          "actual": null,
+          "expected": "0.0000"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · grade do recurso: fixo/período/lote coerentes",
+          "ok": false,
+          "actual": "undefined · undefined · undefined",
+          "expected": "22.7500 · 22.7500 · 68.2500"
+        },
+        {
+          "label": "etapa 3 (stage_plus_resource) · grade do recurso marca cobrado",
+          "ok": false,
+          "actual": null,
+          "expected": true
+        },
+        {
+          "label": "soma das colunas ≈ total do motor (±0,0002)",
+          "ok": false,
+          "actual": "0.0000",
+          "expected": null
+        }
+      ]
+    },
+    "B4-ABORTO": {
+      "title": "Roteiro interrompido",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "erro durante a execução",
+          "ok": false,
+          "actual": "tela não ficou pronta em /fichas-tecnicas/180?tab=visao-geral&version=210 [passo: B5-UI]",
+          "expected": null
+        }
+      ]
+    }
+  },
+  "summary": {
+    "checks": 10,
+    "checksPassed": 5,
+    "assertions": 28,
+    "assertionsFailed": 159
+  },
+  "writes": [
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "payload": "{\"email\":\"admin@gpros-grafica.test\",\"password\":\"***REDACTED***\",\"company_id\":1}",
+      "status": 200
+    }
+  ],
+  "apiErrors": [],
+  "consoleErrors": [],
+  "screenshots": []
+}

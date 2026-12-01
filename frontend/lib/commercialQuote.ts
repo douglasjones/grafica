@@ -1,0 +1,1029 @@
+/**
+ * SPEC GRAF-COM-B2-ORC-02 — núcleo **puro** da tela de orçamento comercial.
+ *
+ * Espelha exclusivamente o contrato `GRAF-COM-B2-ORC-01`:
+ *
+ * | Rota | Operação | Resposta |
+ * | --- | --- | --- |
+ * | `POST /api/v1/commercial/quotes` | abre o rascunho | `201 {data, message}` |
+ * | `GET /api/v1/commercial/quotes/{id}` | lê o rascunho e as linhas | `200 {data}` |
+ * | `POST /api/v1/commercial/quotes/{id}/items` | inclui a linha | `201 {data:{quote,item},message}` |
+ *
+ * Nada aqui calcula preço, markup ou total: os valores são lidos do envelope e
+ * apenas **formatados** para pt-BR. Este arquivo não importa React nem os
+ * serviços (por isso roda em `node --test`), e é a única fonte de regra de
+ * formulário da tela: validação de quantidade espelhando o `Request`, leitura do
+ * `200`/`201`/`403`/`404`/`409`/`422` e vocabulário pt-BR.
+ *
+ * O **custo** da linha não vem do ORC-01 (a linha publica `cost_hash`, não o
+ * valor): a tela lê o snapshot congelado já existente em
+ * `GET /api/v1/commercial/cost-snapshots/{id}`, apontado por
+ * `quote_item_cost_snapshot_id`. Nenhuma fórmula é aplicada — o valor exibido é
+ * `result.totals` do envelope do motor, como veio.
+ */
+
+/* ---------------------------------------------------------------------------
+ * Tipos do contrato (`QuotePresenter::toArray` / `itemToArray`)
+ * ------------------------------------------------------------------------ */
+
+/** Linha com os valores **congelados** (`QuotePresenter::itemToArray`). */
+export interface CommercialQuoteItem {
+  id: number
+  catalog_item_id: number
+  quote_item_configuration_id: number
+  quote_item_cost_snapshot_id: number
+  quote_item_price_snapshot_id: number
+  /** Escala do snapshot de custo (`decimal(12,4)`), como string. */
+  quantity: string | null
+  cost_hash: string | null
+  price_hash: string | null
+  pricing_policy_version_id: number | null
+  markup_percent: string | null
+  markup_source: string | null
+  total_price: string | null
+  unit_price: string | null
+  commercial_unit_price: string | null
+  /**
+   * `D-AUD-11` — quando o custo foi congelado e quando custo/preço foram
+   * calculados, como o servidor publicou (ISO). A tela só formata: sem elas um
+   * rascunho antigo exibe preço sobre custo velho com a mesma aparência de um
+   * cálculo de hoje.
+   */
+  cost_created_at: string | null
+  cost_calculated_at: string | null
+  price_calculated_at: string | null
+}
+
+/** Cabeçalho com as linhas (`QuotePresenter::toArray`). */
+export interface CommercialQuote {
+  id: number
+  customer_id: number | null
+  status: string
+  currency: string
+  subtotal: string
+  total: string
+  created_at: string | null
+  updated_at: string | null
+  items: CommercialQuoteItem[]
+}
+
+/** As quatro chaves aceitas por `POST /quotes/{id}/items`. */
+export interface CommercialQuoteItemPayload {
+  quote_item_configuration_id: number
+  catalog_item_id: number
+  quantity: string
+  pricing_policy_version_id?: number
+}
+
+/**
+ * Resumo da **listagem** (`QuotePresenter::toSummaryArray`).
+ *
+ * Não traz linhas: a grade lista cabeçalhos e o detalhe é carregado só ao
+ * "Continuar". `customer_name` é `null` quando não há cliente vinculado.
+ */
+export interface CommercialQuoteSummary {
+  id: number
+  customer_id: number | null
+  customer_name: string | null
+  status: string
+  currency: string
+  item_count: number
+  subtotal: string
+  total: string
+  created_at: string | null
+  updated_at: string | null
+}
+
+export interface CommercialQuoteListMeta {
+  current_page: number
+  per_page: number
+  total: number
+  last_page: number
+}
+
+export interface CommercialQuoteListResult {
+  data: CommercialQuoteSummary[]
+  meta: CommercialQuoteListMeta
+}
+
+/** Bloqueio do motor de custo, como o envelope publica (§5.4). */
+export interface CommercialQuoteBlocker {
+  code: string
+  message: string
+  path: string
+}
+
+/** `cost` da **prévia** (`POST /quotes/preview`) — nada é congelado. */
+export interface CommercialQuotePreviewCost {
+  ready: boolean
+  status: string
+  blockers: CommercialQuoteBlocker[]
+  total: string | null
+  unit_cost: string | null
+  calculated_at: string | null
+}
+
+/**
+ * `price` da prévia. `price` é `null` quando o custo está bloqueado; os campos
+ * espelham `PriceResult` **sem** `price_hash`/`policy_hash`: hash é prova de
+ * registro e a prévia não é registro.
+ */
+export interface CommercialQuotePreviewPrice {
+  pricing_policy_version_id: number
+  pricing_policy_version: number | null
+  markup_percent: string | null
+  markup_source: string | null
+  total_price: string | null
+  unit_price: string | null
+  commercial_unit_price: string | null
+  base_quantity: string | null
+  base_unit: string | null
+  commercial_factor: string | null
+  currency: string | null
+}
+
+/** Envelope de `POST /quotes/preview` (`QuoteItemPreviewService`). */
+export interface CommercialQuotePreview {
+  configuration_id: number
+  catalog_item_id: number
+  technical_sheet_id: number | null
+  technical_sheet_version_id: number | null
+  quantity: string | null
+  persisted: boolean
+  cost: CommercialQuotePreviewCost
+  price: CommercialQuotePreviewPrice | null
+}
+
+/** Custo lido do snapshot congelado — só os dois totais de §3.9. */
+export interface CommercialQuoteCost {
+  /** `result.totals.total` — custo do lote informado. */
+  total: string | null
+  /** `result.totals.unit_cost` — custo por unidade. */
+  unit_cost: string | null
+}
+
+/** Falha HTTP lida do envelope (§11.3): a causa não é traduzida. */
+export interface QuoteErrorInfo {
+  status: number | null
+  code: string | null
+  message: string
+  /** Campos ancorados em `errors.<campo>`. */
+  errorFields: string[]
+  isForbidden: boolean
+  isNotFound: boolean
+  isConflict: boolean
+  isValidation: boolean
+}
+
+/* ---------------------------------------------------------------------------
+ * Leitura dos envelopes
+ * ------------------------------------------------------------------------ */
+
+const asRecord = (value: unknown): Record<string, unknown> | null =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null
+
+const asString = (value: unknown): string | null =>
+  typeof value === 'string' ? value : typeof value === 'number' ? String(value) : null
+
+const asNumber = (value: unknown): number | null => {
+  if (typeof value === 'number' && Number.isFinite(value)) return value
+
+  if (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value))) {
+    return Number(value)
+  }
+
+  return null
+}
+
+const positiveId = (value: unknown): number | null => {
+  const parsed = asNumber(value)
+
+  return parsed !== null && Number.isInteger(parsed) && parsed > 0 ? parsed : null
+}
+
+/**
+ * Um item do envelope, ou `null` quando o registro não é identificável.
+ *
+ * Os ids que a tela usa para agir (`catalog_item_id`,
+ * `quote_item_configuration_id`, `quote_item_cost_snapshot_id`) são
+ * obrigatórios: sem eles a linha não é exibível como dado do contrato.
+ */
+export const readCommercialQuoteItem = (payload: unknown): CommercialQuoteItem | null => {
+  const record = asRecord(payload)
+
+  if (record === null) return null
+
+  const id = positiveId(record.id)
+  const catalogItemId = positiveId(record.catalog_item_id)
+  const configurationId = positiveId(record.quote_item_configuration_id)
+  const costSnapshotId = positiveId(record.quote_item_cost_snapshot_id)
+  const priceSnapshotId = positiveId(record.quote_item_price_snapshot_id)
+
+  if (
+    id === null ||
+    catalogItemId === null ||
+    configurationId === null ||
+    costSnapshotId === null ||
+    priceSnapshotId === null
+  ) {
+    return null
+  }
+
+  return {
+    id,
+    catalog_item_id: catalogItemId,
+    quote_item_configuration_id: configurationId,
+    quote_item_cost_snapshot_id: costSnapshotId,
+    quote_item_price_snapshot_id: priceSnapshotId,
+    quantity: asString(record.quantity),
+    cost_hash: asString(record.cost_hash),
+    price_hash: asString(record.price_hash),
+    pricing_policy_version_id: positiveId(record.pricing_policy_version_id),
+    markup_percent: asString(record.markup_percent),
+    markup_source: asString(record.markup_source),
+    total_price: asString(record.total_price),
+    unit_price: asString(record.unit_price),
+    commercial_unit_price: asString(record.commercial_unit_price),
+    cost_created_at: asString(record.cost_created_at),
+    cost_calculated_at: asString(record.cost_calculated_at),
+    price_calculated_at: asString(record.price_calculated_at),
+  }
+}
+
+/**
+ * O orçamento, ou `null` quando o envelope não traz um registro identificável.
+ *
+ * `status` e `currency` vêm do servidor como estão: a tela não presume `draft`
+ * nem `BRL` — ela exibe o que a API publicou (esta etapa só produz esses dois
+ * valores, mas quem afirma isso é o backend).
+ */
+export const readCommercialQuote = (payload: unknown): CommercialQuote | null => {
+  const record = asRecord(payload)
+
+  if (record === null) return null
+
+  const id = positiveId(record.id)
+  const status = asString(record.status)
+  const currency = asString(record.currency)
+
+  if (id === null || status === null || currency === null) return null
+
+  const items = Array.isArray(record.items)
+    ? record.items.reduce<CommercialQuoteItem[]>((rows, entry) => {
+        const item = readCommercialQuoteItem(entry)
+
+        if (item !== null) rows.push(item)
+
+        return rows
+      }, [])
+    : []
+
+  return {
+    id,
+    customer_id: positiveId(record.customer_id),
+    status,
+    currency,
+    subtotal: asString(record.subtotal) ?? '0.00',
+    total: asString(record.total) ?? '0.00',
+    created_at: asString(record.created_at),
+    updated_at: asString(record.updated_at),
+    items,
+  }
+}
+
+/**
+ * `201` de `POST /quotes/{id}/items`: **dois** recursos (`quote` + `item`).
+ *
+ * Exige os dois — devolver só o orçamento deixaria a tela sem a linha recém
+ * criada, e devolver só a linha não atualizaria os totais do cabeçalho.
+ */
+export const readCommercialQuoteItemWrite = (
+  payload: unknown,
+): { quote: CommercialQuote; item: CommercialQuoteItem } | null => {
+  const record = asRecord(payload)
+
+  if (record === null) return null
+
+  const quote = readCommercialQuote(record.quote)
+  const item = readCommercialQuoteItem(record.item)
+
+  if (quote === null || item === null) return null
+
+  return { quote, item }
+}
+
+/**
+ * Resumo da listagem, ou `null` quando o registro não é identificável.
+ *
+ * `item_count` e o dinheiro vêm do servidor como estão; um envelope sem eles
+ * não vira `0` silencioso — a linha é descartada da grade.
+ */
+export const readCommercialQuoteSummary = (payload: unknown): CommercialQuoteSummary | null => {
+  const record = asRecord(payload)
+
+  if (record === null) return null
+
+  const id = positiveId(record.id)
+  const status = asString(record.status)
+  const currency = asString(record.currency)
+  const itemCount = asNumber(record.item_count)
+
+  if (id === null || status === null || currency === null || itemCount === null) return null
+
+  return {
+    id,
+    customer_id: positiveId(record.customer_id),
+    customer_name: asString(record.customer_name),
+    status,
+    currency,
+    item_count: itemCount,
+    subtotal: asString(record.subtotal) ?? '0.00',
+    total: asString(record.total) ?? '0.00',
+    created_at: asString(record.created_at),
+    updated_at: asString(record.updated_at),
+  }
+}
+
+/** `GET /quotes` — `{ data: resumos, meta }`. */
+export const readCommercialQuoteList = (payload: unknown): CommercialQuoteListResult => {
+  const record = asRecord(payload)
+  const rows = Array.isArray(record?.data)
+    ? record.data.reduce<CommercialQuoteSummary[]>((list, entry) => {
+        const summary = readCommercialQuoteSummary(entry)
+
+        if (summary !== null) list.push(summary)
+
+        return list
+      }, [])
+    : []
+
+  const meta = asRecord(record?.meta)
+
+  return {
+    data: rows,
+    meta: {
+      current_page: asNumber(meta?.current_page) ?? 1,
+      per_page: asNumber(meta?.per_page) ?? rows.length,
+      total: asNumber(meta?.total) ?? rows.length,
+      last_page: asNumber(meta?.last_page) ?? 1,
+    },
+  }
+}
+
+/**
+ * `POST /quotes/preview` — custo e preço **sem** gravação.
+ *
+ * `price` é lido como está: `null` quando o custo está bloqueado. A tela nunca
+ * deriva preço de `cost` — se o servidor não formou preço, não há preço a
+ * mostrar.
+ */
+export const readCommercialQuotePreview = (payload: unknown): CommercialQuotePreview | null => {
+  const record = asRecord(payload)
+  const cost = asRecord(record?.cost)
+
+  if (record === null || cost === null) return null
+
+  const configurationId = positiveId(record.configuration_id)
+  const catalogItemId = positiveId(record.catalog_item_id)
+
+  if (configurationId === null || catalogItemId === null) return null
+
+  const blockers = Array.isArray(cost.blockers)
+    ? cost.blockers.reduce<CommercialQuoteBlocker[]>((list, entry) => {
+        const blocker = asRecord(entry)
+        const code = asString(blocker?.code)
+        const message = asString(blocker?.message)
+
+        if (code !== null && message !== null) {
+          list.push({ code, message, path: asString(blocker?.path) ?? '' })
+        }
+
+        return list
+      }, [])
+    : []
+
+  const price = asRecord(record.price)
+
+  return {
+    configuration_id: configurationId,
+    catalog_item_id: catalogItemId,
+    technical_sheet_id: positiveId(record.technical_sheet_id),
+    technical_sheet_version_id: positiveId(record.technical_sheet_version_id),
+    quantity: asString(record.quantity),
+    persisted: record.persisted === true,
+    cost: {
+      ready: cost.ready === true,
+      status: asString(cost.status) ?? '',
+      blockers,
+      total: asString(cost.total),
+      unit_cost: asString(cost.unit_cost),
+      calculated_at: asString(cost.calculated_at),
+    },
+    price:
+      price === null
+        ? null
+        : {
+            pricing_policy_version_id: positiveId(price.pricing_policy_version_id) ?? 0,
+            pricing_policy_version: asNumber(price.pricing_policy_version),
+            markup_percent: asString(price.markup_percent),
+            markup_source: asString(price.markup_source),
+            total_price: asString(price.total_price),
+            unit_price: asString(price.unit_price),
+            commercial_unit_price: asString(price.commercial_unit_price),
+            base_quantity: asString(price.base_quantity),
+            base_unit: asString(price.base_unit),
+            commercial_factor: asString(price.commercial_factor),
+            currency: asString(price.currency),
+          },
+  }
+}
+
+/**
+ * `DELETE /quotes/{id}/items/{item}` — `{ quote, removed_item_id }`.
+ *
+ * O cabeçalho que volta é o **recalculado pelo servidor**: a tela adota os
+ * totais em vez de subtrair por conta própria.
+ */
+export const readCommercialQuoteItemRemoval = (
+  payload: unknown,
+): { quote: CommercialQuote; removed_item_id: number } | null => {
+  const record = asRecord(payload)
+
+  if (record === null) return null
+
+  const quote = readCommercialQuote(record.quote)
+  const removedId = positiveId(record.removed_item_id)
+
+  if (quote === null || removedId === null) return null
+
+  return { quote, removed_item_id: removedId }
+}
+
+/**
+ * `result.totals` do snapshot (envelope do motor, §3.9) — só os dois totais.
+ *
+ * Snapshot com `result` nulo (bloqueio de custo D-2) devolve os dois campos em
+ * `null`: a tela mostra `—` em vez de inventar zero.
+ */
+export const readQuoteCost = (payload: unknown): CommercialQuoteCost => {
+  const record = asRecord(payload)
+  const result = asRecord(record?.result)
+  const totals = asRecord(result?.totals)
+
+  return {
+    total: asString(totals?.total),
+    unit_cost: asString(totals?.unit_cost),
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Formatação pt-BR (apresentação, nunca recálculo)
+ * ------------------------------------------------------------------------ */
+
+/** Valor ausente ou ilegível — nunca `0`. */
+export const QUOTE_EMPTY_VALUE = '—'
+
+const decimalFormatter = (minimumFractionDigits: number, maximumFractionDigits: number) =>
+  new Intl.NumberFormat('pt-BR', { minimumFractionDigits, maximumFractionDigits })
+
+const formatDecimal = (
+  value: string | number | null | undefined,
+  minimumFractionDigits: number,
+  maximumFractionDigits: number,
+): string => {
+  if (value === null || value === undefined || value === '') return QUOTE_EMPTY_VALUE
+
+  const parsed = typeof value === 'number' ? value : Number(value)
+
+  if (!Number.isFinite(parsed)) return String(value)
+
+  return decimalFormatter(minimumFractionDigits, maximumFractionDigits).format(parsed)
+}
+
+/** Dinheiro de 2 casas (`total_price`, `subtotal`, `total`). */
+export const formatQuoteMoney = (value: string | number | null | undefined): string => {
+  const formatted = formatDecimal(value, 2, 2)
+
+  return formatted === QUOTE_EMPTY_VALUE ? formatted : `R$ ${formatted}`
+}
+
+/**
+ * Preço unitário com a escala do contrato (`decimal(16,6)`): não é arredondado
+ * para 2 casas, porque o valor publicado é o que vale.
+ */
+export const formatQuoteUnitPrice = (value: string | number | null | undefined): string => {
+  const formatted = formatDecimal(value, 2, 6)
+
+  return formatted === QUOTE_EMPTY_VALUE ? formatted : `R$ ${formatted}`
+}
+
+/** Markup publicado (`decimal(9,4)`) em percentual legível: `12.5000` → `12,5%`. */
+export const formatQuoteMarkup = (value: string | number | null | undefined): string => {
+  const formatted = formatDecimal(value, 0, 4)
+
+  return formatted === QUOTE_EMPTY_VALUE ? formatted : `${formatted}%`
+}
+
+/** Quantidade na escala do snapshot (`decimal(12,4)`): `1000.0000` → `1.000`. */
+export const formatQuoteQuantity = (value: string | number | null | undefined): string =>
+  formatDecimal(value, 0, 4)
+
+/** `created_at`/`updated_at` (ISO) → data/hora local pt-BR. */
+export const formatQuoteInstant = (value: string | null | undefined): string => {
+  if (!value) return QUOTE_EMPTY_VALUE
+
+  const parsed = new Date(value)
+
+  if (Number.isNaN(parsed.getTime())) return QUOTE_EMPTY_VALUE
+
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(parsed)
+}
+
+/** Data (sem hora) do congelamento — `D-AUD-11`. */
+export const formatQuoteDate = (value: string | null | undefined): string => {
+  if (!value) return QUOTE_EMPTY_VALUE
+
+  const parsed = new Date(value)
+
+  if (Number.isNaN(parsed.getTime())) return QUOTE_EMPTY_VALUE
+
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(parsed)
+}
+
+/**
+ * Rótulo de situação. `draft` e `discarded` são os estados desta fase; qualquer
+ * outro valor vem **cru** — a tela não inventa nome para estado que o backend
+ * não publica.
+ */
+export const quoteStatusLabel = (status: string | null | undefined): string => {
+  if (status === null || status === undefined || status === '') return QUOTE_EMPTY_VALUE
+
+  if (status === QUOTE_STATUS_DRAFT) return QUOTE_STATUS_DRAFT_LABEL
+  if (status === QUOTE_STATUS_DISCARDED) return QUOTE_STATUS_DISCARDED_LABEL
+
+  return status
+}
+
+/**
+ * Origem do markup aplicado (`PriceResult::markupSource`), sem inferência.
+ *
+ * `item_override` e `policy_default` são os dois valores do motor; qualquer
+ * outro vem cru, porque adivinhar a origem é justamente o que a tela não pode
+ * fazer (`P-UX-2`).
+ */
+export const markupSourceLabel = (source: string | null | undefined): string => {
+  if (source === null || source === undefined || source === '') return QUOTE_EMPTY_VALUE
+
+  if (source === 'item_override') return QUOTE_MARKUP_SOURCE_ITEM
+  if (source === 'policy_default') return QUOTE_MARKUP_SOURCE_POLICY
+
+  return source
+}
+
+/* ---------------------------------------------------------------------------
+ * Validação de formulário (espelho do `Request`)
+ * ------------------------------------------------------------------------ */
+
+/**
+ * Espelho de `StoreQuoteItemRequest`: `^\d{1,10}(\.\d{1,4})?$` e `gt:0`.
+ *
+ * Sem isso a tela mandaria um corpo que a camada 1 recusa — e a mensagem viria
+ * depois de uma requisição perdida.
+ */
+export const QUOTE_QUANTITY_PATTERN = /^\d{1,10}(\.\d{1,4})?$/
+
+export interface QuoteQuantityResult {
+  value: string | null
+  error: string | null
+}
+
+/**
+ * Normaliza a vírgula do teclado pt-BR e valida antes de chamar a API.
+ *
+ * As mensagens repetem as regras do `Request` (`required`, `regex`, `gt`), para
+ * a tela não inventar texto próprio para a mesma regra.
+ */
+export const quoteQuantityFromInput = (input: string): QuoteQuantityResult => {
+  const trimmed = String(input ?? '').trim()
+
+  if (trimmed === '') {
+    return { value: null, error: QUOTE_ITEM_QUANTITY_REQUIRED }
+  }
+
+  const normalized = trimmed.replace(/\s+/g, '').replace(',', '.')
+
+  if (!QUOTE_QUANTITY_PATTERN.test(normalized)) {
+    return { value: null, error: QUOTE_ITEM_QUANTITY_INVALID }
+  }
+
+  if (Number(normalized) <= 0) {
+    return { value: null, error: QUOTE_ITEM_QUANTITY_ZERO }
+  }
+
+  return { value: normalized, error: null }
+}
+
+/** Identificação interna de consulta: inteiro positivo. */
+export const parseQuoteIdInput = (input: string): { value: number | null; error: string | null } => {
+  const trimmed = String(input ?? '').trim()
+
+  if (trimmed === '') {
+    return { value: null, error: QUOTE_LOOKUP_REQUIRED }
+  }
+
+  if (!/^\d{1,10}$/.test(trimmed) || Number(trimmed) <= 0) {
+    return { value: null, error: QUOTE_LOOKUP_INVALID }
+  }
+
+  return { value: Number(trimmed), error: null }
+}
+
+/**
+ * Corpo de `POST /quotes/{id}/items` — **exatamente** as quatro chaves aceitas.
+ *
+ * `pricing_policy_version_id` só entra quando escolhida: mandar `null` explícito
+ * seria enviar um campo que o contrato trata como ausente, e a política é
+ * obrigatória de fato na precificação (`422 pricing.policy_missing`).
+ */
+export const buildQuoteItemPayload = (params: {
+  configurationId: number
+  catalogItemId: number
+  quantity: string
+  pricingPolicyVersionId: number | null
+}): CommercialQuoteItemPayload => {
+  const payload: CommercialQuoteItemPayload = {
+    quote_item_configuration_id: params.configurationId,
+    catalog_item_id: params.catalogItemId,
+    quantity: params.quantity,
+  }
+
+  if (params.pricingPolicyVersionId !== null) {
+    payload.pricing_policy_version_id = params.pricingPolicyVersionId
+  }
+
+  return payload
+}
+
+/* ---------------------------------------------------------------------------
+ * Leitura do erro HTTP
+ * ------------------------------------------------------------------------ */
+
+/**
+ * Lê `status`, `code`, `message` e `errors.<campo>` do envelope de erro.
+ *
+ * `409` aqui é `quote.not_draft` (o rascunho deixou de aceitar itens) e `422`
+ * cobre `quote.*`, `pricing.*` e os campos de configuração. A tela não traduz
+ * causa: mostra a mensagem do servidor e o `code` quando existir.
+ */
+export const describeQuoteError = (error: unknown, fallback: string): QuoteErrorInfo => {
+  const response = asRecord(asRecord(error)?.response)
+  const data = asRecord(response?.data)
+  const status = asNumber(response?.status)
+  const code = asString(data?.code)
+  const message = asString(data?.message)
+  const errors = asRecord(data?.errors)
+
+  return {
+    status,
+    code,
+    message: message !== null && message.trim() !== '' ? message : fallback,
+    errorFields: errors === null ? [] : Object.keys(errors),
+    isForbidden: status === 403,
+    isNotFound: status === 404,
+    isConflict: status === 409,
+    isValidation: status === 422,
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Vocabulário da tela
+ * ------------------------------------------------------------------------ */
+
+export const QUOTE_BREADCRUMB = 'Comercial / Orçamentos'
+
+export const QUOTE_PAGE_TITLE = 'Orçamentos'
+
+export const QUOTE_PAGE_SUBTITLE =
+  'Abra o rascunho, inclua itens configurados e consulte os valores congelados pelo servidor.'
+
+/** Estado único desta etapa: a tela não oferece mudança de situação. */
+export const QUOTE_STATUS_DRAFT_LABEL = 'Rascunho'
+
+/**
+ * Valores de `status` que o orçamento publica (`Quote::STATUSES`).
+ *
+ * A tela compara com a constante em vez de repetir o literal: estado novo no
+ * backend aparece como valor cru na grade, sem a tela fingir que conhece.
+ */
+export const QUOTE_STATUS_DRAFT = 'draft'
+export const QUOTE_STATUS_DISCARDED = 'discarded'
+
+export const QUOTE_DRAFT_NOTE =
+  'Esta etapa trabalha apenas com rascunho: sem desconto, vigência, numeração comercial ou aprovação.'
+
+export const QUOTE_CURRENCY_NOTE =
+  'Moeda BRL. Custo, preço e totais vêm do backend; nada é recalculado nesta tela.'
+
+export const QUOTE_INTERNAL_ID_LABEL = 'Identificação interna'
+
+export const QUOTE_INTERNAL_ID_NOTE =
+  'Sem número comercial nesta etapa: a identificação do orçamento é o registro interno.'
+
+export const QUOTE_LOADING_DESCRIPTION = 'Carregando o orçamento e os itens.'
+
+export const QUOTE_RETRY_LABEL = 'Tentar novamente'
+
+export const QUOTE_DISMISS_LABEL = 'Ocultar aviso'
+
+export const QUOTE_RESTRICTED_TITLE = 'Acesso restrito a orçamentos'
+
+export const QUOTE_RESTRICTED_TEXT =
+  'Seu perfil não tem permissão de orçamento comercial nesta empresa.'
+
+export const QUOTE_RESTRICTED_OWNER = 'Fale com o gestor para solicitar a liberação do escopo.'
+
+export const QUOTE_RESTRICTED_HELP =
+  'Nenhum orçamento é exibido enquanto a permissão não existir: consultar dado comercial exige o escopo.'
+
+export const QUOTE_BACK_LABEL = 'Voltar ao catálogo'
+
+export const QUOTE_OPEN_TITLE = 'Abrir orçamento'
+
+export const QUOTE_OPEN_TEXT =
+  'O rascunho nasce vazio, com total zero, moeda BRL e situação de rascunho.'
+
+export const QUOTE_OPEN_SUBMIT = 'Abrir rascunho'
+
+export const QUOTE_OPENING = 'Abrindo...'
+
+export const QUOTE_OPEN_ERROR = 'Não foi possível abrir o orçamento.'
+
+export const QUOTE_CUSTOMER_LABEL = 'Cliente'
+
+export const QUOTE_CUSTOMER_NONE = 'Sem cliente definido'
+
+export const QUOTE_CUSTOMER_HINT =
+  'O cliente é opcional: a composição pode começar antes do cadastro e o vínculo não bloqueia o rascunho.'
+
+export const QUOTE_CUSTOMER_LOADING = 'Carregando clientes...'
+
+export const QUOTE_CUSTOMER_UNAVAILABLE =
+  'Lista de clientes indisponível. O rascunho pode ser aberto sem cliente.'
+
+export const QUOTE_LOOKUP_TITLE = 'Consultar orçamento salvo'
+
+export const QUOTE_LOOKUP_TEXT =
+  'Informe a identificação interna para carregar o cabeçalho, os itens e os valores congelados.'
+
+export const QUOTE_LOOKUP_LABEL = 'Identificação interna'
+
+export const QUOTE_LOOKUP_PLACEHOLDER = 'Ex.: 12'
+
+export const QUOTE_LOOKUP_SUBMIT = 'Consultar'
+
+export const QUOTE_LOOKING_UP = 'Consultando...'
+
+export const QUOTE_LOOKUP_REQUIRED = 'Informe a identificação interna do orçamento.'
+
+export const QUOTE_LOOKUP_INVALID = 'A identificação interna é um número inteiro maior que zero.'
+
+export const QUOTE_LOOKUP_ERROR = 'Não foi possível consultar o orçamento.'
+
+export const QUOTE_NOT_FOUND = 'Orçamento não encontrado nesta empresa.'
+
+export const QUOTE_LOAD_ERROR = 'Não foi possível carregar o orçamento.'
+
+export const QUOTE_ITEMS_TITLE = 'Itens do orçamento'
+
+export const QUOTE_ITEM_COUNT_LABEL = 'Itens incluídos'
+
+export const QUOTE_ITEMS_EMPTY = 'Nenhum item incluído ainda.'
+
+export const QUOTE_ITEMS_EMPTY_HINT =
+  'Inclua um item pela configuração comercial: o servidor congela custo e preço no mesmo ato.'
+
+export const QUOTE_ITEM_ADD_TITLE = 'Incluir item'
+
+export const QUOTE_ITEM_ADD_TEXT =
+  'A configuração define o item do catálogo e a ficha; o servidor congela o custo e forma o preço.'
+
+export const QUOTE_ITEM_CONFIGURATION_LABEL = 'Configuração do item'
+
+export const QUOTE_ITEM_CONFIGURATION_PLACEHOLDER = 'Selecione a configuração'
+
+export const QUOTE_ITEM_CONFIGURATION_REQUIRED = 'Selecione a configuração do item.'
+
+export const QUOTE_ITEM_CONFIGURATION_CATALOG_MISSING =
+  'A configuração escolhida não publica o item de catálogo: refaça a configuração antes de incluir itens.'
+
+export const QUOTE_ITEM_CONFIGURATION_LOADING = 'Carregando configurações...'
+
+export const QUOTE_ITEM_CONFIGURATION_EMPTY =
+  'Nenhuma configuração disponível. Crie uma configuração comercial antes de incluir itens.'
+
+export const QUOTE_ITEM_CONFIGURATION_UNAVAILABLE =
+  'Configurações indisponíveis para este perfil: sem elas não há item configurado para incluir.'
+
+export const QUOTE_ITEM_POLICY_LABEL = 'Política de precificação'
+
+export const QUOTE_ITEM_POLICY_PLACEHOLDER = 'Selecione a política'
+
+export const QUOTE_ITEM_POLICY_REQUIRED =
+  'Selecione a política de precificação: sem ela o servidor recusa o item com pricing.policy_missing.'
+
+export const QUOTE_ITEM_POLICY_LOADING = 'Carregando políticas...'
+
+export const QUOTE_ITEM_POLICY_EMPTY =
+  'Nenhuma política publicada. Crie uma política de precificação antes de incluir itens.'
+
+export const QUOTE_ITEM_POLICY_UNAVAILABLE =
+  'Políticas indisponíveis para este perfil. Informe a versão pelo identificador interno.'
+
+export const QUOTE_ITEM_POLICY_VERSION_LABEL = 'Versão da política (identificação interna)'
+
+export const QUOTE_ITEM_POLICY_VERSION_PLACEHOLDER = 'Ex.: 3'
+
+export const QUOTE_ITEM_POLICY_VERSION_INVALID =
+  'A versão da política é um número inteiro maior que zero.'
+
+export const QUOTE_ITEM_POLICY_VERSION_REQUIRED =
+  'Selecione a política ou informe a versão pelo identificador interno.'
+
+export const QUOTE_ITEM_POLICY_VERSION_MISSING =
+  'A política escolhida não tem versão publicada. Publique uma versão antes de incluir itens.'
+
+export const QUOTE_ITEM_POLICY_NOTE =
+  'A tela envia a versão publicada escolhida; a precificação não escolhe política por conta própria.'
+
+export const QUOTE_ITEM_QUANTITY_LABEL = 'Quantidade'
+
+export const QUOTE_ITEM_QUANTITY_PLACEHOLDER = 'Ex.: 1000'
+
+export const QUOTE_ITEM_QUANTITY_HINT =
+  'Na unidade-base da ficha da configuração, com até 4 casas decimais.'
+
+export const QUOTE_ITEM_QUANTITY_REQUIRED = 'Informe a quantidade a produzir do item.'
+
+export const QUOTE_ITEM_QUANTITY_INVALID =
+  'A quantidade deve ser um número decimal com até 4 casas (ex.: 1000 ou 250.5).'
+
+export const QUOTE_ITEM_QUANTITY_ZERO = 'A quantidade deve ser maior que zero.'
+
+export const QUOTE_ITEM_SUBMIT = 'Incluir item'
+
+export const QUOTE_ITEM_SUBMITTING = 'Incluindo...'
+
+export const QUOTE_ITEM_ERROR = 'Não foi possível incluir o item.'
+
+export const QUOTE_SUBTOTAL_LABEL = 'Subtotal'
+
+export const QUOTE_TOTAL_LABEL = 'Total'
+
+export const QUOTE_TOTALS_NOTE =
+  'Subtotal e total são a soma gravada pelo servidor sobre os preços congelados das linhas.'
+
+export const QUOTE_CREATED_LABEL = 'Aberto em'
+
+export const QUOTE_UPDATED_LABEL = 'Atualizado em'
+
+export const QUOTE_CURRENCY_LABEL = 'Moeda'
+
+export const QUOTE_STATUS_LABEL = 'Situação'
+
+export const QUOTE_CUSTOMER_BOUND_LABEL = 'Cliente vinculado'
+
+export const QUOTE_CUSTOMER_NONE_BOUND = 'Sem cliente vinculado'
+
+export const QUOTE_COLUMNS = {
+  item: 'Item',
+  quantity: 'Quantidade',
+  cost: 'Custo',
+  markup: 'Markup',
+  unitPrice: 'Preço unitário',
+  totalPrice: 'Total',
+  actions: 'Ações',
+} as const
+
+export const QUOTE_COST_NOTE =
+  'Custo lido do snapshot congelado da linha (result.totals), sem recálculo na tela.'
+
+export const QUOTE_COST_UNAVAILABLE =
+  'Custo indisponível: o snapshot da linha não foi lido para este perfil.'
+
+export const QUOTE_COST_LOADING = 'Carregando custos...'
+
+export const QUOTE_ITEM_LABEL_PREFIX = 'Item de catálogo'
+
+export const QUOTE_SEARCH_PLACEHOLDER = 'Buscar item do orçamento'
+
+export const QUOTE_NEW_DRAFT_LABEL = 'Abrir outro rascunho'
+
+export const QUOTE_RELOAD_LABEL = 'Atualizar orçamento'
+
+export const QUOTE_ITEM_ADDED_NOTE =
+  'Cada inclusão congela um snapshot novo de custo e de preço; o item anterior não é reescrito.'
+
+/* ---------------------------------------------------------------------------
+ * GRAF-COM-B2-ORC-FINAL-01 — ciclo completo do rascunho
+ *
+ * Vocabulário das operações que a auditoria `GRAF-COM-B2-ORC-AUD-01` registrou
+ * como ausentes: listar (`D-AUD-04`), remover linha (`D-AUD-05`), descartar
+ * (`D-AUD-06`), simular (`D-AUD-07`/`08`), mostrar a data do custo (`D-AUD-11`)
+ * e a origem do markup (`D-AUD-12`) e oferecer o próximo passo quando falta
+ * pré-requisito (`D-AUD-02`).
+ * ------------------------------------------------------------------------ */
+
+export const QUOTE_STATUS_DISCARDED_LABEL = 'Descartado'
+
+/** `PriceResult::markupSource` — origem do markup, sem inferência. */
+export const QUOTE_MARKUP_SOURCE_ITEM = 'markup do item'
+export const QUOTE_MARKUP_SOURCE_POLICY = 'markup padrão'
+
+/** Lista de orçamentos (`GET /quotes`). */
+export const QUOTE_LIST_TITLE = 'Orçamentos da empresa'
+export const QUOTE_LIST_TEXT =
+  'Retome um rascunho pela lista: não é mais necessário anotar a identificação interna.'
+export const QUOTE_LIST_LOADING = 'Carregando orçamentos...'
+export const QUOTE_LIST_UNAVAILABLE = 'Não foi possível carregar a lista de orçamentos.'
+export const QUOTE_LIST_EMPTY = 'Nenhum orçamento nesta situação.'
+export const QUOTE_LIST_CONTINUE = 'Continuar'
+export const QUOTE_LIST_STATUS_LABEL = 'Situação'
+export const QUOTE_LIST_STATUS_ALL = 'Rascunhos e anteriores'
+export const QUOTE_LIST_STATUS_DRAFT = 'Somente rascunhos'
+export const QUOTE_LIST_STATUS_DISCARDED = 'Somente descartados'
+
+/** `meta.total` maior que o que veio: a lista está incompleta e a tela avisa. */
+export const quoteListCountNote = (total: number, shown: number): string =>
+  `Mostrando ${shown} de ${total} orçamentos.`
+
+export const QUOTE_LIST_COLUMNS = {
+  id: 'Orçamento',
+  customer: 'Cliente',
+  status: 'Situação',
+  items: 'Itens',
+  total: 'Total',
+  updatedAt: 'Atualizado em',
+  actions: 'Ações',
+} as const
+
+/** Remoção de linha (`DELETE /quotes/{id}/items/{item}`). */
+export const QUOTE_ITEM_REMOVE_LABEL = 'Remover'
+export const QUOTE_ITEM_REMOVE_ERROR = 'Não foi possível remover o item.'
+export const QUOTE_ITEM_REMOVED_NOTE =
+  'Item removido: o total acima é a soma que o servidor recalculou.'
+
+/** Descarte lógico (`PATCH /quotes/{id}/discard`). */
+export const QUOTE_DISCARD_LABEL = 'Descartar rascunho'
+export const QUOTE_DISCARD_CONFIRM_LABEL = 'Confirmar descarte'
+export const QUOTE_DISCARD_CANCEL_LABEL = 'Cancelar'
+export const QUOTE_DISCARD_TEXT =
+  'O orçamento sai da lista e não aceita mais itens; o registro continua consultável pela identificação interna.'
+export const QUOTE_DISCARD_ERROR = 'Não foi possível descartar o orçamento.'
+export const QUOTE_DISCARDED_NOTE =
+  'Orçamento descartado: consulta permitida, alteração bloqueada.'
+
+/** Prévia (`POST /quotes/preview`) — custo e preço sem gravar. */
+export const QUOTE_PREVIEW_TITLE = 'Simular custo e preço'
+export const QUOTE_PREVIEW_TEXT =
+  'A simulação roda o mesmo motor da inclusão e não grava nada no orçamento.'
+export const QUOTE_PREVIEW_SUBMIT = 'Simular'
+export const QUOTE_PREVIEW_RUNNING = 'Simulando...'
+export const QUOTE_PREVIEW_CLEAR = 'Limpar simulação'
+export const QUOTE_PREVIEW_ERROR = 'Não foi possível simular o item.'
+export const QUOTE_PREVIEW_NOT_PERSISTED = 'Simulação: nada foi gravado.'
+export const QUOTE_PREVIEW_QUANTITY = 'Quantidade simulada'
+export const QUOTE_PREVIEW_COST_TOTAL = 'Custo do lote'
+export const QUOTE_PREVIEW_COST_UNIT = 'Custo por unidade'
+export const QUOTE_PREVIEW_COST_DATE = 'Custo calculado em'
+export const QUOTE_PREVIEW_PRICE_TOTAL = 'Preço do lote'
+export const QUOTE_PREVIEW_PRICE_UNIT = 'Preço unitário'
+export const QUOTE_PREVIEW_MARKUP = 'Markup aplicado'
+export const QUOTE_PREVIEW_POLICY = 'Versão da política'
+export const QUOTE_PREVIEW_BLOCKED_TITLE = 'Custo bloqueado: não há preço a simular'
+
+/** Data do congelamento na grade de itens (`D-AUD-11`). */
+export const QUOTE_COST_DATE_PREFIX = 'Congelado em'
+export const QUOTE_POLICY_VERSION_PREFIX = 'Política'
+
+/** `Politica X · versão N` — o rótulo mínimo que a grade consegue montar. */
+export const quotePolicyVersionLabel = (versionId: number | null, version: number | null): string => {
+  if (version !== null) return `${QUOTE_POLICY_VERSION_PREFIX} v${version}`
+
+  if (versionId !== null) return `${QUOTE_POLICY_VERSION_PREFIX} #${versionId}`
+
+  return QUOTE_EMPTY_VALUE
+}
+
+/** Próximo passo quando falta pré-requisito (`D-AUD-02`, `P-UX-7`). */
+export const QUOTE_CONFIGURATION_CREATE_LABEL = 'Criar configuração comercial'
+export const QUOTE_CONFIGURATION_CREATE_PATH = '/configuracoes-comerciais/nova'
+export const QUOTE_POLICY_CREATE_LABEL = 'Criar política de precificação'
+export const QUOTE_POLICY_CREATE_PATH = '/configuracoes-comerciais/precificacao'
+export const QUOTE_ITEM_CONFIGURATION_TRUNCATED =
+  'A lista traz as configurações mais recentes; configurações mais antigas não aparecem aqui.'
+export const QUOTE_ITEM_POLICY_MISSING_CTA =
+  'Sem política publicada não há preço: crie ou publique uma versão antes de incluir itens.'
+
+

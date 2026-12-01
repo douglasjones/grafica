@@ -1,0 +1,1720 @@
+{
+  "spec": "GRAF-COM-B2-ORC-HOM-01",
+  "generatedAt": "2026-11-26T12:25:18.953Z",
+  "browser": {
+    "engine": "Chrome headless + CDP",
+    "viewport": "1600x1000",
+    "baseUrl": "http://127.0.0.1:8090"
+  },
+  "fixtures": {
+    "configurationId": 1,
+    "catalogItem": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)",
+    "policy": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32 v2 (#3)",
+    "markup": "30.0000",
+    "customer": "Douglas Jones Lopes",
+    "quantity": "1000",
+    "archiveProbeConfigurationId": 18,
+    "archiveProbeCatalogItem": "Letreiro luminoso em LED (04.B)"
+  },
+  "quote": {
+    "id": 84,
+    "finalStatus": "discarded"
+  },
+  "referenceItem": [
+    "1",
+    "1000.0000",
+    "91401.1000",
+    "91.401100",
+    "118821.43",
+    "118.821430",
+    "30.0000",
+    "3"
+  ],
+  "summary": {
+    "steps": 15,
+    "assertions": 210,
+    "passed": 210,
+    "failed": 0,
+    "status": "PASSOU",
+    "consoleErrors": 0,
+    "unexpectedWrites": 0,
+    "defaultListUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+    "apiWrites": [
+      {
+        "step": "O1",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/auth/login",
+        "status": 200
+      },
+      {
+        "step": "O3",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes",
+        "status": 201
+      },
+      {
+        "step": "O6",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+        "status": 200
+      },
+      {
+        "step": "O7",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/84/items",
+        "status": 201
+      },
+      {
+        "step": "O8",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+        "status": 200
+      },
+      {
+        "step": "O8",
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/84/items",
+        "status": 201
+      },
+      {
+        "step": "O10",
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/84/items/35",
+        "status": 200
+      },
+      {
+        "step": "O12",
+        "method": "PATCH",
+        "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/84/discard",
+        "status": 200
+      }
+    ],
+    "apiErrors": []
+  },
+  "steps": [
+    {
+      "step": "O1",
+      "title": "Acessar o fluxo de orçamento (login real + menu)",
+      "total": 8,
+      "passed": 8,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O2",
+      "title": "Localizar orçamento existente na listagem (filtro e busca)",
+      "total": 9,
+      "passed": 9,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O3",
+      "title": "Criar orçamento com cliente",
+      "total": 13,
+      "passed": 13,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O4",
+      "title": "Incluir produto do catálogo (nome + código, sem id interno)",
+      "total": 10,
+      "passed": 10,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O5",
+      "title": "Configuração e política sem identificadores internos",
+      "total": 8,
+      "passed": 8,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O6",
+      "title": "Simular custo e preço sem gravar",
+      "total": 21,
+      "passed": 21,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O7",
+      "title": "Incluir item no orçamento",
+      "total": 28,
+      "passed": 28,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O8",
+      "title": "Alterar a quantidade, simular de novo e incluir a segunda linha",
+      "total": 21,
+      "passed": 21,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O9",
+      "title": "Conferir totais e contagem do orçamento",
+      "total": 15,
+      "passed": 15,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O10",
+      "title": "Remover item do orçamento",
+      "total": 12,
+      "passed": 12,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O11",
+      "title": "Configuração arquivada não é oferecida ao orçamento",
+      "total": 13,
+      "passed": 13,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O11b",
+      "title": "Restauração da configuração sonda (coluna a coluna)",
+      "total": 8,
+      "passed": 8,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O12",
+      "title": "Descartar o rascunho (dois passos, alteração bloqueada)",
+      "total": 20,
+      "passed": 20,
+      "status": "PASSOU"
+    },
+    {
+      "step": "O12b",
+      "title": "Listagem e consulta após o descarte",
+      "total": 14,
+      "passed": 14,
+      "status": "PASSOU"
+    },
+    {
+      "step": "R1",
+      "title": "Contenção: nenhuma escrita fora do contrato e dados preservados",
+      "total": 10,
+      "passed": 10,
+      "status": "PASSOU"
+    }
+  ],
+  "assertions": [
+    {
+      "step": "O1",
+      "label": "login saiu de /login",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O1",
+      "label": "entrada pelo menu lateral",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O1",
+      "label": "rota /orcamentos montada com a lista",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O1",
+      "label": "cartão de abertura de orçamento presente",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O1",
+      "label": "cartão de consulta por código presente",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O1",
+      "label": "sem faixa de acesso restrito",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O1",
+      "label": "sem alerta de erro de tela",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O1",
+      "label": "sessão gravada no navegador",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O2",
+      "label": "lista renderizou linhas",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O2",
+      "label": "linha do orçamento #1 exibida",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O2",
+      "label": "total da linha #1 igual ao banco",
+      "ok": true,
+      "actual": 118821.43,
+      "expected": "118821.43"
+    },
+    {
+      "step": "O2",
+      "label": "busca por cliente filtra",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O2",
+      "label": "busca sem resultado zera a grade",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O2",
+      "label": "busca sem resultado não deixa linha de dados",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O2",
+      "label": "limpar a busca devolve a grade",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "step": "O2",
+      "label": "botão Continuar da linha #1 presente",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O2",
+      "label": "sem nota de truncamento com poucos orçamentos",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "step": "O3",
+      "label": "seletor de cliente ofereceu o cliente real",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O3",
+      "label": "gatilho do cliente mostra o nome",
+      "ok": true,
+      "actual": "Douglas Jones Lopes",
+      "expected": "Douglas Jones Lopes"
+    },
+    {
+      "step": "O3",
+      "label": "painel do orçamento abriu",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O3",
+      "label": "POST /quotes respondeu 201",
+      "ok": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "step": "O3",
+      "label": "id do orçamento devolvido",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O3",
+      "label": "título do painel usa o id real",
+      "ok": true,
+      "actual": "Orçamento #84",
+      "expected": "Orçamento #84"
+    },
+    {
+      "step": "O3",
+      "label": "cliente exibido no fato do painel",
+      "ok": true,
+      "actual": "Douglas Jones Lopes",
+      "expected": "Douglas Jones Lopes"
+    },
+    {
+      "step": "O3",
+      "label": "situação recém-criada",
+      "ok": true,
+      "actual": "Rascunho",
+      "expected": "Rascunho"
+    },
+    {
+      "step": "O3",
+      "label": "orçamento novo persistido no banco",
+      "ok": true,
+      "actual": "84",
+      "expected": "84"
+    },
+    {
+      "step": "O3",
+      "label": "cliente persistido igual ao escolhido",
+      "ok": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "step": "O3",
+      "label": "situação persistida",
+      "ok": true,
+      "actual": "draft",
+      "expected": "draft"
+    },
+    {
+      "step": "O3",
+      "label": "total inicial zerado no banco",
+      "ok": true,
+      "actual": "0.00",
+      "expected": "0.00"
+    },
+    {
+      "step": "O3",
+      "label": "um orçamento a mais na base",
+      "ok": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "step": "O4",
+      "label": "lista completa do seletor carregada",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O4",
+      "label": "lista completa igual ao total de configurações do banco",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O4",
+      "label": "nenhum rótulo com fallback de id interno",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O4",
+      "label": "busca pelo código do produto encontra a configuração",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O4",
+      "label": "rótulo da opção é o nome do produto",
+      "ok": true,
+      "actual": "Cartao de visita 4/4 - impressao digital (04.B)",
+      "expected": "Cartao de visita 4/4 - impressao digital (04.B)"
+    },
+    {
+      "step": "O4",
+      "label": "descrição traz código e situação",
+      "ok": true,
+      "actual": "HML04B-DIG · Rascunho",
+      "expected": "HML04B-DIG · Rascunho"
+    },
+    {
+      "step": "O4",
+      "label": "gatilho mostra o produto escolhido",
+      "ok": true,
+      "actual": "Cartao de visita 4/4 - impressao digital (04.B)",
+      "expected": "Cartao de visita 4/4 - impressao digital (04.B)"
+    },
+    {
+      "step": "O4",
+      "label": "gatilho repete código e situação",
+      "ok": true,
+      "actual": "HML04B-DIG · Rascunho",
+      "expected": "HML04B-DIG · Rascunho"
+    },
+    {
+      "step": "O4",
+      "label": "gatilho não expõe id interno",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O4",
+      "label": "sem erro local no campo de configuração",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O5",
+      "label": "lista de políticas disponível na tela",
+      "ok": true,
+      "actual": "BUTTON",
+      "expected": "BUTTON"
+    },
+    {
+      "step": "O5",
+      "label": "busca pela política encontra a opção",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O5",
+      "label": "rótulo da opção é o nome da política",
+      "ok": true,
+      "actual": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+      "expected": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32"
+    },
+    {
+      "step": "O5",
+      "label": "descrição mostra a versão publicada",
+      "ok": true,
+      "actual": "v2",
+      "expected": "v2"
+    },
+    {
+      "step": "O5",
+      "label": "gatilho mostra o nome da política",
+      "ok": true,
+      "actual": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+      "expected": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32"
+    },
+    {
+      "step": "O5",
+      "label": "gatilho mostra a versão",
+      "ok": true,
+      "actual": "v2",
+      "expected": "v2"
+    },
+    {
+      "step": "O5",
+      "label": "gatilho não expõe id interno",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O5",
+      "label": "dica de quantidade presente",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O6",
+      "label": "prévia renderizada na tela",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O6",
+      "label": "POST /quotes/preview respondeu 200",
+      "ok": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "step": "O6",
+      "label": "resposta marca persisted = false",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O6",
+      "label": "custo calculado (ready)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O6",
+      "label": "preço presente na resposta",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O6",
+      "label": "sem faixa de bloqueio de custo",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O6",
+      "label": "nota da prévia presente",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O6",
+      "label": "quantidade da prévia = informada",
+      "ok": true,
+      "actual": 1000,
+      "expected": 1000
+    },
+    {
+      "step": "O6",
+      "label": "custo total na tela = API",
+      "ok": true,
+      "actual": "R$ 91.401,10",
+      "expected": "91401.1000"
+    },
+    {
+      "step": "O6",
+      "label": "custo unitário na tela = API",
+      "ok": true,
+      "actual": "R$ 91,4011",
+      "expected": "91.401100"
+    },
+    {
+      "step": "O6",
+      "label": "preço total na tela = API",
+      "ok": true,
+      "actual": "R$ 118.821,43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O6",
+      "label": "preço unitário na tela = API",
+      "ok": true,
+      "actual": "R$ 118,82143",
+      "expected": "118.821430"
+    },
+    {
+      "step": "O6",
+      "label": "markup na tela = API",
+      "ok": true,
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "step": "O6",
+      "label": "rótulo da política na tela",
+      "ok": true,
+      "actual": "Política v2",
+      "expected": "Política v2"
+    },
+    {
+      "step": "O6",
+      "label": "rótulo da política sem id interno",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O6",
+      "label": "custo da prévia = custo congelado do item #1 (anterior à rodada)",
+      "ok": true,
+      "actual": 91401.1,
+      "expected": 91401.1
+    },
+    {
+      "step": "O6",
+      "label": "preço da prévia = preço congelado do item #1 (anterior à rodada)",
+      "ok": true,
+      "actual": 118821.43,
+      "expected": 118821.43
+    },
+    {
+      "step": "O6",
+      "label": "prévia não criou linha de item",
+      "ok": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "step": "O6",
+      "label": "prévia não criou snapshot de custo",
+      "ok": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "step": "O6",
+      "label": "prévia não criou snapshot de preço",
+      "ok": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "step": "O6",
+      "label": "total do orçamento intacto após simular",
+      "ok": true,
+      "actual": "0.00|0.00|draft",
+      "expected": "0.00|0.00|draft"
+    },
+    {
+      "step": "O7",
+      "label": "linha do item apareceu na grade com custo",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O7",
+      "label": "POST /quotes/{id}/items respondeu 201",
+      "ok": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "step": "O7",
+      "label": "resposta trouxe item e cabeçalho",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O7",
+      "label": "item gravado usa a configuração escolhida",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O7",
+      "label": "item gravado usa o item de catálogo da configuração",
+      "ok": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "step": "O7",
+      "label": "quantidade gravada na escala do snapshot",
+      "ok": true,
+      "actual": 1000,
+      "expected": 1000
+    },
+    {
+      "step": "O7",
+      "label": "markup gravado = markup da política",
+      "ok": true,
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "step": "O7",
+      "label": "versão de política gravada",
+      "ok": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "step": "O7",
+      "label": "preço total do item = prévia",
+      "ok": true,
+      "actual": "118821.43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O7",
+      "label": "preço unitário do item = prévia",
+      "ok": true,
+      "actual": "118.821430",
+      "expected": "118.821430"
+    },
+    {
+      "step": "O7",
+      "label": "total do orçamento = preço do único item",
+      "ok": true,
+      "actual": "118821.43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O7",
+      "label": "subtotal do orçamento = preço do item",
+      "ok": true,
+      "actual": "118821.43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O7",
+      "label": "total do orçamento no banco = preço do item",
+      "ok": true,
+      "actual": "118821.43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O7",
+      "label": "orçamento segue em rascunho",
+      "ok": true,
+      "actual": "draft",
+      "expected": "draft"
+    },
+    {
+      "step": "O7",
+      "label": "gravação criou exatamente 1 item",
+      "ok": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "step": "O7",
+      "label": "item persistido é o da configuração escolhida",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O7",
+      "label": "quantidade persistida no snapshot de custo",
+      "ok": true,
+      "actual": 1000,
+      "expected": 1000
+    },
+    {
+      "step": "O7",
+      "label": "custo congelado = prévia",
+      "ok": true,
+      "actual": 91401.1,
+      "expected": 91401.1
+    },
+    {
+      "step": "O7",
+      "label": "custo unitário congelado = prévia",
+      "ok": true,
+      "actual": 91.4011,
+      "expected": 91.4011
+    },
+    {
+      "step": "O7",
+      "label": "snapshot de preço gravado com a versão da política",
+      "ok": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "step": "O7",
+      "label": "total do orçamento na tela = banco",
+      "ok": true,
+      "actual": "R$ 118.821,43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O7",
+      "label": "custo do item na grade = snapshot congelado",
+      "ok": true,
+      "actual": "R$ 91.401,10",
+      "expected": "91401.1000"
+    },
+    {
+      "step": "O7",
+      "label": "preço total do item na grade = banco",
+      "ok": true,
+      "actual": "R$ 118.821,43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O7",
+      "label": "preço unitário do item na grade = snapshot de preço",
+      "ok": true,
+      "actual": "R$ 118,82143",
+      "expected": "118.821430"
+    },
+    {
+      "step": "O7",
+      "label": "quantidade do item na grade",
+      "ok": true,
+      "actual": 1000,
+      "expected": 1000
+    },
+    {
+      "step": "O7",
+      "label": "contador de itens da tela",
+      "ok": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "step": "O7",
+      "label": "botão de remover do item #34 presente",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O7",
+      "label": "grade publica configuração e snapshot do item (observação de auditoria)",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O8",
+      "label": "prévia recalculada para a nova quantidade",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O8",
+      "label": "segunda prévia respondeu 200",
+      "ok": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "step": "O8",
+      "label": "quantidade da segunda prévia na tela",
+      "ok": true,
+      "actual": 2000,
+      "expected": 2000
+    },
+    {
+      "step": "O8",
+      "label": "quantidade da segunda prévia na resposta",
+      "ok": true,
+      "actual": 2000,
+      "expected": 2000
+    },
+    {
+      "step": "O8",
+      "label": "custo recalculado difere do lote de 1.000",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O8",
+      "label": "custo total da segunda prévia na tela = API",
+      "ok": true,
+      "actual": "R$ 182.802,20",
+      "expected": "182802.2000"
+    },
+    {
+      "step": "O8",
+      "label": "preço total da segunda prévia na tela = API",
+      "ok": true,
+      "actual": "R$ 237.642,86",
+      "expected": "237642.86"
+    },
+    {
+      "step": "O8",
+      "label": "sem bloqueio de custo na segunda prévia",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O8",
+      "label": "re-simular não alterou a primeira linha",
+      "ok": true,
+      "actual": "34|222|42|91401.1000|118821.43",
+      "expected": "34|222|42|91401.1000|118821.43"
+    },
+    {
+      "step": "O8",
+      "label": "duas linhas na grade de itens",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O8",
+      "label": "segunda inclusão respondeu 201",
+      "ok": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "step": "O8",
+      "label": "quantidade da segunda linha gravada",
+      "ok": true,
+      "actual": 2000,
+      "expected": 2000
+    },
+    {
+      "step": "O8",
+      "label": "preço da segunda linha = segunda prévia",
+      "ok": true,
+      "actual": "237642.86",
+      "expected": "237642.86"
+    },
+    {
+      "step": "O8",
+      "label": "duas linhas persistidas no orçamento",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "step": "O8",
+      "label": "linhas persistidas têm quantidades distintas",
+      "ok": true,
+      "actual": "1000,2000",
+      "expected": "1000,2000"
+    },
+    {
+      "step": "O8",
+      "label": "primeira linha intacta após a segunda inclusão",
+      "ok": true,
+      "actual": "34|1000.0000|91401.1000|118821.43",
+      "expected": "34|1000.0000|91401.1000|118821.43"
+    },
+    {
+      "step": "O8",
+      "label": "total do cabeçalho = soma dos dois itens publicados",
+      "ok": true,
+      "actual": "356464.29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O8",
+      "label": "total devolvido pelo 201 = total no banco",
+      "ok": true,
+      "actual": "356464.29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O8",
+      "label": "situação segue rascunho após duas inclusões",
+      "ok": true,
+      "actual": "draft",
+      "expected": "draft"
+    },
+    {
+      "step": "O8",
+      "label": "contador da tela mostra dois itens",
+      "ok": true,
+      "actual": "2",
+      "expected": "2"
+    },
+    {
+      "step": "O8",
+      "label": "grade mostra duas linhas",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "step": "O9",
+      "label": "contador do painel = linhas da grade",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "step": "O9",
+      "label": "subtotal do painel = subtotal do banco",
+      "ok": true,
+      "actual": "R$ 356.464,29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O9",
+      "label": "total do painel = total do banco",
+      "ok": true,
+      "actual": "R$ 356.464,29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O9",
+      "label": "subtotal do banco = soma dos itens publicados",
+      "ok": true,
+      "actual": "356464.29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O9",
+      "label": "total do banco = soma dos itens publicados",
+      "ok": true,
+      "actual": "356464.29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O9",
+      "label": "situação no painel",
+      "ok": true,
+      "actual": "Rascunho",
+      "expected": "Rascunho"
+    },
+    {
+      "step": "O9",
+      "label": "situação no banco",
+      "ok": true,
+      "actual": "draft",
+      "expected": "draft"
+    },
+    {
+      "step": "O9",
+      "label": "identificação interna do painel = id do orçamento",
+      "ok": true,
+      "actual": 84,
+      "expected": 84
+    },
+    {
+      "step": "O9",
+      "label": "orçamento novo aparece na listagem",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O9",
+      "label": "contagem de itens na listagem",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "step": "O9",
+      "label": "situação na listagem",
+      "ok": true,
+      "actual": "Rascunho",
+      "expected": "Rascunho"
+    },
+    {
+      "step": "O9",
+      "label": "total da listagem = total do banco",
+      "ok": true,
+      "actual": "R$ 356.464,29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O9",
+      "label": "retomada do rascunho pela listagem devolve os dois itens",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O9",
+      "label": "total do painel após retomar = total do banco",
+      "ok": true,
+      "actual": "R$ 356.464,29",
+      "expected": "356464.29"
+    },
+    {
+      "step": "O9",
+      "label": "situação após retomar",
+      "ok": true,
+      "actual": "Rascunho",
+      "expected": "Rascunho"
+    },
+    {
+      "step": "O10",
+      "label": "grade voltou a uma linha",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O10",
+      "label": "DELETE do item respondeu 200",
+      "ok": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "step": "O10",
+      "label": "resposta identifica o item removido",
+      "ok": true,
+      "actual": 35,
+      "expected": 35
+    },
+    {
+      "step": "O10",
+      "label": "uma linha restante na base",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O10",
+      "label": "a linha que sobrou é a primeira",
+      "ok": true,
+      "actual": 34,
+      "expected": 34
+    },
+    {
+      "step": "O10",
+      "label": "total do banco voltou ao total da primeira linha",
+      "ok": true,
+      "actual": "118821.43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O10",
+      "label": "total devolvido pelo DELETE = total no banco",
+      "ok": true,
+      "actual": "118821.43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O10",
+      "label": "total do painel após remover",
+      "ok": true,
+      "actual": "R$ 118.821,43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O10",
+      "label": "contador do painel após remover",
+      "ok": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "step": "O10",
+      "label": "situação segue rascunho após remover",
+      "ok": true,
+      "actual": "draft",
+      "expected": "draft"
+    },
+    {
+      "step": "O10",
+      "label": "snapshots de custo preservados (histórico não é apagado)",
+      "ok": true,
+      "actual": 11,
+      "expected": 11
+    },
+    {
+      "step": "O10",
+      "label": "snapshot de custo do item removido continua na base",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O11",
+      "label": "sonda nasce em rascunho",
+      "ok": true,
+      "actual": "draft",
+      "expected": "draft"
+    },
+    {
+      "step": "O11",
+      "label": "instrumento arquivou a sonda",
+      "ok": true,
+      "actual": "archived",
+      "expected": "archived"
+    },
+    {
+      "step": "O11",
+      "label": "instrumento gravou a data de arquivamento",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O11",
+      "label": "orçamento reaberto após recarregar a tela",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O11",
+      "label": "sonda oferecida antes do arquivamento",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O11",
+      "label": "sonda encontrável pelo código antes do arquivamento",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O11",
+      "label": "seletor perdeu exatamente a configuração arquivada",
+      "ok": true,
+      "actual": 13,
+      "expected": 13
+    },
+    {
+      "step": "O11",
+      "label": "busca pelo código da sonda não devolve nada",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O11",
+      "label": "servidor não devolve a arquivada (exclude_archived)",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O11",
+      "label": "servidor devolve uma linha a menos",
+      "ok": true,
+      "actual": 13,
+      "expected": 13
+    },
+    {
+      "step": "O11",
+      "label": "configuração do fluxo continua oferecida",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O11",
+      "label": "total de arquivadas subiu uma unidade com o instrumento",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O11",
+      "label": "grade do orçamento intacta após recarregar",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O11b",
+      "label": "tela reaberta após a restauração",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O11b",
+      "label": "linha restaurada idêntica à original (13 colunas)",
+      "ok": true,
+      "actual": "18|2|5|37|draft|0.8500|0.4500|0|2|2|NULL|2026-11-18 13:10:37|2026-11-18 13:10:37",
+      "expected": "18|2|5|37|draft|0.8500|0.4500|0|2|2|NULL|2026-11-18 13:10:37|2026-11-18 13:10:37"
+    },
+    {
+      "step": "O11b",
+      "label": "situação restaurada",
+      "ok": true,
+      "actual": "draft",
+      "expected": "draft"
+    },
+    {
+      "step": "O11b",
+      "label": "arquivadas voltaram ao total inicial",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O11b",
+      "label": "seletor voltou ao total inicial",
+      "ok": true,
+      "actual": 14,
+      "expected": 14
+    },
+    {
+      "step": "O11b",
+      "label": "sonda voltou a ser oferecida",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O11b",
+      "label": "busca pelo código volta a encontrar a sonda",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O11b",
+      "label": "rótulo da sonda é o nome do produto",
+      "ok": true,
+      "actual": "Letreiro luminoso em LED (04.B)",
+      "expected": "Letreiro luminoso em LED (04.B)"
+    },
+    {
+      "step": "O12",
+      "label": "rótulo do botão de descarte",
+      "ok": true,
+      "actual": "Descartar rascunho",
+      "expected": "Descartar rascunho"
+    },
+    {
+      "step": "O12",
+      "label": "painel explicava o estado de rascunho",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O12",
+      "label": "primeiro passo pede confirmação explícita",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O12",
+      "label": "texto do segundo passo explica a consequência",
+      "ok": true,
+      "actual": "O orçamento sai da lista e não aceita mais itens; o registro continua consultável pela identificação interna.",
+      "expected": "O orçamento sai da lista e não aceita mais itens; o registro continua consultável pela identificação interna."
+    },
+    {
+      "step": "O12",
+      "label": "cancelar devolve o botão de descarte",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O12",
+      "label": "cancelar não grava nada",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O12",
+      "label": "situação virou Descartado na tela",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O12",
+      "label": "PATCH /discard respondeu 200",
+      "ok": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "step": "O12",
+      "label": "situação devolvida pela API",
+      "ok": true,
+      "actual": "discarded",
+      "expected": "discarded"
+    },
+    {
+      "step": "O12",
+      "label": "situação persistida",
+      "ok": true,
+      "actual": "discarded",
+      "expected": "discarded"
+    },
+    {
+      "step": "O12",
+      "label": "situação no cabeçalho",
+      "ok": true,
+      "actual": "Descartado",
+      "expected": "Descartado"
+    },
+    {
+      "step": "O12",
+      "label": "situação nos fatos do painel",
+      "ok": true,
+      "actual": "Descartado",
+      "expected": "Descartado"
+    },
+    {
+      "step": "O12",
+      "label": "nota de descarte exibida",
+      "ok": true,
+      "actual": "Orçamentodescartado:consultapermitida,alteraçãobloqueada.",
+      "expected": "Orçamentodescartado:consultapermitida,alteraçãobloqueada."
+    },
+    {
+      "step": "O12",
+      "label": "formulário de item removido (alteração bloqueada)",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O12",
+      "label": "botão de descarte não é oferecido de novo",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O12",
+      "label": "itens continuam consultáveis na grade",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O12",
+      "label": "total preservado no painel",
+      "ok": true,
+      "actual": "R$ 118.821,43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O12",
+      "label": "total preservado no banco",
+      "ok": true,
+      "actual": "118821.43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O12",
+      "label": "itens do orçamento preservados na base",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O12",
+      "label": "exatamente um PATCH de descarte na sessão",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O12b",
+      "label": "listagem padrão não traz o descartado",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O12b",
+      "label": "listagem padrão continua trazendo os rascunhos",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O12b",
+      "label": "filtro “Somente rascunhos” não traz o descartado",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O12b",
+      "label": "filtro “Somente descartados” encontra o orçamento",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O12b",
+      "label": "situação na listagem filtrada",
+      "ok": true,
+      "actual": "Descartado",
+      "expected": "Descartado"
+    },
+    {
+      "step": "O12b",
+      "label": "contagem de itens na listagem filtrada",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "step": "O12b",
+      "label": "total da listagem filtrada = banco",
+      "ok": true,
+      "actual": "R$ 118.821,43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "O12b",
+      "label": "listagem padrão não envia filtro de situação",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "O12b",
+      "label": "consulta pela identificação interna encontrou o orçamento",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "O12b",
+      "label": "consulta devolveu 200",
+      "ok": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "step": "O12b",
+      "label": "consulta devolve situação descartada",
+      "ok": true,
+      "actual": "discarded",
+      "expected": "discarded"
+    },
+    {
+      "step": "O12b",
+      "label": "consulta mantém o formulário de item bloqueado",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O12b",
+      "label": "consulta não oferece descarte de novo",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "O12b",
+      "label": "consulta exibe o mesmo total",
+      "ok": true,
+      "actual": "R$ 118.821,43",
+      "expected": "118821.43"
+    },
+    {
+      "step": "R1",
+      "label": "um orçamento a mais (o do fluxo)",
+      "ok": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "step": "R1",
+      "label": "um item a mais (dois incluídos, um removido)",
+      "ok": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "step": "R1",
+      "label": "snapshots de custo preservados no histórico",
+      "ok": true,
+      "actual": 11,
+      "expected": 11
+    },
+    {
+      "step": "R1",
+      "label": "snapshots de preço preservados no histórico",
+      "ok": true,
+      "actual": 11,
+      "expected": 11
+    },
+    {
+      "step": "R1",
+      "label": "configurações de volta ao total inicial",
+      "ok": true,
+      "actual": 14,
+      "expected": 14
+    },
+    {
+      "step": "R1",
+      "label": "nenhuma configuração arquivada ao final",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "R1",
+      "label": "sonda idêntica ao snapshot inicial (6 colunas)",
+      "ok": true,
+      "actual": "18|draft|NULL|0|2026-11-18 13:10:37|5",
+      "expected": "18|draft|NULL|0|2026-11-18 13:10:37|5"
+    },
+    {
+      "step": "R1",
+      "label": "orçamento #1 intocado",
+      "ok": true,
+      "actual": "1|118821.43|draft",
+      "expected": "1|118821.43|draft"
+    },
+    {
+      "step": "R1",
+      "label": "escritas fora do contrato",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "step": "R1",
+      "label": "erros de console",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    }
+  ],
+  "findings": {
+    "consoleErrors": [],
+    "unexpectedWrites": [],
+    "baseline": {
+      "quote1": [
+        "1",
+        "118821.43",
+        "draft"
+      ],
+      "quotes": 5,
+      "maxQuoteId": 83,
+      "quoteItems": 5,
+      "costSnapshots": 9,
+      "priceSnapshots": 9,
+      "configurations": 14,
+      "configurationsArchived": 0,
+      "probeConfig": [
+        "18",
+        "draft",
+        "NULL",
+        "0",
+        "2026-11-18 13:10:37",
+        "5"
+      ]
+    },
+    "finalCounts": {
+      "quotes": 6,
+      "quoteItems": 6,
+      "costSnapshots": 11,
+      "priceSnapshots": 11,
+      "configurations": 14,
+      "configurationsArchived": 0,
+      "probeConfig": [
+        "18",
+        "draft",
+        "NULL",
+        "0",
+        "2026-11-18 13:10:37",
+        "5"
+      ],
+      "quote1": [
+        "1",
+        "118821.43",
+        "draft"
+      ]
+    }
+  }
+}

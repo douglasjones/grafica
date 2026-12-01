@@ -1,0 +1,4 @@
+# verificação pós-limpeza (2026-11-16T16:32:38Z)
+schema_restante=
+usuario_restante=
+bancos_apos=gpros_grafica_f7h2 gpros_grafica_tests information_schema mysql performance_schema sys 

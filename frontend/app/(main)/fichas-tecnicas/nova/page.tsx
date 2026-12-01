@@ -30,6 +30,27 @@ type SheetFormState = {
 
 type FormErrors = Record<string, string>;
 
+/**
+ * FIX-02-B — marca de retorno ao fluxo comercial (`?retorno=comercial`). Quem
+ * chega da configuração comercial vem com o item de origem e o caminho de volta;
+ * nada é criado nem ativado por causa do parâmetro.
+ */
+const COMERCIAL_RETURN_MARKER = 'comercial';
+
+/**
+ * Item de origem (`?item=`), com `catalogItemId` aceito como sinônimo legado.
+ * `null` quando ausente ou inválido — a tela então se comporta como sempre.
+ */
+const readRequestedItemId = (searchParams: URLSearchParams): number | null => {
+  const raw = searchParams.get('item') ?? searchParams.get('catalogItemId');
+
+  if (raw === null || raw.trim() === '') return null;
+
+  const parsed = Number(raw);
+
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+};
+
 const emptyForm = (): SheetFormState => ({
   catalogItemId: '',
   code: '',
@@ -49,6 +70,7 @@ const emptyOptions = (): TechnicalSheetFormOptions => ({
   materials: [],
   units: [],
   attributes: [],
+  setup_cost_modes: [],
 });
 
 const extractFieldErrors = (err: any): FormErrors => {
@@ -88,6 +110,14 @@ function NovaFichaTecnicaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const contextualOrigin = searchParams.get('from');
+  /**
+   * FIX-02-B — chegada a partir da configuração comercial
+   * (`?item=<id>&retorno=comercial`): o item de origem entra já escolhido e a
+   * tela diz de onde se veio e como voltar.
+   */
+  const requestedItemId = readRequestedItemId(searchParams);
+  const returnsToCommercial = requestedItemId !== null
+    && searchParams.get('retorno') === COMERCIAL_RETURN_MARKER;
 
   const [permissions, setPermissions] = useState<TechnicalSheetAbilities>(
     emptyTechnicalSheetAbilities(),
@@ -160,6 +190,34 @@ function NovaFichaTecnicaContent() {
       commercialUnitFactor: '',
     }));
   };
+
+  /**
+   * FIX-02-B — item de origem escolhido assim que as opções chegam, com a mesma
+   * derivação do `handleItemChange` (unidade base do item, fator limpo). Não
+   * sobrescreve escolha do usuário nem força item fora das opções (inativo ou
+   * sem acesso): nesse caso o seletor fica vazio e o aviso explica.
+   */
+  useEffect(() => {
+    if (requestedItemId === null || options.items.length === 0) return;
+
+    setForm((current) => {
+      if (current.catalogItemId !== '') return current;
+
+      const item = options.items.find((option) => option.id === requestedItemId) ?? null;
+
+      if (item === null) return current;
+
+      return {
+        ...current,
+        catalogItemId: String(item.id),
+        baseUnit: item.unit,
+        commercialUnitFactor: '',
+      };
+    });
+  }, [options.items, requestedItemId]);
+
+  const requestedItemAvailable = requestedItemId !== null
+    && options.items.some((item) => item.id === requestedItemId);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -238,8 +296,15 @@ function NovaFichaTecnicaContent() {
       /*
        * GRAF-UX-03-F2: a criação já nasce com versão 1 em rascunho — o detalhe
        * abre direto no editor (`?tab=versao`), sem exigir um clique em "Versão".
+       *
+       * FIX-02-B: quando se veio da configuração comercial, o caminho de volta
+       * viaja com a ficha (`&item=&retorno=comercial`).
        */
-      router.push(`/fichas-tecnicas/${result.data.id}?tab=versao`);
+      router.push(
+        returnsToCommercial
+          ? `/fichas-tecnicas/${result.data.id}?tab=versao&item=${requestedItemId}&retorno=${COMERCIAL_RETURN_MARKER}`
+          : `/fichas-tecnicas/${result.data.id}?tab=versao`,
+      );
     } catch (err: any) {
       setFormErrors(extractFieldErrors(err));
       setFormError(firstErrorMessage(err, 'Falha ao cadastrar a ficha técnica.'));
@@ -279,6 +344,24 @@ function NovaFichaTecnicaContent() {
 
       {loadError ? <div className="alert alert-danger">{loadError}</div> : null}
       {formError ? <div className="alert alert-danger">{formError}</div> : null}
+
+      {returnsToCommercial ? (
+        <div className="alert alert-info" id="sheet-commercial-return">
+          <span>
+            {requestedItemAvailable
+              ? 'Esta ficha pertence ao item que você quer configurar. Depois de compor a versão e ativá-la, volte para concluir a configuração comercial do item.'
+              : 'O item de origem não está disponível como produto de ficha (item inativo ou fora do seu acesso). Escolha o produto abaixo.'}
+          </span>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            id="sheet-commercial-return-link"
+            onClick={() => router.push(`/configuracoes-comerciais/nova?item=${requestedItemId}`)}
+          >
+            Voltar à configuração comercial
+          </button>
+        </div>
+      ) : null}
 
       <form onSubmit={(event) => void handleSubmit(event)} noValidate>
         <div className="form-card">

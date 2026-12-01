@@ -1,0 +1,358 @@
+{
+  "baseUrl": "http://localhost:8090",
+  "companyId": 2,
+  "loginStatus": 200,
+  "tokenIssued": true,
+  "calls": [
+    {
+      "path": "/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35",
+      "status": 200,
+      "body": {
+        "data": [],
+        "meta": {
+          "current_page": 1,
+          "per_page": 15,
+          "total": 0,
+          "last_page": 1,
+          "from": null,
+          "to": null
+        }
+      }
+    },
+    {
+      "path": "/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=32",
+      "status": 200,
+      "body": {
+        "data": [],
+        "meta": {
+          "current_page": 1,
+          "per_page": 15,
+          "total": 0,
+          "last_page": 1,
+          "from": null,
+          "to": null
+        }
+      }
+    },
+    {
+      "path": "/api/v1/commercial/cost-rules",
+      "status": 200,
+      "body": {
+        "data": [],
+        "meta": {
+          "current_page": 1,
+          "per_page": 15,
+          "total": 0,
+          "last_page": 1,
+          "from": null,
+          "to": null
+        }
+      }
+    },
+    {
+      "path": "/api/v1/commercial/configurations/1",
+      "status": 200,
+      "body": {
+        "data": {
+          "id": 1,
+          "catalog_item": {
+            "id": 3,
+            "code": "HML04B-DIG",
+            "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+            "unit": "thousand",
+            "unit_label": "Milheiro",
+            "status": "active"
+          },
+          "technical_sheet": {
+            "id": 30,
+            "code": "HML04B-DIG-407447",
+            "name": "Impressao digital — cartao de visita 4/4 407447",
+            "version_id": 35,
+            "version": 1,
+            "version_label": "v1",
+            "version_status": "active",
+            "base_quantity": "1.0000",
+            "base_unit": "thousand"
+          },
+          "width_m": null,
+          "height_m": null,
+          "area_m2": null,
+          "choices": [
+            {
+              "id": 18,
+              "catalog_item_attribute_id": 185,
+              "attribute": "Acabamento",
+              "value_type": "single_select",
+              "value_type_label": "Seleção única",
+              "option_id": 191,
+              "option": "Brilhante",
+              "value": "Brilhante"
+            }
+          ],
+          "status": "draft",
+          "linked_to_quote_item": false,
+          "archived_at": null,
+          "created_at": "2026-11-17T12:48:23-03:00",
+          "updated_at": "2026-11-17T12:48:23-03:00"
+        }
+      }
+    },
+    {
+      "path": "/api/v1/commercial/cost-rules/987654",
+      "status": 405,
+      "body": {
+        "message": "The GET method is not supported for route api/v1/commercial/cost-rules/987654. Supported methods: PUT.",
+        "exception": "Symfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException",
+        "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php",
+        "line": 123,
+        "trace": [
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php",
+            "line": 108,
+            "function": "requestMethodNotAllowed",
+            "class": "Illuminate\\Routing\\AbstractRouteCollection",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php",
+            "line": 42,
+            "function": "getRouteForMethods",
+            "class": "Illuminate\\Routing\\AbstractRouteCollection",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/RouteCollection.php",
+            "line": 162,
+            "function": "handleMatchedRoute",
+            "class": "Illuminate\\Routing\\AbstractRouteCollection",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 763,
+            "function": "match",
+            "class": "Illuminate\\Routing\\RouteCollection",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 750,
+            "function": "findRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 739,
+            "function": "dispatchToRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 201,
+            "function": "dispatch",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 170,
+            "function": "Illuminate\\Foundation\\Http\\{closure}",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/app/Http/Middleware/SecurityHeaders.php",
+            "line": 13,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "App\\Http\\Middleware\\SecurityHeaders",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/app/Http/Middleware/EnsureTokenNotExpired.php",
+            "line": 37,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "App\\Http\\Middleware\\EnsureTokenNotExpired",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/app/Http/Middleware/ForceHttps.php",
+            "line": 19,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "App\\Http\\Middleware\\ForceHttps",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+            "line": 21,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
+            "line": 31,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+            "line": 21,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
+            "line": 51,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
+            "line": 27,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\ValidatePostSize",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
+            "line": 110,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
+            "line": 62,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\HandleCors",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
+            "line": 58,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\TrustProxies",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
+            "line": 22,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 209,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 127,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 176,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 145,
+            "function": "sendRequestThroughRouter",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+            "line": 1220,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+          },
+          {
+            "file": "/var/www/html/public/index.php",
+            "line": 17,
+            "function": "handleRequest",
+            "class": "Illuminate\\Foundation\\Application",
+            "type": "->"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -6,6 +6,8 @@ use App\Modules\Commercial\Models\CatalogAttributeOption;
 use App\Modules\Commercial\Models\CatalogCategory;
 use App\Modules\Commercial\Models\CatalogItem;
 use App\Modules\Commercial\Models\CatalogItemAttribute;
+use App\Modules\Commercial\Models\ItemCostEffectRuleOption;
+use App\Modules\Commercial\Models\QuoteItemConfigurationChoice;
 use App\Services\Audit\AuditLogService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -24,6 +26,10 @@ use Illuminate\Validation\ValidationException;
  * - itens nunca são excluídos fisicamente: apenas ativados/inativados;
  * - características técnicas são relacionais e sincronizadas em transação,
  *   preservando ids existentes (histórico e referências futuras);
+ * - opção **em uso** (escolha de configuração de item ou condição de regra de
+ *   custo) não é removida: a sincronização recusa com `422` antes do `DELETE`,
+ *   em vez de deixar a FK `restrict` estourar como `1451`/`500` (`DD-01`,
+ *   pendência `F2-P07`);
  * - toda mutação é auditada com estado anterior e posterior.
  */
 class CatalogItemService
@@ -457,6 +463,8 @@ class CatalogItemService
         $removableIds = $existing->keys()->diff($keptIds)->all();
 
         if ($removableIds !== []) {
+            $this->assertAttributesNotReferenced($item, $existing, $removableIds);
+
             CatalogItemAttribute::query()
                 ->where('catalog_item_id', $item->id)
                 ->whereIn('id', $removableIds)
@@ -518,11 +526,101 @@ class CatalogItemService
         $removableIds = $existing->pluck('id')->diff($keptIds)->all();
 
         if ($removableIds !== []) {
+            $this->assertOptionsNotReferenced($attribute->company_id, $removableIds);
+
             CatalogAttributeOption::query()
                 ->where('catalog_item_attribute_id', $attribute->id)
                 ->whereIn('id', $removableIds)
                 ->delete();
         }
+    }
+
+    /**
+     * Guarda de **DD-01** (`F2-P07`) para a remoção de opções de uma
+     * característica: as duas FKs que apontam para `catalog_attribute_options`
+     * são `restrictOnDelete` (`quote_item_configuration_choices`, FK-09;
+     * `item_cost_effect_rule_options`, FK-23), então apagar uma opção em uso
+     * termina em `1451` — erro de banco que vira `500` sem mensagem de negócio.
+     *
+     * A checagem roda **antes** do `DELETE` e dentro da transação do
+     * `store`/`update`, de modo que a recusa não deixa escrita parcial. O
+     * escopo é o da empresa da característica; a opção já é única por `id`.
+     *
+     * @param  array<int, int>  $optionIds
+     */
+    private function assertOptionsNotReferenced(int $companyId, array $optionIds): void
+    {
+        $ids = array_values(array_unique(array_map('intval', $optionIds)));
+
+        if ($ids === []) {
+            return;
+        }
+
+        $choices = QuoteItemConfigurationChoice::query()
+            ->where('company_id', $companyId)
+            ->whereIn('catalog_attribute_option_id', $ids)
+            ->count();
+
+        $rules = ItemCostEffectRuleOption::query()
+            ->where('company_id', $companyId)
+            ->whereIn('catalog_attribute_option_id', $ids)
+            ->count();
+
+        if ($choices === 0 && $rules === 0) {
+            return;
+        }
+
+        throw ValidationException::withMessages([
+            'attributes' => [$this->optionInUseMessage($choices, $rules)],
+        ]);
+    }
+
+    /**
+     * Mesma guarda para a remoção da **característica** inteira: as opções caem
+     * por `cascadeOnDelete` (migration da tabela), então uma opção em uso
+     * bloquearia o `DELETE` da característica exatamente do mesmo jeito.
+     *
+     * @param  \Illuminate\Support\Collection<int, CatalogItemAttribute>  $existing
+     * @param  array<int, int>  $removableIds
+     */
+    private function assertAttributesNotReferenced(CatalogItem $item, $existing, array $removableIds): void
+    {
+        $optionIds = [];
+
+        foreach ($removableIds as $attributeId) {
+            $attribute = $existing->get($attributeId);
+
+            if (!$attribute instanceof CatalogItemAttribute) {
+                continue;
+            }
+
+            foreach ($attribute->options as $option) {
+                $optionIds[] = (int) $option->id;
+            }
+        }
+
+        $this->assertOptionsNotReferenced($item->company_id, $optionIds);
+    }
+
+    private function optionInUseMessage(int $choices, int $rules): string
+    {
+        $parts = [];
+
+        if ($choices > 0) {
+            $parts[] = $choices === 1
+                ? '1 item de proposta configurado'
+                : "{$choices} itens de proposta configurados";
+        }
+
+        if ($rules > 0) {
+            $parts[] = $rules === 1
+                ? '1 regra de custo'
+                : "{$rules} regras de custo";
+        }
+
+        return 'Não é possível remover esta opção: ela está em uso por '
+            . implode(' e por ', $parts)
+            . '. Mantenha a opção ou desvincule-a antes de salvar.';
     }
 
     /**

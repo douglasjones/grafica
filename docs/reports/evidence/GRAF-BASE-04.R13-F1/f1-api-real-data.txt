@@ -1,0 +1,16 @@
+# GRAF-BASE-04.R13-F1 — leitura do modo em dados reais (dev, pos-migration)
+
+login 200 user admin@gpros-grafica.test
+sheet 28 v32 -> 200 modes=['stage'] labels=['Somente custo da etapa'] setup_cost=['25.5000'] fixed_setup=[['0.0000']]
+sheet 30 v35 -> 200 modes=['stage'] labels=['Somente custo da etapa'] setup_cost=['35.0000'] fixed_setup=[['0.0000']]
+sheet 31 v36 -> 200 modes=['stage'] labels=['Somente custo da etapa'] setup_cost=['40.0000'] fixed_setup=[['0.0000']]
+sheet 32 v37 -> 200 modes=['stage'] labels=['Somente custo da etapa'] setup_cost=['60.0000'] fixed_setup=[['0.0000']]
+sheet 33 v38 -> 200 modes=['stage'] labels=['Somente custo da etapa'] setup_cost=['35.0000'] fixed_setup=[['0.0000']]
+
+## endpoint de custo (bloqueio D-2 pre-existente nas 5 versoes ativas)
+login 200 user admin@gpros-grafica.test
+sheet 28 v32 -> 422 BLOCKED {"calculation_blockers": [{"code": "material.zero_cost", "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.", "path":
+sheet 30 v35 -> 422 BLOCKED {"calculation_blockers": [{"code": "material.zero_cost", "message": "Etapa 1: o material \"Papel couche 300g (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.", "path"
+sheet 31 v36 -> 422 BLOCKED {"calculation_blockers": [{"code": "material.zero_cost", "message": "Etapa 1: o material \"Placa ACM 3mm (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.", "path": "s
+sheet 32 v37 -> 422 BLOCKED {"calculation_blockers": [{"code": "material.zero_cost", "message": "Etapa 1: o material \"Modulo LED branco (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.", "path"
+sheet 33 v38 -> 422 BLOCKED {"calculation_blockers": [{"code": "material.zero_cost", "message": "Etapa 1: o material \"Adesivo vinilico (04.B)\" está com custo unitário zero. Atualize o custo do material para calcular.", "path":

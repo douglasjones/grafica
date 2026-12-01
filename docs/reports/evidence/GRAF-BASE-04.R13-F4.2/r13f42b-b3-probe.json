@@ -1,0 +1,588 @@
+{
+  "generatedAt": "2026-10-27T12:18:53.559Z",
+  "baseUrl": "http://localhost:8090/api/v1",
+  "readOnly": true,
+  "search": {
+    "status": 200,
+    "ids": [
+      "181:HML-R13F42-MOA",
+      "182:HML-R13F42-MOB",
+      "183:HML-R13F42-MOC",
+      "180:HML-R13F42-MOD",
+      "30:HML04B-DIG-407447",
+      "28:HML04B-407447",
+      "33:HML04B-ADE-407447",
+      "31:HML04B-ACM-407447",
+      "32:HML04B-LUM-407447"
+    ]
+  },
+  "sheets": [
+    {
+      "id": 180,
+      "code": "HML-R13F42-MOD",
+      "role": "MO autorizada (secao 4.3 da Etapa A)",
+      "versionId": 210,
+      "httpStatus": 200,
+      "dbCode": "HML-R13F42-MOD",
+      "catalog_item_id": 4,
+      "deleted_at": null,
+      "versions": [
+        {
+          "id": 210,
+          "version": 1,
+          "status": "draft",
+          "base_quantity": "1.0000",
+          "base_unit": "square_meter",
+          "activated_at": null,
+          "stages": 0,
+          "calculation_ready": false
+        }
+      ],
+      "versionStructure": {
+        "httpStatus": 200,
+        "id": 210,
+        "status": "draft",
+        "base_quantity": "1.0000",
+        "base_unit": "square_meter",
+        "stageCount": 0,
+        "stages": []
+      }
+    },
+    {
+      "id": 181,
+      "code": "HML-R13F42-MOA",
+      "role": "ficha extra criada pela execucao anterior",
+      "versionId": 211,
+      "httpStatus": 200,
+      "dbCode": "HML-R13F42-MOA",
+      "catalog_item_id": 4,
+      "deleted_at": null,
+      "versions": [
+        {
+          "id": 211,
+          "version": 1,
+          "status": "active",
+          "base_quantity": "1.0000",
+          "base_unit": "square_meter",
+          "activated_at": "2026-10-26T16:30:14-03:00",
+          "stages": 0,
+          "calculation_ready": true
+        }
+      ],
+      "versionStructure": {
+        "httpStatus": 200,
+        "id": 211,
+        "status": "active",
+        "base_quantity": "1.0000",
+        "base_unit": "square_meter",
+        "stageCount": 1,
+        "stages": [
+          {
+            "id": 205,
+            "sequence": 1,
+            "label": "Etapa 1 — custo da etapa",
+            "productive_operation_id": 5,
+            "setup_cost": "40.0000",
+            "setup_cost_mode": "stage",
+            "setup_cost_mode_label": "Somente custo da etapa",
+            "setup_time_minutes": "15.00",
+            "run_time_minutes": "2.5000",
+            "resources": [
+              {
+                "productive_resource_id": 1,
+                "quantity": "1.0000",
+                "is_primary": true,
+                "fixed_setup_cost": "22.7500"
+              }
+            ],
+            "materials": [
+              {
+                "material_id": 3,
+                "quantity": "1.0500",
+                "unit": "square_meter",
+                "waste_percent": "5.00",
+                "material_unit_factor": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 182,
+      "code": "HML-R13F42-MOB",
+      "role": "ficha extra criada pela execucao anterior",
+      "versionId": 212,
+      "httpStatus": 200,
+      "dbCode": "HML-R13F42-MOB",
+      "catalog_item_id": 4,
+      "deleted_at": null,
+      "versions": [
+        {
+          "id": 212,
+          "version": 1,
+          "status": "active",
+          "base_quantity": "1.0000",
+          "base_unit": "square_meter",
+          "activated_at": "2026-10-26T16:30:14-03:00",
+          "stages": 0,
+          "calculation_ready": true
+        }
+      ],
+      "versionStructure": {
+        "httpStatus": 200,
+        "id": 212,
+        "status": "active",
+        "base_quantity": "1.0000",
+        "base_unit": "square_meter",
+        "stageCount": 1,
+        "stages": [
+          {
+            "id": 206,
+            "sequence": 1,
+            "label": "Etapa 1 — custo dos recursos",
+            "productive_operation_id": 5,
+            "setup_cost": "60.0000",
+            "setup_cost_mode": "resource",
+            "setup_cost_mode_label": "Somente custo dos recursos",
+            "setup_time_minutes": "30.00",
+            "run_time_minutes": "45.0000",
+            "resources": [
+              {
+                "productive_resource_id": 1,
+                "quantity": "1.0000",
+                "is_primary": true,
+                "fixed_setup_cost": "22.7500"
+              }
+            ],
+            "materials": [
+              {
+                "material_id": 3,
+                "quantity": "1.0000",
+                "unit": "square_meter",
+                "waste_percent": "0.00",
+                "material_unit_factor": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 183,
+      "code": "HML-R13F42-MOC",
+      "role": "ficha extra criada pela execucao anterior",
+      "versionId": 213,
+      "httpStatus": 200,
+      "dbCode": "HML-R13F42-MOC",
+      "catalog_item_id": 4,
+      "deleted_at": null,
+      "versions": [
+        {
+          "id": 213,
+          "version": 1,
+          "status": "active",
+          "base_quantity": "1.0000",
+          "base_unit": "square_meter",
+          "activated_at": "2026-10-26T16:30:14-03:00",
+          "stages": 0,
+          "calculation_ready": true
+        }
+      ],
+      "versionStructure": {
+        "httpStatus": 200,
+        "id": 213,
+        "status": "active",
+        "base_quantity": "1.0000",
+        "base_unit": "square_meter",
+        "stageCount": 1,
+        "stages": [
+          {
+            "id": 207,
+            "sequence": 1,
+            "label": "Etapa 1 — etapa + recursos",
+            "productive_operation_id": 5,
+            "setup_cost": "35.0000",
+            "setup_cost_mode": "stage_plus_resource",
+            "setup_cost_mode_label": "Etapa + recursos",
+            "setup_time_minutes": "25.00",
+            "run_time_minutes": "60.0000",
+            "resources": [
+              {
+                "productive_resource_id": 1,
+                "quantity": "1.0000",
+                "is_primary": true,
+                "fixed_setup_cost": "22.7500"
+              }
+            ],
+            "materials": [
+              {
+                "material_id": 3,
+                "quantity": "2.0000",
+                "unit": "square_meter",
+                "waste_percent": "0.00",
+                "material_unit_factor": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cost": [
+    {
+      "sheetId": 180,
+      "code": "HML-R13F42-MOD",
+      "versionId": 210,
+      "quantity": "1",
+      "httpStatus": 409,
+      "errorCode": "version.not_active",
+      "message": "Somente versões ativas podem ser usadas no cálculo de custo.",
+      "blockers": null,
+      "totals": null,
+      "stages": []
+    },
+    {
+      "sheetId": 180,
+      "code": "HML-R13F42-MOD",
+      "versionId": 210,
+      "quantity": "3",
+      "httpStatus": 409,
+      "errorCode": "version.not_active",
+      "message": "Somente versões ativas podem ser usadas no cálculo de custo.",
+      "blockers": null,
+      "totals": null,
+      "stages": []
+    },
+    {
+      "sheetId": 181,
+      "code": "HML-R13F42-MOA",
+      "versionId": 211,
+      "quantity": "1",
+      "httpStatus": 200,
+      "errorCode": null,
+      "message": "Custo estimado calculado.",
+      "blockers": null,
+      "totals": {
+        "materials": "206.6636",
+        "time": "56.1167",
+        "setup": "40.0000",
+        "setup_stage": "40.0000",
+        "setup_resource": "0.0000",
+        "outsourced": "0.0000",
+        "total": "302.7803",
+        "unit_cost": "302.780292"
+      },
+      "stages": [
+        {
+          "id": 205,
+          "sequence": 1,
+          "setup_cost_mode": "stage",
+          "setup_cost_declared": "40.0000",
+          "setup_cost_stage": "40.0000",
+          "setup_cost_resource": "0.0000",
+          "setup_cost_charged": null,
+          "subtotal": null
+        }
+      ]
+    },
+    {
+      "sheetId": 181,
+      "code": "HML-R13F42-MOA",
+      "versionId": 211,
+      "quantity": "3",
+      "httpStatus": 200,
+      "errorCode": null,
+      "message": "Custo estimado calculado.",
+      "blockers": null,
+      "totals": {
+        "materials": "619.9909",
+        "time": "168.3500",
+        "setup": "120.0000",
+        "setup_stage": "120.0000",
+        "setup_resource": "0.0000",
+        "outsourced": "0.0000",
+        "total": "908.3409",
+        "unit_cost": "302.780292"
+      },
+      "stages": [
+        {
+          "id": 205,
+          "sequence": 1,
+          "setup_cost_mode": "stage",
+          "setup_cost_declared": "40.0000",
+          "setup_cost_stage": "120.0000",
+          "setup_cost_resource": "0.0000",
+          "setup_cost_charged": null,
+          "subtotal": null
+        }
+      ]
+    },
+    {
+      "sheetId": 182,
+      "code": "HML-R13F42-MOB",
+      "versionId": 212,
+      "quantity": "1",
+      "httpStatus": 200,
+      "errorCode": null,
+      "message": "Custo estimado calculado.",
+      "blockers": null,
+      "totals": {
+        "materials": "187.4500",
+        "time": "240.5000",
+        "setup": "22.7500",
+        "setup_stage": "0.0000",
+        "setup_resource": "22.7500",
+        "outsourced": "0.0000",
+        "total": "450.7000",
+        "unit_cost": "450.700000"
+      },
+      "stages": [
+        {
+          "id": 206,
+          "sequence": 1,
+          "setup_cost_mode": "resource",
+          "setup_cost_declared": "60.0000",
+          "setup_cost_stage": "0.0000",
+          "setup_cost_resource": "22.7500",
+          "setup_cost_charged": null,
+          "subtotal": null
+        }
+      ]
+    },
+    {
+      "sheetId": 182,
+      "code": "HML-R13F42-MOB",
+      "versionId": 212,
+      "quantity": "3",
+      "httpStatus": 200,
+      "errorCode": null,
+      "message": "Custo estimado calculado.",
+      "blockers": null,
+      "totals": {
+        "materials": "562.3500",
+        "time": "721.5000",
+        "setup": "68.2500",
+        "setup_stage": "0.0000",
+        "setup_resource": "68.2500",
+        "outsourced": "0.0000",
+        "total": "1352.1000",
+        "unit_cost": "450.700000"
+      },
+      "stages": [
+        {
+          "id": 206,
+          "sequence": 1,
+          "setup_cost_mode": "resource",
+          "setup_cost_declared": "60.0000",
+          "setup_cost_stage": "0.0000",
+          "setup_cost_resource": "68.2500",
+          "setup_cost_charged": null,
+          "subtotal": null
+        }
+      ]
+    },
+    {
+      "sheetId": 183,
+      "code": "HML-R13F42-MOC",
+      "versionId": 213,
+      "quantity": "1",
+      "httpStatus": 200,
+      "errorCode": null,
+      "message": "Custo estimado calculado.",
+      "blockers": null,
+      "totals": {
+        "materials": "374.9000",
+        "time": "272.5667",
+        "setup": "57.7500",
+        "setup_stage": "35.0000",
+        "setup_resource": "22.7500",
+        "outsourced": "0.0000",
+        "total": "705.2167",
+        "unit_cost": "705.216667"
+      },
+      "stages": [
+        {
+          "id": 207,
+          "sequence": 1,
+          "setup_cost_mode": "stage_plus_resource",
+          "setup_cost_declared": "35.0000",
+          "setup_cost_stage": "35.0000",
+          "setup_cost_resource": "22.7500",
+          "setup_cost_charged": null,
+          "subtotal": null
+        }
+      ]
+    },
+    {
+      "sheetId": 183,
+      "code": "HML-R13F42-MOC",
+      "versionId": 213,
+      "quantity": "3",
+      "httpStatus": 200,
+      "errorCode": null,
+      "message": "Custo estimado calculado.",
+      "blockers": null,
+      "totals": {
+        "materials": "1124.7000",
+        "time": "817.7000",
+        "setup": "173.2500",
+        "setup_stage": "105.0000",
+        "setup_resource": "68.2500",
+        "outsourced": "0.0000",
+        "total": "2115.6500",
+        "unit_cost": "705.216667"
+      },
+      "stages": [
+        {
+          "id": 207,
+          "sequence": 1,
+          "setup_cost_mode": "stage_plus_resource",
+          "setup_cost_declared": "35.0000",
+          "setup_cost_stage": "105.0000",
+          "setup_cost_resource": "68.2500",
+          "setup_cost_charged": null,
+          "subtotal": null
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets?search=HML-R13F42&per_page=50",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180/versions/210",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180/versions/210/cost?quantity=1",
+      "status": 409,
+      "ok": false
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/180/versions/210/cost?quantity=3",
+      "status": 409,
+      "ok": false
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/181",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/181/versions/211",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/181/versions/211/cost?quantity=1",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/181/versions/211/cost?quantity=3",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/182",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/182/versions/212",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/182/versions/212/cost?quantity=1",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/182/versions/212/cost?quantity=3",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/183",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/183/versions/213",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/183/versions/213/cost?quantity=1",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/technical-sheets/183/versions/213/cost?quantity=3",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "warnings": [],
+  "unsafeRequests": [],
+  "summary": {
+    "sheetsFound": [
+      "181:HML-R13F42-MOA",
+      "182:HML-R13F42-MOB",
+      "183:HML-R13F42-MOC",
+      "180:HML-R13F42-MOD",
+      "30:HML04B-DIG-407447",
+      "28:HML04B-407447",
+      "33:HML04B-ADE-407447",
+      "31:HML04B-ACM-407447",
+      "32:HML04B-LUM-407447"
+    ],
+    "requests": 18,
+    "nonGet": 1,
+    "unsafeRequests": 0,
+    "costStatuses": [
+      "HML-R13F42-MOD@Q1=409",
+      "HML-R13F42-MOD@Q3=409",
+      "HML-R13F42-MOA@Q1=200",
+      "HML-R13F42-MOA@Q3=200",
+      "HML-R13F42-MOB@Q1=200",
+      "HML-R13F42-MOB@Q3=200",
+      "HML-R13F42-MOC@Q1=200",
+      "HML-R13F42-MOC@Q3=200"
+    ]
+  }
+}

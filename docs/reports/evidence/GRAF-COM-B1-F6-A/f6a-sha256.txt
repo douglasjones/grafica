@@ -1,0 +1,2 @@
+f03b8f61ecce603eb428d9cc112e6b3292fbe04a4067a368c9ab1eead5004fbb  backend/app/Modules/Commercial/Services/PricingService.php
+21fa482c3d36b961c56805132c3857f0c97d3da934c437c6b5616a2893bb288c  backend/app/Modules/Commercial/Support/Pricing/PricingMechanism.php

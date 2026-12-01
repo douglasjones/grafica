@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "OK V0.login-real",
+    "OK V0.expectativa-da-api",
+    "OK V1.descricao-da-secao",
+    "OK V2.colunas-preservadas",
+    "FALHA V3.ids-distintos",
+    "FALHA V4.acao-textual-abrir",
+    "FALHA V5.abrir-leva-ao-id-correto",
+    "FALHA V6.detalhe-titulo-configuracao",
+    "OK V7.sem-copiada-de",
+    "FALHA V8.duas-linhas-duas-rotas",
+    "OK R1.nao-escreve-e-dados-preservados"
+  ],
+  "summary": {
+    "checks": 11,
+    "passed": 6,
+    "failed": [
+      "V3.ids-distintos",
+      "V4.acao-textual-abrir",
+      "V5.abrir-leva-ao-id-correto",
+      "V6.detalhe-titulo-configuracao",
+      "V8.duas-linhas-duas-rotas"
+    ]
+  },
+  "apiErrors": [],
+  "consoleErrors": []
+}
+QA_EXIT=1

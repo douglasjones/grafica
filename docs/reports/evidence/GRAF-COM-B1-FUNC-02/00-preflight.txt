@@ -1,0 +1,32 @@
+[boot] env=testing connection=mysql(mysql) host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[preflight] OK   ItemConfigurationController::MODULE_SLUG                   "commercial.configurations"
+[preflight] OK   ItemConfigurationService::DEFAULT_PER_PAGE                 15
+[preflight] OK   ItemConfigurationService::MAX_PER_PAGE                     100
+[preflight] OK   QuoteItemConfiguration::STATUSES                           ["draft","ready","archived"]
+[preflight] OK   filtro aceito: catalog_item_id                             true
+[preflight] OK   filtro aceito: status                                      true
+[preflight] OK   filtro aceito: page                                        true
+[preflight] OK   filtro aceito: per_page                                    true
+[preflight] OK   sem filtro por empresa (company_id fora do contrato)       false
+[preflight] OK   rotas na URI da listagem (GET e POST)                      2
+[preflight] OK   métodos da listagem                                       ["GET","HEAD"]
+[preflight] OK   middleware module.permission:commercial.configurations,view true
+[preflight] OK   middleware de autenticação (auth:sanctum)                true
+[preflight] OK   middleware de contexto de empresa (company.context)        true
+[preflight] OK   middleware de expiração de token (token.expiration)      true
+[preflight] OK   coluna quote_item_configurations.id                        true
+[preflight] OK   coluna quote_item_configurations.company_id                true
+[preflight] OK   coluna quote_item_configurations.catalog_item_id           true
+[preflight] OK   coluna quote_item_configurations.technical_sheet_version_id true
+[preflight] OK   coluna quote_item_configurations.status                    true
+[preflight] OK   coluna quote_item_configurations.width_m                   true
+[preflight] OK   coluna quote_item_configurations.height_m                  true
+[preflight] OK   coluna quote_item_configurations.linked_to_quote_item      true
+[preflight] OK   coluna quote_item_configurations.created_by                true
+[preflight] OK   coluna quote_item_configurations.updated_by                true
+[preflight] OK   coluna quote_item_configurations.archived_at               true
+[preflight] OK   coluna quote_item_configurations.created_at                true
+[preflight] OK   coluna quote_item_configurations.updated_at                true
+[preflight] baseline: {"captured_at":"2026-11-10T12:11:11+00:00","migrations":103,"companies":1,"users":1,"groups":1,"user_company_access":1,"group_module_permissions":20,"personal_access_tokens":0,"audit_log":0,"catalog_items":0,"quote_item_configurations":0,"quote_item_configuration_choices":0,"technical_sheets":0,"technical_sheet_versions":0,"max_id":{"companies":1,"users":1,"groups":1,"user_company_access":1,"group_module_permissions":40462,"personal_access_tokens":0,"audit_log":0,"catalog_items":0,"quote_item_configurations":0,"quote_item_configuration_choices":0,"technical_sheets":0,"technical_sheet_versions":0}}
+[preflight] falhas=0

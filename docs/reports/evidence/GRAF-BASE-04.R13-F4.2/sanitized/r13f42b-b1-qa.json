@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-10-26T18:18:49.923Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "date": "2026-10-26",
+  "targets": [
+    {
+      "id": 2,
+      "code": "HML04B-PAPEL",
+      "target": "2.3470"
+    },
+    {
+      "id": 3,
+      "code": "HML04B-ACM",
+      "target": "187.4500"
+    },
+    {
+      "id": 4,
+      "code": "HML04B-LED",
+      "target": "12.7500"
+    },
+    {
+      "id": 5,
+      "code": "HML04B-ADESIVO",
+      "target": "38.9000"
+    }
+  ],
+  "results": {
+    "2": {
+      "code": "HML04B-PAPEL",
+      "beforeCost": "0.0000",
+      "beforeDate": "2026-10-21",
+      "typedCost": "2,3470",
+      "afterCost": "2.3470",
+      "afterDate": "2026-10-26",
+      "historyHeader": "Papel couche 300g (04.B) (HML04B-PAPEL) · custo atual 2,347 · vigência 26/10/2026",
+      "historyRow": "26/10/2026 0,00 2,347 - Administrador de Teste 26/10/2026",
+      "historyRows": 1,
+      "writeStatus": 200
+    },
+    "3": {
+      "code": "HML04B-ACM",
+      "beforeCost": "0.0000",
+      "beforeDate": "2026-10-21",
+      "typedCost": "187,4500",
+      "afterCost": "187.4500",
+      "afterDate": "2026-10-26",
+      "historyHeader": "Placa ACM 3mm (04.B) (HML04B-ACM) · custo atual 187,45 · vigência 26/10/2026",
+      "historyRow": "26/10/2026 0,00 187,45 - Administrador de Teste 26/10/2026",
+      "historyRows": 1,
+      "writeStatus": 200
+    },
+    "4": {
+      "code": "HML04B-LED",
+      "beforeCost": "0.0000",
+      "beforeDate": "2026-10-21",
+      "typedCost": "12,7500",
+      "afterCost": "12.7500",
+      "afterDate": "2026-10-26",
+      "historyHeader": "Modulo LED branco (04.B) (HML04B-LED) · custo atual 12,75 · vigência 26/10/2026",
+      "historyRow": "26/10/2026 0,00 12,75 - Administrador de Teste 26/10/2026",
+      "historyRows": 1,
+      "writeStatus": 200
+    },
+    "5": {
+      "code": "HML04B-ADESIVO",
+      "beforeCost": "0.0000",
+      "beforeDate": "2026-10-21",
+      "typedCost": "38,9000",
+      "afterCost": "38.9000",
+      "afterDate": "2026-10-26",
+      "historyHeader": "Adesivo vinilico (04.B) (HML04B-ADESIVO) · custo atual 38,90 · vigência 26/10/2026",
+      "historyRow": "26/10/2026 0,00 38,90 - Administrador de Teste 26/10/2026",
+      "historyRows": 1,
+      "writeStatus": 200
+    }
+  },
+  "aborted": null,
+  "checks": {
+    "B1-LOGIN": {
+      "title": "Login real na aplicação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "saiu de /login",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": null
+        },
+        {
+          "label": "token gravado pelo próprio login",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "B1-M2": {
+      "title": "M2 — HML04B-PAPEL custo de referência 2.3470",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "custo anterior era 0,0000",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "campo recebeu o valor digitado",
+          "ok": false,
+          "actual": "2,3470",
+          "expected": "2,3470"
+        },
+        {
+          "label": "salvamento voltou para a lista",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "lista confirmou “Material atualizado com sucesso.”",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "PUT do formulário respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "tela de edição relida mostra o novo custo",
+          "ok": true,
+          "actual": "2.3470",
+          "expected": "2.3470"
+        },
+        {
+          "label": "vigência gravada é a data informada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código não mudou",
+          "ok": true,
+          "actual": "HML04B-PAPEL",
+          "expected": "HML04B-PAPEL"
+        },
+        {
+          "label": "nome não mudou",
+          "ok": true,
+          "actual": "Papel couche 300g (04.B)",
+          "expected": "Papel couche 300g (04.B)"
+        },
+        {
+          "label": "histórico ganhou linha (append-only)",
+          "ok": true,
+          "actual": 1,
+          "expected": ">= 1"
+        },
+        {
+          "label": "histórico exibe o novo custo",
+          "ok": true,
+          "actual": "2,347",
+          "expected": null
+        },
+        {
+          "label": "cabeçalho do histórico exibe o custo atual",
+          "ok": true,
+          "actual": "2,347",
+          "expected": null
+        }
+      ]
+    },
+    "B1-M3": {
+      "title": "M3 — HML04B-ACM custo de referência 187.4500",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "custo anterior era 0,0000",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "campo recebeu o valor digitado",
+          "ok": false,
+          "actual": "187,4500",
+          "expected": "187,4500"
+        },
+        {
+          "label": "salvamento voltou para a lista",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "lista confirmou “Material atualizado com sucesso.”",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "PUT do formulário respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "tela de edição relida mostra o novo custo",
+          "ok": true,
+          "actual": "187.4500",
+          "expected": "187.4500"
+        },
+        {
+          "label": "vigência gravada é a data informada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código não mudou",
+          "ok": true,
+          "actual": "HML04B-ACM",
+          "expected": "HML04B-ACM"
+        },
+        {
+          "label": "nome não mudou",
+          "ok": true,
+          "actual": "Placa ACM 3mm (04.B)",
+          "expected": "Placa ACM 3mm (04.B)"
+        },
+        {
+          "label": "histórico ganhou linha (append-only)",
+          "ok": true,
+          "actual": 1,
+          "expected": ">= 1"
+        },
+        {
+          "label": "histórico exibe o novo custo",
+          "ok": true,
+          "actual": "187,45",
+          "expected": null
+        },
+        {
+          "label": "cabeçalho do histórico exibe o custo atual",
+          "ok": true,
+          "actual": "187,45",
+          "expected": null
+        }
+      ]
+    },
+    "B1-M4": {
+      "title": "M4 — HML04B-LED custo de referência 12.7500",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "custo anterior era 0,0000",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "campo recebeu o valor digitado",
+          "ok": false,
+          "actual": "12,7500",
+          "expected": "12,7500"
+        },
+        {
+          "label": "salvamento voltou para a lista",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "lista confirmou “Material atualizado com sucesso.”",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "PUT do formulário respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "tela de edição relida mostra o novo custo",
+          "ok": true,
+          "actual": "12.7500",
+          "expected": "12.7500"
+        },
+        {
+          "label": "vigência gravada é a data informada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código não mudou",
+          "ok": true,
+          "actual": "HML04B-LED",
+          "expected": "HML04B-LED"
+        },
+        {
+          "label": "nome não mudou",
+          "ok": true,
+          "actual": "Modulo LED branco (04.B)",
+          "expected": "Modulo LED branco (04.B)"
+        },
+        {
+          "label": "histórico ganhou linha (append-only)",
+          "ok": true,
+          "actual": 1,
+          "expected": ">= 1"
+        },
+        {
+          "label": "histórico exibe o novo custo",
+          "ok": true,
+          "actual": "12,75",
+          "expected": null
+        },
+        {
+          "label": "cabeçalho do histórico exibe o custo atual",
+          "ok": true,
+          "actual": "12,75",
+          "expected": null
+        }
+      ]
+    },
+    "B1-M5": {
+      "title": "M5 — HML04B-ADESIVO custo de referência 38.9000",
+      "passed": false,
+      "assertions": [
+        {
+          "label": "custo anterior era 0,0000",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "campo recebeu o valor digitado",
+          "ok": false,
+          "actual": "38,9000",
+          "expected": "38,9000"
+        },
+        {
+          "label": "salvamento voltou para a lista",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "lista confirmou “Material atualizado com sucesso.”",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "PUT do formulário respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "tela de edição relida mostra o novo custo",
+          "ok": true,
+          "actual": "38.9000",
+          "expected": "38.9000"
+        },
+        {
+          "label": "vigência gravada é a data informada",
+          "ok": true,
+          "actual": "2026-10-26",
+          "expected": "2026-10-26"
+        },
+        {
+          "label": "código não mudou",
+          "ok": true,
+          "actual": "HML04B-ADESIVO",
+          "expected": "HML04B-ADESIVO"
+        },
+        {
+          "label": "nome não mudou",
+          "ok": true,
+          "actual": "Adesivo vinilico (04.B)",
+          "expected": "Adesivo vinilico (04.B)"
+        },
+        {
+          "label": "histórico ganhou linha (append-only)",
+          "ok": true,
+          "actual": 1,
+          "expected": ">= 1"
+        },
+        {
+          "label": "histórico exibe o novo custo",
+          "ok": true,
+          "actual": "38,90",
+          "expected": null
+        },
+        {
+          "label": "cabeçalho do histórico exibe o custo atual",
+          "ok": true,
+          "actual": "38,90",
+          "expected": null
+        }
+      ]
+    },
+    "B1-RESUMO": {
+      "title": "Só as 4 escritas autorizadas de custo de material",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "4 PUT /materials",
+          "ok": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "label": "todos responderam 200",
+          "ok": true,
+          "actual": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "expected": null
+        },
+        {
+          "label": "nenhuma escrita fora de /materials",
+          "ok": true,
+          "actual": [
+            "POST http://localhost:8090/api/v1/auth/login",
+            "PUT http://localhost:8090/api/v1/materials/2",
+            "PUT http://localhost:8090/api/v1/materials/3",
+            "PUT http://localhost:8090/api/v1/materials/4",
+            "PUT http://localhost:8090/api/v1/materials/5"
+          ],
+          "expected": null
+        },
+        {
+          "label": "nenhum erro de API",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": [],
+          "expected": null
+        }
+      ]
+    }
+  },
+  "summary": {
+    "checks": 6,
+    "checksPassed": 2,
+    "assertions": 51,
+    "assertionsFailed": 4
+  },
+  "writes": [
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "payload": "{\"email\":\"admin@gpros-grafica.test\",\"password\":\"***REDACTED***\",\"company_id\":1}",
+      "status": 200
+    },
+    {
+      "step": "B1-M2",
+      "method": "PUT",
+      "url": "http://localhost:8090/api/v1/materials/2",
+      "payload": "{\"material_category_id\":1,\"code\":\"HML04B-PAPEL\",\"name\":\"Papel couche 300g (04.B)\",\"description\":\"Material de homologacao da SPEC GRAF-BASE-04.B.\",\"type\":\"paper\",\"unit\":\"sheet\",\"reference_cost\":2.347,\"cost_updated_at\":\"2026-10-26\",\"status\":\"active\",\"notes\":null}",
+      "status": 200
+    },
+    {
+      "step": "B1-M3",
+      "method": "PUT",
+      "url": "http://localhost:8090/api/v1/materials/3",
+      "payload": "{\"material_category_id\":1,\"code\":\"HML04B-ACM\",\"name\":\"Placa ACM 3mm (04.B)\",\"description\":\"Material de homologacao da SPEC GRAF-BASE-04.B.\",\"type\":\"flexible_substrate\",\"unit\":\"square_meter\",\"reference_cost\":187.45,\"cost_updated_at\":\"2026-10-26\",\"status\":\"active\",\"notes\":null}",
+      "status": 200
+    },
+    {
+      "step": "B1-M4",
+      "method": "PUT",
+      "url": "http://localhost:8090/api/v1/materials/4",
+      "payload": "{\"material_category_id\":1,\"code\":\"HML04B-LED\",\"name\":\"Modulo LED branco (04.B)\",\"description\":\"Material de homologacao da SPEC GRAF-BASE-04.B.\",\"type\":\"other\",\"unit\":\"unit\",\"reference_cost\":12.75,\"cost_updated_at\":\"2026-10-26\",\"status\":\"active\",\"notes\":null}",
+      "status": 200
+    },
+    {
+      "step": "B1-M5",
+      "method": "PUT",
+      "url": "http://localhost:8090/api/v1/materials/5",
+      "payload": "{\"material_category_id\":1,\"code\":\"HML04B-ADESIVO\",\"name\":\"Adesivo vinilico (04.B)\",\"description\":\"Material de homologacao da SPEC GRAF-BASE-04.B.\",\"type\":\"flexible_substrate\",\"unit\":\"square_meter\",\"reference_cost\":38.9,\"cost_updated_at\":\"2026-10-26\",\"status\":\"active\",\"notes\":null}",
+      "status": 200
+    }
+  ],
+  "apiErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01-b1-material-2-antes.png",
+    "02-b1-material-2-preenchido.png",
+    "03-b1-material-2-salvo.png",
+    "04-b1-material-2-depois.png",
+    "05-b1-material-2-historico.png",
+    "06-b1-material-3-antes.png",
+    "07-b1-material-3-preenchido.png",
+    "08-b1-material-3-salvo.png",
+    "09-b1-material-3-depois.png",
+    "10-b1-material-3-historico.png",
+    "11-b1-material-4-antes.png",
+    "12-b1-material-4-preenchido.png",
+    "13-b1-material-4-salvo.png",
+    "14-b1-material-4-depois.png",
+    "15-b1-material-4-historico.png",
+    "16-b1-material-5-antes.png",
+    "17-b1-material-5-preenchido.png",
+    "18-b1-material-5-salvo.png",
+    "19-b1-material-5-depois.png",
+    "20-b1-material-5-historico.png"
+  ]
+}

@@ -1,0 +1,137 @@
+[boot] env=testing connection=mysql(mysql) host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[OK] L0-admin_a login admin_a — status HTTP                  esperado=200 observado=200
+[OK] L0-admin_a-t login admin_a devolve token                    esperado=true observado=true
+[OK] L0-view_a login view_a — status HTTP                   esperado=200 observado=200
+[OK] L0-view_a-t login view_a devolve token                     esperado=true observado=true
+[OK] L0-none_a login none_a — status HTTP                   esperado=200 observado=200
+[OK] L0-none_a-t login none_a devolve token                     esperado=true observado=true
+[OK] L0-admin_b login admin_b — status HTTP                  esperado=200 observado=200
+[OK] L0-admin_b-t login admin_b devolve token                    esperado=true observado=true
+[OK] S-a1_fosco POST /commercial/configurations a1_fosco — status HTTP esperado=201 observado=201
+[OK] S-a1_fosco-id id criado para a1_fosco                        esperado="(observado)" observado=3678
+[OK] S-a1_brilhante POST /commercial/configurations a1_brilhante — status HTTP esperado=201 observado=201
+[OK] S-a1_brilhante-id id criado para a1_brilhante                    esperado="(observado)" observado=3679
+[OK] S-a2_mate POST /commercial/configurations a2_mate — status HTTP esperado=201 observado=201
+[OK] S-a2_mate-id id criado para a2_mate                         esperado="(observado)" observado=3680
+[OK] S-b1_lisa POST /commercial/configurations b1_lisa — status HTTP esperado=201 observado=201
+[OK] S-b1_lisa-id id criado para b1_lisa                         esperado="(observado)" observado=3681
+[OK] S-ids  ids criados por HTTP                           esperado="(observado)" observado={"a1_fosco":3678,"a1_brilhante":3679,"a2_mate":3680,"b1_lisa":3681}
+[OK] S-preseeded linhas criadas direto no banco (ready/archived) esperado="(observado)" observado={"ready":3676,"archived":3677}
+[OK] S-total-a linhas da empresa A no banco                   esperado=5 observado=5
+[OK] S-total-b linhas da empresa B no banco                   esperado=1 observado=1
+[OK] S-disjunto ids de A e B são disjuntos                    esperado=true observado=true
+[OK] S-snapshot estado antes das leituras                      esperado="(observado)" observado={"configurations":6,"max_updated_at":"2026-11-10 12:11:12","sum_width":"3.7500","audit_log":7,"choices":4}
+[OK] L1-01  GET listagem como admin da empresa A — status HTTP esperado=200 observado=200
+[OK] L1-02  envelope com exatamente data e meta            esperado=["data","meta"] observado=["data","meta"]
+[OK] L1-03  data é lista                                  esperado="list" observado="list"
+[OK] L1-04  quantidade de itens da página                 esperado=5 observado=5
+[OK] L1-05  ids e ordem iguais ao banco (created_at desc, id desc) esperado=[3680,3679,3678,3677,3676] observado=[3680,3679,3678,3677,3676]
+[OK] L1-06  meta completo                                  esperado={"current_page":1,"per_page":15,"total":5,"last_page":1,"from":1,"to":5} observado={"current_page":1,"per_page":15,"total":5,"last_page":1,"from":1,"to":5}
+[OK] L1-07  campos de cada item (contrato §5.3)           esperado=["archived_at","area_m2","catalog_item","choices","created_at","height_m","id","linked_to_quote_item","status","technical_sheet","updated_at","width_m"] observado=["archived_at","area_m2","catalog_item","choices","created_at","height_m","id","linked_to_quote_item","status","technical_sheet","updated_at","width_m"]
+[OK] L1-08  nenhum campo interno vaza (company_id/created_by/updated_by/versão crua) esperado=[] observado=[]
+[OK] L1-09-3678 area_m2 da configuração 3678                 esperado="0.2400" observado="0.2400"
+[OK] L1-10-3678 width_m/height_m como string decimal de 4 casas — 3678 esperado=["0.4000","0.6000"] observado=["0.4000","0.6000"]
+[OK] L1-09-3679 area_m2 da configuração 3679                 esperado="3.0000" observado="3.0000"
+[OK] L1-10-3679 width_m/height_m como string decimal de 4 casas — 3679 esperado=["1.5000","2.0000"] observado=["1.5000","2.0000"]
+[OK] L1-09-3680 area_m2 da configuração 3680                 esperado="0.0625" observado="0.0625"
+[OK] L1-10-3680 width_m/height_m como string decimal de 4 casas — 3680 esperado=["0.2500","0.2500"] observado=["0.2500","0.2500"]
+[OK] L1-09-3676 area_m2 da configuração 3676                 esperado="0.3500" observado="0.3500"
+[OK] L1-10-3676 width_m/height_m como string decimal de 4 casas — 3676 esperado=["0.5000","0.7000"] observado=["0.5000","0.7000"]
+[OK] L1-09-3677 area_m2 da configuração 3677                 esperado="0.1200" observado="0.1200"
+[OK] L1-10-3677 width_m/height_m como string decimal de 4 casas — 3677 esperado=["0.3000","0.4000"] observado=["0.3000","0.4000"]
+[OK] L1-11  catalog_item do item configurado               esperado={"id":14257,"code":"FUNC02-A1","name":"Placa FUNC02-A1","unit":"thousand","unit_label":"Milheiro","status":"active"} observado={"id":14257,"code":"FUNC02-A1","name":"Placa FUNC02-A1","unit":"thousand","unit_label":"Milheiro","status":"active"}
+[OK] L1-12  escolha serializada com atributo, opção e valor esperado={"id":6865,"catalog_item_attribute_id":31930,"attribute":"Acabamento","value_type":"single_select","value_type_label":"Seleção única","option_id":23110,"option":"Fosco","value":"Fosco"} observado={"id":6865,"catalog_item_attribute_id":31930,"attribute":"Acabamento","value_type":"single_select","value_type_label":"Seleção única","option_id":23110,"option":"Fosco","value":"Fosco"}
+[OK] L1-13  versão pinada exposta com estado ativo (não a última versão) esperado={"id":11576,"code":"FT-FUNC02-A1","name":"Ficha FT-FUNC02-A1","version_id":16394,"version":1,"version_label":"v1","version_status":"active","base_quantity":"1000.0000","base_unit":"thousand"} observado={"id":11576,"code":"FT-FUNC02-A1","name":"Ficha FT-FUNC02-A1","version_id":16394,"version":1,"version_label":"v1","version_status":"active","base_quantity":"1000.0000","base_unit":"thousand"}
+[OK] L1-14  rascunho v2 nunca é pinado                    esperado=false observado=false
+[OK] L2-01  per_page=2 página 1 — status HTTP           esperado=200 observado=200
+[OK] L2-02  página 1 com 2 itens                          esperado=2 observado=2
+[OK] L2-03  meta da página 1                              esperado={"current_page":1,"per_page":2,"total":5,"last_page":3,"from":1,"to":2} observado={"current_page":1,"per_page":2,"total":5,"last_page":3,"from":1,"to":2}
+[OK] L2-04  ids da página 1 conferem com o banco          esperado=[3680,3679] observado=[3680,3679]
+[OK] L2-05  ids da página 2 conferem com o banco          esperado=[3678,3677] observado=[3678,3677]
+[OK] L2-06  meta da página 2                              esperado={"current_page":2,"per_page":2,"total":5,"last_page":3,"from":3,"to":4} observado={"current_page":2,"per_page":2,"total":5,"last_page":3,"from":3,"to":4}
+[OK] L2-07  ids da página 3 conferem com o banco          esperado=[3676] observado=[3676]
+[OK] L2-08  meta da página 3 (última parcial)            esperado={"current_page":3,"per_page":2,"total":5,"last_page":3,"from":5,"to":5} observado={"current_page":3,"per_page":2,"total":5,"last_page":3,"from":5,"to":5}
+[OK] L2-09  page=4 além da última (per_page=2) — status HTTP esperado=200 observado=200
+[OK] L2-10  página além do fim devolve lista vazia       esperado=[] observado=[]
+[OK] L2-11  meta da página vazia mantém total e anula from/to esperado={"current_page":4,"per_page":2,"total":5,"last_page":3,"from":null,"to":null} observado={"current_page":4,"per_page":2,"total":5,"last_page":3,"from":null,"to":null}
+[OK] L2-12  as três páginas cobrem exatamente as 5 linhas, sem repetição esperado=[3680,3679,3678,3677,3676] observado=[3680,3679,3678,3677,3676]
+[OK] L2-13  per_page=100 (teto aceito) — status HTTP     esperado=200 observado=200
+[OK] L2-14  per_page do teto respeitado                    esperado=100 observado=100
+[OK] L2-15  per_page=101 (acima do teto) — status HTTP   esperado=422 observado=422
+[OK] L2-16  erro nomeia o campo per_page                   esperado=true observado=true
+[OK] L2-17  per_page=0 — status HTTP                     esperado=422 observado=422
+[OK] L2-18  erro nomeia o campo per_page                   esperado=true observado=true
+[OK] L2-19  page=0 — status HTTP                         esperado=422 observado=422
+[OK] L2-20  erro nomeia o campo page                       esperado=true observado=true
+[OK] L2-21  per_page não numérico — status HTTP        esperado=422 observado=422
+[OK] L2-22  erro nomeia o campo per_page                   esperado=true observado=true
+[OK] L2-23  per_page omitido usa o padrão 15              esperado=15 observado=15
+[OK] L3-01  filtro catalog_item_id=A1 — status HTTP      esperado=200 observado=200
+[OK] L3-02  total do filtro catalog_item_id=A1             esperado=4 observado=4
+[OK] L3-03  ids do filtro catalog_item_id=A1               esperado=[3679,3678,3677,3676] observado=[3679,3678,3677,3676]
+[OK] L3-04  todos os itens da página são do item filtrado esperado=[14257] observado=[14257]
+[OK] L3-05  total do filtro catalog_item_id=A2             esperado=1 observado=1
+[OK] L3-06  ids do filtro catalog_item_id=A2               esperado=[3680] observado=[3680]
+[OK] L3-07-draft filtro status=draft — status HTTP            esperado=200 observado=200
+[OK] L3-08-draft total do filtro status=draft                   esperado=3 observado=3
+[OK] L3-09-draft ids do filtro status=draft                     esperado=[3680,3679,3678] observado=[3680,3679,3678]
+[OK] L3-10-draft nenhuma linha com outra situação             esperado=["draft"] observado=["draft"]
+[OK] L3-07-ready filtro status=ready — status HTTP            esperado=200 observado=200
+[OK] L3-08-ready total do filtro status=ready                   esperado=1 observado=1
+[OK] L3-09-ready ids do filtro status=ready                     esperado=[3676] observado=[3676]
+[OK] L3-10-ready nenhuma linha com outra situação             esperado=["ready"] observado=["ready"]
+[OK] L3-07-archived filtro status=archived — status HTTP         esperado=200 observado=200
+[OK] L3-08-archived total do filtro status=archived                esperado=1 observado=1
+[OK] L3-09-archived ids do filtro status=archived                  esperado=[3677] observado=[3677]
+[OK] L3-10-archived nenhuma linha com outra situação             esperado=["archived"] observado=["archived"]
+[OK] L3-11  linha arquivada expõe archived_at preenchido  esperado=true observado=true
+[OK] L3-12  arquivada não está vinculada a orçamento    esperado=false observado=false
+[OK] L3-13  combinação item × situação (A1 + draft)   esperado=2 observado=2
+[OK] L3-14  ids da combinação A1 + draft                 esperado=[3679,3678] observado=[3679,3678]
+[OK] L3-15  combinação sem resultado (A2 + ready) — status HTTP esperado=200 observado=200
+[OK] L3-16  combinação sem resultado devolve lista vazia e total 0 esperado=[[],0] observado=[[],0]
+[OK] L3-17  status em maiúsculas (DRAFT) — status HTTP  esperado=200 observado=200
+[OK] L3-18  status normalizado para minúsculas antes do filtro esperado=3 observado=3
+[OK] L3-19  status com espaços é aparado                 esperado=3 observado=3
+[OK] L3-20  status fora do domínio — status HTTP        esperado=422 observado=422
+[OK] L3-21  erro nomeia o campo status                     esperado=true observado=true
+[OK] L3-22  catalog_item_id não numérico — status HTTP esperado=422 observado=422
+[OK] L3-23  erro nomeia o campo catalog_item_id            esperado=true observado=true
+[OK] L3-24  catalog_item_id=0 — status HTTP              esperado=422 observado=422
+[OK] L3-25  erro nomeia o campo catalog_item_id            esperado=true observado=true
+[OK] L3-26  filtro com item de outra empresa — status HTTP esperado=200 observado=200
+[OK] L3-27  item alheio não revela linha alguma (lista vazia, total 0) esperado=[[],0] observado=[[],0]
+[OK] L3-28  filtro com item inexistente — status HTTP    esperado=200 observado=200
+[OK] L3-29  item inexistente também devolve lista vazia   esperado=[[],0] observado=[[],0]
+[OK] L4-01  listagem como admin da empresa B — status HTTP esperado=200 observado=200
+[OK] L4-02  empresa B vê apenas a própria linha          esperado=1 observado=1
+[OK] L4-03  ids da empresa B iguais ao banco               esperado=[3681] observado=[3681]
+[OK] L4-04  nenhum id da empresa A aparece para B          esperado=[] observado=[]
+[OK] L4-05  total do meta é o de B                        esperado=1 observado=1
+[OK] L4-06  B tenta forçar company_id de A — status HTTP esperado=200 observado=200
+[OK] L4-07  company_id forjado não troca o escopo do token esperado=[3681] observado=[3681]
+[OK] L4-08  total continua o de B                          esperado=1 observado=1
+[OK] L4-09  nenhuma linha de A vaza pelo parâmetro        esperado=[] observado=[]
+[OK] L4-10  A tenta forçar company_id de B — status HTTP esperado=200 observado=200
+[OK] L4-11  A continua vendo somente A                     esperado=[3680,3679,3678,3677,3676] observado=[3680,3679,3678,3677,3676]
+[OK] L4-12  nenhuma linha de B vaza para A                 esperado=[] observado=[]
+[OK] L4-13  varredura completa de B não traz id de A      esperado=[] observado=[]
+[OK] L4-14  B pede o detalhe de uma configuração de A — status HTTP esperado=404 observado=404
+[OK] L4-15  A pede o próprio detalhe (controle) — status HTTP esperado=200 observado=200
+[OK] L4-16  detalhe do dono devolve a mesma linha da listagem esperado=3678 observado=3678
+[OK] L5-01  sem cabeçalho de autenticação — status HTTP esperado=401 observado=401
+[OK] L5-02  token inválido — status HTTP                esperado=401 observado=401
+[OK] L5-03  perfil somente leitura (view) — status HTTP  esperado=200 observado=200
+[OK] L5-04  leitura vê o mesmo conjunto do admin          esperado=[3680,3679,3678,3677,3676] observado=[3680,3679,3678,3677,3676]
+[OK] L5-05  perfil sem a funcionalidade — status HTTP    esperado=403 observado=403
+[OK] L5-06  sem permissão mesmo forçando company_id — status HTTP esperado=403 observado=403
+[OK] L5-07  erro 403 do middleware não devolve dados      esperado=false observado=false
+[OK] R-01   nenhuma linha de configuração foi criada ou removida esperado=6 observado=6
+[OK] R-02   nenhum updated_at foi tocado                   esperado="2026-11-10 12:11:12" observado="2026-11-10 12:11:12"
+[OK] R-03   nenhuma medida foi alterada (soma das larguras) esperado="3.7500" observado="3.7500"
+[OK] R-04   nenhuma escolha foi criada ou removida         esperado=4 observado=4
+[OK] R-05   GET não gerou linha de auditoria              esperado=7 observado=7
+[OK] R-snapshot estado após as leituras                       esperado="(observado)" observado={"configurations":6,"max_updated_at":"2026-11-10 12:11:12","sum_width":"3.7500","audit_log":7,"choices":4}
+
+[qa] verificacoes=133 falhas=0 cenario_falho=nao

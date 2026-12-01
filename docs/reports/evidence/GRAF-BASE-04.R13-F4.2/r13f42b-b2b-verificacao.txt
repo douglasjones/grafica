@@ -1,0 +1,22 @@
+== V1 fichas e versoes ativas das cinco fichas ==
+28	HML04B-407447	32	1	active	1000.0000	unit	2026-10-21 11:36:54
+30	HML04B-DIG-407447	35	1	active	1.0000	thousand	2026-10-21 11:37:09
+31	HML04B-ACM-407447	36	1	active	1.0000	square_meter	2026-10-21 11:37:09
+32	HML04B-LUM-407447	37	1	active	1.0000	unit	2026-10-21 11:37:09
+33	HML04B-ADE-407447	38	1	active	1.0000	unit	2026-10-21 11:37:09
+== V2 etapas dessas versoes (modalidade e preparacao declarada) ==
+26	32	1	25.5000	stage	30.00	2.0000
+28	35	1	35.0000	stage	20.00	0.0500
+29	36	1	40.0000	stage	15.00	2.5000
+30	37	1	60.0000	stage	30.00	45.0000
+31	38	1	35.0000	stage	25.00	60.0000
+== V3 recursos dessas etapas (custo fixo de preparacao do recurso) ==
+26	1	HML-BASE02	1.0000	192.4000	22.7500
+28	1	HML-BASE02	1.0000	192.4000	22.7500
+29	1	HML-BASE02	1.0000	192.4000	22.7500
+30	1	HML-BASE02	1.0000	192.4000	22.7500
+31	1	HML-BASE02	1.0000	192.4000	22.7500
+== V4 marcas de nao-escrita (depois do T3) ==
+2026-10-27 11:25:11	10	12	9	2026-10-26 16:30:14	2026-10-26 16:30:14	2026-10-26 16:30:14	2026-10-26 15:31:17	1748
+== V5 auditoria de hoje (27/10) para fichas e recursos ==
+0

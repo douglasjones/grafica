@@ -1,0 +1,7 @@
+NC-1 (isolamento): removida a linha 217 de paginate()
+
+  $query = QuoteItemConfiguration::query()
+-     ->forCompany($companyId)
+      ->with(self::RELATIONS);
+
+Efeito esperado: paginate deixa de escopar por empresa.

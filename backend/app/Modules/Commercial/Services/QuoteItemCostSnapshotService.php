@@ -53,8 +53,12 @@ use Illuminate\Support\Facades\DB;
  *
  * ## Quando é gravado (§6.1)
  *
- * No vínculo configuração → item de orçamento (**B2**). Em B1 o serviço é
- * entregue e testado por unidade: não existe rota de snapshot nesta fase.
+ * No vínculo configuração → item de orçamento (**B2**). Em B1 o serviço foi
+ * entregue e testado por unidade, sem rota; a **exposição HTTP** nasceu no B2
+ * (ARQ-02 **R9** §5.8, `PC-1`), como `POST .../cost-snapshots` (congela) e
+ * `GET /cost-snapshots/{id}` (lê) — ver `CostSnapshotController`. O vínculo com
+ * o item de orçamento continua fora do escopo: o snapshot ainda nasce solto,
+ * endereçado pela configuração.
  */
 final class QuoteItemCostSnapshotService
 {
@@ -188,6 +192,31 @@ final class QuoteItemCostSnapshotService
             'current_cost_hash' => $currentCostHash,
             'delta_total' => $this->deltaTotal($snapshot, $trace['result']),
         ];
+    }
+
+    /**
+     * Leitura de um snapshot da empresa (`GET .../cost-snapshots/{id}` — R9 §5.8).
+     *
+     * A pertença é aplicada **na consulta** (`forCompany`), não em `if` no
+     * controller: snapshot de outra empresa é indistinguível de inexistente
+     * (`404`, §8.6) e nunca chega a ser hidratado para a camada HTTP.
+     *
+     * Diferente de {@see QuoteItemCostSnapshotService::drift()}, a leitura **não**
+     * exige a configuração: congelado o custo, o snapshot é a verdade do
+     * orçamento (§6.1) e continua legível mesmo que a configuração deixe de ser
+     * reproduzível — que é justamente quando alguém precisa lê-lo.
+     */
+    public function find(int $companyId, int $snapshotId): QuoteItemCostSnapshot
+    {
+        $snapshot = QuoteItemCostSnapshot::query()
+            ->forCompany($companyId)
+            ->find($snapshotId);
+
+        if ($snapshot === null) {
+            abort(404, 'Snapshot de custo não encontrado.');
+        }
+
+        return $snapshot;
     }
 
     /**
@@ -406,8 +435,16 @@ final class QuoteItemCostSnapshotService
     }
 
     /**
-     * Quantidade registrada: a **comercial** do envelope quando houve cálculo
-     * (é a que o `cost_hash` cobriu), senão a entrada normalizada em 4 casas.
+     * Quantidade registrada: a **da unidade base** do envelope quando houve
+     * cálculo (é a que o `cost_hash` cobriu), senão a entrada normalizada em
+     * 4 casas.
+     *
+     * `result.quantity` **não** é a quantidade comercial: o envelope publica a
+     * comercial em `result.commercial_quantity` (`Q ÷ f_c`, `null` sem fator) e
+     * usa a mesma base para `totals.unit_cost`. Ler a coluna como comercial é a
+     * errata `P-B1-21`/`ACH-01` — com fator milheiro o preço sai 1.000× menor,
+     * sem erro visível. A precificação (`PricingService`) divide o
+     * `total_price` por **esta** quantidade para informar `unit_price`.
      *
      * @param  array<string, mixed>|null  $result
      */

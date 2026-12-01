@@ -1,0 +1,6 @@
+[boot] env=testing connection=mysql(mysql) host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+[fixtures] empresas={"a":43677,"b":43678}
+[fixtures] itens={"a1":14257,"a2":14258,"b1":14259}
+[fixtures] preexistentes={"ready":3676,"archived":3677}
+[fixtures] senha efemera gravada apenas em manifest.json (scratch, nao versionado)

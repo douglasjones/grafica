@@ -1,0 +1,7 @@
+[1m== 5/5 suite completa (execucao serial) ==[0m
+unit     EXIT=0 DURATION=3s OK (36 tests, 473 assertions) 
+feature  EXIT=0 DURATION=24s OK (391 tests, 7104 assertions) 
+full     EXIT=1 DURATION=27s Tests: 427, Assertions: 7576, Failures: 1. 
+[1m== resultado ==[0m
+steps_failed=1 suite_exit=1 suites_ran=1
+evidencias: /private/tmp/gpros-inf-p1/out

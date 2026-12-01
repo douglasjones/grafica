@@ -1,0 +1,4 @@
+# Git depois da rodada x Git depois da redacao do relatorio
+# A unica diferenca e o proprio relatorio (documentacao), criado apos a rodada.
+102a103
+> ?? docs/reports/GRAF-COM-B1-F7-H5-relatorio.md

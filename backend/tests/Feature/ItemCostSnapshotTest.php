@@ -115,6 +115,23 @@ class ItemCostSnapshotTest extends TestCase
      * `T-SN-02` — o snapshot é **imutável**: sem rota de escrita, sem
      * `updated_at`, sem método de alteração no serviço e correção por novo
      * registro (§6.5).
+     *
+     * **Atualizado em DEV-07 (R9 §5.8):** até B1 este caso exigia *zero* rotas
+     * (`[]`), porque o snapshot não tinha superfície HTTP. `PC-1` aprovou
+     * exatamente duas — `POST` para congelar e `GET` para ler —, então a
+     * invariante passou a ser **quais** rotas existem, e não que nenhuma
+     * exista: nenhum `PUT`/`PATCH`/`DELETE` e nenhuma rota de `drift`. A
+     * superfície é travada, campo a campo, em `CostSnapshotHttpTest::T-PC-09` e
+     * `T-PC-10`.
+     *
+     * **Atualizado em DEV-08 (R2 §5.8.1):** `POST /{id}/price` entra na lista
+     * porque é **cálculo**, não escrita: `PC-3 = A` — a rota devolve o preço
+     * calculado com a versão de política informada e **não** grava nada, nem no
+     * snapshot nem em `quote_item_price_snapshots` (provado, com contagem de
+     * linhas e de auditoria antes/depois, em `PriceCalculationHttpTest`). O
+     * `POST` existe porque a operação recebe corpo, não porque mute o snapshot;
+     * a invariante do §6.5 continua sendo a lista **exata** abaixo, sem nenhum
+     * método de alteração e sem rota de `drift`.
      */
     public function test_t_sn_02_snapshot_is_append_only(): void
     {
@@ -122,11 +139,21 @@ class ItemCostSnapshotTest extends TestCase
 
         foreach (Route::getRoutes() as $route) {
             if (str_contains($route->uri(), 'snapshot')) {
-                $routes[] = implode('|', $route->methods()) . ' ' . $route->uri();
+                $methods = array_values(array_diff($route->methods(), ['HEAD']));
+                sort($methods);
+
+                $routes[] = implode('|', $methods) . ' ' . $route->uri();
             }
         }
 
-        $this->assertSame([], $routes, 'Snapshot não pode ter rota em B1 (§6.5).');
+        sort($routes);
+
+        $this->assertSame([
+            'GET api/v1/commercial/cost-snapshots/{id}',
+            'POST api/v1/commercial/configurations/{id}/cost-snapshots',
+            'POST api/v1/commercial/cost-snapshots/{id}/price',
+        ], $routes, 'Snapshot congela (POST), lê (GET) e tem preço calculado (POST /price, que não grava); sem alteração e sem `drift` (§6.5/PC-1/PC-3).');
+
         $this->assertNull(QuoteItemCostSnapshot::UPDATED_AT, 'Snapshot não tem `updated_at`.');
 
         foreach (['update', 'delete', 'destroy', 'restore', 'save'] as $mutator) {

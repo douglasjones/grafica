@@ -1,0 +1,16 @@
+# F7-PRE-07 — estabilidade da arvore desde a ultima suite oficial (somente leitura)
+# data: 2026-11-13 14:48:05
+
+## Arquivos de codigo/teste/migration mais novos que a suite da F6-B (13-nov-2026 13:09)
+# comando: find backend/app backend/tests backend/database backend/routes frontend/app frontend/components frontend/lib frontend/services -type f -newermt "2026-11-13 13:09:00"
+(lista vazia = nenhum arquivo de produto/teste/migration mudou depois da suite)
+
+## Ultimo registro oficial medido (evidencia da F6-B, mesma arvore)
+# fonte: docs/reports/evidence/GRAF-COM-B1-F6-B-01/f6b-suite-summary.txt
+unit     EXIT=0 DURATION=2s OK (36 tests, 474 assertions) 
+feature  EXIT=0 DURATION=33s OK (434 tests, 7814 assertions) 
+full     EXIT=0 DURATION=37s OK (470 tests, 8288 assertions) 
+steps_failed=0 suite_exit=0 suites_ran=1
+
+## mtime da evidencia da suite da F6-B
+-rw-r--r--@ 1 douglasjoneslopes  staff  224 Nov 13 13:09 docs/reports/evidence/GRAF-COM-B1-F6-B-01/f6b-suite-summary.txt

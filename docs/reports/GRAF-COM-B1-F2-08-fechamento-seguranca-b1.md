@@ -5,20 +5,20 @@
 | Campo | Valor |
 |---|---|
 | Documento | `docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md` |
-| Revisão | **R2** (alinhamento documental a `GRAF-COM-B1-F3-03` — premissa do cenário 4 e semântica do guard; **contrato G-4R preservado**) |
-| Revisão anterior | **R1** (correção do contrato de segurança B-1, 2026-11-04) · **R0** (primeira emissão, 2026-11-04 16:54) — corrigida em §0.5 |
-| Data | 2026-11-04 (**R2**: 2026-11-05) |
+| Revisão | **R3** (correção de **H2-P02/A1** — bootstrap do agrupador `commercial` em **catálogo inicial** e falha alta de M-B/M-C sem a raiz; **contrato G-4R e decisões R1–R8 preservados**) |
+| Revisão anterior | **R2** (alinhamento documental a `GRAF-COM-B1-F3-03` — premissa do cenário 4 e semântica do guard) · **R1** (correção do contrato de segurança B-1, 2026-11-04) · **R0** (primeira emissão, 2026-11-04 16:54) — corrigida em §0.5 |
+| Data | 2026-11-04 (**R2**: 2026-11-05 · **R3**: 2026-11-16) |
 | Produto | GPROS Gráfica |
-| Branch / commit base | `main` · `be65f6c` — *feat(technical-sheets): consolida R13 e nucleo L3 de custos* (2026-11-04) |
-| Entrada | SPEC `GRAF-COM-B1` · F2-08 (fechamento das condições de segurança de B-1) · **SPEC `GRAF-COM-B1-F2-08-R1`** (correção do contrato) |
+| Branch / commit base | `main` · `be65f6c` — *feat(technical-sheets): consolida R13 e nucleo L3 de custos* (2026-11-04) · **R3**: `20e2c6b` (2026-11-11) |
+| Entrada | SPEC `GRAF-COM-B1` · F2-08 (fechamento das condições de segurança de B-1) · **SPEC `GRAF-COM-B1-F2-08-R1`** (correção do contrato) · **FIX-01 / H2-P02/A1** (R3) |
 | Antecessores | **F2-06** (`GRAF-COM-B1-F2-06-seeder-permissoes.md`), **F2-07** (`GRAF-COM-B1-F2-07-autorizacao-comercial.md`) — **ambos intocados** |
-| Modo de execução | **somente leitura** — análise, correção documental e registro. Nenhuma implementação |
-| Ferramentas usadas | CodeGraph (`codegraph_explore`: `GroupModulePermission`, `GroupTemplatePermission`, `Module`, `GroupTemplate`, `Group`) + leitura direta + `grep`/`sed` direcionados + `git status`/`git log`/`stat` (somente leitura) |
-| Arquivos de código alterados | **nenhum** (§8) |
-| Migrations executadas | **nenhuma** — nem `migrate`, nem `migrate:rollback`, nem `migrate:fresh` |
-| Escritas no banco | **nenhuma** — nenhuma sessão de banco foi aberta nesta revisão |
-| Suítes / seeders / build | **nenhum** — proibidos pela SPEC R1 §3 e §4 |
-| Veredito | **CORREÇÃO CONCLUÍDA · IMPLEMENTAÇÃO BLOQUEADA (STOP)** — B-1 continua **recomendada** e **não homologada**; 3 decisões do Gerente são **obrigatórias antes de iniciar F3** (§10.4) |
+| Modo de execução | **R3: implementação** de M-A/M-B/M-C e dos testes T-PV-12…T-PV-15 (§4.6). **R0–R2: somente leitura** — análise, correção documental e registro |
+| Ferramentas usadas | CodeGraph (`codegraph_explore`: `GroupModulePermission`, `GroupTemplatePermission`, `Module`, `GroupTemplate`, `Group`) + leitura direta + `grep`/`sed` direcionados + `git status`/`git log`/`stat` (somente leitura) + PHPUnit em runner efêmero (R3) |
+| Arquivos de código alterados | **R3**: 3 migrations (`M-A`, `M-B`, `M-C`) e 1 arquivo de teste (§8) — nenhuma decisão de contrato alterada. **R0–R2**: nenhum |
+| Migrations executadas | **R3**: `migrate --force` **apenas** em schemas descartáveis (`gpros_fix01_probe`, `gpros_fix01_defect`), para provar o defeito e a correção — **nenhuma** no banco `dev`, de homologação ou de produção, e **nenhuma** no banco dos testes oficiais (lá as classes são carregadas e `up()` chamado dentro de `DatabaseTransactions`). **R0–R2**: nenhuma |
+| Escritas no banco | **R3**: apenas nos dois schemas descartáveis acima, criados e descartados na própria rodada. **R0–R2**: nenhuma |
+| Suítes / seeders / build | **R3**: `CommercialProvisioningTest` completo (**15 testes / 194 asserções**) e suíte oficial `infrastructure/tests/run-suites.sh suites`. **R0–R2**: nenhum |
+| Veredito | **R3: H2-P02/A1 CORRIGIDO** (§4.6) — o `migrate` em banco vazio conclui criando o agrupador `commercial`, e M-B/M-C passam a falhar alto sem a raiz; contrato C-01/C-02/C-03 e G-4R preservados. O veredito de contrato da **R2** permanece: B-1 **recomendada** e **não homologada**, com as decisões de classe A/B já aprovadas (§7) |
 
 ---
 
@@ -45,7 +45,7 @@ A R0 estava **tecnicamente correta em três das quatro frentes** que abriu (C-02
 | estrutura e restrições de `modules` | `2026_04_22_160004:12-20` (`slug` **unique**; **sem** soft delete); `2026_04_23_210000:12-35` (`parent_id` FK → `modules`, `cascadeOnDelete`); `2026_05_06_140000:12-18` (`level` default 1, `is_permissionable` default false); `grep 'deleted_at'` nas migrations que tocam `modules` → **0** | **R1-05**: `modules` **não tem** `deleted_at`; `slug` é único **global** → colisão entre produtos é o caso real de R1-03 |
 | cobertura dos testes propostos | `BusinessDomainLegacyRemovalTest.php:59-84` (**22** slugs) e `:135-143` (`assertSame`); `PermissionsModuleTest.php:339-357` (matriz) e `:439-458` (único teste do guard) | 22 → 24 slugs está correto (faixa corrigida para `:59-84`); **nenhum** teste cobre concessão — T-MG-* é cobertura nova |
 
-**[FATO] O que esta revisão deliberadamente não mudou** (decisões da R0 preservadas): `down()` **não destrutivo** em M-A/M-B (R1), `up()` idempotente *insert-only-when-absent* na camada 3 (R3), `throw` transacional em catálogo parcial (P3), `return` silencioso em base virgem (P2), matriz **S0–S7 preservada** (ampliada para **S0–S10** com S8/S9/S10), `Log::` estruturado com contadores (DP-SC-07), ausência de filtro por `groups.is_active` na concessão (DP-SC-05), `ManagerGroups` fora do escopo (DP-SC-02) e comando auditado de remoção fora do escopo (DP-SC-06).
+**[FATO] O que esta revisão deliberadamente não mudou** (decisões da R0 preservadas): `down()` **não destrutivo** em M-A/M-B (R1), `up()` idempotente *insert-only-when-absent* na camada 3 (R3), `throw` transacional em catálogo parcial (P3), `return` silencioso em base virgem (P2), matriz **S0–S7 preservada** (ampliada para **S0–S10** com S8/S9/S10; a R3 acrescenta **S11/S12** — §0.7), `Log::` estruturado com contadores (DP-SC-07), ausência de filtro por `groups.is_active` na concessão (DP-SC-05), `ManagerGroups` fora do escopo (DP-SC-02) e comando auditado de remoção fora do escopo (DP-SC-06).
 
 **[FATO]** As medições de ambiente da §1.7 são de **2026-11-04 (R0)** e **não foram refeitas**: esta revisão não abriu sessão de banco (restrição da SPEC R1 §4). Nenhum número de §1.7 é premissa das correções — todas se apoiam em **schema e código**, verificáveis por leitura.
 
@@ -74,6 +74,23 @@ Esta revisão **não** refaz a auditoria e **não** altera nenhuma decisão de c
 
 ---
 
+## 0.7 Correções desta revisão (R3 — FIX-01 / H2-P02/A1)
+
+A R3 nasce de um defeito **de execução**, encontrado fora do contrato: em **banco vazio**, `php artisan migrate` **abortava** na M-A. O código estava fiel a §4.2/P3 ("`modules` não vazia e sem `commercial`" ⇒ `RuntimeException`), mas a P3 pressupunha que **todas** as linhas de `modules` vêm do `CoreModuleSeeder` — e não vêm: a árvore `productive` é criada por migrations anteriores, logo, no `migrate` do zero, `modules` **não** está vazia (P2 não vale) e `commercial` **ainda não existe** (ele nasce no seeder, que só roda em `gpros:provision-core`). Resultado: P3 disparava **sempre**, e nenhum ambiente novo (CI, cliente novo, restauração de base) saía do zero.
+
+| ID | Defeito | Classe | Correção | Onde |
+|---|---|---|---|---|
+| **R3-01** | §4.2 tratava "sem `commercial`" como **um** estado (P3, falhar), quando há **dois** com desfechos opostos: catálogo **inicial** (falta porque o seeder não rodou → criar) e catálogo **provisionado inconsistente** (falta porque alguém apagou → falhar) | **contrato de provisionamento (C-03)** | estado dividido por **testemunhas de provisionamento** (`dashboard`, `adm`, `cpanel` — criadas **exclusivamente** pelo `CoreModuleSeeder`): **sem nenhuma** ⇒ **P3a/classe B'**, M-A cria a raiz canônica dentro da transação e conta em `parent_module_created`; **com qualquer** ⇒ **P3**, `RuntimeException` com a lista de testemunhas na mensagem | §4.2 (P3/P3a), §4.3, §4.5 (**S11**), §4.6 |
+| **R3-02** | M-B e M-C, sem a raiz, registravam `parent_module_absent`, logavam `warning` e **retornavam** — a migration ficava gravada como aplicada com o escopo obrigatório ausente: exatamente o "deploy verde, zero permissões" que C-03 proíbe | **contrato de provisionamento (C-03)** | `RuntimeException` **dentro** da transação nas duas migrations, com instrução para aplicar M-A antes. Depois do bootstrap de R3-01 esse estado só é alcançável em catálogo provisionado que **perdeu** a raiz | §4.6 |
+| **R3-03** | nenhum teste cobria "catálogo inicial" (o caminho real de todo `migrate` do zero) nem a ordem invertida M-B/M-C sem raiz | **cobertura** | **T-PV-12** (S11 completo: raiz canônica + 2 escopos + contadores + ausência de gestor), **T-PV-13** (reaplicação sem duplicar raiz/escopos), **T-PV-14** (M-C sobre o catálogo inicial, com gestor), **T-PV-15** (M-B/M-C falham alto sem a raiz, nada escrito) | §6.3 |
+| **R3-04** | o bootstrap **não** resolve **D-3** (base já migrada cujo `modules` ficou **vazio**): P2 continua retornando em silêncio e essa base segue sem os escopos | **limite conhecido** | registrado como pendência **F2-08-P09**: fechar D-3 exige decidir se o `migrate` de uma base vazia *provisionada* deve criar catálogo — fora do escopo de A1 | §4.6, §7 |
+
+**[FATO] O que a R3 não mudou:** G-4R (DP-SC-01), R1–R8, P1–P2, P4–P7, o `down()` inerte das três migrations, a matriz S0–S10 (ampliada para **S0–S12**) e todos os IDs de teste existentes. Nos contadores de §4.4 houve **apenas acréscimo** (`parent_module_created`) e nos asserts de log de M-B apenas a **exigência explícita** de `template_rows`/`managers_total`/`managers_granted`. **Nenhuma decisão do Gerente foi reaberta.**
+
+**[FATO] Como o defeito foi provado (schema descartável `gpros_fix01_defect`):** com as migrations no estado anterior, `migrate --force` **aborta** em M-A com `GRAF-COM-B1 (M-A): o catálogo de módulos não está vazio, mas não contém "commercial"` (a árvore `productive` já aplicada deixa `modules` com 7 linhas); com a correção, o mesmo `migrate` **conclui** e o catálogo resultante tem a raiz `commercial` (`level 2`, sem rota, `order 2`) mais `commercial.configurations` e `commercial.cost_rules`. Detalhes e contagens em §4.6.
+
+---
+
 ## 1. Diagnóstico com evidências arquivo:linha
 
 ### 1.1 Existem quatro definições de "gestor" no produto — e nenhuma é a do F2-07
@@ -96,17 +113,17 @@ Consequência: numa base instalada **apenas por `migrate`** (o caminho oficial, 
 
 **[FATO — corrigido em R2 (R2-01)]** O caminho do *clone* também pode produzir um gestor fora do conjunto de nomes: `CompanyController.php:203-206` usa o **template** como âncora primária, e o nome do grupo clonado vem do **nome do template** (`PermissionService.php:285-296`, `'name' => $template->name`). Como `GroupTemplateRequest.php:19-20` aceita `name` livre (só `slug` é único, `:43-50`), um template `admin` renomeado para "Gestor" gera grupo "Gestor" com `template = admin`: **P-5 exclui** (nome fora do conjunto) e **P-1/P-2 travam** o grupo — o guard bloqueia por `template.slug === 'admin'`, **não** por nome (`PermissionService.php:355-363`; espelho no cliente em `perfis/[id]/page.tsx:55`). A R1 afirmava o contrário ("P-1/P-2 não travam") e por isso classificava o caso como simples "quebra de paridade"; o efeito real é o de **falha fechada**: sem concessão automática **e** com a edição do grupo bloqueada (422) e a matriz/botão Salvar desabilitados na UI. O único caminho de concessão que resta é a **API de permissões** (`PUT /groups/{id}/permissions` → `saveGroupPermissions`), que **não** chama o guard — ato autorizado, não rotina de suporte.
 
-### 1.3 Nenhuma migration cria o agrupador `commercial` (nem `dashboard`, `settings`, `adm`)
+### 1.3 Nenhuma migration cria o agrupador `commercial` — até a R3 (e por isso o `migrate` do zero abortava)
 
 **[FATO]** Buscas em `backend/database/migrations-core/`:
 
-- `grep "'slug' => 'commercial'"` → **0 ocorrências**; `grep "'dashboard'|'settings'|'adm'"` → apenas `companies.settings` (coluna JSON), nenhum módulo;
+- `grep "'slug' => 'commercial'"` → **0 ocorrências** em todo o diretório, inclusive na R3 (M-A usa a constante `PARENT_SLUG`, `:84`); `grep -E "'dashboard'|'settings'|'adm'|'cpanel'"` → nenhum **insert** de módulo: as únicas ocorrências são `companies.settings` (coluna JSON), a lista `CORE_MODULE_SLUGS` de `2026_10_16_100000_sanitize_graphics_business_domains.php:67-79` — que **preserva** esses slugs numa poda, não os cria — e, desde a R3, a constante `PROVISIONING_WITNESSES` de M-A (`:109`), que apenas **lê** os slugs;
 - `grep "table('modules')->insert|insertGetId|updateOrInsert"` → só os provisionamentos de `productive.*` (`2026_10_20_160300:34`, `2026_10_20_170200:33`, `2026_10_20_190500:46`, `2026_10_21_100600:27`) e o `commercial.catalog`/`commercial.categories` de `2026_10_20_140400:38`, que **dependem** de `commercial` já existir e **saem em silêncio** se não existir (`:33-35`).
 
 Consequências para as migrations M-A/M-B:
 
-1. **[FATO]** Numa base recém-migrada — exatamente o que o CI faz a cada teste, via `RefreshDatabase` → `migrate` do zero —, `modules` está **vazia**. Logo M-A e M-B **precisam** terminar sem erro nesse estado; caso contrário `migrate` falha e **toda a suíte cai**. Silêncio nesse cenário é **obrigatório**.
-2. **[INFERÊNCIA]** O que é inaceitável é o **mesmo silêncio** numa base já provisionada, onde a ausência de `commercial` é **inconsistência de catálogo**. É esse o recorte de C-03 (§4).
+1. **[FATO — corrigido em R3]** Numa base recém-migrada, `modules` **não** fica vazia: as quatro migrations de provisionamento da árvore `productive` (`2026_10_20_160300`, `2026_10_20_170200`, `2026_10_20_190500`, `2026_10_21_100600`) inserem **7** linhas antes de M-A, e o `CoreModuleSeeder` — que cria `dashboard`, `adm`, `cpanel` e `commercial` — só roda em `gpros:provision-core`. A R1/R2 afirmavam o contrário nesta seção, e era exatamente essa premissa falsa que fazia P3 disparar em todo `migrate` do zero (H2-P02/A1). O correto: **catálogo inicial** (7 linhas, sem testemunhas) → M-A **cria** a raiz (**P3a**); **catálogo provisionado** sem a raiz → `RuntimeException` (**P3**). Ver §4.6.
+2. **[FATO]** O que é inaceitável é o **mesmo silêncio** numa base já provisionada, onde a ausência de `commercial` é **inconsistência de catálogo**. É esse o recorte de C-03 (§4) — e é o que separa P3a de P3 desde a R3.
 3. **[FATO]** Há dois padrões vivos no diretório: **criar o pai quando ausente** (`2026_10_20_160300:30-47` cria `productive`; `2026_10_21_100600` faz o mesmo em `ensureProductiveParent()`) e **só atualizar, sem sinal** (`2026_10_20_120300:22-25`, `2026_10_20_140400:33-35`). Nenhum dos dois distingue "base vazia" de "base inconsistente" — a distinção é a contribuição desta rodada.
 
 ### 1.4 O template `admin` é **derivado do catálogo**, não decisão administrativa
@@ -252,7 +269,7 @@ Com quatro cuidados de implementação obrigatórios:
 | 1 | `group_module_permissions` do **gestor** em `commercial.cost_rules` (camada 3) | **sim** — o `up()` é *insert-if-absent* e recalcula as flags da linha-pai (`commercial`) | reversão/reaplicação segura |
 | 2 | `group_module_permissions` de **outros** grupos em `cost_rules` (concessão por ato administrativo) | **não** — o `up()` só conhece gestores | **perda definitiva** e silenciosa |
 | 3 | `group_module_permissions` de `commercial.configurations` de outros grupos | **não** | idem |
-| 4 | `group_template_permissions` do template `admin` (camada 2) | **em dev sim** (o `GroupTemplateSeeder:39-52` recria do catálogo); **em produção não** (nenhuma migration cria templates, §1.2) | perda de decisão de template sem trilha |
+| 4 | `group_template_permissions` do template `admin` (camada 2) | **em dev sim** (o `GroupTemplateSeeder:39-52` recria do catálogo); **em produção não** (nenhuma migration cria templates, §1.2) — ver `[ERRATA ERR-01 — C-03]`: **ausência é indisponibilidade, não proteção** | perda de decisão de template sem trilha |
 | 5 | as linhas de `modules` `commercial.configurations`/`cost_rules` | **sim**, mas com **`id` novo** (`insertGetId`) | todas as permissões antigas ficam órfãs e são apagadas antes por FK; a matriz de Perfis perde o vínculo |
 | 6 | `audit_logs` | n/a — **nenhum `down()` do diretório toca `audit_logs`** | a trilha sobrevive, mas registra um ato que não pode ser desfeito |
 
@@ -346,6 +363,8 @@ São **duas operações independentes**, e confundi-las é exatamente o defeito 
 
 **[RECOMENDAÇÃO]** Registrar o runbook da §3.4 (**A1–A3** + **B1–B2**) no mesmo MR de M-A/M-B (comentário no topo das migrations), porque a política só é segura se quem reverte **souber** que o `down()` é intencionalmente inerte e que o A2 é o único passo com efeito funcional.
 
+**[ERRATA ERR-01 — C-03 — 2026-11-16]** A conclusão de **L-4** — o `up()` de M-B **não** depende do template para a camada 3 (**R7**) — **permanece**. O que **não** permanece é o uso da **ausência** do template como razão de “aceitável”: em produção **sem** `group_templates` + `group_template_permissions` o tenant nasce **sem nenhuma permissão** e **não opera** (`PermissionService::hasPermission` e `MenuService::getUserMenu` filtram por concessão viva). Ausência de template é **indisponibilidade**, não contenção. Logo o degrau **G-2** (`gpros:provision-instance`, `DG-01`) é **pré-requisito obrigatório** de produção — não etapa opcional —, e a camada 2 precisa existir **antes** do primeiro tenant (`I-4`/`I-8`). Texto anterior preservado em `docs/reports/GRAF-COM-B1-F7-H2-D3-ERR-01-errata-contratual.md` §5.3.
+
 ---
 
 ## 4. C-03 — Tratamento de falha de provisionamento
@@ -364,15 +383,17 @@ O erro do F2-07 §4.3 (`:310-312`) é aplicar o silêncio aos dois casos.
 | # | Pré-condição verificada | Classe | Ação definida | Justificativa |
 |---|---|---|---|---|
 | **P1** | tabelas `modules`, `groups`, `group_module_permissions`, `group_template_permissions` existem | **A** — infraestrutura | exceção **nativa** (`QueryException`) | o Laravel já falha alto; não há o que acrescentar |
-| **P2** | `SELECT COUNT(*) FROM modules` = **0** | **B** — base virgem | `return` **silencioso, sem log** | é o estado de todo teste (`RefreshDatabase` → `migrate`); logar aqui poluiria a suíte inteira |
-| **P3** | `modules` **não vazia** e **sem** o módulo `commercial` | **C** — catálogo inconsistente | **`throw new RuntimeException`** dentro de `DB::transaction()` | seguir em silêncio é exatamente o defeito que C-03 existe para corrigir |
+| **P2** | `SELECT COUNT(*) FROM modules` = **0** | **B** — base virgem | `return` **silencioso, sem log** | é o estado de todo teste (`RefreshDatabase` → `migrate`); logar aqui poluiria a suíte inteira. *(R3: o silêncio só vale para `modules` **realmente** vazia — "não vazia e sem `commercial`" foi partido em P3/P3a.)* |
+| **P3** | `modules` **não vazia**, **sem** o módulo `commercial` **e com ao menos uma testemunha** de provisionamento (`dashboard`, `adm`, `cpanel` — criadas só pelo `CoreModuleSeeder`) | **C** — catálogo **provisionado** que perdeu a raiz | **`throw new RuntimeException`** dentro de `DB::transaction()`, citando as testemunhas encontradas | seguir em silêncio é exatamente o defeito que C-03 existe para corrigir; com testemunha presente, a raiz **existiu** e foi removida — criar de novo mascararia a perda |
+| **P3a** *(nova em R3 — H2-P02/A1)* | `modules` **não vazia**, **sem** `commercial` e **sem nenhuma** testemunha de provisionamento: só os módulos que as **migrations** criam (árvore `productive`) | **B'** — catálogo **inicial** | M-A **cria** a raiz `commercial` canônica (nome "Comercial", ícone `commercial`, `order 2`, `level 2`, `is_permissionable`, sem rota, ativa) **dentro da transação**; conta em `parent_module_created` e emite a anomalia `parent_module_bootstrapped` | é o estado de **todo** `migrate` do zero (CI, cliente novo, restauração): sem a criação o `migrate` aborta e nenhum ambiente novo sai do zero. A raiz nasce **espelhando** o `CoreModuleSeeder`, para que o seeder posterior a encontre e não a duplique |
+| **P3b** *(nova em R3 — H2-P02/A1)* | (M-B e M-C) `commercial` ausente no momento em que a migration roda — ordem invertida ou catálogo que perdeu a raiz | **C** — provisionamento sem pai | **`throw new RuntimeException`** dentro da transação, instruindo a aplicar M-A antes; nada é escrito e a migration **não** é registrada | antes, as duas registravam `parent_module_absent`, logavam `warning` e **retornavam**: a migration ficava aplicada com o escopo obrigatório ausente — o "deploy verde, zero permissões" de C-03 (R3-02) |
 | **P4** | `commercial` existe, mas `level <> 2` | **C'** — catálogo mexido | `Log::warning` + segue | indica catálogo editado à mão; bloquear o deploy por isso é desproporcional, mas precisa de rastro. *(A R0 filtrava também `deleted_at IS NOT NULL`: **corrigido em R1-05** — `modules` não tem soft delete.)* |
 | **P5a** | slug `commercial.configurations`/`commercial.cost_rules` já existe **com o mesmo `parent_id`** (ou com `parent_id` nulo e `level` compatível) | **D** — registro existente válido | atualização **não estrutural** (nome, rota, ordem, ícone), **sem** tocar `is_active` nem `parent_id`; conta em `modules_updated` | é a idempotência normal (S1/S7); reescrever `parent_id` de um registro consistente seria mudança de estrutura disfarçada de idempotência |
 | **P5b** | slug já existe **apontando para outro `parent_id`** (colisão entre produtos — `modules.slug` é único **global**, `2026_04_22_160004:18`) | **E** — colisão estrutural | **`throw new RuntimeException`** dentro da transação: nenhuma escrita é confirmada | seguir com `updateOrCreate` (o que a R0 fazia, com `Log::warning`) deixaria a migration **verde** sobre uma hierarquia alheia, e o `cascadeOnDelete` do `parent_id` (`2026_04_23_210000:19-22`) transformaria a divergência em perda de módulos de outro produto |
 | **P6** | (M-B) gestor existe **sem** linha em `commercial` para copiar flags | **C'** — herança impossível | **não** concede `cost_rules` a esse gestor; conta em `managers_skipped_no_parent` + `Log::warning` | inventar flags violaria o princípio de herdar do pai (F2-07 §4.3); fail-closed com visibilidade |
 | **P7** | (M-B) `managers_total = 0` com `groups` não vazia | **C'** — base anômala | `Log::warning` + contadores; **não** falha | pode ser legítimo (grupos só não-gestores); falhar bloquearia deploy sem risco de segurança |
 
-**[RECOMENDAÇÃO]** Só **P3** e **P5b** interrompem o deploy. Todas as demais ou são nativas (P1), obrigatoriamente silenciosas (P2), ou **observáveis sem bloquear** (P4, P5a, P6, P7). É a menor superfície de falha compatível com C-03 — e a única em que "seguir em silêncio" produziria estado **estruturalmente errado** (P5b) está fechada.
+**[RECOMENDAÇÃO]** Só **P3**, **P3b** e **P5b** interrompem o deploy. Todas as demais ou são nativas (P1), obrigatoriamente silenciosas (P2/P2 vazia), **criam o que a instalação exige** (P3a — único caminho com escrita nova, e só em catálogo sem nenhuma testemunha) ou **observáveis sem bloquear** (P4, P5a, P6, P7). É a menor superfície de falha compatível com C-03 — e as duas em que "seguir em silêncio" produziria estado **estruturalmente errado** (P3b deixaria escopo ausente com migration aplicada; P5b sobrescreveria hierarquia alheia) estão fechadas.
 
 ### 4.3 Onde a falha acontece (e por que dentro de transação)
 
@@ -385,25 +406,23 @@ public function up(): void
     }
 
     DB::transaction(function () {
-        $commercial = DB::table('modules')
-            ->where('slug', 'commercial')
-            ->first();                       // sem filtro de soft delete: `modules` não tem `deleted_at` (R1-05)
-
-        // Classe C — catálogo inconsistente: falhar alto, com mensagem acionável.
-        if ($commercial === null) {
-            throw new RuntimeException(
-                'GRAF-COM-B1 (M-A): o catálogo de módulos não está vazio, mas não contém '
-                . '"commercial". Provisione o catálogo comercial antes de aplicar esta migration '
-                . '(ver docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md §4.3).'
-            );
-        }
+        // P3 × P3a (H2-P02/A1): `commercial` ausente tem **duas** leituras, decididas
+        // pelas testemunhas de provisionamento (`dashboard`, `adm`, `cpanel`):
+        //   • sem testemunha  → catálogo inicial: cria a raiz canônica e conta em
+        //                       `parent_module_created` (§4.2/P3a, §4.6);
+        //   • com testemunha  → catálogo provisionado que perdeu a raiz: falha alto,
+        //                       com a lista de testemunhas na mensagem (§4.2/P3).
+        // A busca da raiz não filtra soft delete: `modules` não tem `deleted_at` (R1-05).
+        $commercial = $this->resolveParentModule($bootstrap);
 
         // ... insere/atualiza os dois escopos-filho e registra contadores (§4.4)
     });
 }
 ```
 
-**[FATO]** `DB::transaction()` é necessário porque as operações de M-A/M-B são **DML** (`INSERT`/`UPDATE`), não `DDL`: sem transação, o `throw` deixaria metade dos módulos criados e a migration **não registrada** — o pior dos mundos, porque um novo `migrate` cairia em P5b. Com transação, o estado é *tudo ou nada*.
+**[FATO — R3]** M-B e M-C usam o **mesmo** contrato para a raiz ausente, sem a etapa de bootstrap: quem cria é **só** M-A. Nas duas, `parent === null` ⇒ `RuntimeException` dentro da transação (§4.2/P3b), porque depois de M-A esse estado deixou de ser "instalação nova" e passou a significar ordem invertida ou catálogo mutilado — em ambos os casos a migration **não** pode ser registrada com o escopo ausente.
+
+**[FATO]** `DB::transaction()` é necessário porque as operações de M-A/M-B são **DML** (`INSERT`/`UPDATE`), não `DDL`: sem transação, o `throw` deixaria metade dos módulos criados e a migration **não registrada** — o pior dos mundos, porque um novo `migrate` cairia em P5b. O mesmo vale para o bootstrap de P3a: ou a raiz e os dois escopos entram juntos, ou nada é escrito. Com transação, o estado é *tudo ou nada*.
 
 O tratamento dos dois escopos-filho materializa **P5a/P5b** (R1-03) e **R6** (R1-02):
 
@@ -455,8 +474,11 @@ Log::info('gpros.provision.commercial_navigation', [
     'managers_skipped_foreign_template' => $foreign, // só em M-B (§2.3/cenário 6, §2.4)
     'template_rows' => $templateRows,             // só em M-B (camada 2)
     'modules_reactivated' => 0,                   // invariante de R6: se um dia for > 0, o up() está errado
+    'parent_module_created' => $bootstrap,        // só em M-A (R3): > 0 = catálogo inicial (P3a)
 ]);
 ```
+
+**[FATO — R3]** A criação da raiz em catálogo inicial **também** emite a anomalia, no canal já existente (`gpros.provision.commercial_navigation_anomaly`, `anomalies: ['parent_module_bootstrapped']`, com `parent_module_created = 1`): o `info` de rotina continua verde e legível, e a informação "este catálogo não veio do seeder" aparece onde o suporte já procura `parent_level_anomalous`/`managers_total = 0`. Isso atende C-03 sem transformar o caminho normal de instalação em ruído de erro.
 
 **[FATO]** Isso é **padrão novo**: nenhuma migration do diretório usa `Log::` hoje (`grep` → 0, §1.6). Três razões para aceitar mesmo assim: (a) a alternativa (`$this->writeOut`) não existe em migration anônima sem console; (b) o SPEC exige tratamento **observável**; (c) o log é a única trilha existente hoje, já que o módulo de permissões **não audita** (§3.2). **DP-SC-07** registra a decisão para o Gerente confirmar.
 
@@ -466,10 +488,10 @@ Log::info('gpros.provision.commercial_navigation', [
 
 | Estado da base | P | M-A | M-B | Sinal | Deploy |
 |---|---|---|---|---|---|
-| **S0** virgem (`migrate` do zero; CI) | P2 | `return` | `return` | nenhum | verde (correto) |
+| **S0** `modules` **vazia** (base truncada; testes que chamam `up()` diretamente) | P2 | `return` | `return` | nenhum | verde (correto) |
 | **S1** provisionada completa (`commercial` + template `admin` + grupo gestor) | — | 2 escopos criados/atualizados | camada 2 (2 linhas) + camada 3 (N gestores × 2) | 1 `info` por migration | verde |
 | **S2** provisionada **sem** template (produção instalada só por `migrate`) | — | 2 escopos criados | camada 2 **pulada** (0 linhas, **sem** *early-return* — R7) + camada 3 concedida aos gestores por **G-4R** | `info` com `template_rows = 0`, `managers_granted ≥ 1` | verde |
-| **S3** catálogo **parcial**: `modules` populado, sem `commercial` | **P3** | **exceção** | não chega a rodar | `RuntimeException` com instrução | **falha** (intencional) |
+| **S3** catálogo **provisionado** sem `commercial` (**com** testemunha de provisionamento) | **P3** | **exceção** citando as testemunhas encontradas | não chega a rodar | `RuntimeException` com instrução | **falha** (intencional) |
 | **S4** `commercial` com `level` anômalo *(sem `deleted_at`: não existe — R1-05)* | P4 | segue | segue | `warning` | verde com rastro |
 | **S5** gestor sem linha em `commercial` | P6 | — | concede só aos gestores com linha-pai; os demais contados | `warning` + `managers_skipped_no_parent > 0` | verde com rastro |
 | **S6** grupos sem gestor | P7 | — | 0 concessões | `warning` + `managers_total = 0` | verde com rastro |
@@ -477,10 +499,36 @@ Log::info('gpros.provision.commercial_navigation', [
 | **S8** *(nova em R1)* slug-filho existente com **outro `parent_id`** | **P5b** | **exceção** na primeira divergência; nenhuma escrita confirmada | não chega a rodar | `RuntimeException` com o `parent_id` encontrado | **falha** (intencional) |
 | **S9** *(nova em R1)* base com os dois módulos **desativados** (§3.4/A2) e reaplicação | — | `modules_updated` sem escrever `is_active`; `modules_reactivated = 0` | idempotente (R3/R7) | `info` com `modules_reactivated = 0` | verde — e `is_active` continua **0** |
 | **S10** *(nova em R1)* gestor de **nome protegido** com template que **não é** `admin` (§2.3/cenário 6) | P6 (análoga) | — | **não** concede a esse grupo; conta em `managers_skipped_foreign_template` | `warning` + contador > 0 | verde com rastro (falha fechada registrada) |
+| **S11** *(nova em R3 — H2-P02/A1)* catálogo **inicial**: `migrate` sobre banco vazio, `modules` só com a árvore `productive` das migrations e **sem nenhuma** testemunha | **P3a** | **cria** a raiz `commercial` + os 2 escopos (`created = 2`, `parent_module_created = 1`) | camada 2 conforme o template existente: **0 linhas** na instalação real (`group_templates` só nasce no seeder — medido, `template_rows = 0`) e **2 linhas** no fixture de T-PV-12, que preserva o template `admin`; camada 3 com 0 gestores | `info` com `parent_module_created = 1` + `warning` `parent_module_bootstrapped` | **verde** — é o caminho de instalação |
+| **S12** *(nova em R3 — H2-P02/A1)* M-B/M-C aplicadas **sem** `commercial` (ordem invertida ou raiz removida depois de M-A) | **P3b** | — | **exceção** transacional instruindo a rodar M-A; migration **não** registrada | `RuntimeException` com `M-A` na mensagem | **falha** (intencional) |
 
-**[RECOMENDAÇÃO]** Essa matriz é o **contrato de teste** de M-A/M-B: cada estado **S0–S10** vira um caso em `tests/Feature` (§6, **T-PV-01…T-PV-11**), e os dois estados introduzidos pela R1 têm teste próprio — **S9** em T-RB-05/T-PV-10 e **S10** em T-MG-06/T-RB-06. Sem ela, "tratamento de falha" fica no texto.
+**[RECOMENDAÇÃO]** Essa matriz é o **contrato de teste** de M-A/M-B: cada estado **S0–S12** vira um caso em `tests/Feature` (§6, **T-PV-01…T-PV-15**), e os estados introduzidos pelas revisões têm teste próprio — **S9** em T-RB-05/T-PV-10, **S10** em T-MG-06/T-RB-06, e **S11/S12** (R3) em T-PV-12/**T-PV-13**/**T-PV-14** e **T-PV-15**. Sem ela, "tratamento de falha" fica no texto.
 
-**[FATO]** S3 é o único estado que **hoje** produziria o desfecho proibido: o esboço do F2-07 §4.3 (`:310-312`) simplesmente sai, o `migrate` marca a migration como aplicada e o deploy fica verde sem nenhuma permissão — e sem forma de saber, porque não há log.
+**[FATO]** S3 e S12 são os estados que **produzem** o desfecho proibido se o código fugir do contrato: em S3, o esboço do F2-07 §4.3 (`:310-312`) simplesmente sai, o `migrate` marca a migration como aplicada e o deploy fica verde sem nenhuma permissão — e sem forma de saber, porque não há log. Em S12, o mesmo acontecia **mesmo com o P3 implementado**, porque M-B/M-C tratavam a raiz ausente como `warning` + `return` (corrigido em R3-02).
+
+### 4.6 H2-P02/A1 — as três classes de catálogo (R3)
+
+**[FATO]** O que faltava na R1 não era regra, era **inventário**: a §4.2 conhecia duas classes (`modules` vazia / `modules` preenchida) e o produto tem **três**. A tabela abaixo é a versão **executada** do contrato — cada linha foi medida em schema descartável, não deduzida.
+
+| Classe | Como é reconhecida | Quem cria `commercial` | Desfecho |
+|---|---|---|---|
+| **Inicial** | `modules` tem **só** o que as migrations criam — a árvore `productive` com **7** linhas (`productive`, `materials`, `material_categories`, `resources`, `processes`, `operations`, `technical_sheets`) — e **nenhuma** testemunha (`dashboard`, `adm`, `cpanel`) | **M-A** (P3a), **dentro** da transação | `migrate` conclui; raiz + 2 escopos; `parent_module_created = 1`; anomalia `parent_module_bootstrapped` |
+| **Provisionado íntegro** | `commercial` existe | ninguém | M-A atualiza/insere os 2 escopos (S1/S7); M-B/M-C operam normalmente |
+| **Provisionado inconsistente** | há **testemunha** e `commercial` **não** existe | ninguém — falha | M-A e M-B/M-C lançam `RuntimeException` na transação; nada escrito e migration **não** registrada |
+
+**[FATO] Por que testemunhas, e não "quantidade de módulos":** `dashboard`, `adm` e `cpanel` só existem porque o `CoreModuleSeeder` os criou (`backend/database/seeders/CoreModuleSeeder.php:48`, `:90`, `:125`) — **nenhuma** migration os insere. São a única evidência barata e estável de "este catálogo passou por `gpros:provision-core`". Contar módulos amarraria o contrato a um número que qualquer produto novo muda; `is_active` e `level` já são tratados em P4/R6.
+
+**[FATO] Medições (schemas descartáveis no MySQL **de testes**, 2026-11-16):**
+
+| Prova | Comando | Resultado medido |
+|---|---|---|
+| **defeito** | `migrate --force` **antes** da correção, banco vazio | aborta em M-A · `ERROR … GRAF-COM-B1 (M-A): o catálogo de módulos não está vazio, mas não contém "commercial"` · `modules` só com a árvore `productive` (`INITIAL_CATALOG_SIZE = 7`) |
+| **correção** | `migrate --force` **depois**, mesmo schema | conclui · M-A `modules_created = 2`, `parent_module_created = 1` · M-B `template_rows = 0` (sem seeder não há template) · M-C `modules_created = 1` · catálogo final com **11** módulos |
+| **seeder depois** | `gpros:provision-core` | **25** módulos ativos, **21** permissões no grupo `Administrador`, **uma única** linha `commercial` — o `updateOrCreate` do seeder encontra a raiz do bootstrap e **não** a duplica |
+
+**[RECOMENDAÇÃO]** A trilha de auditoria da classe inicial é o par `info` (§4.4, com `parent_module_created = 1`) + `warning` de anomalia (§0.7/R3-01). Nenhum dos dois bloqueia o deploy, e ambos são pesquisáveis pelo prefixo de evento `gpros.provision.commercial_navigation`.
+
+**[FATO] Limite declarado (D-3 — não resolvido por A1):** base **já migrada** cujo `modules` esteja **vazio** continua caindo em P2 (`return` silencioso) e sai sem os escopos. Fechar isso exige decidir se esse estado é "instalação nova" ou "base sabotada" — decisão de contrato, registrada como pendência **F2-08-P09**.
 
 ---
 
@@ -507,7 +555,9 @@ Escala: **P** = probabilidade (1–5) · **I** = impacto (1–5) · **S** = P×I
 | **RK-15** *(nova em R1)* | **Erro de schema**: SQL de provisionamento/reversão citando coluna inexistente (`modules.deleted_at`) aborta o `migrate` em qualquer base | 5 *(no texto da R0)* | 3 | 15 | **alto** na R0 | **R1-05**: filtro removido; conferido contra `2026_04_22_160004` (sem soft delete) e `2026_04_23_210000`; teste **T-PV-11** | **baixo** |
 | **RK-16** *(nova em R1)* | **Divergência de predicados**: P-1 trava o cenário 6 e G-4R não concede — hoje o desfecho coincide (falha fechada), mas alterar P-1 sem rever G-4R pode reabrir CA-3 | 2 | 3 | 6 | médio | **DP-SC-02** (`ManagerGroups` escopo único, rodada própria); §2.5 mantém o predicado **local a M-B** | **médio** (herdado) |
 
-**[FATO]** Os riscos de severidade **alta** que existiam antes desta rodada eram cinco: **RK-02** (bloqueia CA-3 em base real), **RK-03** e **RK-04** (perda de dados), **RK-05** e **RK-06** (falha silenciosa ou explosiva). C-01, C-02 e C-03 atacam exatamente esses cinco. A revisão R1 acrescenta **quatro** riscos que a R0 não via — **RK-13** (colisão estrutural seguindo verde), **RK-14** (reativação involuntária), **RK-15** (coluna inexistente) e **RK-16** (divergência de predicados) — e **reclassifica RK-08** de médio para **alto**. Os três primeiros estão **fechados por desenho** (P5b, R6, R1-05) com residual baixo; restam como residuais declarados **RK-08** (operacional, mitigado por A1), **RK-10/RK-16** (herdados, DP-SC-02) e **RK-11** (aceito, DP-SC-04).
+| **RK-17** *(nova em R3)* | **Caminho de instalação fora da suíte**: nenhum teste executa `migrate` real; o estado “catálogo inicial” só é fixado por fixture (`reduceToInitialCatalog`) e a prova do `migrate` do zero é **externa** (schemas descartáveis) | 3 *(era **certeza** de o defeito H2-P02/A1 escapar)* | 4 | 12 *(16 na R2: o defeito escapou de duas revisões)* | **alto** na R2 → médio agora | **T-PV-12…T-PV-15** + a medição de §4.6; fechar de vez é pendência **F2-08-P10** (teste que invoque a sequência real de `migrate`) | **médio** (mitigado, não eliminado) |
+
+**[FATO]** Os riscos de severidade **alta** que existiam antes desta rodada eram cinco: **RK-02** (bloqueia CA-3 em base real), **RK-03** e **RK-04** (perda de dados), **RK-05** e **RK-06** (falha silenciosa ou explosiva). C-01, C-02 e C-03 atacam exatamente esses cinco. A revisão R1 acrescenta **quatro** riscos que a R0 não via — **RK-13** (colisão estrutural seguindo verde), **RK-14** (reativação involuntária), **RK-15** (coluna inexistente) e **RK-16** (divergência de predicados) — e **reclassifica RK-08** de médio para **alto**. Os três primeiros estão **fechados por desenho** (P5b, R6, R1-05) com residual baixo; restam como residuais declarados **RK-08** (operacional, mitigado por A1), **RK-10/RK-16** (herdados, DP-SC-02) e **RK-11** (aceito, DP-SC-04). A revisão **R3** acrescenta **RK-17** — o único risco que explica por que H2-P02/A1 atravessou R1 e R2: o caminho real de instalação nunca esteve sob teste, e a matriz de §4.5 era lida como contrato quando **nenhum** caso executava `migrate` do zero. Ele fica **médio** porque T-PV-12…T-PV-15 e a medição de §4.6 fecham o buraco conhecido, mas **não** eliminado: o teste que invoca a sequência real de `migrate` segue como pendência **F2-08-P10**.
 
 ---
 
@@ -550,7 +600,7 @@ Escala: **P** = probabilidade (1–5) · **I** = impacto (1–5) · **S** = P×I
 | **T-PV-01** | S0 — base sem módulos (estado natural do `RefreshDatabase`) | as migrations **passam** e `modules` continua vazio; nenhum `Log` emitido |
 | **T-PV-02** | S1 — catálogo completo (`CoreModuleSeeder`) + template + gestor | 2 escopos criados, camada 2 com 2 linhas, camada 3 com as linhas do gestor |
 | **T-PV-03** | S2 — catálogo + gestor **sem** template | camada 2 com 0 linhas **e** camada 3 ainda executada (R7: sem *early-return*); concessão feita por **G-4R** |
-| **T-PV-04** | S3 — catálogo **parcial** (`modules` populado, sem `commercial`) | `expectException(RuntimeException::class)` **e** `assertDatabaseMissing('modules', ['slug' => 'commercial.cost_rules'])` — **atomicidade** |
+| **T-PV-04** | S3 — catálogo **provisionado** sem `commercial` (**com** testemunha de provisionamento) | `expectException(RuntimeException::class)` **e** `assertDatabaseMissing('modules', ['slug' => 'commercial.cost_rules'])` — **atomicidade** |
 | **T-PV-05** | S4 — `commercial` com `level = 3` | não lança; `Log::warning` emitido |
 | **T-PV-06** | S5/S6 — sem gestor | 0 concessões; `Log::warning` com `managers_total = 0` |
 | **T-PV-07** | S7 — reexecução | `created = 0`, `granted = 0`; nenhuma linha duplicada |
@@ -558,6 +608,10 @@ Escala: **P** = probabilidade (1–5) · **I** = impacto (1–5) · **S** = P×I
 | **T-PV-09** *(novo em R1 — R1-03)* | S8 — slug `commercial.cost_rules` já existe com `parent_id` de **outro** módulo | `expectException(RuntimeException::class)` **e** `assertDatabaseHas('modules', ['slug' => 'commercial.cost_rules', 'parent_id' => <original>])` — nada foi reescrito; é o teste que separa P5a de P5b |
 | **T-PV-10** *(novo em R1 — R1-02)* | S9 — os dois módulos com `is_active = 0` e `migrate` de novo | `is_active` continua `0` nos dois; `modules_reactivated = 0` no log (R6) |
 | **T-PV-11** *(novo em R1 — R1-05)* | S4 — nenhum SQL da migration referencia `deleted_at` de `modules` | o teste roda `up()` em base íntegra e **passa**; um filtro `whereNull('deleted_at')` em `modules` produziria `QueryException` (`Unknown column`), então o caso congela o schema |
+| **T-PV-12** *(novo em R3 — H2-P02/A1)* | S11 — catálogo **inicial**: só a árvore `productive` (7 linhas), **sem** testemunhas, **sem** gestor | raiz `commercial` criada **canônica** (`level 2`, `parent_id NULL`, `name "Comercial"`, `icon commercial`, `order 2`, `route NULL`, ativa), 2 escopos pendurados nela, `modules = 7 + 3`, `info` de M-A com `modules_created = 2`/`parent_module_created = 1`, `warning` `parent_module_bootstrapped`, M-B com `template_rows = 2` e `managers_granted = 0` (o fixture **preserva** o template `admin` para exercitar a camada 2; na instalação real sem seeder o mesmo caminho mede `template_rows = 0` — §4.6) |
+| **T-PV-13** *(novo em R3 — H2-P02/A1)* | S11 **reaplicado** | segunda execução: `parent_module_created = 0`, nenhuma raiz duplicada, nenhum escopo duplicado, contagem de `modules` inalterada — o bootstrap é idempotente como o resto de M-A |
+| **T-PV-14** *(novo em R3 — H2-P02/A1)* | S11 **+** M-C, com gestor presente | `commercial.pricing_policies` criado sob a raiz do bootstrap, camada 2 e camada 3 concedidas ao gestor, **e** reaplicação sem duplicar escopo nem concessão |
+| **T-PV-15** *(novo em R3 — H2-P02/A1)* | S12 — M-B e M-C executadas **sem** a raiz | `RuntimeException` nas duas, com `M-A` citada na mensagem; contagem de `modules` inalterada, nenhum escopo criado, nenhuma concessão |
 
 ### 6.4 Catálogo e regressão existente
 
@@ -566,7 +620,9 @@ Escala: **P** = probabilidade (1–5) · **I** = impacto (1–5) · **S** = P×I
 | **T-SC-08** | `backend/tests/Feature/BusinessDomainLegacyRemovalTest.php` | a lista de **`:59-84`** passa de **22** para **24** slugs (`commercial.configurations`, `commercial.cost_rules`) — a contagem em `:135-143` (`assertSame`) precisa acompanhar; o teste **deve** falhar antes e passar depois, é o que congela o catálogo. *(Faixa corrigida em R1: a R0 citava `:59-80`, que não cobre os 22 itens verificados.)* |
 | **T-SC-09** | `backend/tests/Feature/PermissionsModuleTest.php` | acrescentar um caso de matriz com os 2 escopos novos (visibilidade na matriz de Perfis) |
 
-**[FATO]** T-PV-01 é o teste mais importante do pacote e o mais barato: ele **já existe de fato** — toda a suíte atual roda em S0 e passaria a falhar se M-A/M-B lançassem exceção na base vazia. A asserção explícita serve para transformar acidente em contrato.
+**[FATO]** T-PV-01 é o teste mais importante do pacote e o mais barato: ele **já existia de fato** — toda a suíte roda com `modules` vazia em algum momento e passaria a falhar se M-A/M-B lançassem exceção nesse estado. A asserção explícita serve para transformar acidente em contrato.
+
+**[FATO — R3] O que T-PV-01 **não** provou (e por isso H2-P02 escapou):** os testes chamam `up()` **diretamente** sobre uma base que eles mesmos preparam — nenhum deles executava a **sequência real** de `migrate` sobre banco vazio, onde a árvore `productive` já existe e o seeder ainda não rodou. `modules` vazia não é o estado inicial de um `migrate` real; é o estado de um teste com `up()` isolado. **T-PV-12…T-PV-15** fecham essa lacuna fixando o **catálogo inicial** como fixture (7 linhas, sem testemunhas) e a falha alta de M-B/M-C sem a raiz.
 
 **[RECOMENDAÇÃO]** Executar as migrations nas features carregando a classe anônima diretamente (`$migration = require database_path('migrations-core/<arquivo>.php'); $migration->up();`), prática compatível com `RefreshDatabase` e que não exige `Artisan::call('migrate')` dentro do teste. Registrar isso no MR, porque é o ponto onde os testes novos se diferenciam do restante da suíte.
 
@@ -582,7 +638,21 @@ Escala: **P** = probabilidade (1–5) · **I** = impacto (1–5) · **S** = P×I
 | **R1-04** (governança) | §7, §10 | não é testável por código — verificação é documental (§10.4) |
 | **R1-05** (schema) | S4/S8 | **T-PV-11** (e T-PV-05, que roda em S4) |
 
-**[FATO]** Nenhum desses testes existe hoje — são **proposta** desta rodada, como os demais de §6. O critério de aceite de F3 passa a incluir o **controle negativo**: reverter cada correção no código de M-A/M-B **precisa** derrubar o teste correspondente. Um teste que continua verde sem a correção não congela nada.
+**[FATO]** As correções da R1 e da R3 têm teste **implementado**; as demais linhas de §6 seguem como **proposta** de contrato a transportar para `CommercialProvisioningTest`. O critério de aceite de F3 inclui o **controle negativo**: reverter cada correção no código de M-A/M-B **precisa** derrubar o teste correspondente. Um teste que continua verde sem a correção não congela nada.
+
+### 6.6 Rastreabilidade R3 → testes (controles negativos executados)
+
+**Estado:** **implementado e verde** — `backend/tests/Feature/CommercialProvisioningTest.php` com **15 testes / 194 asserções** (2026-11-16), base em `DatabaseTransactions` + `forgetProvisionedScopes()`.
+
+| Correção | Testes que a congelam | Controle negativo executado |
+|---|---|---|
+| **R3-01** (P3a — bootstrap da raiz) | **T-PV-12**, **T-PV-13**, **T-PV-14** | **NC-A** — M-A revertida ao texto anterior (`throw` sempre que falta `commercial`): os **três** falham com a mensagem antiga (`… não está vazio, mas não contém "commercial"`); 5 testes, **3 erros** |
+| **R3-01** (P3 — falhar **com** testemunha) | **T-PV-04** | **NC-B** — lista de testemunhas neutralizada: T-PV-04 falha em *P3: catálogo inconsistente deve falhar alto* (`null` em vez de `RuntimeException`); 3 testes, **1 falha** |
+| **R3-02** (P3b — M-B/M-C *fail-closed*) | **T-PV-15** | **NC-C** — `return` silencioso restaurado em M-B: T-PV-15 falha em *M-B sem a raiz deve falhar alto* (`null` em vez de `RuntimeException`); 3 testes, **1 falha** |
+
+**[FATO]** Depois de cada controle negativo as três migrations foram **restauradas dos backups** (`/private/tmp/fix01-backup/`) e conferidas por `cmp`/`shasum`; a seleção focada voltou a **15/194** antes de seguir. Sem esse passo, o controle negativo viraria alteração de produto não declarada no relatório.
+
+**[FATO]** Os testes **não** exercitam `Artisan::call('migrate')`: chamam `up()` sobre fixtures que reproduzem os três catálogos de §4.6. A prova de que o `migrate` **real** do zero voltou a funcionar é **externa** à suíte (schemas descartáveis, §4.6) — separação deliberada, porque `migrate` dentro de teste com `DatabaseTransactions` não é confiável no produto.
 
 ---
 
@@ -610,69 +680,77 @@ Escala: **P** = probabilidade (1–5) · **I** = impacto (1–5) · **S** = P×I
 
 **[FATO — R2] Estado das decisões após `GRAF-COM-B1-F3-02`/`F3-03`:** as **seis** decisões de classe A e B estão **aprovadas** — classe A (DP-SC-01/05/07) registrada em `GRAF-COM-B1-F3-02` §2.1; classe B com **DP-SC-03 (a)**, **DP-SC-04 (a)** e **DP-SC-06 (b)** aprovadas na mesma rodada e o procedimento de intervenção escrito no **runbook §3** (`GRAF-COM-B1-F3-SC-runbook-operacional.md`; grupo travado: **§7.5**). Permanece **não decidida** apenas **DP-SC-02** (classe **C** — `ManagerGroups` unificado), que não bloqueia F3 nem o merge. A coluna "Se não decidir" acima fica preservada como registro do que **não** decidir custaria.
 
+**[FATO — R3] Pendências abertas ao fim da R3 (nenhuma é decisão nova do Gerente):**
+
+| ID | Pendência | Efeito | Onde |
+|---|---|---|---|
+| **F2-08-P08** *(herdada da R2)* | o único teste do guard de perfil (`PermissionsModuleTest.php:439-458`) exercita os dois ramos do `OR` ao mesmo tempo (grupo `Admin` **e** template `admin`) | sem teste isolado, a semântica "somente template" e "somente nome" não está congelada | §1.2 |
+| **F2-08-P09** *(nova na R3 — R3-04)* | **D-3** continua aberto: base **já migrada** com `modules` **vazio** cai em **P2** (`return` silencioso) e termina sem os escopos comerciais | é o único caminho em que o deploy fica verde com o escopo obrigatório ausente; fechar exige decidir se `modules` vazia em base migrada é "instalação nova" (criar catálogo) ou "base sabotada" (falhar) — **decisão de contrato**, não de engenharia | §4.6, §0.7/R3-04 |
+| **F2-08-P10** *(nova na R3 — RK-17)* | nenhum teste da suíte executa a **sequência real** de `migrate`; o catálogo inicial é reproduzido por fixture e a prova do `migrate` do zero é **externa** (schemas descartáveis de §4.6) | o caminho que quebrou H2-P02/A1 continua coberto por **fixture**, não pelo `Artisan::call('migrate')`; se um dia divergirem, o teste não vê | §4.6, §5/RK-17, §6.4 |
+
 ---
 
 ## 8. Arquivos alterados
 
-**Nenhum arquivo de código foi criado, alterado ou removido nesta rodada.** O único arquivo tocado é este relatório, que existe desde a R0: a R1 **revisa o mesmo arquivo** (não cria um segundo).
+**R0, R1 e R2: nenhum arquivo de código.** A **R3** (FIX-01 / H2-P02/A1) é a primeira revisão que toca código: **3 migrations** e **1 arquivo de teste**, além deste relatório (que é sempre o **mesmo** arquivo, revisado — nunca duplicado).
 
 | Caminho | Ação | Natureza |
 |---|---|---|
 | `docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md` | **criado em R0** (2026-11-04 16:54) | documentação (este relatório) |
 | `docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md` | **revisado em R1** (2026-11-04 17:10) | correção dos defeitos **R1-01…R1-05** (§0.5) — mesmas seções, conteúdo corrigido; nenhuma seção removida |
 | `docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md` | **revisado em R2** (2026-11-05) | alinhamento documental a `GRAF-COM-B1-F3-03`: correção **R2-01/R2-02** em §1.2, §2.3 (cenário 4) e §7 (DP-SC-03), precisões **R2-03/R2-04** e novo **§0.6**. **Nenhuma** decisão de contrato alterada (G-4R/DP-SC-01, R1–R8, P2–P7, T-* intactos) |
+| `docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md` | **revisado em R3** (2026-11-16) | defeito de **execução** H2-P02/A1: **§0.7** (R3-01…R3-04), **§1.3** corrigida (a premissa falsa que originou o defeito), **§4.2** (P3/P3a), **§4.3**, **§4.4** (`parent_module_created`), **§4.5** (S0/S3/S11/S12), **§4.6** e **§6.6** (novos), **§6.3** (T-PV-12…T-PV-15), **§5** (RK-17), **§7** (F2-08-P09/P10), **§8–§10** |
+| `backend/database/migrations-core/2026_11_04_120000_provision_commercial_cost_scopes_navigation.php` | **alterado em R3** | **P3a**: bootstrap da raiz `commercial` quando o catálogo é **inicial** (sem testemunhas), dentro da transação, com contador `parent_module_created` e anomalia `parent_module_bootstrapped`; **P3** mantida para catálogo **provisionado** sem a raiz. `down()` **intocado** (inerte) |
+| `backend/database/migrations-core/2026_11_04_120100_provision_commercial_cost_rules_permissions.php` | **alterado em R3** | raiz ausente deixou de ser `warning` + `return` e passou a `RuntimeException` **dentro** da transação (*fail-closed*) |
+| `backend/database/migrations-core/2026_11_11_120100_provision_commercial_pricing_policies_permission.php` | **alterado em R3** | mesmo *fail-closed* de M-B. **Arquivo não rastreado no Git** (`??`) — não será adicionado ao commit desta rodada |
+| `backend/tests/Feature/CommercialProvisioningTest.php` | **alterado em R3** | **T-PV-12…T-PV-15** (4 casos novos, §6.3/§6.6) + constantes `INITIAL_CATALOG_SIZE`/`PROVISIONING_WITNESSES` e o fixture do catálogo inicial; T-PV-04 ajustado para o estado S3 **com** testemunha |
 | `docs/reports/GRAF-COM-B1-F3-SC-runbook-operacional.md` | **criado em F3-SC** (2026-11-05) | runbook operacional citado como procedimento único de intervenção (§3) — documento **novo**, não altera este relatório |
 
-Verificações de escopo:
+Verificações de escopo (a coluna separa o que valia até a R2 do que a R3 mudou):
 
-| Verificação | Resultado |
-|---|---|
-| arquivos em `backend/` alterados | **0** |
-| arquivos em `frontend/` alterados | **0** |
-| migrations criadas/alteradas | **0** |
-| seeders criados/alterados | **0** |
-| testes criados/alterados | **0** |
-| dependências (`composer.json`/`package.json`) | **0** |
-| `migrate`, `migrate:rollback`, `db:seed`, `gpros:provision-core` executados | **0** |
-| comandos de escrita no MySQL (`INSERT`/`UPDATE`/`DELETE`/`DDL`) | **0** |
-| build (`tsc`, `next build`) ou suíte executados | **0** — nada executável mudou |
+| Verificação | R0–R2 | R3 |
+|---|---|---|
+| arquivos em `backend/` alterados | **0** | **4** (3 migrations + 1 teste) |
+| arquivos em `frontend/` alterados | **0** | **0** |
+| migrations criadas | **0** | **0** (três **alteradas**; nenhuma nova) |
+| migrations com `down()` alterado | **0** | **0** — o `down()` inerte das três segue idêntico |
+| seeders criados/alterados | **0** | **0** |
+| testes criados | **0** | **0** (4 casos **acrescentados** a um arquivo existente) |
+| dependências (`composer.json`/`package.json`) | **0** | **0** |
+| `migrate` executado | **0** | **0** no banco de **desenvolvimento**; **sim** em **2 schemas descartáveis** do MySQL **de testes** (`gpros_fix01_defect`, `gpros_fix01_probe`), criados e removidos na rodada |
+| `gpros:provision-core` executado | **0** | **1×**, só no schema descartável `gpros_fix01_probe` |
+| escrita no MySQL de **desenvolvimento** (`INSERT`/`UPDATE`/`DELETE`/`DDL`) | **0** | **0** |
+| suíte executada | **0** | **sim** — seleção focada **15/194** e suíte oficial `infrastructure/tests/run-suites.sh suites` |
 
 ---
 
 ## 9. Estado do Git
 
-**[FATO]** Snapshot **remedido ao final da R1** (2026-11-04, após as correções §0.5), com comandos **somente leitura**:
+**[FATO]** Snapshot **remedido ao final da R3** (2026-11-16), com comandos **somente leitura**. A tabela da R1 é **preservada** logo abaixo como histórico — os números mudaram porque o repositório recebeu commits entre as duas revisões:
 
-| Verificação | Comando | Resultado |
-|---|---|---|
-| branch | `git rev-parse --abbrev-ref HEAD` | `main` |
-| último commit | `git log -1` | `be65f6c` · 2026-11-04 11:13:24 -0300 · *feat(technical-sheets): consolida R13 e nucleo L3 de custos* |
-| arquivos modificados (`M`) | `git status --short \| grep -c '^ M'` | **14** |
-| arquivos não rastreados (`??`) | `git status --short \| grep -c '^??'` | **177** |
-| arquivos em *stage* | `git status --short \| grep -c '^[MADRC]'` | **0** — nada preparado para commit |
-| entrada criada por esta rodada | `git status --short` | `?? docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md` (única) |
-| `mtime` deste relatório | `stat -f '%Sm'` | `2026-11-04T17:10` (fim da R1) — a revisão não mudou a contagem de `M`/`??`, só o conteúdo deste arquivo |
+| Verificação | Comando | R1 (2026-11-04) | **R3 (2026-11-16)** |
+|---|---|---|---|
+| branch | `git rev-parse --abbrev-ref HEAD` | `main` | `main` |
+| último commit | `git log -1` | `be65f6c` · 2026-11-04 11:13:24 · *feat(technical-sheets): consolida R13 e nucleo L3 de custos* | `20e2c6b` · 2026-11-11 07:50:11 · *docs(commercial): consolidate cost rule HTTP and fixes evidence (C2)* |
+| arquivos modificados (`M`) | `git status --short \| grep -c '^ M'` | **14** | **29** |
+| arquivos não rastreados (`??`) | `git status --short \| grep -c '^??'` | **177** | **208** |
+| arquivos em *stage* | `git status --short \| grep -c '^[MADRC]'` | **0** | **0** — nada preparado para commit |
+| este relatório | `git status --short <arquivo>` | `??` (criado na R1) | ` M` (já rastreado desde `20e2c6b`) |
+| `mtime` deste relatório | `stat -f '%Sm'` | `2026-11-04T17:10` | fim da R3 |
 
-**[FATO]** Os **14 `M`** são **herdados** de entregas anteriores, não tocados aqui — comprovado por `mtime`:
+**[FATO] As 4 entradas `M` da R3** são as que esta rodada produziu (`git diff --numstat`, medido): `2026_11_04_120000_…cost_scopes_navigation.php` (**+133/−15**), `2026_11_04_120100_…cost_rules_permissions.php` (**+13/−4**), `CommercialProvisioningTest.php` (**+375/−0**) e este relatório. Há ainda uma **quinta** alteração — `2026_11_11_120100_provision_commercial_pricing_policies_permission.php` (**M-C**) — em arquivo **não rastreado** (`??`): ela **não** aparece em `git diff`, está declarada em §8 e **não** deve ser adicionada ao commit desta rodada.
 
-| mtime | Arquivos |
-|---|---|
-| 2026-10-26 | `ui-kit.css`, `TechnicalSheetVersionEditor.tsx`, `[id]/page.tsx`, `nova/page.tsx`, `technicalSheetBlockerTargets.ts`, `TechnicalSheetStageCard.tsx`, `technicalSheetService.ts`, `TechnicalSheetCostPanel.tsx` (8) |
-| 2026-10-27 | `SuperAgent.module.css`, `SuperAgentPanel.tsx`, `superAgent.ts`, `frontend/package.json` (4) |
-| 2026-11-03 | `backend/app/Services/Audit/AuditLogService.php` (1) |
-| 2026-11-04 10:02 | `AGENTS.md` (1) |
-
-Todos anteriores ao início desta rodada (**16:51**). Nenhum arquivo de `backend/app`, `backend/database`, `backend/tests`, `frontend/` ou `AGENTS.md` foi aberto para escrita.
+**[FATO]** Os outros **25 `M`** continuam **herdados** de entregas anteriores (os 14 da R1 mais 11 que o intervalo absorveu), não tocados aqui — o `mtime` de cada um é anterior ao início desta rodada. Nenhum arquivo de `frontend/`, `backend/app`, `AGENTS.md`, `composer.json` ou `package.json` foi aberto para escrita.
 
 | Operação proibida nesta rodada | Executada? |
 |---|---|
 | `git add` | **não** |
 | `git commit` | **não** |
 | `git push` | **não** |
-| `git checkout`/`restore`/`stash` | **não** |
-| deploy / build / suíte | **não** |
+| `git checkout`/`restore`/`stash` | **não** (as migrations foram restauradas por cópia de `/private/tmp/fix01-backup/`, fora do Git) |
+| deploy / build | **não** |
 
-**[FATO]** O working tree já estava sujo antes desta rodada (pendência herdada **F1-R04** de `GRAF-COM-B1-F1-relatorio.md`, hoje menor: eram 24 `M` + 164 `??`, agora 14 `M` + 177 `??`, porque o commit `be65f6c` absorveu parte do `frontend/`). Quando o merge de B-1 acontecer, o comando deve ser **seletivo** (`git add` por caminho), nunca `git add -A`, sob pena de arrastar as entregas não commitadas de R13/B0.
+**[FATO]** O working tree já estava sujo **antes** desta rodada — pendência herdada **F1-R04** (`GRAF-COM-B1-F1-relatorio.md`): eram 24 `M` + 164 `??` na F1, 14 `M` + 177 `??` na R1, 29 `M` + 208 `??` hoje. Quando o merge de B-1 acontecer, o comando deve ser **seletivo** (`git add` por caminho), nunca `git add -A`, sob pena de arrastar as entregas não commitadas de R13/B0 **e** os cinco arquivos de política de preço que continuam fora do controle de versão.
 
 ---
 
@@ -684,46 +762,48 @@ Todos anteriores ao início desta rodada (**16:51**). Nenhum arquivo de `backend
 |---|---|---|---|
 | **C-01** identificação do gestor | **RESOLVIDA (R1)** — predicado **G-4R** definido (nome protegido **obrigatório**, template `admin` ou nulo), **10** cenários decididos (§2.3), alternativas G-1…G-6 descartadas com justificativa | DP-SC-01 (**classe A**) | — |
 | **C-02** segurança de rollback M-A/M-B | **RESOLVIDA (R1)** — `down()` não destrutivo + reversão em duas operações independentes (§3.4/A e B) + **8** regras vinculantes (**R1–R8**) + preservação obrigatória de `is_active` e de concessão revogada (T-RB-05/T-RB-06) | nada | — |
-| **C-03** tratamento de falha de provisionamento | **RESOLVIDA (R1)** — 8 pré-condições classificadas (A/B/C/C'), matriz **S0–S10**, falham **P3** (catálogo parcial) e **P5b** (colisão estrutural), ambos dentro de transação | DP-SC-07 (**classe A**: log/contadores) | — |
+| **C-03** tratamento de falha de provisionamento | **RESOLVIDA (R1) e CORRIGIDA NA EXECUÇÃO (R3)** — 8 pré-condições classificadas (A/B/C/C'), matriz **S0–S12**, falham **P3** (catálogo provisionado sem a raiz), **P3a** cria a raiz em catálogo **inicial** e **P5b** (colisão estrutural), todos dentro de transação; M-B/M-C *fail-closed* desde a R3 | DP-SC-07 (**classe A**: log/contadores) — aprovada | — |
 
 ### 10.2 O que a análise mudou em relação ao F2-07
 
 1. **[FATO]** O predicado **G-3** proposto no F2-07 §4.5 **não fecha CA-3**: em base instalada apenas por `migrate` (sem templates — o caminho de produção) o gestor real fica travado pela UI **e** sem concessão. Substituído por **G-4** na R0 e por **G-4R** na R1 (o `OR` do template sem exigir nome concedia a cópias e a grupos renomeados).
 2. **[FATO]** O `down()` destrutivo aceito no F2-07 §4.4 **não** se sustenta: `created_by` é sobrescrito a cada `saveGroupPermissions` e o módulo de permissões não audita, logo não há como isolar o que a migration criou. Substituído por `down()` inerte + desativação operacional.
-3. **[FATO]** O silêncio de M-A quando `commercial` está ausente precisa ser **condicional**: obrigatório em base virgem (senão o CI cai), proibido em catálogo parcial. Introduzido `throw` transacional (P3).
+3. **[FATO]** O silêncio de M-A quando `commercial` está ausente precisa ser **condicional**: obrigatório em base virgem (senão o CI cai), proibido em catálogo parcial. Introduzido `throw` transacional (P3) — e, na R3, a **terceira** leitura que faltava: catálogo **inicial** (sem testemunhas) **cria** a raiz (**P3a**, §4.6).
 4. **[FATO]** O limite apontado como bloqueio na análise preliminar — "o seeder reativa o módulo desativado" — **não procede** para os dois escopos novos, que vêm de migration. **Corrigido em R1:** ele **procede** para a **reaplicação de M-A**, se `up()` copiar o padrão `updateOrCreate(..., ['is_active' => true])` do produto (`CoreModuleSeeder.php:217-234`) — daí a regra **R6** e o contador `modules_reactivated`.
 5. **[FATO — R1]** O predicado da R0 (**G-4**) não era o que a §2.3 decidia: `OR group_template_id = <admin>` concedia a **qualquer** grupo vinculado ao template, incluindo `duplicateGroup` (cópia com `(Cópia)` no nome, `PermissionService.php:98`) e template renomeado — exatamente os cenários 3 e 4, que dizem "não recebe". Substituído por **G-4R**, que exige o nome protegido como **condição necessária**.
 6. **[FATO — R1]** O procedimento de reversão da R0 não provava **preservação**: nem `is_active = false` (§3.4/A2) nem concessão revogada sobreviviam de forma demonstrada à reaplicação. Pior: a R0 tratava "rollback" e "reversão funcional" como um só passo, quando o `down()` é **inerte** por decisão. Separados em **(A)** reversão funcional e **(B)** rollback de migration, com `migrate:fresh`/`refresh` proibidos (§3.4).
 7. **[FATO — R1]** P5 da R0 seguia com `Log::warning` numa **colisão estrutural** de slug (`modules.slug` é unique **global**, `2026_04_22_160004:18`; `parent_id` é `cascadeOnDelete`, `2026_04_23_210000:19-22`), o que podia sobrescrever hierarquia de **outro produto** com a migration registrada como bem-sucedida. Dividida em **P5a** (não estrutural) e **P5b** (`throw` transacional, T-PV-09).
 8. **[FATO — R1]** A R0 filtrava `modules` por `deleted_at`, coluna que **não existe** na tabela — SQL não executável. Removido (**R1-05**).
+9. **[FATO — R3]** O contrato de C-03 estava **correto no texto e errado no pressuposto**: P2/P3 foram escritos supondo que `modules` só tem conteúdo depois do `CoreModuleSeeder`, e a árvore `productive` (7 linhas) é criada **por migrations anteriores**. Consequência medida: `php artisan migrate` em banco vazio **abortava sempre** em M-A — nenhum ambiente novo (CI, cliente novo, restauração) saía do zero. Corrigido por **testemunhas de provisionamento** (P3a × P3) e *fail-closed* em M-B/M-C (**R3-01/R3-02**), com 4 testes novos (**R3-03**) e o limite residual registrado (**R3-04/F2-08-P09**). É a diferença entre contrato **verificado** e contrato **executado**.
 
 ### 10.3 Requisito de aceitação para F3
 
-**[RECOMENDAÇÃO]** F3 (M-A/M-B) **não** pode começar antes das **3** decisões de **classe A** (§7): **DP-SC-01** (G-4R), **DP-SC-05** (filtro de `is_active`) e **DP-SC-07** (`Log::`/contadores). As **3** de classe B (DP-SC-03/04/06) vencem antes do merge; a de classe C (DP-SC-02) não bloqueia. Critérios de aceite objetivos:
+**[RECOMENDAÇÃO]** As **3** decisões de **classe A** (§7) — **DP-SC-01** (G-4R), **DP-SC-05** (filtro de `is_active`) e **DP-SC-07** (`Log::`/contadores) — eram a condição de partida de F3 e estão **aprovadas** desde `GRAF-COM-B1-F3-02` (as **3** de classe B, DP-SC-03/04/06, desde `F3-03`; a de classe C, DP-SC-02, não bloqueia). Com a implementação feita, os critérios abaixo passam a ser o **aceite objetivo** do que existe. Critérios de aceite objetivos:
 
 1. `down()` de M-A e M-B sem `delete()` e sem escrever `is_active`/`deleted_at` (verificável por inspeção e por T-RB-01/T-RB-02/**05**/**06**);
 2. `up()` idempotente, consultando por `DB::table` **sem** filtro de soft delete em `modules` (**R1-05**) e **sem** gravar `is_active` em linha existente (**R6**), com `modules_reactivated = 0` (T-MG-08, T-MG-09, T-PV-07, **T-PV-10**, **T-PV-11**);
-3. `throw` **dentro** de `DB::transaction` em catálogo parcial (**P3**) e em colisão estrutural de slug (**P5b**), provado por atomicidade (T-PV-04, **T-PV-09**);
-4. `return` silencioso **apenas** em base virgem (T-PV-01), e ausência de *early-return* de M-B por falta de template (**R7**, T-PV-03);
+3. `throw` **dentro** de `DB::transaction` em catálogo **provisionado** sem a raiz (**P3**) — reconhecido pelas testemunhas `dashboard`/`adm`/`cpanel` — e em colisão estrutural de slug (**P5b**), provado por atomicidade (T-PV-04, **T-PV-09**); **raiz criada** (não silêncio, não falha) em catálogo **inicial** (**P3a**, T-PV-12…T-PV-14), com `migrate` do zero concluindo;
+4. `return` silencioso **apenas** com `modules` realmente vazia (T-PV-01), *fail-closed* — nunca `warning` + `return` — em M-B/M-C sem a raiz (**R3-02**, T-PV-15), e ausência de *early-return* de M-B por falta de template (**R7**, T-PV-03);
 5. predicado **G-4R** literal (`LOWER(name)` protegido **E** (`group_template_id` do template `admin` **OU** nulo)), sem filtro de `is_active`, com `deleted_at IS NULL` em `groups` (T-MG-01…T-MG-06, **T-MG-10…T-MG-12**);
 6. contadores de log do §4.4 completos, incluindo `managers_skipped_foreign_template` e `modules_reactivated` (DP-SC-07);
 7. `BusinessDomainLegacyRemovalTest` atualizado para **24** slugs na faixa `:59-84` e na contagem `:135-143` (T-SC-08);
-8. suíte oficial verde (`infrastructure/tests/run-suites.sh suites`) no estado final;
-9. **controle negativo** de §6.5: reverter cada correção (G-4R→G-4, R6, P5b→P5) **derrubando** o teste correspondente.
+8. suíte oficial verde (`infrastructure/tests/run-suites.sh suites`) no estado final — **medido na R3**: unit **36/474**, feature **438/7.913**, full **474/8.387**, `steps_failed=0 suite_exit=0`;
+9. **controle negativo**: reverter cada correção **derrubando** o teste correspondente — os três da R3 estão **executados e registrados** (§6.6, NC-A/NC-B/NC-C); os de §6.5 seguem como critério para as correções da R1;
+10. *(novo na R3)* `php artisan migrate` **conclui em banco vazio**, criando a raiz `commercial` (P3a) — provado em schema descartável e congelado por T-PV-12…T-PV-14 (§4.6).
 
 ### 10.4 Veredito final
 
-> **CORREÇÃO CONCLUÍDA · IMPLEMENTAÇÃO BLOQUEADA (STOP).**
+> **H2-P02/A1 CORRIGIDO (R3) · CONTRATO PRESERVADO · HOMOLOGAÇÃO PENDENTE.**
 >
-> A revisão R1 fechou os **quatro** defeitos de contrato apontados pela SPEC R1 — **R1-01** (G-4R), **R1-02** (R6/R7/R8 + reversão em duas operações), **R1-03** (P5a/P5b) e **R1-04** (classificação A/B/C única) — mais o defeito derivado **R1-05** (`modules` sem `deleted_at`). O relatório **não** está mais "APTO para F3": o veredito anterior dependia de decisões que a própria §7 tratava como não bloqueantes, e três delas mudam o SQL de M-B.
+> A revisão **R3** corrige o defeito de **execução** que a R1 e a R2 não podiam ver: em **banco vazio**, `php artisan migrate` **abortava** na M-A, porque P3 supunha que qualquer catálogo sem `commercial` era inconsistente — e o `migrate` do zero deixa a árvore `productive` (7 linhas) em `modules` **antes** de M-A, sem o seeder. Correção: **testemunhas de provisionamento** (`dashboard`/`adm`/`cpanel`) separam **catálogo inicial** (P3a — M-A cria a raiz canônica, `parent_module_created = 1`, anomalia `parent_module_bootstrapped`) de **catálogo provisionado sem a raiz** (P3 — `RuntimeException`); M-B/M-C deixam de registrar `warning` + `return` e passam a falhar **alto** dentro da transação (R3-02). Nenhum contrato foi reaberto: **G-4R/DP-SC-01**, **R1–R8**, **P1–P2/P4–P7**, o `down()` inerte e todas as decisões de classe A/B/C permanecem como aprovados.
 >
-> **Bloqueio:** **DP-SC-01**, **DP-SC-05** e **DP-SC-07** (classe A) precisam de decisão explícita do Gerente **antes** de qualquer linha de M-A/M-B. Depois do aceite, F3 pode começar com os critérios de §10.3.
+> **Prova:** defeito e correção medidos em dois schemas descartáveis do MySQL **de testes** (§4.6); **T-PV-12…T-PV-15** novos (`CommercialProvisioningTest` **15 testes / 194 asserções**); **3 controles negativos** executados com restauração conferida (§6.6); suíte oficial **474/8.387** verde.
 >
-> **Residuais declarados:** **RK-08** (operacional, mitigado por A1), **RK-10/RK-16** (divergência herdada de predicados, DP-SC-02 — classe C), **RK-11** (aceito, DP-SC-04), **L-1** (editar perfis durante a janela de reversão — mitigação obrigatória). Nenhum deles impede F3; todos precisam constar no MR.
+> **O que continua aberto:** **F2-08-P09** (D-3 — base já migrada com `modules` vazio segue sem os escopos, por P2), **F2-08-P10** (a prova do `migrate` do zero é **externa** à suíte), **F2-08-P08** (teste do guard sem isolar os ramos do `OR`) e o veredito de **contrato** da R2 (B-1 **recomendada** e **não homologada** até o aceite do Gerente).
 >
-> **Nenhum código foi alterado, nenhuma migration executada, nenhuma escrita no banco, nenhum commit/push/deploy.** O relatório é a entrega.
+> **Escopo executado:** 3 migrations + 1 arquivo de teste + este relatório; **nenhuma** migration no banco `dev`/homologação/produção, **nenhuma** escrita fora dos schemas descartáveis, **nenhum** commit/push/deploy, **nenhum** arquivo de `frontend/`. M-C segue **não rastreada** no Git e não entra no commit desta rodada.
 
-**[RECOMENDAÇÃO]** Conforme a §7 da SPEC, a execução **para aqui**. Não iniciar F3, F4 nem F2-D06 sem aprovação explícita do Gerente.
+**[RECOMENDAÇÃO]** Conforme a §7 da SPEC, a execução **para aqui**: o FIX-01 está entregue e o que falta é **homologação** (aceite dos critérios de §10.3 e da pendência F2-08-P09). Não iniciar F3, F4 nem F2-D06 sem aprovação explícita do Gerente.
 
 ---
 
@@ -738,7 +818,12 @@ Todos anteriores ao início desta rodada (**16:51**). Nenhum arquivo de `backend
 | P-5 (proposta do F2-07) | `docs/reports/GRAF-COM-B1-F2-07-autorizacao-comercial.md:392-397` |
 | clone cria o grupo com o nome do template | `PermissionService.php:285-296`; `GroupTemplateRequest.php:19-20`, `:43-50` |
 | nenhuma migration cria templates | busca em `backend/database/migrations-core/` → 0 inserts em `group_templates` |
-| nenhuma migration cria `commercial` | busca por `'slug' => 'commercial'` → 0; inserts em `modules` só em `productive.*` e `commercial.catalog` |
+| nenhuma migration cria `commercial` *(até a R2)* | busca por `'slug' => 'commercial'` → **0** antes da R3; inserts em `modules` só em `productive.*` e `commercial.catalog` (este último **sai em silêncio** sem o pai, `2026_10_20_140400:33-35`). **Desde a R3** M-A cria a raiz **apenas** em catálogo inicial (P3a) |
+| testemunhas de provisionamento *(R3)* | `CoreModuleSeeder.php:48` (`dashboard`), `:90` (`adm`), `:125` (`cpanel`); `grep -rn "'dashboard'\|'adm'\|'cpanel'" database/migrations-core/` → **2** arquivos: a própria M-A (`:109`, a lista de testemunhas) e `2026_10_16_100000_sanitize_graphics_business_domains.php:67-79` (`CORE_MODULE_SLUGS`, lista de **preservação** numa poda — não cria nada) |
+| árvore `productive` criada por migrations *(R3)* | `2026_10_20_160300:34` (`productive`), `2026_10_20_170200:33`, `2026_10_20_190500:46`, `2026_10_21_100600:27` — **7** linhas ao fim de `2026_10_21_100600` (fixture `INITIAL_CATALOG_SIZE`) |
+| bootstrap P3a e *fail-closed* *(R3)* | `2026_11_04_120000_provision_commercial_cost_scopes_navigation.php` (testemunhas, criação da raiz, `parent_module_created`, anomalia); `2026_11_04_120100_…cost_rules_permissions.php` e `2026_11_11_120100_…pricing_policies_permission.php` (`RuntimeException` sem a raiz) |
+| testes da R3 | `backend/tests/Feature/CommercialProvisioningTest.php` — `T-PV-12`…`T-PV-15`, constantes `INITIAL_CATALOG_SIZE`/`PROVISIONING_WITNESSES` (§6.3/§6.6) |
+| prova do defeito e da correção *(R3)* | `migrate --force` em schemas descartáveis `gpros_fix01_defect` (aborta antes / conclui depois) e `gpros_fix01_probe` (`+ gpros:provision-core` → 25 módulos, **uma** `commercial`); ambos **removidos** ao fim da rodada (§4.6) |
 | `down()` destrutivo precedente | `2026_10_20_140400:59-69`; `2026_10_21_100600:47-57` |
 | `down()` vazio precedente | `2026_04_22_160005:30-33` |
 | colunas de `group_module_permissions` | `2026_04_22_160005:12-25` (unique em `:25`) |
@@ -770,6 +855,8 @@ Todos anteriores ao início desta rodada (**16:51**). Nenhum arquivo de `backend
 | MySQL (somente `SELECT`) | §1.7 — `groups`, `group_templates`, `modules`, `group_module_permissions`, `group_template_permissions` |
 | Git (somente leitura) | `rev-parse`, `log -1`, `status --short`; `stat -f` para mtime — reexecutado no fim da R1 (§9) |
 | **Verificações acrescentadas na R1** | `PermissionService.php:89-119` (`:98`) e `:365-380` (cópia de grupo); `GroupTemplateRequest.php:19-20`, `:43-50` (nome livre); `2026_04_22_160004:12-20` e `2026_04_23_210000:12-35` (schema de `modules`: `slug` único global, sem soft delete, `parent_id` com `cascadeOnDelete`); `CoreModuleSeeder.php:217-234`, `:241-260` e `2026_10_20_140400:38-52` (`is_active => true` em `updateOrCreate`/`updateOrInsert`); `BusinessDomainLegacyRemovalTest.php:59-84`, `:135-143` (faixa real dos 22 slugs) |
+| **Verificações acrescentadas na R3** | `grep` dos slugs `dashboard`/`adm`/`cpanel` em `database/migrations-core/` → **0** (prova de que só o seeder os cria); `CoreModuleSeeder.php:48`, `:90`, `:125`; migrations da árvore `productive` (`2026_10_20_160300:34`, `2026_10_20_170200:33`, `2026_10_20_190500:46`, `2026_10_21_100600:27`); `2026_10_20_140400:33-35` (retorno silencioso sem o pai) |
+| **Execução (R3)** | PHPUnit 11.5.55 em runner efêmero (`CommercialProvisioningTest` **15/194**, seleção focada; suíte oficial `infrastructure/tests/run-suites.sh suites`); `php artisan migrate --force` e `gpros:provision-core` **somente** nos schemas descartáveis `gpros_fix01_defect`/`gpros_fix01_probe` do MySQL de testes, removidos ao fim; `git diff --numstat` para as linhas alteradas |
 
 ## Anexo C — Convenção de marcadores
 
@@ -782,8 +869,10 @@ Todos anteriores ao início desta rodada (**16:51**). Nenhum arquivo de `backend
 | **DP-SC-nn** | decisão pendente do Gerente (§7) — classe **A** (antes de implementar), **B** (antes do merge) ou **C** (fora do escopo) |
 | **P-n** | pré-condição de provisionamento (§4.2) |
 | **R-n** | regra de rollback (§3.3) — **R1–R5** na R0, **R6–R8** acrescentadas na R1 |
-| **S-n** | estado de base na matriz determinística (§4.5) — **S0–S7** na R0, **S8–S10** na R1 |
+| **S-n** | estado de base na matriz determinística (§4.5) — **S0–S7** na R0, **S8–S10** na R1, **S11–S12** na R3 |
 | **T-xx-nn** | teste mínimo (§6) |
 | **R1-nn** | defeito de contrato corrigido nesta revisão (§0.5) |
+| **R3-nn** | defeito de **execução** corrigido na revisão R3 (§0.7) — H2-P02/A1 |
+| **NC-x** | controle negativo executado (§6.6): a correção é revertida e o teste correspondente **precisa** falhar |
 | **G-n** | alternativa de predicado de gestor (§2.2) — **G-4R** é a recomendada |
 | **L-n** | limite conhecido da política de reversão (§3.5) |

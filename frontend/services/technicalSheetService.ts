@@ -22,6 +22,14 @@ export type TechnicalSheetVersionStatus = 'active' | 'draft' | 'inactive'
 
 export type TechnicalSheetConsumptionMode = 'per_unit' | 'per_batch'
 
+/**
+ * GRAF-BASE-04.R13-F2 — origem do custo de preparação da etapa.
+ *
+ * Espelha `TechnicalSheetStage::SETUP_COST_MODES` (F1). O valor gravado é sempre
+ * um destes três; a ausência (`null`) é lida pelo servidor como `stage`.
+ */
+export type TechnicalSheetSetupCostMode = 'stage' | 'resource' | 'stage_plus_resource'
+
 export type TechnicalSheetVariableSource = 'manual' | 'catalog_attribute'
 
 export type TechnicalSheetVariableValueType = 'text' | 'number' | 'boolean' | 'single_select'
@@ -73,6 +81,14 @@ export interface TechnicalSheetResourceOption {
   type_label: string | null
   capacity_unit: string | null
   capacity_unit_label: string | null
+  /** R13-F2: custo fixo de preparação do cadastro do recurso (por lote). */
+  fixed_setup_cost: string | null
+}
+
+/** R13-F2: uma modalidade de preparação com o rótulo resolvido pelo servidor. */
+export interface TechnicalSheetSetupCostModeOption {
+  value: TechnicalSheetSetupCostMode
+  label: string
 }
 
 export interface TechnicalSheetMaterialOption {
@@ -104,6 +120,12 @@ export interface TechnicalSheetFormOptions {
   units: TechnicalSheetUnitOption[]
   /** Só vem preenchido quando `/options?catalog_item_id=` é informado (§5.11). */
   attributes: TechnicalSheetAttributeOption[]
+  /**
+   * R13-F2: modalidades de preparação com os rótulos do modelo
+   * (`TechnicalSheetStage::SETUP_COST_MODE_LABELS`). Lista vazia/ausente só
+   * acontece em resposta antiga — o editor cai no vocabulário local.
+   */
+  setup_cost_modes: TechnicalSheetSetupCostModeOption[]
 }
 
 /**
@@ -125,6 +147,8 @@ export interface TechnicalSheetStageResource {
   resource_is_active: boolean
   quantity: string
   is_primary: boolean
+  /** R13-F2: custo fixo de preparação do recurso, por lote (`fixed × multiplicidade`). */
+  fixed_setup_cost: string | null
   notes: string | null
 }
 
@@ -157,6 +181,9 @@ export interface TechnicalSheetStage {
   operation_is_active: boolean
   setup_time_minutes: string | null
   setup_cost: string | null
+  /** R13-F2: modalidade efetiva normalizada pelo servidor (nunca `null`). */
+  setup_cost_mode: TechnicalSheetSetupCostMode
+  setup_cost_mode_label: string
   run_time_minutes: string | null
   is_outsourced: boolean
   is_parallelizable: boolean
@@ -301,6 +328,58 @@ export interface TechnicalSheetCostResource {
   hourly_cost: string
   minutes: string
   cost: string
+  /*
+   * R13-F1 — decomposição da preparação por recurso. Aditivo: respostas
+   * anteriores a esta entrega (cache) não trazem as chaves, por isso são
+   * opcionais e a tela só apresenta o que veio.
+   */
+  /** Custo fixo de preparação do cadastro (`productive_resources`). */
+  fixed_setup_cost?: string
+  /** `fixed_setup_cost × quantity` — preparação por lote do lote iniciado. */
+  setup_per_batch?: string
+  /** Preparação do recurso no período (`setup_per_batch × lotes`). */
+  setup_cost?: string
+  /** Essa parcela já entra em `totals.setup`? `false` = apenas informativa. */
+  setup_cost_charged?: boolean
+}
+
+/** Parcela de preparação declarada **na etapa** (R13-F1). */
+export interface TechnicalSheetCostSetupStageParcel {
+  /** A etapa declarou `setup_cost`? `false` = campo vazio no cadastro. */
+  declared: boolean
+  per_batch: string
+  /** Valor do período (`per_batch × lotes`). */
+  amount: string
+  /** A modalidade cobra esta parcela? `false` = apenas informativa. */
+  charged: boolean
+}
+
+/** Parcela de preparação dos **recursos vinculados** (R13-F1). */
+export interface TechnicalSheetCostSetupResourceParcel {
+  per_batch: string
+  amount: string
+  charged: boolean
+  /** Quantos recursos estão vinculados à etapa (`0` = nenhum). */
+  count: number
+}
+
+/**
+ * GRAF-BASE-04.R13-F1 — composição oficial da preparação de uma etapa.
+ *
+ * Quem decide o que é cobrado é o motor, a partir de `setup_cost_mode`; a tela
+ * apenas lê `charged`/`not_charged_total` e nunca soma parcelas por conta.
+ */
+export interface TechnicalSheetCostSetupBreakdown {
+  mode: TechnicalSheetSetupCostMode
+  mode_label: string
+  /** Lotes inteiros pagos na preparação (`ceil(Q / BQ)`, C3/D-3). */
+  batches: number
+  stage: TechnicalSheetCostSetupStageParcel
+  resources: TechnicalSheetCostSetupResourceParcel
+  /** Soma das parcelas cobradas — idêntica a `stages[].setup_cost`. */
+  charged_total: string
+  /** Soma das parcelas que a modalidade **não** cobra. */
+  not_charged_total: string
 }
 
 export interface TechnicalSheetCostStage {
@@ -320,15 +399,33 @@ export interface TechnicalSheetCostStage {
   resources: TechnicalSheetCostResource[]
   materials_cost: string
   time_cost: string
+  /** Preparação **cobrada** na etapa (soma das parcelas da modalidade). */
   setup_cost: string
   outsourced_cost: string
   total: string
+  /*
+   * R13-F1 — parcelas de preparação da etapa (aditivas e opcionais pelo mesmo
+   * motivo dos campos de `TechnicalSheetCostResource`).
+   */
+  /** `setup_cost` declarado na etapa, sem multiplicar por lotes. */
+  setup_cost_declared?: string
+  /** Parcela da etapa cobrada no período (`0` quando a modalidade não cobra). */
+  setup_cost_stage?: string
+  /** Parcela dos recursos cobrada no período (`0` quando não cobra). */
+  setup_cost_resource?: string
+  setup_cost_mode?: TechnicalSheetSetupCostMode
+  /** Rótulo vindo do servidor (`TechnicalSheetStage::SETUP_COST_MODE_LABELS`). */
+  setup_cost_mode_label?: string
+  setup_breakdown?: TechnicalSheetCostSetupBreakdown
 }
 
 export interface TechnicalSheetCostTotals {
   materials: string
   time: string
   setup: string
+  /** R13-F1: `setup` decomposto — `setup_stage + setup_resource = setup`. */
+  setup_stage?: string
+  setup_resource?: string
   outsourced: string
   total: string
   /** Custo por unidade produzida (`total / Q`), já dividido no backend. */
@@ -404,6 +501,8 @@ export interface TechnicalSheetStagePayload {
   label: string | null
   setup_time_minutes: number | null
   setup_cost: number | null
+  /** R13-F2: sempre enviado — a modalidade é decisão explícita da etapa. */
+  setup_cost_mode: TechnicalSheetSetupCostMode
   run_time_minutes: number | null
   is_parallelizable: boolean
   is_outsourced: boolean
@@ -727,6 +826,8 @@ export const technicalSheetService = {
       materials: data.materials ?? [],
       units: data.units ?? [],
       attributes: data.attributes ?? [],
+      /** R13-F2: lista vazia cai no vocabulário local do editor da etapa. */
+      setup_cost_modes: data.setup_cost_modes ?? [],
     }
   },
 

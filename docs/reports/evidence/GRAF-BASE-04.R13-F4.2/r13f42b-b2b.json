@@ -1,0 +1,1878 @@
+{
+  "generatedAt": "2026-10-27T11:22:56.911Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "targets": [
+    {
+      "key": "f31-v36",
+      "sheetId": 31,
+      "versionId": 36,
+      "label": "f31/v36 — 1 m²",
+      "quantity": "1",
+      "expectedTotal": "302.7803",
+      "expectedSetupStage": "40.0000"
+    },
+    {
+      "key": "f32-v37",
+      "sheetId": 32,
+      "versionId": 37,
+      "label": "f32/v37 — 1 unidade",
+      "quantity": "1",
+      "expectedTotal": "456.5600",
+      "expectedSetupStage": "60.0000"
+    },
+    {
+      "key": "f33-v38",
+      "sheetId": 33,
+      "versionId": 38,
+      "label": "f33/v38 — 1 unidade",
+      "quantity": "1",
+      "expectedTotal": "580.6447",
+      "expectedSetupStage": "35.0000"
+    },
+    {
+      "key": "f30-v35",
+      "sheetId": 30,
+      "versionId": 35,
+      "label": "f30/v35 — 1 mil",
+      "quantity": "1",
+      "expectedTotal": "123.4678",
+      "expectedSetupStage": "35.0000"
+    },
+    {
+      "key": "f28-v32",
+      "sheetId": 28,
+      "versionId": 32,
+      "label": "f28/v32 — 1.000 unidades",
+      "quantity": "1000",
+      "expectedTotal": "73596.3833",
+      "expectedSetupStage": "25.5000"
+    }
+  ],
+  "results": [
+    {
+      "key": "f31-v36",
+      "label": "f31/v36 — 1 m²",
+      "sheetId": 31,
+      "versionId": 36,
+      "quantity": "1",
+      "expectedTotal": "302.7803",
+      "expectedSetupStage": "40.0000",
+      "apiTotal": "302.7803",
+      "apiSetupStage": "40.0000",
+      "apiSetupResource": "0.0000",
+      "apiSetupTotal": "40.0000",
+      "apiSetupBatches": 1,
+      "apiMode": "stage",
+      "apiInformativeAmount": "22.7500",
+      "apiNotChargedTotal": "22.7500",
+      "domTotal": "R$ 302,7803",
+      "domSetupStage": "R$ 40,00",
+      "domSetupResource": "R$ 0,00",
+      "domBreakdown": "Preparação do lote\n\nDecomposição devolvida pelo cálculo do backend (modalidade de cada etapa). Somente as parcelas marcadas como Cobrado entram em “Preparação e custo fixo”; as marcadas como Informativo existem no cadastro e nunca são somadas ao total.\n\nETAPA\tMODALIDADE\tCUSTO DA ETAPA (R$)\tCUSTO DOS RECURSOS (R$)\tCOBRADO NA ETAPA (R$)\tFORA DO TOTAL (R$)\n\n1 · Comunicacao visual — placa ACM 3mm\n1 lote(s) pagos na preparação\n\t\nSomente custo da etapa\nCobra só o custo fixo da etapa\n\t\nR$ 40,00\nCobrado\nR$ 40,00 por lote × 1 lote(s)\n\t\nR$ 22,75\nInformativo\n1 recurso vinculado · R$ 22,75 por lote × 1 lote(s)\n\tR$ 40,00\tR$ 22,75\n\nCobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.\n\nHá parcela de preparação marcada como Informativo: ela existe no cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.",
+      "screenshot": "01-b2b-f31-v36.png"
+    },
+    {
+      "key": "f32-v37",
+      "label": "f32/v37 — 1 unidade",
+      "sheetId": 32,
+      "versionId": 37,
+      "quantity": "1",
+      "expectedTotal": "456.5600",
+      "expectedSetupStage": "60.0000",
+      "apiTotal": "456.5600",
+      "apiSetupStage": "60.0000",
+      "apiSetupResource": "0.0000",
+      "apiSetupTotal": "60.0000",
+      "apiSetupBatches": 1,
+      "apiMode": "stage",
+      "apiInformativeAmount": "22.7500",
+      "apiNotChargedTotal": "22.7500",
+      "domTotal": "R$ 456,56",
+      "domSetupStage": "R$ 60,00",
+      "domSetupResource": "R$ 0,00",
+      "domBreakdown": "Preparação do lote\n\nDecomposição devolvida pelo cálculo do backend (modalidade de cada etapa). Somente as parcelas marcadas como Cobrado entram em “Preparação e custo fixo”; as marcadas como Informativo existem no cadastro e nunca são somadas ao total.\n\nETAPA\tMODALIDADE\tCUSTO DA ETAPA (R$)\tCUSTO DOS RECURSOS (R$)\tCOBRADO NA ETAPA (R$)\tFORA DO TOTAL (R$)\n\n1 · Letreiro luminoso em LED\n1 lote(s) pagos na preparação\n\t\nSomente custo da etapa\nCobra só o custo fixo da etapa\n\t\nR$ 60,00\nCobrado\nR$ 60,00 por lote × 1 lote(s)\n\t\nR$ 22,75\nInformativo\n1 recurso vinculado · R$ 22,75 por lote × 1 lote(s)\n\tR$ 60,00\tR$ 22,75\n\nCobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.\n\nHá parcela de preparação marcada como Informativo: ela existe no cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.",
+      "screenshot": "02-b2b-f32-v37.png"
+    },
+    {
+      "key": "f33-v38",
+      "label": "f33/v38 — 1 unidade",
+      "sheetId": 33,
+      "versionId": 38,
+      "quantity": "1",
+      "expectedTotal": "580.6447",
+      "expectedSetupStage": "35.0000",
+      "apiTotal": "580.6447",
+      "apiSetupStage": "35.0000",
+      "apiSetupResource": "0.0000",
+      "apiSetupTotal": "35.0000",
+      "apiSetupBatches": 1,
+      "apiMode": "stage",
+      "apiInformativeAmount": "22.7500",
+      "apiNotChargedTotal": "22.7500",
+      "domTotal": "R$ 580,6447",
+      "domSetupStage": "R$ 35,00",
+      "domSetupResource": "R$ 0,00",
+      "domBreakdown": "Preparação do lote\n\nDecomposição devolvida pelo cálculo do backend (modalidade de cada etapa). Somente as parcelas marcadas como Cobrado entram em “Preparação e custo fixo”; as marcadas como Informativo existem no cadastro e nunca são somadas ao total.\n\nETAPA\tMODALIDADE\tCUSTO DA ETAPA (R$)\tCUSTO DOS RECURSOS (R$)\tCOBRADO NA ETAPA (R$)\tFORA DO TOTAL (R$)\n\n1 · Adesivacao veicular completa\n1 lote(s) pagos na preparação\n\t\nSomente custo da etapa\nCobra só o custo fixo da etapa\n\t\nR$ 35,00\nCobrado\nR$ 35,00 por lote × 1 lote(s)\n\t\nR$ 22,75\nInformativo\n1 recurso vinculado · R$ 22,75 por lote × 1 lote(s)\n\tR$ 35,00\tR$ 22,75\n\nCobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.\n\nHá parcela de preparação marcada como Informativo: ela existe no cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.",
+      "screenshot": "03-b2b-f33-v38.png"
+    },
+    {
+      "key": "f30-v35",
+      "label": "f30/v35 — 1 mil",
+      "sheetId": 30,
+      "versionId": 35,
+      "quantity": "1",
+      "expectedTotal": "123.4678",
+      "expectedSetupStage": "35.0000",
+      "apiTotal": "123.4678",
+      "apiSetupStage": "35.0000",
+      "apiSetupResource": "0.0000",
+      "apiSetupTotal": "35.0000",
+      "apiSetupBatches": 1,
+      "apiMode": "stage",
+      "apiInformativeAmount": "22.7500",
+      "apiNotChargedTotal": "22.7500",
+      "domTotal": "R$ 123,4678",
+      "domSetupStage": "R$ 35,00",
+      "domSetupResource": "R$ 0,00",
+      "domBreakdown": "Preparação do lote\n\nDecomposição devolvida pelo cálculo do backend (modalidade de cada etapa). Somente as parcelas marcadas como Cobrado entram em “Preparação e custo fixo”; as marcadas como Informativo existem no cadastro e nunca são somadas ao total.\n\nETAPA\tMODALIDADE\tCUSTO DA ETAPA (R$)\tCUSTO DOS RECURSOS (R$)\tCOBRADO NA ETAPA (R$)\tFORA DO TOTAL (R$)\n\n1 · Impressao digital — cartao de visita 4/4\n1 lote(s) pagos na preparação\n\t\nSomente custo da etapa\nCobra só o custo fixo da etapa\n\t\nR$ 35,00\nCobrado\nR$ 35,00 por lote × 1 lote(s)\n\t\nR$ 22,75\nInformativo\n1 recurso vinculado · R$ 22,75 por lote × 1 lote(s)\n\tR$ 35,00\tR$ 22,75\n\nCobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.\n\nHá parcela de preparação marcada como Informativo: ela existe no cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.",
+      "screenshot": "04-b2b-f30-v35.png"
+    },
+    {
+      "key": "f28-v32",
+      "label": "f28/v32 — 1.000 unidades",
+      "sheetId": 28,
+      "versionId": 32,
+      "quantity": "1000",
+      "expectedTotal": "73596.3833",
+      "expectedSetupStage": "25.5000",
+      "apiTotal": "73596.3833",
+      "apiSetupStage": "25.5000",
+      "apiSetupResource": "0.0000",
+      "apiSetupTotal": "25.5000",
+      "apiSetupBatches": 1,
+      "apiMode": "stage",
+      "apiInformativeAmount": "22.7500",
+      "apiNotChargedTotal": "22.7500",
+      "domTotal": "R$ 73.596,3833",
+      "domSetupStage": "R$ 25,50",
+      "domSetupResource": "R$ 0,00",
+      "domBreakdown": "Preparação do lote\n\nDecomposição devolvida pelo cálculo do backend (modalidade de cada etapa). Somente as parcelas marcadas como Cobrado entram em “Preparação e custo fixo”; as marcadas como Informativo existem no cadastro e nunca são somadas ao total.\n\nETAPA\tMODALIDADE\tCUSTO DA ETAPA (R$)\tCUSTO DOS RECURSOS (R$)\tCOBRADO NA ETAPA (R$)\tFORA DO TOTAL (R$)\n\n1 · Etapa 1\n1 lote(s) pagos na preparação\n\t\nSomente custo da etapa\nCobra só o custo fixo da etapa\n\t\nR$ 25,50\nCobrado\nR$ 25,50 por lote × 1 lote(s)\n\t\nR$ 22,75\nInformativo\n1 recurso vinculado · R$ 22,75 por lote × 1 lote(s)\n\tR$ 25,50\tR$ 22,75\n\nCobrado: entra em “Preparação e custo fixo”. Informativo: fica só para conferência do cadastro. R$ 0,00 é um valor apurado pelo motor — não significa dado ausente.\n\nHá parcela de preparação marcada como Informativo: ela existe no cadastro, mas a modalidade da etapa não a cobra, então não entra no custo.",
+      "screenshot": "05-b2b-f28-v32.png"
+    }
+  ],
+  "apiBodies": [
+    {
+      "step": "f31-v36",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/31/versions/36/cost?quantity=1",
+      "status": 200,
+      "body": {
+        "data": {
+          "technical_sheet_id": 31,
+          "technical_sheet_version_id": 36,
+          "version": 1,
+          "status": "active",
+          "status_label": "Ativa",
+          "base_quantity": "1.0000",
+          "base_unit": "square_meter",
+          "base_unit_label": "Metro quadrado (m²)",
+          "quantity": "1.0000",
+          "setup_batches": 1,
+          "commercial_unit": "square_meter",
+          "commercial_unit_label": "Metro quadrado (m²)",
+          "commercial_unit_factor": null,
+          "commercial_quantity": null,
+          "totals": {
+            "materials": "206.6636",
+            "time": "56.1167",
+            "setup": "40.0000",
+            "setup_stage": "40.0000",
+            "setup_resource": "0.0000",
+            "outsourced": "0.0000",
+            "total": "302.7803",
+            "unit_cost": "302.780292"
+          },
+          "stages": [
+            {
+              "id": 29,
+              "sequence": 1,
+              "label": "Comunicacao visual — placa ACM 3mm",
+              "productive_operation_id": 5,
+              "operation_code": "HMLF01-N-OP1494329",
+              "operation_name": "HML FIX-01 Operacao criada 494329",
+              "is_outsourced": false,
+              "outsourced_cost_basis": null,
+              "outsourced_cost_basis_label": null,
+              "run_minutes": "2.5000",
+              "setup_minutes": "15.0000",
+              "total_minutes": "17.5000",
+              "materials": [
+                {
+                  "id": 36,
+                  "material_id": 3,
+                  "material_code": "HML04B-ACM",
+                  "material_name": "Placa ACM 3mm (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "square_meter",
+                  "unit_label": "Metro quadrado (m²)",
+                  "material_unit": "square_meter",
+                  "material_unit_label": "Metro quadrado (m²)",
+                  "material_unit_factor": null,
+                  "declared_quantity": "1.0500",
+                  "consumed_base_quantity": "1.050000",
+                  "consumed_material_quantity": "1.050000",
+                  "consumed_with_waste_quantity": "1.102500",
+                  "waste_percent": "5.00",
+                  "unit_cost": "187.4500",
+                  "cost": "206.6636"
+                }
+              ],
+              "resources": [
+                {
+                  "id": 29,
+                  "productive_resource_id": 1,
+                  "code": "HML-BASE02",
+                  "name": "Impressora digital HML",
+                  "is_primary": true,
+                  "quantity": "1.0000",
+                  "hourly_cost": "192.4000",
+                  "minutes": "17.5000",
+                  "cost": "56.1167",
+                  "fixed_setup_cost": "22.7500",
+                  "setup_per_batch": "22.7500",
+                  "setup_cost": "22.7500",
+                  "setup_cost_charged": false
+                }
+              ],
+              "materials_cost": "206.6636",
+              "time_cost": "56.1167",
+              "setup_cost": "40.0000",
+              "setup_cost_declared": "40.0000",
+              "setup_cost_stage": "40.0000",
+              "setup_cost_resource": "0.0000",
+              "setup_cost_mode": "stage",
+              "setup_cost_mode_label": "Somente custo da etapa",
+              "setup_breakdown": {
+                "mode": "stage",
+                "mode_label": "Somente custo da etapa",
+                "batches": 1,
+                "stage": {
+                  "declared": true,
+                  "per_batch": "40.0000",
+                  "amount": "40.0000",
+                  "charged": true
+                },
+                "resources": {
+                  "per_batch": "22.7500",
+                  "amount": "22.7500",
+                  "charged": false,
+                  "count": 1
+                },
+                "charged_total": "40.0000",
+                "not_charged_total": "22.7500"
+              },
+              "outsourced_cost": "0.0000",
+              "total": "302.7803"
+            }
+          ],
+          "calculated_at": "2026-10-27T08:22:36-03:00"
+        },
+        "message": "Custo estimado calculado."
+      }
+    },
+    {
+      "step": "f32-v37",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/32/versions/37/cost?quantity=1",
+      "status": 200,
+      "body": {
+        "data": {
+          "technical_sheet_id": 32,
+          "technical_sheet_version_id": 37,
+          "version": 1,
+          "status": "active",
+          "status_label": "Ativa",
+          "base_quantity": "1.0000",
+          "base_unit": "unit",
+          "base_unit_label": "Unidade (un)",
+          "quantity": "1.0000",
+          "setup_batches": 1,
+          "commercial_unit": "unit",
+          "commercial_unit_label": "Unidade (un)",
+          "commercial_unit_factor": null,
+          "commercial_quantity": null,
+          "totals": {
+            "materials": "156.0600",
+            "time": "240.5000",
+            "setup": "60.0000",
+            "setup_stage": "60.0000",
+            "setup_resource": "0.0000",
+            "outsourced": "0.0000",
+            "total": "456.5600",
+            "unit_cost": "456.560000"
+          },
+          "stages": [
+            {
+              "id": 30,
+              "sequence": 1,
+              "label": "Letreiro luminoso em LED",
+              "productive_operation_id": 5,
+              "operation_code": "HMLF01-N-OP1494329",
+              "operation_name": "HML FIX-01 Operacao criada 494329",
+              "is_outsourced": false,
+              "outsourced_cost_basis": null,
+              "outsourced_cost_basis_label": null,
+              "run_minutes": "45.0000",
+              "setup_minutes": "30.0000",
+              "total_minutes": "75.0000",
+              "materials": [
+                {
+                  "id": 37,
+                  "material_id": 4,
+                  "material_code": "HML04B-LED",
+                  "material_name": "Modulo LED branco (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "unit",
+                  "unit_label": "Unidade (un)",
+                  "material_unit": "unit",
+                  "material_unit_label": "Unidade (un)",
+                  "material_unit_factor": null,
+                  "declared_quantity": "12.0000",
+                  "consumed_base_quantity": "12.000000",
+                  "consumed_material_quantity": "12.000000",
+                  "consumed_with_waste_quantity": "12.240000",
+                  "waste_percent": "2.00",
+                  "unit_cost": "12.7500",
+                  "cost": "156.0600"
+                }
+              ],
+              "resources": [
+                {
+                  "id": 30,
+                  "productive_resource_id": 1,
+                  "code": "HML-BASE02",
+                  "name": "Impressora digital HML",
+                  "is_primary": true,
+                  "quantity": "1.0000",
+                  "hourly_cost": "192.4000",
+                  "minutes": "75.0000",
+                  "cost": "240.5000",
+                  "fixed_setup_cost": "22.7500",
+                  "setup_per_batch": "22.7500",
+                  "setup_cost": "22.7500",
+                  "setup_cost_charged": false
+                }
+              ],
+              "materials_cost": "156.0600",
+              "time_cost": "240.5000",
+              "setup_cost": "60.0000",
+              "setup_cost_declared": "60.0000",
+              "setup_cost_stage": "60.0000",
+              "setup_cost_resource": "0.0000",
+              "setup_cost_mode": "stage",
+              "setup_cost_mode_label": "Somente custo da etapa",
+              "setup_breakdown": {
+                "mode": "stage",
+                "mode_label": "Somente custo da etapa",
+                "batches": 1,
+                "stage": {
+                  "declared": true,
+                  "per_batch": "60.0000",
+                  "amount": "60.0000",
+                  "charged": true
+                },
+                "resources": {
+                  "per_batch": "22.7500",
+                  "amount": "22.7500",
+                  "charged": false,
+                  "count": 1
+                },
+                "charged_total": "60.0000",
+                "not_charged_total": "22.7500"
+              },
+              "outsourced_cost": "0.0000",
+              "total": "456.5600"
+            }
+          ],
+          "calculated_at": "2026-10-27T08:22:39-03:00"
+        },
+        "message": "Custo estimado calculado."
+      }
+    },
+    {
+      "step": "f33-v38",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/33/versions/38/cost?quantity=1",
+      "status": 200,
+      "body": {
+        "data": {
+          "technical_sheet_id": 33,
+          "technical_sheet_version_id": 38,
+          "version": 1,
+          "status": "active",
+          "status_label": "Ativa",
+          "base_quantity": "1.0000",
+          "base_unit": "unit",
+          "base_unit_label": "Unidade (un)",
+          "quantity": "1.0000",
+          "setup_batches": 1,
+          "commercial_unit": "unit",
+          "commercial_unit_label": "Unidade (un)",
+          "commercial_unit_factor": null,
+          "commercial_quantity": null,
+          "totals": {
+            "materials": "273.0780",
+            "time": "272.5667",
+            "setup": "35.0000",
+            "setup_stage": "35.0000",
+            "setup_resource": "0.0000",
+            "outsourced": "0.0000",
+            "total": "580.6447",
+            "unit_cost": "580.644667"
+          },
+          "stages": [
+            {
+              "id": 31,
+              "sequence": 1,
+              "label": "Adesivacao veicular completa",
+              "productive_operation_id": 5,
+              "operation_code": "HMLF01-N-OP1494329",
+              "operation_name": "HML FIX-01 Operacao criada 494329",
+              "is_outsourced": false,
+              "outsourced_cost_basis": null,
+              "outsourced_cost_basis_label": null,
+              "run_minutes": "60.0000",
+              "setup_minutes": "25.0000",
+              "total_minutes": "85.0000",
+              "materials": [
+                {
+                  "id": 38,
+                  "material_id": 5,
+                  "material_code": "HML04B-ADESIVO",
+                  "material_name": "Adesivo vinilico (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "square_meter",
+                  "unit_label": "Metro quadrado (m²)",
+                  "material_unit": "square_meter",
+                  "material_unit_label": "Metro quadrado (m²)",
+                  "material_unit_factor": null,
+                  "declared_quantity": "6.5000",
+                  "consumed_base_quantity": "6.500000",
+                  "consumed_material_quantity": "6.500000",
+                  "consumed_with_waste_quantity": "7.020000",
+                  "waste_percent": "8.00",
+                  "unit_cost": "38.9000",
+                  "cost": "273.0780"
+                }
+              ],
+              "resources": [
+                {
+                  "id": 31,
+                  "productive_resource_id": 1,
+                  "code": "HML-BASE02",
+                  "name": "Impressora digital HML",
+                  "is_primary": true,
+                  "quantity": "1.0000",
+                  "hourly_cost": "192.4000",
+                  "minutes": "85.0000",
+                  "cost": "272.5667",
+                  "fixed_setup_cost": "22.7500",
+                  "setup_per_batch": "22.7500",
+                  "setup_cost": "22.7500",
+                  "setup_cost_charged": false
+                }
+              ],
+              "materials_cost": "273.0780",
+              "time_cost": "272.5667",
+              "setup_cost": "35.0000",
+              "setup_cost_declared": "35.0000",
+              "setup_cost_stage": "35.0000",
+              "setup_cost_resource": "0.0000",
+              "setup_cost_mode": "stage",
+              "setup_cost_mode_label": "Somente custo da etapa",
+              "setup_breakdown": {
+                "mode": "stage",
+                "mode_label": "Somente custo da etapa",
+                "batches": 1,
+                "stage": {
+                  "declared": true,
+                  "per_batch": "35.0000",
+                  "amount": "35.0000",
+                  "charged": true
+                },
+                "resources": {
+                  "per_batch": "22.7500",
+                  "amount": "22.7500",
+                  "charged": false,
+                  "count": 1
+                },
+                "charged_total": "35.0000",
+                "not_charged_total": "22.7500"
+              },
+              "outsourced_cost": "0.0000",
+              "total": "580.6447"
+            }
+          ],
+          "calculated_at": "2026-10-27T08:22:43-03:00"
+        },
+        "message": "Custo estimado calculado."
+      }
+    },
+    {
+      "step": "f30-v35",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/30/versions/35/cost?quantity=1",
+      "status": 200,
+      "body": {
+        "data": {
+          "technical_sheet_id": 30,
+          "technical_sheet_version_id": 35,
+          "version": 1,
+          "status": "active",
+          "status_label": "Ativa",
+          "base_quantity": "1.0000",
+          "base_unit": "thousand",
+          "base_unit_label": "Milheiro",
+          "quantity": "1.0000",
+          "setup_batches": 1,
+          "commercial_unit": "thousand",
+          "commercial_unit_label": "Milheiro",
+          "commercial_unit_factor": null,
+          "commercial_quantity": null,
+          "totals": {
+            "materials": "24.1741",
+            "time": "64.2937",
+            "setup": "35.0000",
+            "setup_stage": "35.0000",
+            "setup_resource": "0.0000",
+            "outsourced": "0.0000",
+            "total": "123.4678",
+            "unit_cost": "123.467767"
+          },
+          "stages": [
+            {
+              "id": 28,
+              "sequence": 1,
+              "label": "Impressao digital — cartao de visita 4/4",
+              "productive_operation_id": 5,
+              "operation_code": "HMLF01-N-OP1494329",
+              "operation_name": "HML FIX-01 Operacao criada 494329",
+              "is_outsourced": false,
+              "outsourced_cost_basis": null,
+              "outsourced_cost_basis_label": null,
+              "run_minutes": "0.0500",
+              "setup_minutes": "20.0000",
+              "total_minutes": "20.0500",
+              "materials": [
+                {
+                  "id": 35,
+                  "material_id": 2,
+                  "material_code": "HML04B-PAPEL",
+                  "material_name": "Papel couche 300g (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "sheet",
+                  "unit_label": "Folha",
+                  "material_unit": "sheet",
+                  "material_unit_label": "Folha",
+                  "material_unit_factor": null,
+                  "declared_quantity": "10.0000",
+                  "consumed_base_quantity": "10.000000",
+                  "consumed_material_quantity": "10.000000",
+                  "consumed_with_waste_quantity": "10.300000",
+                  "waste_percent": "3.00",
+                  "unit_cost": "2.3470",
+                  "cost": "24.1741"
+                }
+              ],
+              "resources": [
+                {
+                  "id": 28,
+                  "productive_resource_id": 1,
+                  "code": "HML-BASE02",
+                  "name": "Impressora digital HML",
+                  "is_primary": true,
+                  "quantity": "1.0000",
+                  "hourly_cost": "192.4000",
+                  "minutes": "20.0500",
+                  "cost": "64.2937",
+                  "fixed_setup_cost": "22.7500",
+                  "setup_per_batch": "22.7500",
+                  "setup_cost": "22.7500",
+                  "setup_cost_charged": false
+                }
+              ],
+              "materials_cost": "24.1741",
+              "time_cost": "64.2937",
+              "setup_cost": "35.0000",
+              "setup_cost_declared": "35.0000",
+              "setup_cost_stage": "35.0000",
+              "setup_cost_resource": "0.0000",
+              "setup_cost_mode": "stage",
+              "setup_cost_mode_label": "Somente custo da etapa",
+              "setup_breakdown": {
+                "mode": "stage",
+                "mode_label": "Somente custo da etapa",
+                "batches": 1,
+                "stage": {
+                  "declared": true,
+                  "per_batch": "35.0000",
+                  "amount": "35.0000",
+                  "charged": true
+                },
+                "resources": {
+                  "per_batch": "22.7500",
+                  "amount": "22.7500",
+                  "charged": false,
+                  "count": 1
+                },
+                "charged_total": "35.0000",
+                "not_charged_total": "22.7500"
+              },
+              "outsourced_cost": "0.0000",
+              "total": "123.4678"
+            }
+          ],
+          "calculated_at": "2026-10-27T08:22:47-03:00"
+        },
+        "message": "Custo estimado calculado."
+      }
+    },
+    {
+      "step": "f28-v32",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/32/cost?quantity=1000",
+      "status": 200,
+      "body": {
+        "data": {
+          "technical_sheet_id": 28,
+          "technical_sheet_version_id": 32,
+          "version": 1,
+          "status": "active",
+          "status_label": "Ativa",
+          "base_quantity": "1000.0000",
+          "base_unit": "unit",
+          "base_unit_label": "Unidade (un)",
+          "quantity": "1000.0000",
+          "setup_batches": 1,
+          "commercial_unit": "unit",
+          "commercial_unit_label": "Unidade (un)",
+          "commercial_unit_factor": null,
+          "commercial_quantity": null,
+          "totals": {
+            "materials": "67061.3500",
+            "time": "6509.5333",
+            "setup": "25.5000",
+            "setup_stage": "25.5000",
+            "setup_resource": "0.0000",
+            "outsourced": "0.0000",
+            "total": "73596.3833",
+            "unit_cost": "73.596383"
+          },
+          "stages": [
+            {
+              "id": 26,
+              "sequence": 1,
+              "label": "Etapa 1",
+              "productive_operation_id": 5,
+              "operation_code": "HMLF01-N-OP1494329",
+              "operation_name": "HML FIX-01 Operacao criada 494329",
+              "is_outsourced": false,
+              "outsourced_cost_basis": null,
+              "outsourced_cost_basis_label": null,
+              "run_minutes": "2000.0000",
+              "setup_minutes": "30.0000",
+              "total_minutes": "2030.0000",
+              "materials": [
+                {
+                  "id": 31,
+                  "material_id": 5,
+                  "material_code": "HML04B-ADESIVO",
+                  "material_name": "Adesivo vinilico (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "square_meter",
+                  "unit_label": "Metro quadrado (m²)",
+                  "material_unit": "square_meter",
+                  "material_unit_label": "Metro quadrado (m²)",
+                  "material_unit_factor": null,
+                  "declared_quantity": "1.0500",
+                  "consumed_base_quantity": "1050.000000",
+                  "consumed_material_quantity": "1050.000000",
+                  "consumed_with_waste_quantity": "1102.500000",
+                  "waste_percent": "5.00",
+                  "unit_cost": "38.9000",
+                  "cost": "42887.2500"
+                },
+                {
+                  "id": 32,
+                  "material_id": 2,
+                  "material_code": "HML04B-PAPEL",
+                  "material_name": "Papel couche 300g (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "sheet",
+                  "unit_label": "Folha",
+                  "material_unit": "sheet",
+                  "material_unit_label": "Folha",
+                  "material_unit_factor": null,
+                  "declared_quantity": "10.0000",
+                  "consumed_base_quantity": "10000.000000",
+                  "consumed_material_quantity": "10000.000000",
+                  "consumed_with_waste_quantity": "10300.000000",
+                  "waste_percent": "3.00",
+                  "unit_cost": "2.3470",
+                  "cost": "24174.1000"
+                }
+              ],
+              "resources": [
+                {
+                  "id": 26,
+                  "productive_resource_id": 1,
+                  "code": "HML-BASE02",
+                  "name": "Impressora digital HML",
+                  "is_primary": true,
+                  "quantity": "1.0000",
+                  "hourly_cost": "192.4000",
+                  "minutes": "2030.0000",
+                  "cost": "6509.5333",
+                  "fixed_setup_cost": "22.7500",
+                  "setup_per_batch": "22.7500",
+                  "setup_cost": "22.7500",
+                  "setup_cost_charged": false
+                }
+              ],
+              "materials_cost": "67061.3500",
+              "time_cost": "6509.5333",
+              "setup_cost": "25.5000",
+              "setup_cost_declared": "25.5000",
+              "setup_cost_stage": "25.5000",
+              "setup_cost_resource": "0.0000",
+              "setup_cost_mode": "stage",
+              "setup_cost_mode_label": "Somente custo da etapa",
+              "setup_breakdown": {
+                "mode": "stage",
+                "mode_label": "Somente custo da etapa",
+                "batches": 1,
+                "stage": {
+                  "declared": true,
+                  "per_batch": "25.5000",
+                  "amount": "25.5000",
+                  "charged": true
+                },
+                "resources": {
+                  "per_batch": "22.7500",
+                  "amount": "22.7500",
+                  "charged": false,
+                  "count": 1
+                },
+                "charged_total": "25.5000",
+                "not_charged_total": "22.7500"
+              },
+              "outsourced_cost": "0.0000",
+              "total": "73596.3833"
+            }
+          ],
+          "calculated_at": "2026-10-27T08:22:50-03:00"
+        },
+        "message": "Custo estimado calculado."
+      }
+    },
+    {
+      "step": "M1-f31-v36-q3",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/31/versions/36/cost?quantity=3",
+      "status": 200,
+      "body": {
+        "data": {
+          "technical_sheet_id": 31,
+          "technical_sheet_version_id": 36,
+          "version": 1,
+          "status": "active",
+          "status_label": "Ativa",
+          "base_quantity": "1.0000",
+          "base_unit": "square_meter",
+          "base_unit_label": "Metro quadrado (m²)",
+          "quantity": "3.0000",
+          "setup_batches": 3,
+          "commercial_unit": "square_meter",
+          "commercial_unit_label": "Metro quadrado (m²)",
+          "commercial_unit_factor": null,
+          "commercial_quantity": null,
+          "totals": {
+            "materials": "619.9909",
+            "time": "168.3500",
+            "setup": "120.0000",
+            "setup_stage": "120.0000",
+            "setup_resource": "0.0000",
+            "outsourced": "0.0000",
+            "total": "908.3409",
+            "unit_cost": "302.780292"
+          },
+          "stages": [
+            {
+              "id": 29,
+              "sequence": 1,
+              "label": "Comunicacao visual — placa ACM 3mm",
+              "productive_operation_id": 5,
+              "operation_code": "HMLF01-N-OP1494329",
+              "operation_name": "HML FIX-01 Operacao criada 494329",
+              "is_outsourced": false,
+              "outsourced_cost_basis": null,
+              "outsourced_cost_basis_label": null,
+              "run_minutes": "7.5000",
+              "setup_minutes": "45.0000",
+              "total_minutes": "52.5000",
+              "materials": [
+                {
+                  "id": 36,
+                  "material_id": 3,
+                  "material_code": "HML04B-ACM",
+                  "material_name": "Placa ACM 3mm (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "square_meter",
+                  "unit_label": "Metro quadrado (m²)",
+                  "material_unit": "square_meter",
+                  "material_unit_label": "Metro quadrado (m²)",
+                  "material_unit_factor": null,
+                  "declared_quantity": "1.0500",
+                  "consumed_base_quantity": "3.150000",
+                  "consumed_material_quantity": "3.150000",
+                  "consumed_with_waste_quantity": "3.307500",
+                  "waste_percent": "5.00",
+                  "unit_cost": "187.4500",
+                  "cost": "619.9909"
+                }
+              ],
+              "resources": [
+                {
+                  "id": 29,
+                  "productive_resource_id": 1,
+                  "code": "HML-BASE02",
+                  "name": "Impressora digital HML",
+                  "is_primary": true,
+                  "quantity": "1.0000",
+                  "hourly_cost": "192.4000",
+                  "minutes": "52.5000",
+                  "cost": "168.3500",
+                  "fixed_setup_cost": "22.7500",
+                  "setup_per_batch": "22.7500",
+                  "setup_cost": "68.2500",
+                  "setup_cost_charged": false
+                }
+              ],
+              "materials_cost": "619.9909",
+              "time_cost": "168.3500",
+              "setup_cost": "120.0000",
+              "setup_cost_declared": "40.0000",
+              "setup_cost_stage": "120.0000",
+              "setup_cost_resource": "0.0000",
+              "setup_cost_mode": "stage",
+              "setup_cost_mode_label": "Somente custo da etapa",
+              "setup_breakdown": {
+                "mode": "stage",
+                "mode_label": "Somente custo da etapa",
+                "batches": 3,
+                "stage": {
+                  "declared": true,
+                  "per_batch": "40.0000",
+                  "amount": "120.0000",
+                  "charged": true
+                },
+                "resources": {
+                  "per_batch": "22.7500",
+                  "amount": "68.2500",
+                  "charged": false,
+                  "count": 1
+                },
+                "charged_total": "120.0000",
+                "not_charged_total": "68.2500"
+              },
+              "outsourced_cost": "0.0000",
+              "total": "908.3409"
+            }
+          ],
+          "calculated_at": "2026-10-27T08:22:53-03:00"
+        },
+        "message": "Custo estimado calculado."
+      }
+    },
+    {
+      "step": "M2-f28-v32-q2000",
+      "method": "GET",
+      "url": "http://localhost:8090/api/v1/technical-sheets/28/versions/32/cost?quantity=2000",
+      "status": 200,
+      "body": {
+        "data": {
+          "technical_sheet_id": 28,
+          "technical_sheet_version_id": 32,
+          "version": 1,
+          "status": "active",
+          "status_label": "Ativa",
+          "base_quantity": "1000.0000",
+          "base_unit": "unit",
+          "base_unit_label": "Unidade (un)",
+          "quantity": "2000.0000",
+          "setup_batches": 2,
+          "commercial_unit": "unit",
+          "commercial_unit_label": "Unidade (un)",
+          "commercial_unit_factor": null,
+          "commercial_quantity": null,
+          "totals": {
+            "materials": "134122.7000",
+            "time": "13019.0667",
+            "setup": "51.0000",
+            "setup_stage": "51.0000",
+            "setup_resource": "0.0000",
+            "outsourced": "0.0000",
+            "total": "147192.7667",
+            "unit_cost": "73.596383"
+          },
+          "stages": [
+            {
+              "id": 26,
+              "sequence": 1,
+              "label": "Etapa 1",
+              "productive_operation_id": 5,
+              "operation_code": "HMLF01-N-OP1494329",
+              "operation_name": "HML FIX-01 Operacao criada 494329",
+              "is_outsourced": false,
+              "outsourced_cost_basis": null,
+              "outsourced_cost_basis_label": null,
+              "run_minutes": "4000.0000",
+              "setup_minutes": "60.0000",
+              "total_minutes": "4060.0000",
+              "materials": [
+                {
+                  "id": 31,
+                  "material_id": 5,
+                  "material_code": "HML04B-ADESIVO",
+                  "material_name": "Adesivo vinilico (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "square_meter",
+                  "unit_label": "Metro quadrado (m²)",
+                  "material_unit": "square_meter",
+                  "material_unit_label": "Metro quadrado (m²)",
+                  "material_unit_factor": null,
+                  "declared_quantity": "1.0500",
+                  "consumed_base_quantity": "2100.000000",
+                  "consumed_material_quantity": "2100.000000",
+                  "consumed_with_waste_quantity": "2205.000000",
+                  "waste_percent": "5.00",
+                  "unit_cost": "38.9000",
+                  "cost": "85774.5000"
+                },
+                {
+                  "id": 32,
+                  "material_id": 2,
+                  "material_code": "HML04B-PAPEL",
+                  "material_name": "Papel couche 300g (04.B)",
+                  "consumption_mode": "per_unit",
+                  "consumption_mode_label": "Por unidade produzida",
+                  "unit": "sheet",
+                  "unit_label": "Folha",
+                  "material_unit": "sheet",
+                  "material_unit_label": "Folha",
+                  "material_unit_factor": null,
+                  "declared_quantity": "10.0000",
+                  "consumed_base_quantity": "20000.000000",
+                  "consumed_material_quantity": "20000.000000",
+                  "consumed_with_waste_quantity": "20600.000000",
+                  "waste_percent": "3.00",
+                  "unit_cost": "2.3470",
+                  "cost": "48348.2000"
+                }
+              ],
+              "resources": [
+                {
+                  "id": 26,
+                  "productive_resource_id": 1,
+                  "code": "HML-BASE02",
+                  "name": "Impressora digital HML",
+                  "is_primary": true,
+                  "quantity": "1.0000",
+                  "hourly_cost": "192.4000",
+                  "minutes": "4060.0000",
+                  "cost": "13019.0667",
+                  "fixed_setup_cost": "22.7500",
+                  "setup_per_batch": "22.7500",
+                  "setup_cost": "45.5000",
+                  "setup_cost_charged": false
+                }
+              ],
+              "materials_cost": "134122.7000",
+              "time_cost": "13019.0667",
+              "setup_cost": "51.0000",
+              "setup_cost_declared": "25.5000",
+              "setup_cost_stage": "51.0000",
+              "setup_cost_resource": "0.0000",
+              "setup_cost_mode": "stage",
+              "setup_cost_mode_label": "Somente custo da etapa",
+              "setup_breakdown": {
+                "mode": "stage",
+                "mode_label": "Somente custo da etapa",
+                "batches": 2,
+                "stage": {
+                  "declared": true,
+                  "per_batch": "25.5000",
+                  "amount": "51.0000",
+                  "charged": true
+                },
+                "resources": {
+                  "per_batch": "22.7500",
+                  "amount": "45.5000",
+                  "charged": false,
+                  "count": 1
+                },
+                "charged_total": "51.0000",
+                "not_charged_total": "45.5000"
+              },
+              "outsourced_cost": "0.0000",
+              "total": "147192.7667"
+            }
+          ],
+          "calculated_at": "2026-10-27T08:22:56-03:00"
+        },
+        "message": "Custo estimado calculado."
+      }
+    }
+  ],
+  "checks": {
+    "f31-v36": {
+      "title": "f31/v36 — 1 m² — custo real da versão ativa",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel calculou e não exibiu erro",
+          "ok": true,
+          "actual": "calculado",
+          "expected": null
+        },
+        {
+          "label": "quantidade inicial = lote base",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "selo \"versão em foco\" (sem fallback de D-5)",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "POST /cost respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "resposta pertence à versão solicitada",
+          "ok": true,
+          "actual": 36,
+          "expected": 36
+        },
+        {
+          "label": "quantidade calculada = lote base",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": "1"
+        },
+        {
+          "label": "total real (API) = valor esperado",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.7803"
+        },
+        {
+          "label": "preparação da etapa (API) = esperada",
+          "ok": true,
+          "actual": "40.0000",
+          "expected": "40.0000"
+        },
+        {
+          "label": "preparação dos recursos (API) = 0 (informativa, não somada)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "preparação total (API) = só a parcela da etapa",
+          "ok": true,
+          "actual": "40.0000",
+          "expected": "40.0000"
+        },
+        {
+          "label": "preparação em 1 lote",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "modalidade da etapa = stage",
+          "ok": true,
+          "actual": "stage",
+          "expected": "stage"
+        },
+        {
+          "label": "parcela da etapa marcada como cobrada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "parcela dos recursos marcada como informativa",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "valor informativo dos recursos = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "fora do total = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "total na tela = total real da API",
+          "ok": true,
+          "actual": "R$ 302,7803",
+          "expected": "302.7803"
+        },
+        {
+          "label": "preparação da etapa na tela = API",
+          "ok": true,
+          "actual": "R$ 40,00",
+          "expected": "40.0000"
+        },
+        {
+          "label": "preparação dos recursos na tela = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "detalhamento com selo Informativo e o valor",
+          "ok": true,
+          "actual": "contém Informativo",
+          "expected": null
+        },
+        {
+          "label": "aviso da parcela informativa visível",
+          "ok": true,
+          "actual": "presente",
+          "expected": null
+        }
+      ]
+    },
+    "f32-v37": {
+      "title": "f32/v37 — 1 unidade — custo real da versão ativa",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel calculou e não exibiu erro",
+          "ok": true,
+          "actual": "calculado",
+          "expected": null
+        },
+        {
+          "label": "quantidade inicial = lote base",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "selo \"versão em foco\" (sem fallback de D-5)",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "POST /cost respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "resposta pertence à versão solicitada",
+          "ok": true,
+          "actual": 37,
+          "expected": 37
+        },
+        {
+          "label": "quantidade calculada = lote base",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": "1"
+        },
+        {
+          "label": "total real (API) = valor esperado",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "preparação da etapa (API) = esperada",
+          "ok": true,
+          "actual": "60.0000",
+          "expected": "60.0000"
+        },
+        {
+          "label": "preparação dos recursos (API) = 0 (informativa, não somada)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "preparação total (API) = só a parcela da etapa",
+          "ok": true,
+          "actual": "60.0000",
+          "expected": "60.0000"
+        },
+        {
+          "label": "preparação em 1 lote",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "modalidade da etapa = stage",
+          "ok": true,
+          "actual": "stage",
+          "expected": "stage"
+        },
+        {
+          "label": "parcela da etapa marcada como cobrada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "parcela dos recursos marcada como informativa",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "valor informativo dos recursos = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "fora do total = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "total na tela = total real da API",
+          "ok": true,
+          "actual": "R$ 456,56",
+          "expected": "456.5600"
+        },
+        {
+          "label": "preparação da etapa na tela = API",
+          "ok": true,
+          "actual": "R$ 60,00",
+          "expected": "60.0000"
+        },
+        {
+          "label": "preparação dos recursos na tela = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "detalhamento com selo Informativo e o valor",
+          "ok": true,
+          "actual": "contém Informativo",
+          "expected": null
+        },
+        {
+          "label": "aviso da parcela informativa visível",
+          "ok": true,
+          "actual": "presente",
+          "expected": null
+        }
+      ]
+    },
+    "f33-v38": {
+      "title": "f33/v38 — 1 unidade — custo real da versão ativa",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel calculou e não exibiu erro",
+          "ok": true,
+          "actual": "calculado",
+          "expected": null
+        },
+        {
+          "label": "quantidade inicial = lote base",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "selo \"versão em foco\" (sem fallback de D-5)",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "POST /cost respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "resposta pertence à versão solicitada",
+          "ok": true,
+          "actual": 38,
+          "expected": 38
+        },
+        {
+          "label": "quantidade calculada = lote base",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": "1"
+        },
+        {
+          "label": "total real (API) = valor esperado",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.6447"
+        },
+        {
+          "label": "preparação da etapa (API) = esperada",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "preparação dos recursos (API) = 0 (informativa, não somada)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "preparação total (API) = só a parcela da etapa",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "preparação em 1 lote",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "modalidade da etapa = stage",
+          "ok": true,
+          "actual": "stage",
+          "expected": "stage"
+        },
+        {
+          "label": "parcela da etapa marcada como cobrada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "parcela dos recursos marcada como informativa",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "valor informativo dos recursos = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "fora do total = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "total na tela = total real da API",
+          "ok": true,
+          "actual": "R$ 580,6447",
+          "expected": "580.6447"
+        },
+        {
+          "label": "preparação da etapa na tela = API",
+          "ok": true,
+          "actual": "R$ 35,00",
+          "expected": "35.0000"
+        },
+        {
+          "label": "preparação dos recursos na tela = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "detalhamento com selo Informativo e o valor",
+          "ok": true,
+          "actual": "contém Informativo",
+          "expected": null
+        },
+        {
+          "label": "aviso da parcela informativa visível",
+          "ok": true,
+          "actual": "presente",
+          "expected": null
+        }
+      ]
+    },
+    "f30-v35": {
+      "title": "f30/v35 — 1 mil — custo real da versão ativa",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel calculou e não exibiu erro",
+          "ok": true,
+          "actual": "calculado",
+          "expected": null
+        },
+        {
+          "label": "quantidade inicial = lote base",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "selo \"versão em foco\" (sem fallback de D-5)",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "POST /cost respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "resposta pertence à versão solicitada",
+          "ok": true,
+          "actual": 35,
+          "expected": 35
+        },
+        {
+          "label": "quantidade calculada = lote base",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": "1"
+        },
+        {
+          "label": "total real (API) = valor esperado",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.4678"
+        },
+        {
+          "label": "preparação da etapa (API) = esperada",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "preparação dos recursos (API) = 0 (informativa, não somada)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "preparação total (API) = só a parcela da etapa",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "preparação em 1 lote",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "modalidade da etapa = stage",
+          "ok": true,
+          "actual": "stage",
+          "expected": "stage"
+        },
+        {
+          "label": "parcela da etapa marcada como cobrada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "parcela dos recursos marcada como informativa",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "valor informativo dos recursos = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "fora do total = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "total na tela = total real da API",
+          "ok": true,
+          "actual": "R$ 123,4678",
+          "expected": "123.4678"
+        },
+        {
+          "label": "preparação da etapa na tela = API",
+          "ok": true,
+          "actual": "R$ 35,00",
+          "expected": "35.0000"
+        },
+        {
+          "label": "preparação dos recursos na tela = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "detalhamento com selo Informativo e o valor",
+          "ok": true,
+          "actual": "contém Informativo",
+          "expected": null
+        },
+        {
+          "label": "aviso da parcela informativa visível",
+          "ok": true,
+          "actual": "presente",
+          "expected": null
+        }
+      ]
+    },
+    "f28-v32": {
+      "title": "f28/v32 — 1.000 unidades — custo real da versão ativa",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel calculou e não exibiu erro",
+          "ok": true,
+          "actual": "calculado",
+          "expected": null
+        },
+        {
+          "label": "quantidade inicial = lote base",
+          "ok": true,
+          "actual": "1000",
+          "expected": "1000"
+        },
+        {
+          "label": "selo \"versão em foco\" (sem fallback de D-5)",
+          "ok": true,
+          "actual": "v1 · versão em foco",
+          "expected": null
+        },
+        {
+          "label": "POST /cost respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "resposta pertence à versão solicitada",
+          "ok": true,
+          "actual": 32,
+          "expected": 32
+        },
+        {
+          "label": "quantidade calculada = lote base",
+          "ok": true,
+          "actual": "1000.0000",
+          "expected": "1000"
+        },
+        {
+          "label": "total real (API) = valor esperado",
+          "ok": true,
+          "actual": "73596.3833",
+          "expected": "73596.3833"
+        },
+        {
+          "label": "preparação da etapa (API) = esperada",
+          "ok": true,
+          "actual": "25.5000",
+          "expected": "25.5000"
+        },
+        {
+          "label": "preparação dos recursos (API) = 0 (informativa, não somada)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "preparação total (API) = só a parcela da etapa",
+          "ok": true,
+          "actual": "25.5000",
+          "expected": "25.5000"
+        },
+        {
+          "label": "preparação em 1 lote",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "modalidade da etapa = stage",
+          "ok": true,
+          "actual": "stage",
+          "expected": "stage"
+        },
+        {
+          "label": "parcela da etapa marcada como cobrada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "parcela dos recursos marcada como informativa",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "valor informativo dos recursos = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "fora do total = R$ 22,7500",
+          "ok": true,
+          "actual": "22.7500",
+          "expected": "22.7500"
+        },
+        {
+          "label": "total na tela = total real da API",
+          "ok": true,
+          "actual": "R$ 73.596,3833",
+          "expected": "73596.3833"
+        },
+        {
+          "label": "preparação da etapa na tela = API",
+          "ok": true,
+          "actual": "R$ 25,50",
+          "expected": "25.5000"
+        },
+        {
+          "label": "preparação dos recursos na tela = R$ 0,00",
+          "ok": true,
+          "actual": "R$ 0,00",
+          "expected": "R$ 0,00"
+        },
+        {
+          "label": "detalhamento com selo Informativo e o valor",
+          "ok": true,
+          "actual": "contém Informativo",
+          "expected": null
+        },
+        {
+          "label": "aviso da parcela informativa visível",
+          "ok": true,
+          "actual": "presente",
+          "expected": null
+        }
+      ]
+    },
+    "M1-f31-v36-q3": {
+      "title": "M1-f31-v36-q3 — preparação por lote iniciado e soma fechada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "POST /cost respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "quantidade 3 em 3 lote(s)",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "preparação da etapa = valor declarado × lotes",
+          "ok": true,
+          "actual": "120.0000",
+          "expected": "120.0000"
+        },
+        {
+          "label": "preparação dos recursos continua 0 no total",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "parcela informativa dos recursos multiplicada por lote",
+          "ok": true,
+          "actual": "68.2500",
+          "expected": "68.2500"
+        },
+        {
+          "label": "fora do total acompanha a parcela informativa",
+          "ok": true,
+          "actual": "68.2500",
+          "expected": "68.2500"
+        },
+        {
+          "label": "preparação total = parcela da etapa (sem cobrança dupla)",
+          "ok": true,
+          "actual": "120.0000",
+          "expected": "120.0000"
+        },
+        {
+          "label": "materiais + tempo + preparação + terceiros = total",
+          "ok": true,
+          "actual": "fecha",
+          "expected": null
+        }
+      ]
+    },
+    "M2-f28-v32-q2000": {
+      "title": "M2-f28-v32-q2000 — preparação por lote iniciado e soma fechada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "POST /cost respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": null
+        },
+        {
+          "label": "quantidade 2000 em 2 lote(s)",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "preparação da etapa = valor declarado × lotes",
+          "ok": true,
+          "actual": "51.0000",
+          "expected": "51.0000"
+        },
+        {
+          "label": "preparação dos recursos continua 0 no total",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "parcela informativa dos recursos multiplicada por lote",
+          "ok": true,
+          "actual": "45.5000",
+          "expected": "45.5000"
+        },
+        {
+          "label": "fora do total acompanha a parcela informativa",
+          "ok": true,
+          "actual": "45.5000",
+          "expected": "45.5000"
+        },
+        {
+          "label": "preparação total = parcela da etapa (sem cobrança dupla)",
+          "ok": true,
+          "actual": "51.0000",
+          "expected": "51.0000"
+        },
+        {
+          "label": "materiais + tempo + preparação + terceiros = total",
+          "ok": true,
+          "actual": "fecha",
+          "expected": null
+        }
+      ]
+    },
+    "R1-HIGIENE": {
+      "title": "Nenhuma escrita de negócio, nenhum mock e nenhuma interceptação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "nenhuma escrita além do login",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "um único POST de login",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "7 chamadas reais a /cost (5 fichas + 2 sondas)",
+          "ok": true,
+          "actual": 7,
+          "expected": 7
+        },
+        {
+          "label": "nenhum erro de API",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    }
+  },
+  "summary": {
+    "checks": 8,
+    "checksPassed": 8,
+    "assertions": 126,
+    "assertionsFailed": 0
+  },
+  "writes": [
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "payload": null,
+      "status": 200
+    }
+  ],
+  "apiErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01-b2b-f31-v36.png",
+    "02-b2b-f32-v37.png",
+    "03-b2b-f33-v38.png",
+    "04-b2b-f30-v35.png",
+    "05-b2b-f28-v32.png",
+    "06-b2b-M1-f31-v36-q3.png",
+    "07-b2b-M2-f28-v32-q2000.png"
+  ]
+}

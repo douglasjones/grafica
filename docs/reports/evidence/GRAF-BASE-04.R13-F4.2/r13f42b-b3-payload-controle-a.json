@@ -1,0 +1,97 @@
+{
+  "base_quantity": 1,
+  "base_unit": "square_meter",
+  "commercial_unit_factor": null,
+  "effective_from": "2026-10-27",
+  "notes": "HML-R13F42-MOD - tres modalidades de preparacao (sec 4.3 da Etapa A).",
+  "stages": [
+    {
+      "sequence": 1,
+      "productive_operation_id": 5,
+      "label": "Etapa 1 - custo da etapa",
+      "setup_time_minutes": 15,
+      "setup_cost": 40,
+      "setup_cost_mode": "stage",
+      "run_time_minutes": 2.5,
+      "is_parallelizable": false,
+      "is_outsourced": false,
+      "resources": [
+        {
+          "productive_resource_id": 1,
+          "quantity": 1,
+          "is_primary": true
+        }
+      ],
+      "materials": [
+        {
+          "material_id": 3,
+          "consumption_mode": "per_unit",
+          "quantity": 1.05,
+          "unit": "square_meter",
+          "material_unit_factor": null,
+          "base_unit_factor": null,
+          "waste_percent": 5
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "productive_operation_id": 5,
+      "label": "Etapa 2 - custo dos recursos",
+      "setup_time_minutes": 30,
+      "setup_cost": 60,
+      "setup_cost_mode": "resource",
+      "run_time_minutes": 45,
+      "is_parallelizable": false,
+      "is_outsourced": false,
+      "resources": [
+        {
+          "productive_resource_id": 8,
+          "quantity": 1,
+          "is_primary": true
+        }
+      ],
+      "materials": [
+        {
+          "material_id": 4,
+          "consumption_mode": "per_unit",
+          "quantity": 1,
+          "unit": "square_meter",
+          "material_unit_factor": null,
+          "base_unit_factor": null,
+          "waste_percent": 0
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "productive_operation_id": 5,
+      "label": "Etapa 3 - etapa + recursos",
+      "setup_time_minutes": 25,
+      "setup_cost": 35,
+      "setup_cost_mode": "stage_plus_resource",
+      "run_time_minutes": 60,
+      "is_parallelizable": false,
+      "is_outsourced": false,
+      "resources": [
+        {
+          "productive_resource_id": 9,
+          "quantity": 1,
+          "is_primary": true
+        }
+      ],
+      "materials": [
+        {
+          "material_id": 5,
+          "consumption_mode": "per_unit",
+          "quantity": 2,
+          "unit": "square_meter",
+          "material_unit_factor": null,
+          "base_unit_factor": null,
+          "waste_percent": 0
+        }
+      ]
+    }
+  ],
+  "variables": []
+}

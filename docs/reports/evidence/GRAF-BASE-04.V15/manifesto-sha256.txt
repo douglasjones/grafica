@@ -1,0 +1,12 @@
+640bd9dd9ad677f0fe604645eb0ca020be7fb64655fcb559c7e0559c74791052  ./00-guardas/01-git-inicial.txt
+8085757db4ad9a74671f1607e8ca01ee0608609ff94c340b887ce81f7497eb26  ./00-guardas/02-docker-containers.txt
+7841ec9fa4737a0f881f2901914054e35b093725b8f02a203d17ae1ffd82f0dc  ./00-guardas/03-docker-diagnostico-io.txt
+6bbf4066b8046addcfeb46cd24dace470c678b78d220faeebb9d27b1c4921ed7  ./00-guardas/04-git-final.txt
+17b904a780ba71c1791969c0ed2425d2b076e131dc2c33ad541d6f1fe676eb88  ./00-guardas/05-rechecagem-engine.txt
+71f1c39bfe04e02d53e27a34fc33c55b100fe024deb8c944840cf603c0062532  ./00-guardas/docker-engine.txt
+6fe351bbb0d559bc8546a50eef51dcd2a547dc649516fcb71f9fa16af42737bf  ./01-etapa-b/matriz-e4-e8-am01.md
+ae30860966c8a59730f0db243fb597c23414d92c55f43e0c9e7399ecc69f2ece  ./02-etapa-c/cenario-planejado-nao-executado.md
+a187550a2faf8ab8ec79e3fc94f30cba1c2486e232aa9ac7588698cd0eabce13  ./02-etapa-c/verificacao-aritmetica-node.txt
+c1680a1e0f6945a44c2109973eb690b3ef398c660dfef57cfa9032846a26f403  ./03-etapa-e/c1-assercao-obsoleta.txt
+2f5220a0c0ed7597c70056bff4072a042aab2bfef1d8b5c4591ee3bb1d6bd61b  ./03-etapa-e/c1-diff-proposto.diff
+811b7a6d424ce274ff602e1f47eec8eb0119efe9b6ab21208cca6f92c9ac3911  ./04-regressao/regressao-bloqueada.txt

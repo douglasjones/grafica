@@ -1,0 +1,131 @@
+{
+  "spec": "GRAF-COM-B2-ORC-FIX-01",
+  "purpose": "controle negativo — a entrada de menu depende do nó `commercial` publicado pelo backend",
+  "generatedAt": "2026-11-25T19:24:51.214Z",
+  "intercepted": [
+    {
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "topLevel": [
+        "data"
+      ],
+      "slugs": [
+        "dashboard",
+        "commercial",
+        "productive",
+        "adm"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "topLevel": [
+        "data"
+      ],
+      "slugs": [
+        "dashboard",
+        "commercial",
+        "productive",
+        "adm"
+      ]
+    }
+  ],
+  "withoutCommercial": {
+    "sidebar": true,
+    "hasCommercialGroup": false,
+    "hasQuotesLink": false,
+    "labels": [
+      "Meu Trabalho",
+      "Recursos produtivos",
+      "ADM SaaS"
+    ]
+  },
+  "restored": {
+    "sidebar": true,
+    "hasCommercialGroup": true,
+    "hasQuotesLink": true,
+    "labels": [
+      "Meu Trabalho",
+      "Comercial",
+      "Clientes",
+      "Catálogo",
+      "Orçamentos",
+      "Recursos produtivos",
+      "ADM SaaS"
+    ]
+  },
+  "assertions": [
+    {
+      "step": "NC-1",
+      "label": "resposta do menu interceptada",
+      "ok": true,
+      "actual": 2,
+      "expected": "> 0"
+    },
+    {
+      "step": "NC-1",
+      "label": "payload original trazia o nó commercial",
+      "ok": true,
+      "actual": [
+        [
+          "dashboard",
+          "commercial",
+          "productive",
+          "adm"
+        ],
+        [
+          "dashboard",
+          "commercial",
+          "productive",
+          "adm"
+        ]
+      ],
+      "expected": "contém commercial"
+    },
+    {
+      "step": "NC-1",
+      "label": "sem `commercial` o agrupador Comercial não é exibido",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "NC-1",
+      "label": "sem `commercial` não há item de orçamento",
+      "ok": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "step": "NC-1",
+      "label": "demais áreas seguem visíveis",
+      "ok": true,
+      "actual": [
+        "Meu Trabalho",
+        "Recursos produtivos",
+        "ADM SaaS"
+      ],
+      "expected": "menu não vazio"
+    },
+    {
+      "step": "NC-2",
+      "label": "agrupador Comercial de volta",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "step": "NC-2",
+      "label": "item Orçamentos de volta",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ],
+  "totals": {
+    "assertions": 7,
+    "failed": 0
+  },
+  "screenshots": [
+    "05-negativo-sem-comercial.png",
+    "06-restaurado-com-comercial.png"
+  ]
+}

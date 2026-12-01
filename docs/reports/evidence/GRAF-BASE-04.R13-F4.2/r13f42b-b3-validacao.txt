@@ -1,0 +1,27 @@
+# GRAF-BASE-04.R13-F4.2-B3 - validacao do payload da MO contra ValidatesVersionPayload
+# gerado em: 2026-10-27 09:23:20 -0300
+# Laravel 11.51.0 - Validator::make + UpdateTechnicalSheetVersionRequest::rules()/messages()
+# nenhuma escrita: a validacao roda em memoria, sem persistencia
+
+### 1) payload da MO autorizada (3 etapas, recurso 1 e material 3 repetidos)
+ARQ=r13f42b-b3-payload-mo.json ETAPAS=3
+VALIDACAO_FALHOU
+  stages.0.resources.0.productive_resource_id => O recurso está repetido na etapa.
+  stages.1.resources.0.productive_resource_id => O recurso está repetido na etapa.
+  stages.2.resources.0.productive_resource_id => O recurso está repetido na etapa.
+  stages.0.materials.0.material_id => O material já está vinculado a esta etapa.
+  stages.1.materials.0.material_id => O material já está vinculado a esta etapa.
+  stages.2.materials.0.material_id => O material já está vinculado a esta etapa.
+exit=2
+
+### 2) controle A (3 etapas, recursos 1/8/9 e materiais 3/4/5 distintos)
+ARQ=r13f42b-b3-payload-controle-a.json ETAPAS=3
+VALIDACAO_OK
+exit=0
+
+### 3) controle B (2 etapas, recurso 1 repetido e materiais 3/4 distintos)
+ARQ=r13f42b-b3-payload-controle-b.json ETAPAS=2
+VALIDACAO_FALHOU
+  stages.0.resources.0.productive_resource_id => O recurso está repetido na etapa.
+  stages.1.resources.0.productive_resource_id => O recurso está repetido na etapa.
+exit=2

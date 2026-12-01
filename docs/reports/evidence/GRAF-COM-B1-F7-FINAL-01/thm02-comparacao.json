@@ -1,0 +1,56 @@
+{
+    "criterio": "T-HM-02",
+    "regra": {
+        "code": "HM-02-AREA",
+        "consumption_source": "area",
+        "value_quantity": "2.5000",
+        "precedence": 1
+    },
+    "derivacao": {
+        "quantidade_base": "1000.0000",
+        "perda_percentual": "10.00",
+        "custo_unitario_material": "85.5000",
+        "formula": [
+            "area = largura x altura (4 casas)",
+            "declarado = value_quantity x area (4 casas)",
+            "dinheiro = declarado x Q x (1 + perda/100) x custo_unitario (4 casas)"
+        ]
+    },
+    "comparacoes": [
+        {
+            "cenario": "configuracao estreita (0.9 x 0.5)",
+            "area_derivada": "0.4500",
+            "area_api": "0.4500",
+            "declarado_derivado": "1.1250",
+            "declarado_observado": "1.1250",
+            "dinheiro_derivado": "105806.2500",
+            "dinheiro_observado": "105806.2500",
+            "igual": true
+        },
+        {
+            "cenario": "configuracao larga (1.8 x 0.5)",
+            "area_derivada": "0.9000",
+            "area_api": "0.9000",
+            "declarado_derivado": "2.2500",
+            "declarado_observado": "2.2500",
+            "dinheiro_derivado": "211612.5000",
+            "dinheiro_observado": "211612.5000",
+            "igual": true
+        },
+        {
+            "cenario": "regra desligada (CB1-E11)",
+            "declarado_derivado": "0.0020",
+            "declarado_observado": "0.0020",
+            "dinheiro_derivado": "188.1000",
+            "dinheiro_observado": "188.1000",
+            "igual": true
+        }
+    ],
+    "metodos_nao_seguros_do_cenario_de_teste": {
+        "POST /api/v1/auth/login": 1,
+        "POST /api/v1/commercial/cost-rules": 1,
+        "PATCH /api/v1/commercial/cost-rules/{id}/status": 2,
+        "POST /api/v1/commercial/configurations/{id}/preview": 4,
+        "escritas_persistidas": 0
+    }
+}

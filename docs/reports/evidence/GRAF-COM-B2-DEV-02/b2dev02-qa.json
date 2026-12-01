@@ -1,0 +1,772 @@
+{
+  "generatedAt": "2026-11-19T19:09:43.196Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginPreenchimento": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24,
+      "submissaoUnica": true
+    },
+    "sessao": {
+      "submissoesDeLogin": 1,
+      "sonda": {
+        "status": 200,
+        "ok": true
+      },
+      "pathnameAposLogin": "/meu-trabalho",
+      "hasToken": true
+    },
+    "listaReal": {
+      "status": 200,
+      "total": 0
+    },
+    "realNaoEncontrada": {
+      "pathname": "/configuracoes-comerciais/precificacao/999999",
+      "search": "",
+      "h1": "Política de precificação",
+      "temTrilha": true,
+      "identificacao": false,
+      "identificacaoFatos": {
+        "nome": null,
+        "versoes": null,
+        "ultima": null,
+        "id": null
+      },
+      "naoEncontrada": true,
+      "naoEncontradaTitulo": "Política não encontrada.",
+      "naoEncontradaTexto": "Política não encontrada.Política de precificação não encontrada.Código: pricing.policy_not_found Voltar para a precificação",
+      "falhaDaPolitica": false,
+      "temVoltar": true,
+      "temAtualizar": false,
+      "historico": false,
+      "notaDoHistorico": false,
+      "versoes": [],
+      "falhaDeVersao": false,
+      "falhaDeVersaoTitulo": null,
+      "falhaDeVersaoTexto": null,
+      "temAbrirUltima": false,
+      "temTentarDeNovoNaVersao": false,
+      "conteudo": false,
+      "tituloDaVersao": null,
+      "markupPadrao": null,
+      "itensComMarkup": null,
+      "cobertura": null,
+      "publicadoEm": null,
+      "hashAbreviado": null,
+      "hashCompleto": null,
+      "temCopiarHash": false,
+      "imutabilidade": false,
+      "semNovaVersao": false,
+      "notasDeMarkup": [],
+      "gradeCabecalhos": [],
+      "gradeLinhas": [],
+      "botoesDeEscrita": 0,
+      "botoes": []
+    },
+    "mensagemDoServidor404": {
+      "status": 404,
+      "code": "pricing.policy_not_found",
+      "message": "Política de precificação não encontrada."
+    },
+    "detalheV2": {
+      "pathname": "/configuracoes-comerciais/precificacao/77",
+      "search": "",
+      "h1": "Política Padrão 2026",
+      "temTrilha": true,
+      "identificacao": true,
+      "identificacaoFatos": {
+        "nome": "Política Padrão 2026",
+        "versoes": "2 versões",
+        "ultima": "v2 · 18/11/2026",
+        "id": "#77"
+      },
+      "naoEncontrada": false,
+      "naoEncontradaTitulo": null,
+      "naoEncontradaTexto": null,
+      "falhaDaPolitica": false,
+      "temVoltar": false,
+      "temAtualizar": true,
+      "historico": true,
+      "notaDoHistorico": true,
+      "versoes": [
+        {
+          "id": "pricing-version-2",
+          "rotulo": "v2 · 18/11/2026",
+          "markup": "22,5000 %",
+          "marcador": "última · exibida",
+          "atual": "true"
+        },
+        {
+          "id": "pricing-version-1",
+          "rotulo": "v1 · 10/02/2026",
+          "markup": "—",
+          "marcador": "",
+          "atual": null
+        }
+      ],
+      "falhaDeVersao": false,
+      "falhaDeVersaoTitulo": null,
+      "falhaDeVersaoTexto": null,
+      "temAbrirUltima": false,
+      "temTentarDeNovoNaVersao": false,
+      "conteudo": true,
+      "tituloDaVersao": "v2 · 18/11/2026",
+      "markupPadrao": "22,5000 %",
+      "itensComMarkup": "2",
+      "cobertura": "Estas linhas substituem o markup padrão; os demais itens usam o padrão.",
+      "publicadoEm": "18/11/2026 16:45",
+      "hashAbreviado": "a1b2c3d4e5f6…",
+      "hashCompleto": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "temCopiarHash": true,
+      "imutabilidade": true,
+      "semNovaVersao": true,
+      "notasDeMarkup": [
+        "0 significa vender pelo custo."
+      ],
+      "gradeCabecalhos": [
+        "Item",
+        "Código",
+        "Markup"
+      ],
+      "gradeLinhas": [
+        [
+          "Item removido do catálogo · 501",
+          "—",
+          "5,0000 %"
+        ],
+        [
+          "Papel couché 250g",
+          "PAP-250",
+          "0,0000 %"
+        ]
+      ],
+      "botoesDeEscrita": 0,
+      "botoes": [
+        "v2 · 18/11/202622,5000 %última · exibida",
+        "v1 · 10/02/2026—",
+        "Item↕",
+        "Código↕",
+        "Markup↕",
+        "Copiar policy_hash"
+      ]
+    },
+    "detalheV1": {
+      "pathname": "/configuracoes-comerciais/precificacao/77",
+      "search": "?version=1",
+      "h1": "Política Padrão 2026",
+      "temTrilha": true,
+      "identificacao": true,
+      "identificacaoFatos": {
+        "nome": "Política Padrão 2026",
+        "versoes": "2 versões",
+        "ultima": "v2 · 18/11/2026",
+        "id": "#77"
+      },
+      "naoEncontrada": false,
+      "naoEncontradaTitulo": null,
+      "naoEncontradaTexto": null,
+      "falhaDaPolitica": false,
+      "temVoltar": false,
+      "temAtualizar": true,
+      "historico": true,
+      "notaDoHistorico": true,
+      "versoes": [
+        {
+          "id": "pricing-version-2",
+          "rotulo": "v2 · 18/11/2026",
+          "markup": "22,5000 %",
+          "marcador": "última",
+          "atual": null
+        },
+        {
+          "id": "pricing-version-1",
+          "rotulo": "v1 · 10/02/2026",
+          "markup": "—",
+          "marcador": "exibida",
+          "atual": "true"
+        }
+      ],
+      "falhaDeVersao": false,
+      "falhaDeVersaoTitulo": null,
+      "falhaDeVersaoTexto": null,
+      "temAbrirUltima": false,
+      "temTentarDeNovoNaVersao": false,
+      "conteudo": true,
+      "tituloDaVersao": "v1 · 10/02/2026",
+      "markupPadrao": "—",
+      "itensComMarkup": "1",
+      "cobertura": "Sem markup padrão: somente as linhas abaixo são precificadas por esta versão.",
+      "publicadoEm": "10/02/2026 09:30",
+      "hashAbreviado": "ffeeddccbbaa…",
+      "hashCompleto": "ffeeddccbbaa99887766554433221100ffeeddccbbaa998877665544332211",
+      "temCopiarHash": true,
+      "imutabilidade": true,
+      "semNovaVersao": true,
+      "notasDeMarkup": [],
+      "gradeCabecalhos": [
+        "Item",
+        "Código",
+        "Markup"
+      ],
+      "gradeLinhas": [
+        [
+          "Papel couché 250g",
+          "PAP-250",
+          "35,0000 %"
+        ]
+      ],
+      "botoesDeEscrita": 0,
+      "botoes": [
+        "v2 · 18/11/202622,5000 %última",
+        "v1 · 10/02/2026—exibida",
+        "Item↕",
+        "Código↕",
+        "Markup↕",
+        "Copiar policy_hash"
+      ]
+    },
+    "versaoInexistente": {
+      "pathname": "/configuracoes-comerciais/precificacao/77",
+      "search": "?version=9",
+      "h1": "Política Padrão 2026",
+      "temTrilha": true,
+      "identificacao": true,
+      "identificacaoFatos": {
+        "nome": "Política Padrão 2026",
+        "versoes": "2 versões",
+        "ultima": "v2 · 18/11/2026",
+        "id": "#77"
+      },
+      "naoEncontrada": false,
+      "naoEncontradaTitulo": null,
+      "naoEncontradaTexto": null,
+      "falhaDaPolitica": false,
+      "temVoltar": false,
+      "temAtualizar": true,
+      "historico": true,
+      "notaDoHistorico": true,
+      "versoes": [
+        {
+          "id": "pricing-version-2",
+          "rotulo": "v2 · 18/11/2026",
+          "markup": "22,5000 %",
+          "marcador": "última",
+          "atual": null
+        },
+        {
+          "id": "pricing-version-1",
+          "rotulo": "v1 · 10/02/2026",
+          "markup": "—",
+          "marcador": "",
+          "atual": null
+        }
+      ],
+      "falhaDeVersao": true,
+      "falhaDeVersaoTitulo": "Esta versão não existe nesta política.",
+      "falhaDeVersaoTexto": "Esta versão não existe nesta política.Versão 9 não encontrada nesta política.Abrir a última versãoTentar novamente",
+      "temAbrirUltima": true,
+      "temTentarDeNovoNaVersao": true,
+      "conteudo": true,
+      "tituloDaVersao": null,
+      "markupPadrao": null,
+      "itensComMarkup": null,
+      "cobertura": null,
+      "publicadoEm": null,
+      "hashAbreviado": null,
+      "hashCompleto": null,
+      "temCopiarHash": false,
+      "imutabilidade": false,
+      "semNovaVersao": true,
+      "notasDeMarkup": [],
+      "gradeCabecalhos": [],
+      "gradeLinhas": [],
+      "botoesDeEscrita": 0,
+      "botoes": [
+        "v2 · 18/11/202622,5000 %última",
+        "v1 · 10/02/2026—",
+        "Abrir a última versão",
+        "Tentar novamente"
+      ]
+    },
+    "versaoInvalida": {
+      "pathname": "/configuracoes-comerciais/precificacao/77",
+      "search": "?version=abc",
+      "h1": "Política Padrão 2026",
+      "temTrilha": true,
+      "identificacao": true,
+      "identificacaoFatos": {
+        "nome": "Política Padrão 2026",
+        "versoes": "2 versões",
+        "ultima": "v2 · 18/11/2026",
+        "id": "#77"
+      },
+      "naoEncontrada": false,
+      "naoEncontradaTitulo": null,
+      "naoEncontradaTexto": null,
+      "falhaDaPolitica": false,
+      "temVoltar": false,
+      "temAtualizar": true,
+      "historico": true,
+      "notaDoHistorico": true,
+      "versoes": [
+        {
+          "id": "pricing-version-2",
+          "rotulo": "v2 · 18/11/2026",
+          "markup": "22,5000 %",
+          "marcador": "última",
+          "atual": null
+        },
+        {
+          "id": "pricing-version-1",
+          "rotulo": "v1 · 10/02/2026",
+          "markup": "—",
+          "marcador": "",
+          "atual": null
+        }
+      ],
+      "falhaDeVersao": true,
+      "falhaDeVersaoTitulo": "Número de versão inválido.",
+      "falhaDeVersaoTexto": "Número de versão inválido.O campo version deve ser um número inteiro maior ou igual a 1.Abrir a última versãoTentar novamente",
+      "temAbrirUltima": true,
+      "temTentarDeNovoNaVersao": true,
+      "conteudo": true,
+      "tituloDaVersao": null,
+      "markupPadrao": null,
+      "itensComMarkup": null,
+      "cobertura": null,
+      "publicadoEm": null,
+      "hashAbreviado": null,
+      "hashCompleto": null,
+      "temCopiarHash": false,
+      "imutabilidade": false,
+      "semNovaVersao": true,
+      "notasDeMarkup": [],
+      "gradeCabecalhos": [],
+      "gradeLinhas": [],
+      "botoesDeEscrita": 0,
+      "botoes": [
+        "v2 · 18/11/202622,5000 %última",
+        "v1 · 10/02/2026—",
+        "Abrir a última versão",
+        "Tentar novamente"
+      ]
+    },
+    "falhaSemEnvelope": {
+      "pathname": "/configuracoes-comerciais/precificacao/77",
+      "search": "?version=5",
+      "h1": "Política Padrão 2026",
+      "temTrilha": true,
+      "identificacao": true,
+      "identificacaoFatos": {
+        "nome": "Política Padrão 2026",
+        "versoes": "2 versões",
+        "ultima": "v2 · 18/11/2026",
+        "id": "#77"
+      },
+      "naoEncontrada": false,
+      "naoEncontradaTitulo": null,
+      "naoEncontradaTexto": null,
+      "falhaDaPolitica": false,
+      "temVoltar": false,
+      "temAtualizar": true,
+      "historico": true,
+      "notaDoHistorico": true,
+      "versoes": [
+        {
+          "id": "pricing-version-2",
+          "rotulo": "v2 · 18/11/2026",
+          "markup": "22,5000 %",
+          "marcador": "última",
+          "atual": null
+        },
+        {
+          "id": "pricing-version-1",
+          "rotulo": "v1 · 10/02/2026",
+          "markup": "—",
+          "marcador": "",
+          "atual": null
+        }
+      ],
+      "falhaDeVersao": true,
+      "falhaDeVersaoTitulo": "Não foi possível carregar a política.",
+      "falhaDeVersaoTexto": "Não foi possível carregar a política.Não foi possível carregar a política.Abrir a última versãoTentar novamente",
+      "temAbrirUltima": true,
+      "temTentarDeNovoNaVersao": true,
+      "conteudo": true,
+      "tituloDaVersao": null,
+      "markupPadrao": null,
+      "itensComMarkup": null,
+      "cobertura": null,
+      "publicadoEm": null,
+      "hashAbreviado": null,
+      "hashCompleto": null,
+      "temCopiarHash": false,
+      "imutabilidade": false,
+      "semNovaVersao": true,
+      "notasDeMarkup": [],
+      "gradeCabecalhos": [],
+      "gradeLinhas": [],
+      "botoesDeEscrita": 0,
+      "botoes": [
+        "v2 · 18/11/202622,5000 %última",
+        "v1 · 10/02/2026—",
+        "Abrir a última versão",
+        "Tentar novamente"
+      ]
+    },
+    "injecoes": [
+      {
+        "step": "v1-politica-com-historico",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77"
+      },
+      {
+        "step": "v1-politica-com-historico",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77"
+      },
+      {
+        "step": "v2-troca-de-versao",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77?version=1"
+      },
+      {
+        "step": "v3-versao-inexistente",
+        "status": 404,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77?version=9"
+      },
+      {
+        "step": "v3-versao-inexistente",
+        "status": 404,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77?version=9"
+      },
+      {
+        "step": "v3-versao-inexistente",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77"
+      },
+      {
+        "step": "v3-versao-inexistente",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77"
+      },
+      {
+        "step": "v4-versao-invalida",
+        "status": 422,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77?version=abc"
+      },
+      {
+        "step": "v4-versao-invalida",
+        "status": 422,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77?version=abc"
+      },
+      {
+        "step": "v4-versao-invalida",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77"
+      },
+      {
+        "step": "v5-falha-sem-envelope",
+        "status": 500,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77?version=5"
+      },
+      {
+        "step": "v5-falha-sem-envelope",
+        "status": 500,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77?version=5"
+      },
+      {
+        "step": "v5-falha-sem-envelope",
+        "status": 200,
+        "url": "http://localhost:8090/api/v1/commercial/pricing-policies/77"
+      }
+    ],
+    "higiene": {
+      "requisicoes": 286,
+      "metodosNaoSeguros": 0,
+      "chamadasDeCusto": 0,
+      "errosDeConsole": 9,
+      "errosDeConsoleInesperados": [],
+      "respostasReaisComErro": [],
+      "reauthentications": 0,
+      "capturas": [
+        "01-politica-inexistente.png",
+        "02-politica-com-historico.png",
+        "03-versao-anterior-selecionada.png",
+        "04-versao-inexistente.png",
+        "05-recuperacao-ultima-versao.png",
+        "06-versao-invalida.png"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "V0-01",
+      "ok": true,
+      "detail": "GET /pricing-policies → 200"
+    },
+    {
+      "id": "V0-02",
+      "ok": true,
+      "detail": "tela cheia \"Política não encontrada.\""
+    },
+    {
+      "id": "V0-03",
+      "ok": true,
+      "detail": "texto de ausência + retorno: \"Política não encontrada.Política de precificação não encontrada.Código: pricing.policy_not_found Voltar para a precificação\""
+    },
+    {
+      "id": "V0-04",
+      "ok": true,
+      "detail": "sem histórico, conteúdo ou grade inventados"
+    },
+    {
+      "id": "V0-05",
+      "ok": true,
+      "detail": "retorno presente, botões de escrita = 0"
+    },
+    {
+      "id": "V0-06",
+      "ok": true,
+      "detail": "trilha \"Comercial / Precificação / Política\""
+    },
+    {
+      "id": "V0-07",
+      "ok": true,
+      "detail": "título sem política carregada = \"Política de precificação\""
+    },
+    {
+      "id": "V0-08",
+      "ok": true,
+      "detail": "id inválido: 0 chamada(s), tela cheia=true"
+    },
+    {
+      "id": "V1-01",
+      "ok": true,
+      "detail": "h1 \"Política Padrão 2026\" · trilha=true · identificação={\"nome\":\"Política Padrão 2026\",\"versoes\":\"2 versões\",\"ultima\":\"v2 · 18/11/2026\",\"id\":\"#77\"}"
+    },
+    {
+      "id": "V1-02",
+      "ok": true,
+      "detail": "histórico: [{\"id\":\"pricing-version-2\",\"rotulo\":\"v2 · 18/11/2026\",\"markup\":\"22,5000 %\"},{\"id\":\"pricing-version-1\",\"rotulo\":\"v1 · 10/02/2026\",\"markup\":\"—\"}]"
+    },
+    {
+      "id": "V1-03",
+      "ok": true,
+      "detail": "marcadores: [\"última · exibida|true\",\"|null\"]"
+    },
+    {
+      "id": "V1-04",
+      "ok": true,
+      "detail": "versão \"v2 · 18/11/2026\" · padrão 22,5000 % · itens 2"
+    },
+    {
+      "id": "V1-05",
+      "ok": true,
+      "detail": "grade [\"Item\",\"Código\",\"Markup\"] · linhas [[\"Item removido do catálogo · 501\",\"—\",\"5,0000 %\"],[\"Papel couché 250g\",\"PAP-250\",\"0,0000 %\"]]"
+    },
+    {
+      "id": "V1-06",
+      "ok": true,
+      "detail": "nota do markup zero: [\"0 significa vender pelo custo.\"]"
+    },
+    {
+      "id": "V1-07",
+      "ok": true,
+      "detail": "cobertura: \"Estas linhas substituem o markup padrão; os demais itens usam o padrão.\""
+    },
+    {
+      "id": "V1-08",
+      "ok": true,
+      "detail": "hash a1b2c3d4e5f6… (64 car.)"
+    },
+    {
+      "id": "V1-09",
+      "ok": true,
+      "detail": "publicada em \"18/11/2026 16:45\""
+    },
+    {
+      "id": "V1-10",
+      "ok": true,
+      "detail": "botões: [\"v2 · 18/11/202622,5000 %última · exibida\",\"v1 · 10/02/2026—\",\"Item↕\",\"Código↕\",\"Markup↕\",\"Copiar policy_hash\"]"
+    },
+    {
+      "id": "V1-11",
+      "ok": true,
+      "detail": "chamadas ao detalhe neste passo: 2 ((sem query), (sem query))"
+    },
+    {
+      "id": "V2-01",
+      "ok": true,
+      "detail": "URL \"?version=1\" · título \"v1 · 10/02/2026\""
+    },
+    {
+      "id": "V2-02",
+      "ok": true,
+      "detail": "chamadas na troca: 1 (http://localhost:8090/api/v1/commercial/pricing-policies/77?version=1)"
+    },
+    {
+      "id": "V2-03",
+      "ok": true,
+      "detail": "padrão — · itens 1 · cobertura \"Sem markup padrão: somente as linhas abaixo são precificadas por esta versão.\""
+    },
+    {
+      "id": "V2-04",
+      "ok": true,
+      "detail": "linhas [[\"Papel couché 250g\",\"PAP-250\",\"35,0000 %\"]] · hash ffeeddccbbaa…"
+    },
+    {
+      "id": "V2-05",
+      "ok": true,
+      "detail": "marcadores: [\"última|null\",\"exibida|true\"]"
+    },
+    {
+      "id": "V2-06",
+      "ok": true,
+      "detail": "clique repetido: 0 chamada(s)"
+    },
+    {
+      "id": "V3-01",
+      "ok": true,
+      "detail": "aviso \"Esta versão não existe nesta política.\""
+    },
+    {
+      "id": "V3-02",
+      "ok": true,
+      "detail": "texto do aviso: \"Esta versão não existe nesta política.Versão 9 não encontrada nesta política.Abrir a última versãoTentar novamente\""
+    },
+    {
+      "id": "V3-03",
+      "ok": true,
+      "detail": "histórico: [\"v2 · 18/11/2026|última|null\",\"v1 · 10/02/2026||null\"]"
+    },
+    {
+      "id": "V3-04",
+      "ok": true,
+      "detail": "título=null · padrão=null · hash=null · linhas=0"
+    },
+    {
+      "id": "V3-05",
+      "ok": true,
+      "detail": "ações do aviso: [\"v2 · 18/11/202622,5000 %última\",\"v1 · 10/02/2026—\",\"Abrir a última versão\",\"Tentar novamente\"]"
+    },
+    {
+      "id": "V3-06",
+      "ok": true,
+      "detail": "recuperação: \"v2 · 18/11/2026\" · padrão 22,5000 % · 1 chamada(s)"
+    },
+    {
+      "id": "V4-01",
+      "ok": true,
+      "detail": "parâmetro enviado cru: version=abc, version=abc, (sem query)"
+    },
+    {
+      "id": "V4-02",
+      "ok": true,
+      "detail": "aviso \"Número de versão inválido.\": \"Número de versão inválido.O campo version deve ser um número inteiro maior ou igual a 1.Abrir a última versãoTentar novamente\""
+    },
+    {
+      "id": "V4-03",
+      "ok": true,
+      "detail": "histórico 2 · título=null · abrir última=true"
+    },
+    {
+      "id": "V5-01",
+      "ok": true,
+      "detail": "aviso \"Não foi possível carregar a política.\": \"Não foi possível carregar a política.Não foi possível carregar a política.Abrir a última versãoTentar novamente\""
+    },
+    {
+      "id": "V5-02",
+      "ok": true,
+      "detail": "histórico preservado=true · título=null"
+    },
+    {
+      "id": "V6-01",
+      "ok": true,
+      "detail": "métodos não seguros: []"
+    },
+    {
+      "id": "V6-02",
+      "ok": true,
+      "detail": "chamadas de custo: 0"
+    },
+    {
+      "id": "V6-03",
+      "ok": true,
+      "detail": "respostas de erro não provocadas: []"
+    },
+    {
+      "id": "V6-04",
+      "ok": true,
+      "detail": "erros de console inesperados: []"
+    },
+    {
+      "id": "V6-05",
+      "ok": true,
+      "detail": "quedas de sessão: 0 · reautenticações: 0"
+    },
+    {
+      "id": "V6-06",
+      "ok": true,
+      "detail": "passos com injeção: [\"v1-politica-com-historico\",\"v2-troca-de-versao\",\"v3-versao-inexistente\",\"v4-versao-invalida\",\"v5-falha-sem-envelope\"]"
+    }
+  ],
+  "screenshots": [
+    "01-politica-inexistente.png",
+    "02-politica-com-historico.png",
+    "03-versao-anterior-selecionada.png",
+    "04-versao-inexistente.png",
+    "05-recuperacao-ultima-versao.png",
+    "06-versao-invalida.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "v0-estado-real",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "v0-estado-real",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "v0-estado-real",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "v3-versao-inexistente",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "v3-versao-inexistente",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "v4-versao-invalida",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "v4-versao-invalida",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "v5-falha-sem-envelope",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "step": "v5-falha-sem-envelope",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ],
+  "notes": [],
+  "aborted": null,
+  "summary": {
+    "checks": 42,
+    "passed": 42,
+    "failed": [],
+    "veredito": "APROVADO",
+    "requests": 286,
+    "aborted": false
+  }
+}

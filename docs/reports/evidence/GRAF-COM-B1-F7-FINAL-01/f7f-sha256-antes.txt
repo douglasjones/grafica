@@ -1,0 +1,2 @@
+1da51bc821c423d597c5f5b06ac36346aea338126ad3c143b4e72a6d363ad5e6  backend/app/Modules/Commercial/Support/Cost/ItemCostEffectApplier.php
+34af3281bc1f5f34f2fc9406ab510436e84b338531ed4b39509b1cdd605fb455  backend/app/Modules/TechnicalSheets/Services/TechnicalSheetCostService.php

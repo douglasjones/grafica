@@ -1,0 +1,19 @@
+# GRAF-BASE-04.R13-F1 — paridade AM-01 (V15) sob a modalidade legada
+
+AM-01 (V15): Q=18.15 BQ=1 -> lotes=19
+  etapa 1: 45 x 19 = 855
+  etapa 2: 30 x 19 = 570
+modo stage (default)  -> totals.setup = 1425 (esperado V15: 1425.0000)
+
+Opt-in (fixture do teste: etapa declarada 20 + recurso 50, Q=2000/BQ=1000 -> 2 lotes):
+  modo stage             -> 20 x 2 = 40
+  modo resource          -> 50 x 2 = 100
+  modo stage_plus_res.   -> (20+50) x 2 = 140
+
+Leitura: com a modalidade omitida no payload (cliente antigo), a etapa nasce/segue em `stage`
+e o motor devolve exatamente o setup da V15 (1425.0000), com setup_resource = 0. Cobrar a
+preparacao dos recursos e opt-in explicito (`resource` / `stage_plus_resource`).
+
+Ressalva: as 5 versoes ativas do banco de dev nao permitem reexecucao numerica ao vivo
+(bloqueio D-2 pre-existente `material.zero_cost`, ja registrado na GRAF-BASE-04.C1.H01),
+por isso a igualdade V15 <-> motor e provada pela replica em teste de feature (teste 1).

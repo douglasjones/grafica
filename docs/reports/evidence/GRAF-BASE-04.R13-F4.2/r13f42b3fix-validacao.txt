@@ -1,0 +1,28 @@
+# GRAF-BASE-04.R13-F4.2-B3-FIX - validacao por payload (com withValidator)
+# gerado em: 2026-10-27 12:55:09 +0000
+# Laravel 11.51.0 - Validator::make + UpdateTechnicalSheetVersionRequest::rules()/messages()/withValidator()
+# nenhuma escrita: a validacao roda em memoria, sem persistencia
+
+1) MO sec 4.3 - recurso 1 e material 3 nas 3 etapas (antes: 6 erros) | etapas=3 | VALIDACAO_OK
+  esperado: VALIDACAO_OK
+  veredito: CONFORME
+
+2) controle A - itens distintos por etapa (antes: OK) | etapas=3 | VALIDACAO_OK
+  esperado: VALIDACAO_OK
+  veredito: CONFORME
+
+3) controle B - recurso 1 nas etapas 0 e 1 (antes: 2 erros; agora aceito) | etapas=2 | VALIDACAO_OK
+  esperado: VALIDACAO_OK
+  veredito: CONFORME
+
+4) controle B + recurso repetido DENTRO da etapa 0 (continua invalido) | etapas=2 | VALIDACAO_FALHOU
+  stages.0.resources.1.productive_resource_id => O recurso está repetido na etapa.
+  esperado: stages.0.resources.1.productive_resource_id
+  veredito: CONFORME
+
+5) controle A + material repetido DENTRO da etapa 2 (continua invalido) | etapas=3 | VALIDACAO_FALHOU
+  stages.2.materials.1.material_id => O material já está vinculado a esta etapa.
+  esperado: stages.2.materials.1.material_id
+  veredito: CONFORME
+
+### resumo: 5/5 casos conformes

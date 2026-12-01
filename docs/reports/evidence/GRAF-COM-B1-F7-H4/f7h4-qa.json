@@ -1,0 +1,1340 @@
+{
+  "spec": "GRAF-COM-B1-F7-H4",
+  "executedAt": "2026-11-18T15:35:19.115Z",
+  "baseUrl": "http://localhost:8090",
+  "inventory": {
+    "item_id": 5,
+    "item_code": "HML04B-LUM",
+    "sheet_id": 32,
+    "version_id": 37,
+    "version_label": "v1",
+    "base_quantity": "1.0000",
+    "company_id": 2
+  },
+  "created": {
+    "id": 15,
+    "path": "/configuracoes-comerciais/15",
+    "width_m": "0.9000",
+    "height_m": "0.5000",
+    "area_m2": null,
+    "technical_sheet_version_id": 37,
+    "status": "draft"
+  },
+  "preview": {
+    "status": 200,
+    "branch": "ready",
+    "quantity": "1.0000",
+    "totals": {
+      "materials": "156.0600",
+      "time": "240.5000",
+      "setup": "60.0000",
+      "setup_stage": "60.0000",
+      "setup_resource": "0.0000",
+      "outsourced": "0.0000",
+      "total": "456.5600",
+      "unit_cost": "456.560000"
+    },
+    "measures": {
+      "width_m": "0.9000",
+      "height_m": "0.5000",
+      "area_m2": "0.4500"
+    },
+    "blockers": [],
+    "forbiddenKeys": []
+  },
+  "divergences": [
+    {
+      "id": "D-H4-01",
+      "precondition": "Nenhuma configuração comercial existente para o item homologado",
+      "measured": "4 rascunho(s) do item 5: #6, #7, #13, #14",
+      "origin": "rodadas anteriores de homologação do B1 no DEV (HOM-B1-FLUXO-01 / UX-ACEITE-01), preservadas por contrato",
+      "impact": "não invalida a criação (id novo e independente); a grade contextual passa a “pré-existentes + 1”",
+      "handledBy": "V2/V3 (id novo, pré-existentes intactas) · V6 (linhas antigas byte a byte) · V9 (delta +1)"
+    }
+  ],
+  "writes": [
+    "POST /api/v1/auth/login",
+    "POST /api/v1/commercial/configurations",
+    "POST /api/v1/commercial/configurations/15/preview"
+  ],
+  "audit": [],
+  "deltasSinceCreate": [],
+  "deltasSinceBaseline": [
+    {
+      "key": "agregados.audit_log_id_max",
+      "before": "1788",
+      "after": "1789"
+    },
+    {
+      "key": "agregados.quote_item_configurations_updated_at_max",
+      "before": "2026-11-18 12:28:01",
+      "after": "2026-11-18 12:35:03"
+    },
+    {
+      "key": "linha.quote_item_configurations.15",
+      "before": null,
+      "after": "{\"id\":15,\"company_id\":2,\"catalog_item_id\":5,\"technical_sheet_version_id\":37,\"status\":\"draft\",\"width_m\":\"0.9000\",\"height_m\":\"0.5000\",\"linked_to_quote_item\":0,\"created_by\":2,\"updated_by\":2,\"archived_at\":null,\"created_at\":\"2026-11-18 12:35:03\",\"updated_at\":\"2026-11-18 12:35:03\"}"
+    },
+    {
+      "key": "totais.audit_log",
+      "before": "194",
+      "after": "195"
+    },
+    {
+      "key": "totais.quote_item_configurations",
+      "before": "10",
+      "after": "11"
+    }
+  ],
+  "consoleErrors": [],
+  "checks": {
+    "V1": {
+      "title": "Acesso pelo catálogo: item, ação “Configurar item” e navegação contextual (T-HM-01)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "API de DEV responde em /api/v1/health",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "Login real pela tela saiu de /login com token",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": "rota autenticada"
+        },
+        {
+          "label": "POST /auth/login respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "GET /commercial/configurations/options respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "Item 5 existe nas opções do recurso",
+          "ok": true,
+          "actual": "HML04B-LUM",
+          "expected": "item 5"
+        },
+        {
+          "label": "Item 5 aponta para a ficha 32",
+          "ok": true,
+          "actual": 32,
+          "expected": 32
+        },
+        {
+          "label": "Ficha aponta para a versão 37",
+          "ok": true,
+          "actual": 37,
+          "expected": 37
+        },
+        {
+          "label": "Versão pinável está ativa",
+          "ok": true,
+          "actual": "active",
+          "expected": "active"
+        },
+        {
+          "label": "Uma única versão ativa (elegível à pinagem)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "Item sem características cadastradas (só medidas)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Grid do catálogo renderizou linhas",
+          "ok": true,
+          "actual": 5,
+          "expected": "> 0"
+        },
+        {
+          "label": "Linha do item 5 presente no grid",
+          "ok": true,
+          "actual": "Letreiro luminoso em LED (04.B)HML04B-LUM · Item de homologacao da SPEC GRAF-BASE-04.B.testePadronizadoUnidadeSem característicasAtivo",
+          "expected": "HML04B-LUM"
+        },
+        {
+          "label": "Ação “Configurar item” oferecida na linha do item",
+          "ok": true,
+          "actual": "Configurar item Letreiro luminoso em LED (04.B)",
+          "expected": true
+        },
+        {
+          "label": "Ação “Configurar item” habilitada",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Clique navegou para /configuracoes-comerciais/nova",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/nova?item=5",
+          "expected": "/configuracoes-comerciais/nova"
+        },
+        {
+          "label": "URL carrega o item de origem (?item=5)",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/nova?item=5",
+          "expected": "/configuracoes-comerciais/nova?item=5"
+        },
+        {
+          "label": "Formulário de configuração renderizou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Nenhum item de menu para /configuracoes-comerciais (R8 R-1)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Nenhum rótulo “Configurações de item” na navegação (R8 R-2)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Nenhuma aba de configuração na página (R8 R-3)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Catálogo não publica link global para configurações (R8 R-3)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    "V2": {
+      "title": "Criação do rascunho pela tela: medidas, POST 201 e confirmação (T-HM-01)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Tela abriu em modo de criação (“Novo rascunho”)",
+          "ok": true,
+          "actual": "Novo rascunho",
+          "expected": "Novo rascunho"
+        },
+        {
+          "label": "Cabeçalho identifica o item configurado",
+          "ok": true,
+          "actual": "Letreiro luminoso em LED (04.B)",
+          "expected": "Letreiro luminoso em LED (04.B)"
+        },
+        {
+          "label": "Cabeçalho mostra código e unidade do item",
+          "ok": true,
+          "actual": "HML04B-LUM · Unidade",
+          "expected": "HML04B-LUM · Unidade"
+        },
+        {
+          "label": "Ficha técnica exibida é a da API",
+          "ok": true,
+          "actual": "—",
+          "expected": "—"
+        },
+        {
+          "label": "Versão da ficha exibida é a da API",
+          "ok": true,
+          "actual": "v1",
+          "expected": "v1"
+        },
+        {
+          "label": "Tela avisa que a versão é fixada na criação",
+          "ok": true,
+          "actual": "A versão ativa é fixada na criação do rascunho e não muda depois.",
+          "expected": "contém “fixada na criação”"
+        },
+        {
+          "label": "Campos de medida disponíveis para digitação",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Seção “Rascunhos deste item” presente no modo de criação",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Grade de rascunhos lista exatamente os pré-existentes (D-H4-01)",
+          "ok": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "label": "Ids da grade coincidem com o banco antes da criação (mais recente primeiro)",
+          "ok": true,
+          "actual": [
+            "#14",
+            "#13",
+            "#7",
+            "#6"
+          ],
+          "expected": [
+            "#14",
+            "#13",
+            "#7",
+            "#6"
+          ]
+        },
+        {
+          "label": "Nenhuma confirmação de criação antes de criar",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Ação “Criar rascunho” oferecida e habilitada",
+          "ok": true,
+          "actual": "Criar rascunho / disabled=false",
+          "expected": "Criar rascunho / disabled=false"
+        },
+        {
+          "label": "Nenhuma escrita antes do clique em criar",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Medidas digitadas aparecem nos campos",
+          "ok": true,
+          "actual": "0.9 / 0.5",
+          "expected": "0.9 / 0.5"
+        },
+        {
+          "label": "Formulário não acusou erro de validação",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "Um único POST /commercial/configurations enviado",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "POST /commercial/configurations respondeu 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "Payload declara o item 5",
+          "ok": true,
+          "actual": 5,
+          "expected": 5
+        },
+        {
+          "label": "Payload envia as medidas digitadas",
+          "ok": true,
+          "actual": "0.9000 / 0.5000",
+          "expected": "0.9 / 0.5"
+        },
+        {
+          "label": "Payload não envia escolhas (item sem características)",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Payload não escolhe a versão da ficha (fixada no servidor)",
+          "ok": true,
+          "actual": [
+            "catalog_item_id",
+            "width_m",
+            "height_m",
+            "choices"
+          ],
+          "expected": [
+            "catalog_item_id",
+            "width_m",
+            "height_m",
+            "choices"
+          ]
+        },
+        {
+          "label": "Navegação levou ao detalhe do rascunho criado",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/15",
+          "expected": "/configuracoes-comerciais/{id novo}"
+        },
+        {
+          "label": "O id criado não existia antes (não é sobrescrita)",
+          "ok": true,
+          "actual": 15,
+          "expected": "id novo"
+        },
+        {
+          "label": "Detalhe carregou a configuração criada (GET 200)",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "Detalhe renderizou formulário e painel de prévia",
+          "ok": true,
+          "actual": "true / painel=true",
+          "expected": true
+        },
+        {
+          "label": "Confirmação “Rascunho criado.” exibida no destino",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Rascunho aberto está na situação Rascunho",
+          "ok": true,
+          "actual": "Rascunho",
+          "expected": "Rascunho"
+        },
+        {
+          "label": "Detalhe identifica o id criado",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Medidas salvas aparecem em 4 casas",
+          "ok": true,
+          "actual": "0,9000 × 0,5000 m",
+          "expected": "0,9000 × 0,5000 m"
+        },
+        {
+          "label": "Área derivada no servidor é exibida",
+          "ok": true,
+          "actual": "0,4500 m²",
+          "expected": "0,4500 m²"
+        }
+      ]
+    },
+    "V3": {
+      "title": "Rascunho persistido e devolvido pela API: contrato §5.5 e linha gravada",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "GET do rascunho devolveu o envelope com data",
+          "ok": true,
+          "actual": 15,
+          "expected": 15
+        },
+        {
+          "label": "Item do catálogo devolvido é o de origem",
+          "ok": true,
+          "actual": 5,
+          "expected": 5
+        },
+        {
+          "label": "Ficha fixada é a esperada",
+          "ok": true,
+          "actual": 32,
+          "expected": 32
+        },
+        {
+          "label": "Versão fixada é a ativa do item",
+          "ok": true,
+          "actual": 37,
+          "expected": 37
+        },
+        {
+          "label": "Versão fixada continua ativa na leitura",
+          "ok": true,
+          "actual": "active",
+          "expected": "active"
+        },
+        {
+          "label": "Lote base vem da versão (não da tela)",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": "1.0000"
+        },
+        {
+          "label": "Medidas devolvidas são as digitadas",
+          "ok": true,
+          "actual": "0.9000 / 0.5000",
+          "expected": "0.9 / 0.5"
+        },
+        {
+          "label": "Área devolvida é 0,45 m² (derivada no servidor)",
+          "ok": true,
+          "actual": "0.4500",
+          "expected": 0.45
+        },
+        {
+          "label": "Nenhuma escolha gravada (item sem características)",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Situação do rascunho é draft",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        },
+        {
+          "label": "Rascunho não está vinculado a orçamento",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Rascunho não está arquivado",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "Datas de criação/atualização devolvidas em ISO",
+          "ok": true,
+          "actual": "2026-11-18T12:35:03-03:00 / 2026-11-18T12:35:03-03:00",
+          "expected": "ISO 8601"
+        },
+        {
+          "label": "Linha existe no banco com o id devolvido",
+          "ok": true,
+          "actual": "#15",
+          "expected": "#15"
+        },
+        {
+          "label": "Linha gravada pertence à empresa do contexto",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "Linha gravada aponta o item 5",
+          "ok": true,
+          "actual": 5,
+          "expected": 5
+        },
+        {
+          "label": "Versão pinada foi decidida no servidor",
+          "ok": true,
+          "actual": 37,
+          "expected": 37
+        },
+        {
+          "label": "Medidas gravadas em decimal(12,4)",
+          "ok": true,
+          "actual": "0.9000 / 0.5000",
+          "expected": "0.9000 / 0.5000"
+        },
+        {
+          "label": "Situação gravada é draft",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        },
+        {
+          "label": "Total de configurações cresceu exatamente 1",
+          "ok": true,
+          "actual": "10 → 11",
+          "expected": 11
+        },
+        {
+          "label": "Rascunhos pré-existentes permanecem byte a byte (D-H4-01)",
+          "ok": true,
+          "actual": [
+            6,
+            7,
+            13,
+            14
+          ],
+          "expected": [
+            6,
+            7,
+            13,
+            14
+          ]
+        },
+        {
+          "label": "Nenhuma escolha criada em quote_item_configuration_choices",
+          "ok": true,
+          "actual": "6",
+          "expected": "6"
+        }
+      ]
+    },
+    "V4": {
+      "title": "Prévia de custo do rascunho: motor executado pela tela, sem escrita (T-HM-04)",
+      "branch": "ready",
+      "status": 200,
+      "totals": {
+        "materials": "156.0600",
+        "time": "240.5000",
+        "setup": "60.0000",
+        "setup_stage": "60.0000",
+        "setup_resource": "0.0000",
+        "outsourced": "0.0000",
+        "total": "456.5600",
+        "unit_cost": "456.560000"
+      },
+      "measures": {
+        "width_m": "0.9000",
+        "height_m": "0.5000",
+        "area_m2": "0.4500"
+      },
+      "forbiddenKeys": [],
+      "zeroCostInVersion": 0,
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Painel “Prévia de custo” presente no rascunho",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Título do painel é o do contrato",
+          "ok": true,
+          "actual": "Prévia de custo",
+          "expected": "Prévia de custo"
+        },
+        {
+          "label": "Painel anuncia leitura pura (sem escrita na tela)",
+          "ok": true,
+          "actual": "Somente leitura: o custo é calculado pelo motor e exibido exatamente como o servidor devolveu. Esta prévia não calcula, não arredonda, não grava e não altera a configuração.",
+          "expected": "contém “leitura”"
+        },
+        {
+          "label": "Selo do painel é a versão fixada",
+          "ok": true,
+          "actual": "v1",
+          "expected": "v1"
+        },
+        {
+          "label": "Quantidade inicial parte do lote base da versão",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "Dica confirma que a quantidade vem do lote base",
+          "ok": true,
+          "actual": "Lote base da versão: 1. A preparação é cobrada por lote inteiro iniciado — quem conta é o servidor.",
+          "expected": "contém “Lote base da versão”"
+        },
+        {
+          "label": "Ação “Calcular prévia” oferecida e habilitada",
+          "ok": true,
+          "actual": "Calcular prévia / disabled=false",
+          "expected": "Calcular prévia / disabled=false"
+        },
+        {
+          "label": "Perfil pode calcular (sem aviso de acesso restrito)",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Antes de calcular não há resultado nem erro na tela",
+          "ok": true,
+          "actual": "ready=false / erro=false",
+          "expected": "nenhum dos dois"
+        },
+        {
+          "label": "Nota de que a prévia não forma preço está publicada",
+          "ok": true,
+          "actual": "A prévia é de custo: não há preço, margem ou desconto — precificação é outra operação.",
+          "expected": "contém “não há preço”"
+        },
+        {
+          "label": "Ação de salvar é oferecida (a prévia não depende dela)",
+          "ok": true,
+          "actual": "Salvar rascunho / disabled=false",
+          "expected": "Salvar rascunho / disabled=false"
+        },
+        {
+          "label": "Medidas gravadas ficam editáveis no rascunho",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Exatamente 1 POST .../preview na janela do clique",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "Rota da prévia é a da configuração criada",
+          "ok": true,
+          "actual": "/api/v1/commercial/configurations/15/preview",
+          "expected": "/api/v1/commercial/configurations/15/preview"
+        },
+        {
+          "label": "Resposta da prévia é 200 (pronta) ou 422 (bloqueio do motor)",
+          "ok": true,
+          "actual": "200 / code=null",
+          "expected": "200 ready=true ou 422 cost.blocked"
+        },
+        {
+          "label": "Payload da prévia carrega apenas a quantidade",
+          "ok": true,
+          "actual": {
+            "quantity": "1"
+          },
+          "expected": {
+            "quantity": "1"
+          }
+        },
+        {
+          "label": "Quantidade enviada é o lote base (não um número da tela)",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "Nenhuma escrita além do POST de prévia",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Corpo da resposta não traz preço, margem ou desconto (§7.3)",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Totais exibidos não mencionam preço/margem/desconto",
+          "ok": true,
+          "actual": "Materiais156,06Tempo240,50Preparação60,00Terceirizado0,00Total456,56Custo unitário456,56",
+          "expected": "sem vocabulário de preço"
+        },
+        {
+          "label": "Envelope do motor veio pronto (ready = true)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Tela exibiu o resultado sem erro",
+          "ok": true,
+          "actual": "true / ready=true / erro=false",
+          "expected": "ready, sem erro"
+        },
+        {
+          "label": "Versão calculada é a pinada (32/37)",
+          "ok": true,
+          "actual": "Ficha 32 · versão 37",
+          "expected": "Ficha 32 · versão 37"
+        },
+        {
+          "label": "Rótulo da versão na tela = envelope",
+          "ok": true,
+          "actual": "v1 · Ativa",
+          "expected": "v1 · Ativa"
+        },
+        {
+          "label": "Unidade base do servidor no rótulo da quantidade",
+          "ok": true,
+          "actual": "Quantidade a produzir (Unidade (un))",
+          "expected": "Unidade (un)"
+        },
+        {
+          "label": "Quantidade exibida = quantidade do envelope",
+          "ok": true,
+          "actual": "1 Unidade (un)",
+          "expected": "1 Unidade (un)"
+        },
+        {
+          "label": "Medidas usadas pelo motor = medidas da configuração",
+          "ok": true,
+          "actual": "0,9 × 0,5 m · área 0,45 m²",
+          "expected": "0,9 × 0,5 m · área 0,45 m²"
+        },
+        {
+          "label": "Materiais (tela = API)",
+          "ok": true,
+          "actual": "156,06",
+          "expected": "156,06"
+        },
+        {
+          "label": "Tempo (tela = API)",
+          "ok": true,
+          "actual": "240,50",
+          "expected": "240,50"
+        },
+        {
+          "label": "Preparação (tela = API)",
+          "ok": true,
+          "actual": "60,00",
+          "expected": "60,00"
+        },
+        {
+          "label": "Terceirizado (tela = API)",
+          "ok": true,
+          "actual": "0,00",
+          "expected": "0,00"
+        },
+        {
+          "label": "Total (tela = API)",
+          "ok": true,
+          "actual": "456,56",
+          "expected": "456,56"
+        },
+        {
+          "label": "Custo unitário (tela = API)",
+          "ok": true,
+          "actual": "456,56",
+          "expected": "456,56"
+        },
+        {
+          "label": "Uma linha de etapa por etapa do envelope",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "Regras aplicadas na mesma quantidade do envelope",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Substituições na mesma quantidade do envelope",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Rodapé declara que nada foi gravado",
+          "ok": true,
+          "actual": "Calculado pelo servidor em 18/11/2026, 12:35. Nenhum valor desta prévia foi gravado na configuração.",
+          "expected": "contém “Nenhum valor desta prévia foi gravado”"
+        },
+        {
+          "label": "Ação de limpar resultado disponível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    "V5": {
+      "title": "Retorno ao catálogo pelo Cancelar, sem escrita e sem listagem paralela (T-HM-05)",
+      "calls": 6,
+      "extraWrites": 0,
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Ação Cancelar encontrada no formulário do rascunho",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Nenhum diálogo de alteração não salva foi aberto",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "Tela voltou para /catalogo",
+          "ok": true,
+          "actual": "/catalogo",
+          "expected": "/catalogo"
+        },
+        {
+          "label": "Grid do catálogo voltou a renderizar",
+          "ok": true,
+          "actual": 5,
+          "expected": "> 0"
+        },
+        {
+          "label": "Linha do item 5 continua presente",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Ação “Configurar item” preservada como entrada do fluxo",
+          "ok": true,
+          "actual": [
+            "Configurar item Adesivacao veicular completa (04.B)",
+            "Configurar item Cartao de visita 4/4 - impressao digital (04.B)",
+            "Configurar item Letreiro luminoso em LED (04.B)",
+            "Configurar item Placa ACM 3mm sob medida (04.B)"
+          ],
+          "expected": "contém “Configurar item Letreiro luminoso em LED (04.B)”"
+        },
+        {
+          "label": "Catálogo não ganhou coluna de configuração (R8)",
+          "ok": true,
+          "actual": [
+            "Item",
+            "Categoria",
+            "Modalidade",
+            "Unidade",
+            "Caracterí tica",
+            "Statu",
+            "Açõe"
+          ],
+          "expected": "sem coluna de configuração"
+        },
+        {
+          "label": "Nenhum link/atalho paralelo para configurações no catálogo",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Retorno não emitiu escrita de negócio",
+          "ok": true,
+          "actual": [],
+          "expected": 0
+        },
+        {
+          "label": "Ações “Configurar item” inalteradas após o retorno (uma por item)",
+          "ok": true,
+          "actual": 4,
+          "expected": "uma por item, sem duplicata"
+        },
+        {
+          "label": "Retorno só fez GETs",
+          "ok": true,
+          "actual": [
+            "GET /api/v1/catalog/items/permissions",
+            "GET /api/v1/commercial/configurations/permissions",
+            "GET /api/v1/catalog/items/permissions",
+            "GET /api/v1/commercial/configurations/permissions",
+            "GET /api/v1/catalog/items/options",
+            "GET /api/v1/catalog/items"
+          ],
+          "expected": "somente GET"
+        }
+      ]
+    },
+    "V6": {
+      "title": "Retomada do rascunho pela grade contextual, sem duplicar configuração (T-HM-05)",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Grade “Rascunhos deste item” renderizou na volta ao item",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Grade lista os pré-existentes + o rascunho criado (D-H4-01)",
+          "ok": true,
+          "actual": 5,
+          "expected": 5
+        },
+        {
+          "label": "Identificadores da grade são os esperados (`#id`)",
+          "ok": true,
+          "actual": [
+            "#15",
+            "#14",
+            "#13",
+            "#7",
+            "#6"
+          ],
+          "expected": [
+            "#15",
+            "#14",
+            "#13",
+            "#7",
+            "#6"
+          ]
+        },
+        {
+          "label": "Ordem da grade: mais recente primeiro (`created_at desc`, `id desc`)",
+          "ok": true,
+          "actual": "#15",
+          "expected": "#15"
+        },
+        {
+          "label": "Rascunho criado aparece com as medidas gravadas",
+          "ok": true,
+          "actual": {
+            "id": "#15",
+            "measures": "0,9000 × 0,5000 m"
+          },
+          "expected": "0,9000 × 0,5000 m"
+        },
+        {
+          "label": "Ação de abertura individual por rascunho (aria-label com o id)",
+          "ok": true,
+          "actual": [
+            "Abrir configuração #15",
+            "Abrir configuração #14",
+            "Abrir configuração #13",
+            "Abrir configuração #7",
+            "Abrir configuração #6"
+          ],
+          "expected": "Abrir configuração #15"
+        },
+        {
+          "label": "Abrir levou à rota do rascunho criado",
+          "ok": true,
+          "actual": "/configuracoes-comerciais/15",
+          "expected": "/configuracoes-comerciais/15"
+        },
+        {
+          "label": "Formulário hidratou o estado do servidor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Largura veio do banco (0,9 m)",
+          "ok": true,
+          "actual": "0.9",
+          "expected": 0.9
+        },
+        {
+          "label": "Altura veio do banco (0,5 m)",
+          "ok": true,
+          "actual": "0.5",
+          "expected": 0.5
+        },
+        {
+          "label": "Hidratação leu o recurso no servidor (GET /{id})",
+          "ok": true,
+          "actual": "200",
+          "expected": 200
+        },
+        {
+          "label": "Retomada não criou nem salvou nada",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Retomada só fez GETs",
+          "ok": true,
+          "actual": [
+            "GET /api/v1/auth/me",
+            "GET /api/v1/auth/me",
+            "GET /api/v1/me/modules",
+            "GET /api/v1/commercial/configurations/permissions",
+            "GET /api/v1/commercial/configurations/permissions",
+            "GET /api/v1/commercial/configurations/options",
+            "GET /api/v1/me/modules",
+            "GET /api/v1/commercial/configurations/options",
+            "GET /api/v1/commercial/configurations",
+            "GET /api/v1/commercial/configurations",
+            "GET /api/v1/commercial/configurations/permissions",
+            "GET /api/v1/commercial/configurations/permissions",
+            "GET /api/v1/commercial/configurations/options",
+            "GET /api/v1/commercial/configurations/options",
+            "GET /api/v1/commercial/configurations/15",
+            "GET /api/v1/commercial/configurations/15",
+            "GET /api/v1/commercial/cost-rules",
+            "GET /api/v1/technical-sheets/32/versions/37",
+            "GET /api/v1/technical-sheets/options",
+            "GET /api/v1/commercial/cost-rules",
+            "GET /api/v1/technical-sheets/32/versions/37",
+            "GET /api/v1/technical-sheets/options"
+          ],
+          "expected": "somente GET"
+        }
+      ]
+    },
+    "V7": {
+      "title": "T-HM-03 — sem bloqueio real no DEV: cenário não reproduzível sem mock",
+      "status": "SKIP",
+      "reason": "o motor devolveu prévia pronta: não há insumo de custo zero na versão pinada (D-2) para produzir `cost.blocked`",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "SKIP justificado: prévia pronta e nenhum insumo de custo zero na versão pinada",
+          "ok": true,
+          "actual": {
+            "ready": true,
+            "insumosCustoZero": 0
+          },
+          "expected": {
+            "ready": true,
+            "insumosCustoZero": 0
+          }
+        },
+        {
+          "label": "Nenhuma resposta foi forjada para exibir bloqueio",
+          "ok": true,
+          "actual": "nenhuma interceptação (Fetch/Network) usada",
+          "expected": "nenhuma"
+        },
+        {
+          "label": "Cobertura da exibição do bloqueio segue pendente no DEV",
+          "ok": true,
+          "actual": "pendência declarada no relatório",
+          "expected": "pendência declarada no relatório"
+        }
+      ]
+    },
+    "V8": {
+      "title": "Contenção: a rodada não alterou nada além do rascunho criado",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Prévia, retorno e retomada não alteraram nenhuma linha",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Delta desde o baseline é só de configurações e auditoria",
+          "ok": true,
+          "actual": [
+            "agregados.audit_log_id_max",
+            "agregados.quote_item_configurations_updated_at_max",
+            "linha.quote_item_configurations.15",
+            "totais.audit_log",
+            "totais.quote_item_configurations"
+          ],
+          "expected": "apenas linhas/totais de quote_item_configurations e audit_log"
+        },
+        {
+          "label": "Total de configurações = antes + 1",
+          "ok": true,
+          "actual": "10 → 11",
+          "expected": 11
+        },
+        {
+          "label": "Nenhuma configuração foi atualizada depois da criação",
+          "ok": true,
+          "actual": "2026-11-18 12:35:03",
+          "expected": "2026-11-18 12:35:03"
+        },
+        {
+          "label": "Nenhum snapshot de custo foi criado (§5.4 — prévia não persiste)",
+          "ok": true,
+          "actual": "ausente",
+          "expected": "ausente"
+        },
+        {
+          "label": "Nenhuma escolha foi gravada (item sem características)",
+          "ok": true,
+          "actual": "6",
+          "expected": "6"
+        },
+        {
+          "label": "Materiais e custo zero intactos",
+          "ok": true,
+          "actual": {
+            "soma": "243.3060",
+            "custoZero": "0"
+          },
+          "expected": {
+            "soma": "243.3060",
+            "custoZero": "0"
+          }
+        },
+        {
+          "label": "Rascunhos pré-existentes continuam byte a byte (D-H4-01)",
+          "ok": true,
+          "actual": [
+            "#6",
+            "#7",
+            "#13",
+            "#14"
+          ],
+          "expected": "linhas idênticas ao baseline"
+        },
+        {
+          "label": "Nenhuma escrita fora das três autorizadas",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Nenhum PUT, PATCH ou DELETE na rodada inteira",
+          "ok": true,
+          "actual": [
+            "POST"
+          ],
+          "expected": [
+            "POST"
+          ]
+        },
+        {
+          "label": "Exatamente 3 tipos de escrita: login, criação e prévia",
+          "ok": true,
+          "actual": [
+            "POST /api/v1/auth/login",
+            "POST /api/v1/commercial/configurations",
+            "POST /api/v1/commercial/configurations/15/preview"
+          ],
+          "expected": 3
+        },
+        {
+          "label": "Nenhuma resposta 5xx em toda a sessão",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Auditoria não registrou alteração/exclusão",
+          "ok": true,
+          "actual": [],
+          "expected": "nenhuma ação de alteração"
+        },
+        {
+          "label": "Auditoria registra no máximo a criação do rascunho",
+          "ok": true,
+          "actual": 0,
+          "expected": "0 ou 1"
+        }
+      ]
+    },
+    "V9": {
+      "title": "Síntese: fluxo Catálogo → rascunho → prévia → catálogo → retomada homologado",
+      "verdicts": [
+        {
+          "key": "V1",
+          "title": "Acesso pelo catálogo: item, ação “Configurar item” e navegação contextual (T-HM-01)",
+          "status": "PASS",
+          "passed": true,
+          "assertions": 21,
+          "failed": 0
+        },
+        {
+          "key": "V2",
+          "title": "Criação do rascunho pela tela: medidas, POST 201 e confirmação (T-HM-01)",
+          "status": "PASS",
+          "passed": true,
+          "assertions": 30,
+          "failed": 0
+        },
+        {
+          "key": "V3",
+          "title": "Rascunho persistido e devolvido pela API: contrato §5.5 e linha gravada",
+          "status": "PASS",
+          "passed": true,
+          "assertions": 22,
+          "failed": 0
+        },
+        {
+          "key": "V4",
+          "title": "Prévia de custo do rascunho: motor executado pela tela, sem escrita (T-HM-04)",
+          "status": 200,
+          "passed": true,
+          "assertions": 38,
+          "failed": 0
+        },
+        {
+          "key": "V5",
+          "title": "Retorno ao catálogo pelo Cancelar, sem escrita e sem listagem paralela (T-HM-05)",
+          "status": "PASS",
+          "passed": true,
+          "assertions": 11,
+          "failed": 0
+        },
+        {
+          "key": "V6",
+          "title": "Retomada do rascunho pela grade contextual, sem duplicar configuração (T-HM-05)",
+          "status": "PASS",
+          "passed": true,
+          "assertions": 13,
+          "failed": 0
+        },
+        {
+          "key": "V7",
+          "title": "T-HM-03 — sem bloqueio real no DEV: cenário não reproduzível sem mock",
+          "status": "SKIP",
+          "passed": true,
+          "assertions": 3,
+          "failed": 0
+        },
+        {
+          "key": "V8",
+          "title": "Contenção: a rodada não alterou nada além do rascunho criado",
+          "status": "PASS",
+          "passed": true,
+          "assertions": 14,
+          "failed": 0
+        }
+      ],
+      "totalAssertions": 152,
+      "totalPassed": 152,
+      "skipped": [
+        "V7"
+      ],
+      "passed": true,
+      "assertions": [
+        {
+          "label": "Todas as verificações V1…V8 aprovadas",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Exatamente uma criação de configuração na rodada",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "Seis capturas de tela gravadas",
+          "ok": true,
+          "actual": [
+            "01-catalogo-configurar.png",
+            "02-formulario-preenchido.png",
+            "03-rascunho-criado.png",
+            "04-previa-custo.png",
+            "05-catalogo-retorno.png",
+            "06-rascunho-retomado.png"
+          ],
+          "expected": 6
+        },
+        {
+          "label": "Nenhum erro de console fora do 422 esperado da prévia",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "Nenhuma resposta 5xx na sessão",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "Pelo menos uma verificação registrada como SKIP justificado",
+          "ok": true,
+          "actual": [
+            "V7"
+          ],
+          "expected": "V7 SKIP (sem bloqueio real no DEV) ou PASS (bloqueio real)"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "01-catalogo-configurar.png",
+    "02-formulario-preenchido.png",
+    "03-rascunho-criado.png",
+    "04-previa-custo.png",
+    "05-catalogo-retorno.png",
+    "06-rascunho-retomado.png"
+  ],
+  "totals": {
+    "verdicts": 9,
+    "assertions": 158,
+    "passed": 158
+  },
+  "result": "PASS"
+}

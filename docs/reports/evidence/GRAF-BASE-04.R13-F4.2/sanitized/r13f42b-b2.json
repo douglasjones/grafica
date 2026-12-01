@@ -1,0 +1,1562 @@
+{
+  "generatedAt": "2026-10-26T18:27:45.085Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "sheets": {
+    "S1": {
+      "title": "f31/v36 · placa ACM 3 mm · base 1 m²",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 302,7803",
+            "unit": "R$ 302,7803",
+            "setup": "R$ 40,00",
+            "setupStage": "R$ 40,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "quantity": "1 Metro quadrado (m²)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "302.7803",
+            "unit": "302.780292",
+            "materials": "206.6636",
+            "time": "56.1167",
+            "setup": "40.0000",
+            "setupStage": "40.0000",
+            "setupResource": "0.0000",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 605,5606",
+            "unit": "R$ 302,7803",
+            "setup": "R$ 80,00",
+            "setupStage": "R$ 80,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "quantity": "2 Metro quadrado (m²)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "605.5606",
+            "unit": "302.780292",
+            "materials": "413.3273",
+            "time": "112.2333",
+            "setup": "80.0000",
+            "setupStage": "80.0000",
+            "setupResource": "0.0000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ],
+      "apiErrorsSeen": []
+    },
+    "S2": {
+      "title": "f32/v37 · letreiro em LED · base 1 un",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 456,56",
+            "unit": "R$ 456,56",
+            "setup": "R$ 60,00",
+            "setupStage": "R$ 60,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "quantity": "1 Unidade (un)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "456.5600",
+            "unit": "456.560000",
+            "materials": "156.0600",
+            "time": "240.5000",
+            "setup": "60.0000",
+            "setupStage": "60.0000",
+            "setupResource": "0.0000",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 913,12",
+            "unit": "R$ 456,56",
+            "setup": "R$ 120,00",
+            "setupStage": "R$ 120,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "quantity": "2 Unidade (un)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "913.1200",
+            "unit": "456.560000",
+            "materials": "312.1200",
+            "time": "481.0000",
+            "setup": "120.0000",
+            "setupStage": "120.0000",
+            "setupResource": "0.0000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ],
+      "apiErrorsSeen": []
+    },
+    "S3": {
+      "title": "f33/v38 · adesivação veicular · base 1 un",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 580,6447",
+            "unit": "R$ 580,6447",
+            "setup": "R$ 35,00",
+            "setupStage": "R$ 35,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "quantity": "1 Unidade (un)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "580.6447",
+            "unit": "580.644667",
+            "materials": "273.0780",
+            "time": "272.5667",
+            "setup": "35.0000",
+            "setupStage": "35.0000",
+            "setupResource": "0.0000",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 1.161,2893",
+            "unit": "R$ 580,6447",
+            "setup": "R$ 70,00",
+            "setupStage": "R$ 70,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "quantity": "2 Unidade (un)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "1161.2893",
+            "unit": "580.644667",
+            "materials": "546.1560",
+            "time": "545.1333",
+            "setup": "70.0000",
+            "setupStage": "70.0000",
+            "setupResource": "0.0000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ],
+      "apiErrorsSeen": []
+    },
+    "S4": {
+      "title": "f30/v35 · cartão de visita · base 1 milheiro",
+      "cases": [
+        {
+          "quantity": "1",
+          "ui": {
+            "total": "R$ 123,4678",
+            "unit": "R$ 123,4678",
+            "setup": "R$ 35,00",
+            "setupStage": "R$ 35,00",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "quantity": "1 Milheiro",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "123.4678",
+            "unit": "123.467767",
+            "materials": "24.1741",
+            "time": "64.2937",
+            "setup": "35.0000",
+            "setupStage": "35.0000",
+            "setupResource": "0.0000",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2",
+          "ui": {
+            "total": "R$ 246,9355",
+            "unit": "R$ 123,4678",
+            "setup": "R$ 70,00",
+            "setupStage": "R$ 70,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "quantity": "2 Milheiro",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "246.9355",
+            "unit": "123.467767",
+            "materials": "48.3482",
+            "time": "128.5873",
+            "setup": "70.0000",
+            "setupStage": "70.0000",
+            "setupResource": "0.0000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ],
+      "apiErrorsSeen": []
+    },
+    "S5": {
+      "title": "f28/v32 · ficha 04.B · base 1.000 un",
+      "cases": [
+        {
+          "quantity": "1000",
+          "ui": {
+            "total": "R$ 73.596,3833",
+            "unit": "R$ 73,5964",
+            "setup": "R$ 25,50",
+            "setupStage": "R$ 25,50",
+            "setupResource": "R$ 0,00",
+            "batches": "1",
+            "quantity": "1.000 Unidade (un)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "73596.3833",
+            "unit": "73.596383",
+            "materials": "67061.3500",
+            "time": "6509.5333",
+            "setup": "25.5000",
+            "setupStage": "25.5000",
+            "setupResource": "0.0000",
+            "batches": 1
+          },
+          "synced": true
+        },
+        {
+          "quantity": "2000",
+          "ui": {
+            "total": "R$ 147.192,7667",
+            "unit": "R$ 73,5964",
+            "setup": "R$ 51,00",
+            "setupStage": "R$ 51,00",
+            "setupResource": "R$ 0,00",
+            "batches": "2",
+            "quantity": "2.000 Unidade (un)",
+            "errorCount": 0,
+            "errorText": null,
+            "blockers": 0
+          },
+          "api": {
+            "status": 200,
+            "total": "147192.7667",
+            "unit": "73.596383",
+            "materials": "134122.7000",
+            "time": "13019.0667",
+            "setup": "51.0000",
+            "setupStage": "51.0000",
+            "setupResource": "0.0000",
+            "batches": 2
+          },
+          "synced": true
+        }
+      ],
+      "apiErrorsSeen": []
+    }
+  },
+  "overview": [
+    {
+      "quantity": "1",
+      "uiTotal": "R$ 302,7803",
+      "apiTotal": "302.7803",
+      "uiSetup": "R$ 40,00",
+      "batches": "1"
+    },
+    {
+      "quantity": "2",
+      "uiTotal": "R$ 605,5606",
+      "apiTotal": "605.5606",
+      "uiSetup": "R$ 80,00",
+      "batches": "2"
+    },
+    {
+      "quantity": "1",
+      "uiTotal": "R$ 456,56",
+      "apiTotal": "456.5600",
+      "uiSetup": "R$ 60,00",
+      "batches": "1"
+    },
+    {
+      "quantity": "2",
+      "uiTotal": "R$ 913,12",
+      "apiTotal": "913.1200",
+      "uiSetup": "R$ 120,00",
+      "batches": "2"
+    },
+    {
+      "quantity": "1",
+      "uiTotal": "R$ 580,6447",
+      "apiTotal": "580.6447",
+      "uiSetup": "R$ 35,00",
+      "batches": "1"
+    },
+    {
+      "quantity": "2",
+      "uiTotal": "R$ 1.161,2893",
+      "apiTotal": "1161.2893",
+      "uiSetup": "R$ 70,00",
+      "batches": "2"
+    },
+    {
+      "quantity": "1",
+      "uiTotal": "R$ 123,4678",
+      "apiTotal": "123.4678",
+      "uiSetup": "R$ 35,00",
+      "batches": "1"
+    },
+    {
+      "quantity": "2",
+      "uiTotal": "R$ 246,9355",
+      "apiTotal": "246.9355",
+      "uiSetup": "R$ 70,00",
+      "batches": "2"
+    },
+    {
+      "quantity": "1000",
+      "uiTotal": "R$ 73.596,3833",
+      "apiTotal": "73596.3833",
+      "uiSetup": "R$ 25,50",
+      "batches": "1"
+    },
+    {
+      "quantity": "2000",
+      "uiTotal": "R$ 147.192,7667",
+      "apiTotal": "147192.7667",
+      "uiSetup": "R$ 51,00",
+      "batches": "2"
+    }
+  ],
+  "checks": {
+    "B2-LOGIN": {
+      "title": "Login real na aplicação",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "saiu de /login",
+          "ok": true,
+          "actual": "/meu-trabalho",
+          "expected": null
+        },
+        {
+          "label": "token da própria sessão disponível para GET",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    "S1-q1": {
+      "title": "f31/v36 · placa ACM 3 mm · base 1 m² · 1 — esperado 302.7803",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1 Metro quadrado (m²)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.7803"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.780292"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "40.0000",
+          "expected": "40.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "40.0000",
+          "expected": "40.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.7803"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "206.6636",
+          "expected": "206.6636"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "56.1167",
+          "expected": "56.1167"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "40.0000",
+          "expected": "40.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 1,
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.7803"
+        }
+      ]
+    },
+    "S1-q2": {
+      "title": "f31/v36 · placa ACM 3 mm · base 1 m² · 2 — esperado 605.5606",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2 Metro quadrado (m²)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "605.5606",
+          "expected": "605.5606"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "302.7803",
+          "expected": "302.780292"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "80.0000",
+          "expected": "80.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "80.0000",
+          "expected": "80.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "605.5606",
+          "expected": "605.5606"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "413.3273",
+          "expected": "413.3273"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "112.2333",
+          "expected": "112.2333"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "80.0000",
+          "expected": "80.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 2,
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "605.5606",
+          "expected": "605.5606"
+        }
+      ]
+    },
+    "S2-q1": {
+      "title": "f32/v37 · letreiro em LED · base 1 un · 1 — esperado 456.5600",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1 Unidade (un)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.560000"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "60.0000",
+          "expected": "60.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "60.0000",
+          "expected": "60.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "156.0600",
+          "expected": "156.0600"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "240.5000",
+          "expected": "240.5000"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "60.0000",
+          "expected": "60.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 1,
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        }
+      ]
+    },
+    "S2-q2": {
+      "title": "f32/v37 · letreiro em LED · base 1 un · 2 — esperado 913.1200",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2 Unidade (un)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "913.1200",
+          "expected": "913.1200"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.560000"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "120.0000",
+          "expected": "120.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "120.0000",
+          "expected": "120.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "913.1200",
+          "expected": "913.1200"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "312.1200",
+          "expected": "312.1200"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "481.0000",
+          "expected": "481.0000"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "120.0000",
+          "expected": "120.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 2,
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "913.1200",
+          "expected": "913.1200"
+        }
+      ]
+    },
+    "S3-q1": {
+      "title": "f33/v38 · adesivação veicular · base 1 un · 1 — esperado 580.6447",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1 Unidade (un)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.6447"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.644667"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.6447"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "273.0780",
+          "expected": "273.0780"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "272.5667",
+          "expected": "272.5667"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 1,
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.6447"
+        }
+      ]
+    },
+    "S3-q2": {
+      "title": "f33/v38 · adesivação veicular · base 1 un · 2 — esperado 1161.2893",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2 Unidade (un)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "1161.2893",
+          "expected": "1161.2893"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "580.6447",
+          "expected": "580.644667"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "1161.2893",
+          "expected": "1161.2893"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "546.1560",
+          "expected": "546.1560"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "545.1333",
+          "expected": "545.1333"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 2,
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "1161.2893",
+          "expected": "1161.2893"
+        }
+      ]
+    },
+    "S4-q1": {
+      "title": "f30/v35 · cartão de visita · base 1 milheiro · 1 — esperado 123.4678",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1 Milheiro",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.4678"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.467767"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.4678"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "24.1741",
+          "expected": "24.1741"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "64.2937",
+          "expected": "64.2937"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "35.0000",
+          "expected": "35.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 1,
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.4678"
+        }
+      ]
+    },
+    "S4-q2": {
+      "title": "f30/v35 · cartão de visita · base 1 milheiro · 2 — esperado 246.9355",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2 Milheiro",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "246.9355",
+          "expected": "246.9355"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "123.4678",
+          "expected": "123.467767"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "246.9355",
+          "expected": "246.9355"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "48.3482",
+          "expected": "48.3482"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "128.5873",
+          "expected": "128.5873"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "70.0000",
+          "expected": "70.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 2,
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "246.9355",
+          "expected": "246.9355"
+        }
+      ]
+    },
+    "S5-q1000": {
+      "title": "f28/v32 · ficha 04.B · base 1.000 un · 1000 — esperado 73596.3833",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "1.000 Unidade (un)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "73596.3833",
+          "expected": "73596.3833"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "73.5964",
+          "expected": "73.596383"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "25.5000",
+          "expected": "25.5000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "25.5000",
+          "expected": "25.5000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "73596.3833",
+          "expected": "73596.3833"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "67061.3500",
+          "expected": "67061.3500"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "6509.5333",
+          "expected": "6509.5333"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "25.5000",
+          "expected": "25.5000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 1,
+          "expected": "1"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "73596.3833",
+          "expected": "73596.3833"
+        }
+      ]
+    },
+    "S5-q2000": {
+      "title": "f28/v32 · ficha 04.B · base 1.000 un · 2000 — esperado 147192.7667",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "painel sincronizou na quantidade pedida",
+          "ok": true,
+          "actual": "2.000 Unidade (un)",
+          "expected": null
+        },
+        {
+          "label": "painel sem erro 422 de D-2",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "label": "painel sem lista de pendências",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "UI · custo total",
+          "ok": true,
+          "actual": "147192.7667",
+          "expected": "147192.7667"
+        },
+        {
+          "label": "UI · custo unitário",
+          "ok": true,
+          "actual": "73.5964",
+          "expected": "73.596383"
+        },
+        {
+          "label": "UI · preparação cobrada (etapa)",
+          "ok": true,
+          "actual": "51.0000",
+          "expected": "51.0000"
+        },
+        {
+          "label": "UI · preparação dos recursos (0,00 sem R1)",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "UI · preparação total",
+          "ok": true,
+          "actual": "51.0000",
+          "expected": "51.0000"
+        },
+        {
+          "label": "UI · lotes de preparação",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "API · 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "API · total",
+          "ok": true,
+          "actual": "147192.7667",
+          "expected": "147192.7667"
+        },
+        {
+          "label": "API · materiais",
+          "ok": true,
+          "actual": "134122.7000",
+          "expected": "134122.7000"
+        },
+        {
+          "label": "API · tempo de máquina",
+          "ok": true,
+          "actual": "13019.0667",
+          "expected": "13019.0667"
+        },
+        {
+          "label": "API · preparação da etapa",
+          "ok": true,
+          "actual": "51.0000",
+          "expected": "51.0000"
+        },
+        {
+          "label": "API · preparação dos recursos",
+          "ok": true,
+          "actual": "0.0000",
+          "expected": "0.0000"
+        },
+        {
+          "label": "API · lotes",
+          "ok": true,
+          "actual": 2,
+          "expected": "2"
+        },
+        {
+          "label": "UI e API concordam no total",
+          "ok": true,
+          "actual": "147192.7667",
+          "expected": "147192.7667"
+        }
+      ]
+    },
+    "B2-SINTESE": {
+      "title": "As 5 fichas 04.B saíram do 422 do D-2",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "cinco fichas medidas (10 cálculos: 1× e 2× o lote base)",
+          "ok": true,
+          "actual": 10,
+          "expected": 10
+        },
+        {
+          "label": "nenhum cálculo bloqueado por D-2",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "todos os GET /cost responderam 200",
+          "ok": true,
+          "actual": "200,200,200,200,200,200,200,200,200,200",
+          "expected": "200 x10"
+        },
+        {
+          "label": "preparação dos recursos ainda não cobra nada (R1 pendente)",
+          "ok": true,
+          "actual": "0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000",
+          "expected": "0,0000 em todos"
+        },
+        {
+          "label": "preparação dobra ao dobrar os lotes em todas as fichas",
+          "ok": true,
+          "actual": "40.0000→80.0000 60.0000→120.0000 35.0000→70.0000 35.0000→70.0000 25.5000→51.0000",
+          "expected": "cada ficha com o dobro"
+        }
+      ]
+    },
+    "B2-NAO-ESCRITA": {
+      "title": "B2 é somente leitura",
+      "passed": true,
+      "assertions": [
+        {
+          "label": "nenhum método não seguro fora do login",
+          "ok": true,
+          "actual": "",
+          "expected": null
+        },
+        {
+          "label": "erros de API inesperados",
+          "ok": true,
+          "actual": "",
+          "expected": 0
+        }
+      ]
+    }
+  },
+  "summary": {
+    "checks": 13,
+    "checksPassed": 13,
+    "assertions": 179,
+    "assertionsFailed": 0
+  },
+  "writes": [
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://localhost:8090/api/v1/auth/login",
+      "payload": "{\"email\":\"admin@gpros-grafica.test\",\"password\":\"***REDACTED***\",\"company_id\":1}",
+      "status": 200
+    }
+  ],
+  "apiErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "01-b2-s1-q1.png",
+    "02-b2-s1-q2.png",
+    "03-b2-s2-q1.png",
+    "04-b2-s2-q2.png",
+    "05-b2-s3-q1.png",
+    "06-b2-s3-q2.png",
+    "07-b2-s4-q1.png",
+    "08-b2-s4-q2.png",
+    "09-b2-s5-q1000.png",
+    "10-b2-s5-q2000.png"
+  ]
+}

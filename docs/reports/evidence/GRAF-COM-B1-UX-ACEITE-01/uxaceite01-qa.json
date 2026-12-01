@@ -1,0 +1,598 @@
+{
+  "generatedAt": "2026-11-18T13:45:08.529Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginPreenchimento": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24,
+      "tentativas": 1
+    },
+    "permissions": {
+      "view": true,
+      "create": true,
+      "update": true
+    },
+    "options": {
+      "status": 200,
+      "items": 4
+    },
+    "scan": [
+      {
+        "itemId": 6,
+        "status": 200,
+        "drafts": 0
+      },
+      {
+        "itemId": 3,
+        "status": 200,
+        "drafts": 6
+      },
+      {
+        "itemId": 5,
+        "status": 200,
+        "drafts": 2
+      },
+      {
+        "itemId": 4,
+        "status": 200,
+        "drafts": 0
+      }
+    ],
+    "apiRetries": [],
+    "tabela": {
+      "description": "Configurações salvas deste produto. Abra uma configuração para consultar ou continuar seu preenchimento.",
+      "headers": [
+        "Configuração",
+        "Criado em",
+        "Ficha técnica fixada",
+        "Medidas",
+        "Características",
+        "Ações"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "#12",
+            "18/11/2026 08:46",
+            "HML04B-DIG-407447 · v1",
+            "Medidas não informadas",
+            "1 preenchida",
+            "Abrir"
+          ],
+          "actions": [
+            {
+              "text": "Abrir",
+              "ariaLabel": "Abrir configuração #12",
+              "hasIcon": false,
+              "className": "btn btn-secondary btn-sm"
+            }
+          ]
+        },
+        {
+          "cells": [
+            "#11",
+            "18/11/2026 08:45",
+            "HML04B-DIG-407447 · v1",
+            "Medidas não informadas",
+            "1 preenchida",
+            "Abrir"
+          ],
+          "actions": [
+            {
+              "text": "Abrir",
+              "ariaLabel": "Abrir configuração #11",
+              "hasIcon": false,
+              "className": "btn btn-secondary btn-sm"
+            }
+          ]
+        },
+        {
+          "cells": [
+            "#10",
+            "18/11/2026 08:38",
+            "HML04B-DIG-407447 · v1",
+            "Medidas não informadas",
+            "1 preenchida",
+            "Abrir"
+          ],
+          "actions": [
+            {
+              "text": "Abrir",
+              "ariaLabel": "Abrir configuração #10",
+              "hasIcon": false,
+              "className": "btn btn-secondary btn-sm"
+            }
+          ]
+        },
+        {
+          "cells": [
+            "#9",
+            "18/11/2026 08:36",
+            "HML04B-DIG-407447 · v1",
+            "Medidas não informadas",
+            "1 preenchida",
+            "Abrir"
+          ],
+          "actions": [
+            {
+              "text": "Abrir",
+              "ariaLabel": "Abrir configuração #9",
+              "hasIcon": false,
+              "className": "btn btn-secondary btn-sm"
+            }
+          ]
+        },
+        {
+          "cells": [
+            "#8",
+            "18/11/2026 08:34",
+            "HML04B-DIG-407447 · v1",
+            "Medidas não informadas",
+            "1 preenchida",
+            "Abrir"
+          ],
+          "actions": [
+            {
+              "text": "Abrir",
+              "ariaLabel": "Abrir configuração #8",
+              "hasIcon": false,
+              "className": "btn btn-secondary btn-sm"
+            }
+          ]
+        },
+        {
+          "cells": [
+            "#1",
+            "17/11/2026 12:48",
+            "HML04B-DIG-407447 · v1",
+            "Medidas não informadas",
+            "1 preenchida",
+            "Abrir"
+          ],
+          "actions": [
+            {
+              "text": "Abrir",
+              "ariaLabel": "Abrir configuração #1",
+              "hasIcon": false,
+              "className": "btn btn-secondary btn-sm"
+            }
+          ]
+        }
+      ],
+      "iconOnlyButtons": 0
+    },
+    "detalhe": {
+      "pathname": "/configuracoes-comerciais/1",
+      "heading": "Configuração #1",
+      "hasSheet": true,
+      "hasMeasures": true,
+      "hasArea": true,
+      "hasCopiedFrom": false
+    },
+    "requisicoes": [
+      "GET 200 http://localhost:8090/login",
+      "GET 200 http://localhost:8090/images/logo_gppros_branco.svg",
+      "GET 200 http://localhost:8090/_next/static/chunks/styles_7830ef._.css",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_19036e.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_afb9db.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_839020._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_7d0625._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_d6ebdc._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "GET 200 https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "GET 200 http://localhost:8090/login?email=admin%40gpros-grafica.test&password=<redacted>",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "GET 200 http://localhost:8090/api/v1/health",
+      "GET 200 http://localhost:8090/api/v1/health",
+      "GET 304 http://localhost:8090/images/logo_gppros_branco.svg",
+      "GET 200 http://localhost:8090/_next/static/chunks/styles_7830ef._.css",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_19036e.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_afb9db.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_839020._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_7d0625._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_d6ebdc._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "GET 200 https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "GET 200 http://localhost:8090/api/v1/health",
+      "GET 200 http://localhost:8090/api/v1/health",
+      "POST 200 http://localhost:8090/api/v1/auth/login",
+      "GET 200 https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "GET 200 http://localhost:8090/api/v1/me/modules",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/meu-trabalho?_rsc=1xptw",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=6&status=draft&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=4&status=draft&per_page=100",
+      "GET 200 http://localhost:8090/configuracoes-comerciais/nova?item=3",
+      "GET 200 http://localhost:8090/_next/static/chunks/_3cc383._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_cf9d93._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/components_70160c._.css",
+      "GET 200 http://localhost:8090/images/logo_g_branco.png",
+      "GET 200 http://localhost:8090/images/logo-gpros.png",
+      "GET - http://localhost:8090/meu-trabalho?_rsc=1yg1v",
+      "GET 200 http://localhost:8090/_next/static/chunks/_3cc383._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_cf9d93._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "GET 200 https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "GET 304 http://localhost:8090/images/logo_g_branco.png",
+      "GET 304 http://localhost:8090/images/logo-gpros.png",
+      "GET 200 http://localhost:8090/_next/static/chunks/styles_7830ef._.css",
+      "GET 200 http://localhost:8090/_next/static/chunks/components_70160c._.css",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_19036e.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_afb9db.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_839020._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_7d0625._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_3cc383._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_cf9d93._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_031bcb._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_@heroicons_react_24_outline_esm_51c198._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_configuracoes-comerciais_nova_page_tsx_c514db._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/components_051e1a._.css",
+      "GET 200 https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "GET 200 https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "GET 200 https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "GET 200 http://localhost:8090/api/v1/auth/me",
+      "GET 200 http://localhost:8090/api/v1/auth/me",
+      "GET 200 http://localhost:8090/api/v1/me/modules",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_51c198._.js",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/me/modules",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "GET 200 data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "GET 200 http://localhost:8090/configuracoes-comerciais/1?_rsc=145p1",
+      "GET 200 http://localhost:8090/configuracoes-comerciais/1?_rsc=181xq",
+      "GET 200 http://localhost:8090/_next/static/chunks/_6a4a3b._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_configuracoes-comerciais_%5Bid%5D_page_tsx_ef064a._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_6a4a3b._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_configuracoes-comerciais_%5Bid%5D_page_tsx_ef064a._.js",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/1",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/1",
+      "GET 200 http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "GET 200 http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "GET 200 http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "GET 200 http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "GET 200 http://localhost:8090/configuracoes-comerciais/nova?item=3",
+      "GET 304 http://localhost:8090/images/logo_g_branco.png",
+      "GET 304 http://localhost:8090/images/logo-gpros.png",
+      "GET 200 http://localhost:8090/_next/static/chunks/styles_7830ef._.css",
+      "GET 200 http://localhost:8090/_next/static/chunks/components_70160c._.css",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_19036e.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_afb9db.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_839020._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_7d0625._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_3cc383._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_cf9d93._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_031bcb._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_@heroicons_react_24_outline_esm_51c198._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_configuracoes-comerciais_nova_page_tsx_c514db._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/components_051e1a._.css",
+      "GET 200 https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "GET 200 https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "GET 200 https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "GET 200 http://localhost:8090/api/v1/auth/me",
+      "GET 200 http://localhost:8090/api/v1/auth/me",
+      "GET 200 http://localhost:8090/api/v1/me/modules",
+      "GET 200 http://localhost:8090/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_51c198._.js",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/me/modules",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100",
+      "GET 200 data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "GET 200 http://localhost:8090/configuracoes-comerciais/12?_rsc=145p1",
+      "GET 200 http://localhost:8090/configuracoes-comerciais/12?_rsc=8xqea",
+      "GET 200 http://localhost:8090/_next/static/chunks/_6a4a3b._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_configuracoes-comerciais_%5Bid%5D_page_tsx_ef064a._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/_6a4a3b._.js",
+      "GET 200 http://localhost:8090/_next/static/chunks/app_(main)_configuracoes-comerciais_%5Bid%5D_page_tsx_ef064a._.js",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/permissions",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/options",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/12",
+      "GET 200 http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "GET 200 http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "GET 200 http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "GET 200 http://localhost:8090/api/v1/commercial/cost-rules?catalog_item_id=3&technical_sheet_version_id=35&per_page=100",
+      "GET - http://localhost:8090/api/v1/technical-sheets/30/versions/35",
+      "GET 200 http://localhost:8090/api/v1/technical-sheets/options?catalog_item_id=3",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations/12",
+      "GET 200 http://localhost:8090/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100"
+    ],
+    "apiErrors": []
+  },
+  "checks": [
+    {
+      "id": "V0.login-real",
+      "ok": true,
+      "detail": {
+        "pathnameAposLogin": "/login",
+        "hasToken": true,
+        "permissionsStatus": 200,
+        "camposDoLogin": {
+          "emailConfere": true,
+          "passwordLength": 24,
+          "tentativasDePreenchimento": 1
+        }
+      }
+    },
+    {
+      "id": "V0.expectativa-da-api",
+      "ok": true,
+      "detail": {
+        "itemId": 3,
+        "itemLabel": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)",
+        "drafts": [
+          12,
+          11,
+          10,
+          9,
+          8,
+          1
+        ],
+        "total": 6,
+        "itensVarridos": 4,
+        "errosDeVarredura": [],
+        "retentativas": []
+      }
+    },
+    {
+      "id": "V1.descricao-da-secao",
+      "ok": true,
+      "detail": {
+        "obtido": "Configurações salvas deste produto. Abra uma configuração para consultar ou continuar seu preenchimento.",
+        "esperado": "Configurações salvas deste produto. Abra uma configuração para consultar ou continuar seu preenchimento."
+      }
+    },
+    {
+      "id": "V2.colunas-preservadas",
+      "ok": true,
+      "detail": {
+        "obtido": [
+          "Configuração",
+          "Criado em",
+          "Ficha técnica fixada",
+          "Medidas",
+          "Características",
+          "Ações"
+        ],
+        "esperado": [
+          "Configuração",
+          "Criado em",
+          "Ficha técnica fixada",
+          "Medidas",
+          "Características",
+          "Ações"
+        ]
+      }
+    },
+    {
+      "id": "V3.ids-distintos",
+      "ok": true,
+      "detail": {
+        "obtido": [
+          "#12",
+          "#11",
+          "#10",
+          "#9",
+          "#8",
+          "#1"
+        ],
+        "esperado": [
+          "#12",
+          "#11",
+          "#10",
+          "#9",
+          "#8",
+          "#1"
+        ],
+        "distintos": true,
+        "linhas": 6,
+        "exemplos": [
+          {
+            "configuracao": "#12",
+            "criadoEm": "18/11/2026 08:46",
+            "ficha": "HML04B-DIG-407447 · v1",
+            "medidas": "Medidas não informadas",
+            "caracteristicas": "1 preenchida"
+          },
+          {
+            "configuracao": "#11",
+            "criadoEm": "18/11/2026 08:45",
+            "ficha": "HML04B-DIG-407447 · v1",
+            "medidas": "Medidas não informadas",
+            "caracteristicas": "1 preenchida"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V4.acao-textual-abrir",
+      "ok": true,
+      "detail": {
+        "acoes": [
+          {
+            "text": "Abrir",
+            "ariaLabel": "Abrir configuração #12",
+            "hasIcon": false,
+            "className": "btn btn-secondary btn-sm"
+          },
+          {
+            "text": "Abrir",
+            "ariaLabel": "Abrir configuração #11",
+            "hasIcon": false,
+            "className": "btn btn-secondary btn-sm"
+          },
+          {
+            "text": "Abrir",
+            "ariaLabel": "Abrir configuração #10",
+            "hasIcon": false,
+            "className": "btn btn-secondary btn-sm"
+          },
+          {
+            "text": "Abrir",
+            "ariaLabel": "Abrir configuração #9",
+            "hasIcon": false,
+            "className": "btn btn-secondary btn-sm"
+          },
+          {
+            "text": "Abrir",
+            "ariaLabel": "Abrir configuração #8",
+            "hasIcon": false,
+            "className": "btn btn-secondary btn-sm"
+          },
+          {
+            "text": "Abrir",
+            "ariaLabel": "Abrir configuração #1",
+            "hasIcon": false,
+            "className": "btn btn-secondary btn-sm"
+          }
+        ],
+        "iconOnlyButtons": 0
+      }
+    },
+    {
+      "id": "V5.abrir-leva-ao-id-correto",
+      "ok": true,
+      "detail": {
+        "linhaClicada": "#1",
+        "esperado": "/configuracoes-comerciais/1",
+        "obtido": "/configuracoes-comerciais/1"
+      }
+    },
+    {
+      "id": "V6.detalhe-titulo-configuracao",
+      "ok": true,
+      "detail": {
+        "heading": "Configuração #1",
+        "esperado": "Configuração #1",
+        "fichaTecnica": true,
+        "medidas": true,
+        "area": true
+      }
+    },
+    {
+      "id": "V7.sem-copiada-de",
+      "ok": true,
+      "detail": {
+        "nota": "Item 6 da SPEC: contrato sem identificador da configuração de origem — informação omitida."
+      }
+    },
+    {
+      "id": "V8.duas-linhas-duas-rotas",
+      "ok": true,
+      "detail": {
+        "primeiraAbertura": {
+          "linha": "#1",
+          "rota": "/configuracoes-comerciais/1"
+        },
+        "segundaAbertura": {
+          "linha": "#12",
+          "rota": "/configuracoes-comerciais/12"
+        },
+        "obtido": "/configuracoes-comerciais/12"
+      }
+    },
+    {
+      "id": "R1.nao-escreve-e-dados-preservados",
+      "ok": true,
+      "detail": {
+        "escritas": [],
+        "antes": [
+          12,
+          11,
+          10,
+          9,
+          8,
+          1
+        ],
+        "depois": [
+          12,
+          11,
+          10,
+          9,
+          8,
+          1
+        ],
+        "totalAntes": 6,
+        "totalDepois": 6
+      }
+    }
+  ],
+  "screenshots": [
+    "01-lista-rascunhos-configuracao.png",
+    "02-detalhe-titulo-configuracao.png",
+    "03-detalhe-outra-configuracao.png"
+  ],
+  "consoleErrors": [],
+  "notes": [
+    "Item usado na homologação: 3 (HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B))."
+  ],
+  "summary": {
+    "checks": 11,
+    "passed": 11,
+    "failed": []
+  }
+}

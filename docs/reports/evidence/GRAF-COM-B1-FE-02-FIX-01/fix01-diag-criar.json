@@ -1,0 +1,57 @@
+{
+  "writes": [],
+  "sectionBefore": {
+    "buttons": [
+      "Atualizar",
+      "Nova regra"
+    ],
+    "text": "Regras de custo Regras que o motor de custo aplica quando a configuração do item corresponde à condição. A avaliação segue a precedência (menor primeiro); desligar uma regra mantém o cadastro e suspende o efeito. Atualizar Nova regra Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · nenhuma regra cadastrada 0 registro(s) PRECEDÊNCIA CÓDIGO REGRA CONDIÇÃO EFEITO SITUAÇÃO AÇÕES Nenhuma regra de custo cadastrada para esta versão. Regras não são excluídas: inativar mantém o histórico. O cálculo e a prévia são do motor (ficha técnica) e não acontecem nesta tela."
+  },
+  "fill": {
+    "code": "FIX01-A",
+    "name": "Regra FIX-01 — preparação",
+    "precedence": "10",
+    "effectType": "set_run_time",
+    "targetStage": "",
+    "valueMinutes": "12.5"
+  },
+  "form": {
+    "code": "FIX01-A",
+    "name": "Regra FIX-01 — preparação",
+    "precedence": "10",
+    "effectType": "set_run_time",
+    "targetStage": "",
+    "valueMinutes": "12.5",
+    "errors": [],
+    "alert": ""
+  },
+  "afterSubmit": {
+    "code": "FIX01-A",
+    "name": "Regra FIX-01 — preparação",
+    "precedence": "10",
+    "effectType": "set_run_time",
+    "targetStage": "",
+    "valueMinutes": "12.5",
+    "errors": [
+      "Selecione a etapa alvo do efeito."
+    ],
+    "alert": "Revise os campos destacados antes de salvar."
+  },
+  "opened": true,
+  "stageValue": "",
+  "clicked": true,
+  "afterSubmitSectionText": "Regras de custo Regras que o motor de custo aplica quando a configuração do item corresponde à condição. A avaliação segue a precedência (menor primeiro); desligar uma regra mantém o cadastro e suspende o efeito. Atualizar Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · nenhuma regra cadastrada Nova regra de custo Condição decide quando a regra vale; efeito decide o que ela muda na composição. A regra é criada ativa. Nova Revise os campos destacados antes de salvar. Código Identificador curto e único na versão (até 40 caracteres). Nome Até 120 caracteres. Precedência Menor número é avaliado antes (1 a 65535). Observações Opcional, até 255 caracteres. Condição Tipo de condição Sempre Característica é a opção Característica está entre as opções Característica numérica entre Característica sim/não é Medida entre A regra vale para toda configuração desta",
+  "list": {
+    "status": 200,
+    "total": 0,
+    "codes": [],
+    "meta": {
+      "current_page": 1,
+      "per_page": 100,
+      "total": 0,
+      "last_page": 1,
+      "from": null,
+      "to": null
+    }
+  }
+}

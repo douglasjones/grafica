@@ -1,0 +1,88 @@
+[boot] connection=mysql host=gpros_grafica_tests_mysql database=gpros_grafica_tests
+[boot] migrations=103 — alvo confirmado
+App\Modules\Commercial\Models\CatalogItem::MODALITY_STANDARDIZED OK
+App\Modules\Commercial\Models\CatalogItem::UNIT_THOUSAND   OK
+App\Modules\Commercial\Models\CatalogItem::STATUS_ACTIVE   OK
+App\Modules\Commercial\Models\CatalogCategory::STATUS_ACTIVE OK
+App\Modules\Commercial\Models\CatalogItemAttribute::VALUE_TYPE_SINGLE_SELECT OK
+App\Modules\Commercial\Models\CatalogItemAttribute::VALUE_TYPE_TEXT OK
+App\Modules\Commercial\Models\CatalogItemAttribute::VALUE_TYPE_NUMBER OK
+App\Modules\Commercial\Models\CatalogItemAttribute::VALUE_TYPE_BOOLEAN OK
+App\Modules\Materials\Models\Material::UNIT_SHEET          OK
+App\Modules\Materials\Models\Material::TYPE_PAPER          OK
+App\Modules\Materials\Models\Material::STATUS_ACTIVE       OK
+App\Modules\Materials\Models\MaterialCategory::STATUS_ACTIVE OK
+App\Modules\ProductiveResources\Models\ProductiveResource::TYPE_LARGE_FORMAT OK
+App\Modules\ProductiveResources\Models\ProductiveResource::CAPACITY_UNIT_SQUARE_METERS OK
+App\Modules\ProductiveResources\Models\ProductiveResource::STATUS_ACTIVE OK
+App\Modules\ProductiveProcesses\Models\ProductiveProcess::STATUS_ACTIVE OK
+App\Modules\ProductiveProcesses\Models\ProductiveOperation::STATUS_ACTIVE OK
+App\Modules\TechnicalSheets\Models\TechnicalSheetVersion::STATUS_ACTIVE OK
+App\Modules\TechnicalSheets\Models\TechnicalSheetVersion::STATUS_DRAFT OK
+App\Modules\TechnicalSheets\Models\TechnicalSheetStageMaterial::CONSUMPTION_MODE_PER_UNIT OK
+App\Modules\Commercial\Support\CostRuleVocabulary::CONDITION_ATTRIBUTE_OPTION_IS OK
+App\Modules\Commercial\Support\CostRuleVocabulary::EFFECT_REPLACE_MATERIAL OK
+App\Modules\Commercial\Models\QuoteItemConfiguration::STATUS_DRAFT OK
+App\Modules\Commercial\Models\QuoteItemConfiguration::STATUS_READY OK
+App\Modules\Commercial\Models\QuoteItemConfiguration::STATUS_ARCHIVED OK
+TechnicalSheetService::create(4 params)                    OK — int $companyId, array $data, ?int $userId, Illuminate\Http\Request $request
+tabela quote_item_configurations (13 colunas)              OK
+  quote_item_configurations.company_id                     OK
+  quote_item_configurations.catalog_item_id                OK
+  quote_item_configurations.technical_sheet_version_id     OK
+  quote_item_configurations.status                         OK
+  quote_item_configurations.width_m                        OK
+  quote_item_configurations.height_m                       OK
+  quote_item_configurations.linked_to_quote_item           OK
+  quote_item_configurations.archived_at                    OK
+  quote_item_configurations.created_by                     OK
+  quote_item_configurations.updated_by                     OK
+tabela quote_item_configuration_choices (10 colunas)       OK
+  quote_item_configuration_choices.company_id              OK
+  quote_item_configuration_choices.quote_item_configuration_id OK
+  quote_item_configuration_choices.catalog_item_attribute_id OK
+  quote_item_configuration_choices.catalog_attribute_option_id OK
+  quote_item_configuration_choices.value_text              OK
+  quote_item_configuration_choices.value_number            OK
+  quote_item_configuration_choices.value_boolean           OK
+tabela item_cost_effect_rules (35 colunas)                 OK
+  item_cost_effect_rules.company_id                        OK
+  item_cost_effect_rules.catalog_item_id                   OK
+  item_cost_effect_rules.technical_sheet_version_id        OK
+  item_cost_effect_rules.code                              OK
+  item_cost_effect_rules.name                              OK
+  item_cost_effect_rules.is_active                         OK
+  item_cost_effect_rules.precedence                        OK
+  item_cost_effect_rules.condition_type                    OK
+  item_cost_effect_rules.catalog_item_attribute_id         OK
+  item_cost_effect_rules.compare_option_id                 OK
+  item_cost_effect_rules.effect_type                       OK
+  item_cost_effect_rules.target_material_link_id           OK
+  item_cost_effect_rules.value_material_id                 OK
+tabela technical_sheet_versions (21 colunas)               OK
+  technical_sheet_versions.company_id                      OK
+  technical_sheet_versions.technical_sheet_id              OK
+  technical_sheet_versions.version                         OK
+  technical_sheet_versions.status                          OK
+  technical_sheet_versions.active_guard                    OK
+  technical_sheet_versions.draft_guard                     OK
+  technical_sheet_versions.base_quantity                   OK
+  technical_sheet_versions.commercial_unit_factor          OK
+  technical_sheet_versions.effective_from                  OK
+  technical_sheet_versions.activated_at                    OK
+  technical_sheet_versions.activated_by                    OK
+plans cadastrados                                          OK — total=2
+funcionalidades commercial.*                               OK — commercial.catalog, commercial.categories, commercial.configurations, commercial.cost_rules, commercial.customers
+module_permission middleware registrado                    OK — App\Http\Middleware\EnsureModulePermission
+
+[rotas commercial]
+GET api/v1/commercial/configurations  [module.permission:commercial.configurations,view]
+GET api/v1/commercial/configurations/options  [module.permission:commercial.configurations,view]
+GET api/v1/commercial/configurations/permissions  [module.permission:commercial.configurations,view]
+GET api/v1/commercial/configurations/{id}  [module.permission:commercial.configurations,view]
+POST api/v1/commercial/configurations  [module.permission:commercial.configurations,create]
+POST api/v1/commercial/configurations/{id}/copy  [module.permission:commercial.configurations,create]
+POST api/v1/commercial/configurations/{id}/preview  [module.permission:commercial.configurations,update]
+PUT api/v1/commercial/configurations/{id}  [module.permission:commercial.configurations,update]
+
+[preflight] falhas=0

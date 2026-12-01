@@ -1,0 +1,1307 @@
+{
+  "generatedAt": "2026-11-17T19:46:20.943Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "interception": false,
+  "steps": {
+    "cenario": {
+      "configurationId": 1,
+      "itemId": 3,
+      "versionId": 35,
+      "baselineTotal": 0
+    },
+    "secao": {
+      "heading": "Regras de custo",
+      "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · nenhuma regra cadastrada",
+      "rows": [
+        "Nenhuma regra de custo cadastrada para esta versão."
+      ],
+      "rowCount": 1,
+      "hasCreateButton": true,
+      "accessDenied": false,
+      "writeDenied": false,
+      "contextError": "",
+      "listError": ""
+    },
+    "criar": {
+      "createWrites": [
+        {
+          "step": "criar",
+          "method": "POST",
+          "url": "http://localhost:8090/api/v1/commercial/cost-rules",
+          "postData": "{\"catalog_item_id\":3,\"technical_sheet_version_id\":35,\"code\":\"FIX01-A\",\"name\":\"Regra FIX-01 — preparação\",\"notes\":null,\"condition_type\":\"always\",\"catalog_item_attribute_id\":null,\"compare_option_id\":null,\"compare_number_min\":null,\"compare_number_max\":null,\"compare_boolean\":null,\"measure_field\":null,\"effect_type\":\"set_run_time\",\"target_stage_id\":28,\"target_material_link_id\":null,\"stage_key\":null,\"value_material_id\":null,\"value_resource_id\":null,\"consumption_source\":null,\"value_quantity\":null,\"value_unit\":null,\"factor_material_unit\":null,\"factor_base_unit\":null,\"value_minutes\":\"12.5\",\"quantity\":null,\"is_primary\":null,\"effect_payload\":null,\"precedence\":10,\"option_ids\":[]}",
+          "status": 201
+        }
+      ],
+      "createdRule": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação",
+        "notes": null,
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "12.5000",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:40-03:00"
+      },
+      "stageId": "28",
+      "rows": [
+        "10 FIX01-A Regra FIX-01 — preparação Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 12,5 min Ativa"
+      ],
+      "total": 1
+    },
+    "editar": {
+      "editWrites": [
+        {
+          "step": "editar",
+          "method": "PUT",
+          "url": "http://localhost:8090/api/v1/commercial/cost-rules/8",
+          "postData": "{\"catalog_item_id\":3,\"technical_sheet_version_id\":35,\"code\":\"FIX01-A\",\"name\":\"Regra FIX-01 — preparação (revisada)\",\"notes\":\"Revisada na homologação FIX-01\",\"condition_type\":\"always\",\"catalog_item_attribute_id\":null,\"compare_option_id\":null,\"compare_number_min\":null,\"compare_number_max\":null,\"compare_boolean\":null,\"measure_field\":null,\"effect_type\":\"set_run_time\",\"target_stage_id\":28,\"target_material_link_id\":null,\"stage_key\":null,\"value_material_id\":null,\"value_resource_id\":null,\"consumption_source\":null,\"value_quantity\":null,\"value_unit\":null,\"factor_material_unit\":null,\"factor_base_unit\":null,\"value_minutes\":\"18.75\",\"quantity\":null,\"is_primary\":null,\"effect_payload\":null,\"precedence\":10,\"option_ids\":[]}",
+          "status": 200
+        }
+      ],
+      "editedRule": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação (revisada)",
+        "notes": "Revisada na homologação FIX-01",
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "18.7500",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:44-03:00"
+      },
+      "rows": [
+        "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Ativa"
+      ],
+      "hydratedForm": {
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação",
+        "notes": "",
+        "precedence": "10",
+        "conditionType": "always",
+        "effectType": "set_run_time",
+        "targetStage": "28",
+        "valueMinutes": "12.5000",
+        "measureField": null,
+        "compareMin": null,
+        "compareMax": null,
+        "submitLabel": "Salvar regra",
+        "formErrors": [],
+        "alert": ""
+      }
+    },
+    "status": {
+      "statusWrites": [
+        {
+          "step": "status",
+          "method": "PATCH",
+          "url": "http://localhost:8090/api/v1/commercial/cost-rules/8/status",
+          "postData": "{\"is_active\":false}",
+          "status": 200
+        },
+        {
+          "step": "status",
+          "method": "PATCH",
+          "url": "http://localhost:8090/api/v1/commercial/cost-rules/8/status",
+          "postData": "{\"is_active\":true}",
+          "status": 200
+        }
+      ],
+      "inactiveRule": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação (revisada)",
+        "notes": "Revisada na homologação FIX-01",
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "18.7500",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": false,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:45-03:00"
+      },
+      "activeRule": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação (revisada)",
+        "notes": "Revisada na homologação FIX-01",
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "18.7500",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:47-03:00"
+      }
+    },
+    "criarSegunda": {
+      "secondWrites": [
+        {
+          "step": "criar-b",
+          "method": "POST",
+          "url": "http://localhost:8090/api/v1/commercial/cost-rules",
+          "postData": "{\"catalog_item_id\":3,\"technical_sheet_version_id\":35,\"code\":\"FIX01-B\",\"name\":\"Regra FIX-01 — área pequena\",\"notes\":null,\"condition_type\":\"measure_between\",\"catalog_item_attribute_id\":null,\"compare_option_id\":null,\"compare_number_min\":\"0.5\",\"compare_number_max\":\"2\",\"compare_boolean\":null,\"measure_field\":\"area_m2\",\"effect_type\":\"set_setup_time\",\"target_stage_id\":28,\"target_material_link_id\":null,\"stage_key\":null,\"value_material_id\":null,\"value_resource_id\":null,\"consumption_source\":null,\"value_quantity\":null,\"value_unit\":null,\"factor_material_unit\":null,\"factor_base_unit\":null,\"value_minutes\":\"8\",\"quantity\":null,\"is_primary\":null,\"effect_payload\":null,\"precedence\":20,\"option_ids\":[]}",
+          "status": 201
+        }
+      ],
+      "ruleB": {
+        "id": 9,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-B",
+        "name": "Regra FIX-01 — área pequena",
+        "notes": null,
+        "condition_type": "measure_between",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": "0.5000",
+        "compare_number_max": "2.0000",
+        "compare_boolean": null,
+        "measure_field": "area_m2",
+        "options": [],
+        "effect_type": "set_setup_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "8.0000",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 20,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:51-03:00",
+        "updated_at": "2026-11-17T16:46:51-03:00"
+      },
+      "rows": [
+        "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Ativa",
+        "20 FIX01-B Regra FIX-01 — área pequena Área (m²) entre 0,5 e 2 Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 8 min Ativa"
+      ]
+    },
+    "sondas": {
+      "duplicateCode": {
+        "status": 422,
+        "code": "configuration.rule_code_duplicated",
+        "message": "Já existe regra com este código nesta versão do item.",
+        "errorKeys": [
+          "code"
+        ]
+      },
+      "duplicatePrecedence": {
+        "status": 422,
+        "code": "configuration.rule_precedence_duplicated",
+        "message": "Já existe regra com a precedência 10.",
+        "errorKeys": [
+          "precedence"
+        ]
+      },
+      "foreignCompany": {
+        "status": 422,
+        "code": null,
+        "message": "A empresa vem do contexto da requisição e não pode ser informada no corpo.",
+        "errorKeys": [
+          "company_id"
+        ]
+      },
+      "stateInPayload": {
+        "status": 422,
+        "code": null,
+        "message": "O estado da regra é alterado pela rota de status e não pode ser informado neste cadastro.",
+        "errorKeys": [
+          "is_active"
+        ]
+      },
+      "unknownKey": {
+        "status": 422,
+        "code": null,
+        "message": "O campo status não é aceito no cadastro de regra de custo.",
+        "errorKeys": [
+          "status"
+        ]
+      },
+      "missingRule": {
+        "status": 404,
+        "code": "configuration.rule_not_found",
+        "message": "Regra de custo não encontrada.",
+        "errorKeys": [
+          "id"
+        ]
+      },
+      "missingStatus": {
+        "status": 404,
+        "code": "configuration.rule_not_found",
+        "message": "Regra de custo não encontrada.",
+        "errorKeys": [
+          "id"
+        ]
+      },
+      "perPageOverLimit": {
+        "status": 422,
+        "code": null,
+        "message": "O limite por página é de 100 registros.",
+        "errorKeys": [
+          "per_page"
+        ]
+      },
+      "codesAfterProbes": [
+        "FIX01-A",
+        "FIX01-B"
+      ]
+    },
+    "final": {
+      "codes": [
+        "FIX01-A",
+        "FIX01-B"
+      ],
+      "rows": [
+        "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Ativa",
+        "20 FIX01-B Regra FIX-01 — área pequena Área (m²) entre 0,5 e 2 Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 8 min Ativa"
+      ],
+      "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · 2 regra(s), 2 ativa(s)",
+      "ids": [
+        8,
+        9
+      ],
+      "createdInThisRun": [
+        8,
+        9
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "V0.login-real-na-tela",
+      "ok": true,
+      "detail": {
+        "settledPathname": "/meu-trabalho",
+        "pathname": "/meu-trabalho",
+        "hasToken": true
+      }
+    },
+    {
+      "id": "V1.configuracao-real-carregada",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "itemId": 3,
+        "versionId": 35,
+        "itemCode": "HML04B-DIG"
+      }
+    },
+    {
+      "id": "V1.linha-de-base-sem-regras",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "total": 0
+      }
+    },
+    {
+      "id": "V2.secao-renderizada",
+      "ok": true,
+      "detail": {
+        "heading": "Regras de custo"
+      }
+    },
+    {
+      "id": "V2.escopo-fixa-a-versao-da-configuracao",
+      "ok": true,
+      "detail": {
+        "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · nenhuma regra cadastrada"
+      }
+    },
+    {
+      "id": "V2.sem-erro-de-acesso-ou-contexto",
+      "ok": true,
+      "detail": {
+        "accessDenied": false,
+        "writeDenied": false,
+        "contextError": "",
+        "listError": ""
+      }
+    },
+    {
+      "id": "V2.botao-de-criacao-disponivel",
+      "ok": true,
+      "detail": {
+        "createButtonSeen": true,
+        "hasCreateButton": true
+      }
+    },
+    {
+      "id": "V3.formulario-de-criacao-aberto",
+      "ok": true,
+      "detail": {
+        "code": "",
+        "name": "",
+        "notes": "",
+        "precedence": "1",
+        "conditionType": "always",
+        "effectType": "",
+        "targetStage": null,
+        "valueMinutes": null,
+        "measureField": null,
+        "compareMin": null,
+        "compareMax": null,
+        "submitLabel": "Criar regra",
+        "formErrors": [],
+        "alert": ""
+      }
+    },
+    {
+      "id": "V3.etapas-da-versao-disponiveis",
+      "ok": true,
+      "detail": {
+        "stages": [
+          {
+            "value": "28",
+            "label": "1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3.campos-preenchidos-no-formulario",
+      "ok": true,
+      "detail": {
+        "filledForm": {
+          "code": "FIX01-A",
+          "name": "Regra FIX-01 — preparação",
+          "notes": "",
+          "precedence": "10",
+          "conditionType": "always",
+          "effectType": "set_run_time",
+          "targetStage": "28",
+          "valueMinutes": "12.5",
+          "measureField": null,
+          "compareMin": null,
+          "compareMax": null,
+          "submitLabel": "Criar regra",
+          "formErrors": [],
+          "alert": ""
+        },
+        "stages": [
+          {
+            "value": "28",
+            "label": "1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3.post-real-201",
+      "ok": true,
+      "detail": {
+        "createWrites": [
+          {
+            "step": "criar",
+            "method": "POST",
+            "url": "http://localhost:8090/api/v1/commercial/cost-rules",
+            "postData": "{\"catalog_item_id\":3,\"technical_sheet_version_id\":35,\"code\":\"FIX01-A\",\"name\":\"Regra FIX-01 — preparação\",\"notes\":null,\"condition_type\":\"always\",\"catalog_item_attribute_id\":null,\"compare_option_id\":null,\"compare_number_min\":null,\"compare_number_max\":null,\"compare_boolean\":null,\"measure_field\":null,\"effect_type\":\"set_run_time\",\"target_stage_id\":28,\"target_material_link_id\":null,\"stage_key\":null,\"value_material_id\":null,\"value_resource_id\":null,\"consumption_source\":null,\"value_quantity\":null,\"value_unit\":null,\"factor_material_unit\":null,\"factor_base_unit\":null,\"value_minutes\":\"12.5\",\"quantity\":null,\"is_primary\":null,\"effect_payload\":null,\"precedence\":10,\"option_ids\":[]}",
+            "status": 201
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3.formulario-fechou-apos-salvar",
+      "ok": true
+    },
+    {
+      "id": "V4.regra-na-grade-da-tela",
+      "ok": true,
+      "detail": {
+        "row": "10 FIX01-A Regra FIX-01 — preparação Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 12,5 min Ativa",
+        "rows": [
+          "10 FIX01-A Regra FIX-01 — preparação Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 12,5 min Ativa"
+        ]
+      }
+    },
+    {
+      "id": "V4.persistida-na-api",
+      "ok": true,
+      "detail": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação",
+        "notes": null,
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "12.5000",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:40-03:00"
+      }
+    },
+    {
+      "id": "V4.escopo-atualizado-na-tela",
+      "ok": true,
+      "detail": {
+        "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · 1 regra(s), 1 ativa(s)"
+      }
+    },
+    {
+      "id": "V5.formulario-de-edicao-hidratado",
+      "ok": true,
+      "detail": {
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação",
+        "notes": "",
+        "precedence": "10",
+        "conditionType": "always",
+        "effectType": "set_run_time",
+        "targetStage": "28",
+        "valueMinutes": "12.5000",
+        "measureField": null,
+        "compareMin": null,
+        "compareMax": null,
+        "submitLabel": "Salvar regra",
+        "formErrors": [],
+        "alert": ""
+      }
+    },
+    {
+      "id": "V5.put-real-200",
+      "ok": true,
+      "detail": {
+        "editWrites": [
+          {
+            "step": "editar",
+            "method": "PUT",
+            "url": "http://localhost:8090/api/v1/commercial/cost-rules/8",
+            "postData": "{\"catalog_item_id\":3,\"technical_sheet_version_id\":35,\"code\":\"FIX01-A\",\"name\":\"Regra FIX-01 — preparação (revisada)\",\"notes\":\"Revisada na homologação FIX-01\",\"condition_type\":\"always\",\"catalog_item_attribute_id\":null,\"compare_option_id\":null,\"compare_number_min\":null,\"compare_number_max\":null,\"compare_boolean\":null,\"measure_field\":null,\"effect_type\":\"set_run_time\",\"target_stage_id\":28,\"target_material_link_id\":null,\"stage_key\":null,\"value_material_id\":null,\"value_resource_id\":null,\"consumption_source\":null,\"value_quantity\":null,\"value_unit\":null,\"factor_material_unit\":null,\"factor_base_unit\":null,\"value_minutes\":\"18.75\",\"quantity\":null,\"is_primary\":null,\"effect_payload\":null,\"precedence\":10,\"option_ids\":[]}",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "V5.formulario-fechou-apos-salvar",
+      "ok": true
+    },
+    {
+      "id": "V5.alteracao-persistida-na-api",
+      "ok": true,
+      "detail": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação (revisada)",
+        "notes": "Revisada na homologação FIX-01",
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "18.7500",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:44-03:00"
+      }
+    },
+    {
+      "id": "V5.alteracao-visivel-na-grade",
+      "ok": true,
+      "detail": {
+        "row": "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Ativa"
+      }
+    },
+    {
+      "id": "V5.sem-duplicacao-de-linha",
+      "ok": true,
+      "detail": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "V6.inativar-pela-tela",
+      "ok": true,
+      "detail": {
+        "rows": [
+          "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Inativa"
+        ]
+      }
+    },
+    {
+      "id": "V6.patch-real-200",
+      "ok": true,
+      "detail": {
+        "deactivateWrites": [
+          {
+            "step": "status",
+            "method": "PATCH",
+            "url": "http://localhost:8090/api/v1/commercial/cost-rules/8/status",
+            "postData": "{\"is_active\":false}",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "V6.estado-persistido-inativa",
+      "ok": true,
+      "detail": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação (revisada)",
+        "notes": "Revisada na homologação FIX-01",
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "18.7500",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": false,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:45-03:00"
+      }
+    },
+    {
+      "id": "V6.escopo-conta-a-inativa",
+      "ok": true,
+      "detail": {
+        "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · 1 regra(s), 0 ativa(s)"
+      }
+    },
+    {
+      "id": "V6.reativar-pela-tela",
+      "ok": true,
+      "detail": {
+        "rows": [
+          "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Ativa"
+        ]
+      }
+    },
+    {
+      "id": "V6.estado-persistido-ativa",
+      "ok": true,
+      "detail": {
+        "id": 8,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-A",
+        "name": "Regra FIX-01 — preparação (revisada)",
+        "notes": "Revisada na homologação FIX-01",
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_run_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "18.7500",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 10,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:40-03:00",
+        "updated_at": "2026-11-17T16:46:47-03:00"
+      }
+    },
+    {
+      "id": "V6.patch-de-status-e-idempotente-no-uso",
+      "ok": true,
+      "detail": {
+        "statusWrites": [
+          {
+            "step": "status",
+            "method": "PATCH",
+            "url": "http://localhost:8090/api/v1/commercial/cost-rules/8/status",
+            "postData": "{\"is_active\":false}",
+            "status": 200
+          },
+          {
+            "step": "status",
+            "method": "PATCH",
+            "url": "http://localhost:8090/api/v1/commercial/cost-rules/8/status",
+            "postData": "{\"is_active\":true}",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "V7.campos-de-medida-disponiveis",
+      "ok": true,
+      "detail": {
+        "code": "FIX01-B",
+        "name": "Regra FIX-01 — área pequena",
+        "notes": "",
+        "precedence": "20",
+        "conditionType": "measure_between",
+        "effectType": "set_setup_time",
+        "targetStage": "28",
+        "valueMinutes": "8",
+        "measureField": "area_m2",
+        "compareMin": "0.5",
+        "compareMax": "2",
+        "submitLabel": "Criar regra",
+        "formErrors": [],
+        "alert": ""
+      }
+    },
+    {
+      "id": "V7.post-real-201-da-segunda-regra",
+      "ok": true,
+      "detail": {
+        "secondWrites": [
+          {
+            "step": "criar-b",
+            "method": "POST",
+            "url": "http://localhost:8090/api/v1/commercial/cost-rules",
+            "postData": "{\"catalog_item_id\":3,\"technical_sheet_version_id\":35,\"code\":\"FIX01-B\",\"name\":\"Regra FIX-01 — área pequena\",\"notes\":null,\"condition_type\":\"measure_between\",\"catalog_item_attribute_id\":null,\"compare_option_id\":null,\"compare_number_min\":\"0.5\",\"compare_number_max\":\"2\",\"compare_boolean\":null,\"measure_field\":\"area_m2\",\"effect_type\":\"set_setup_time\",\"target_stage_id\":28,\"target_material_link_id\":null,\"stage_key\":null,\"value_material_id\":null,\"value_resource_id\":null,\"consumption_source\":null,\"value_quantity\":null,\"value_unit\":null,\"factor_material_unit\":null,\"factor_base_unit\":null,\"value_minutes\":\"8\",\"quantity\":null,\"is_primary\":null,\"effect_payload\":null,\"precedence\":20,\"option_ids\":[]}",
+            "status": 201
+          }
+        ]
+      }
+    },
+    {
+      "id": "V7.condicao-de-medida-persistida",
+      "ok": true,
+      "detail": {
+        "id": 9,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "FIX01-B",
+        "name": "Regra FIX-01 — área pequena",
+        "notes": null,
+        "condition_type": "measure_between",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": "0.5000",
+        "compare_number_max": "2.0000",
+        "compare_boolean": null,
+        "measure_field": "area_m2",
+        "options": [],
+        "effect_type": "set_setup_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "8.0000",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 20,
+        "is_active": true,
+        "created_at": "2026-11-17T16:46:51-03:00",
+        "updated_at": "2026-11-17T16:46:51-03:00"
+      }
+    },
+    {
+      "id": "V7.grade-com-duas-regras-em-precedencia",
+      "ok": true,
+      "detail": {
+        "rows": [
+          "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Ativa",
+          "20 FIX01-B Regra FIX-01 — área pequena Área (m²) entre 0,5 e 2 Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 8 min Ativa"
+        ]
+      }
+    },
+    {
+      "id": "V7.escopo-com-duas-ativas",
+      "ok": true,
+      "detail": {
+        "scope": "Versão da ficha técnica: v1 (#35) · Cartao de visita 4/4 - impressao digital (04.B) · 2 regra(s), 2 ativa(s)"
+      }
+    },
+    {
+      "id": "V8.codigo-duplicado-422",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": "configuration.rule_code_duplicated",
+        "message": "Já existe regra com este código nesta versão do item.",
+        "errorKeys": [
+          "code"
+        ]
+      }
+    },
+    {
+      "id": "V8.precedencia-duplicada-422",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": "configuration.rule_precedence_duplicated",
+        "message": "Já existe regra com a precedência 10.",
+        "errorKeys": [
+          "precedence"
+        ]
+      }
+    },
+    {
+      "id": "V8.company-id-no-corpo-422",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": null,
+        "message": "A empresa vem do contexto da requisição e não pode ser informada no corpo.",
+        "errorKeys": [
+          "company_id"
+        ]
+      }
+    },
+    {
+      "id": "V8.is-active-no-corpo-422",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": null,
+        "message": "O estado da regra é alterado pela rota de status e não pode ser informado neste cadastro.",
+        "errorKeys": [
+          "is_active"
+        ]
+      }
+    },
+    {
+      "id": "V8.chave-desconhecida-422",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": null,
+        "message": "O campo status não é aceito no cadastro de regra de custo.",
+        "errorKeys": [
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "V8.put-de-regra-inexistente-404",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "code": "configuration.rule_not_found",
+        "message": "Regra de custo não encontrada.",
+        "errorKeys": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": "V8.patch-de-regra-inexistente-404",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "code": "configuration.rule_not_found",
+        "message": "Regra de custo não encontrada.",
+        "errorKeys": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": "V8.per-page-acima-do-teto-422",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": null,
+        "message": "O limite por página é de 100 registros.",
+        "errorKeys": [
+          "per_page"
+        ]
+      }
+    },
+    {
+      "id": "V8.company-id-na-query-ignorado",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "total": 2
+      }
+    },
+    {
+      "id": "V8.sondas-nao-persistiram",
+      "ok": true,
+      "detail": {
+        "codes": [
+          "FIX01-A",
+          "FIX01-B"
+        ]
+      }
+    },
+    {
+      "id": "V9.estado-final-com-duas-regras",
+      "ok": true,
+      "detail": {
+        "codes": [
+          "FIX01-A",
+          "FIX01-B"
+        ],
+        "rows": [
+          "10 FIX01-A Regra FIX-01 — preparação (revisada) Revisada na homologação FIX-01 Sempre Tempo de execução de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 18,75 min Ativa",
+          "20 FIX01-B Regra FIX-01 — área pequena Área (m²) entre 0,5 e 2 Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 8 min Ativa"
+        ]
+      }
+    },
+    {
+      "id": "V9.sem-erro-de-console-inesperado",
+      "ok": true,
+      "detail": {
+        "unexpectedConsoleErrors": [],
+        "total": 8
+      }
+    }
+  ],
+  "screenshots": [
+    "01-secao-vazia-antes-da-criacao.png",
+    "02-formulario-preenchido.png",
+    "03-regra-criada-na-grade.png",
+    "04-edicao-preenchida.png",
+    "05-regra-editada-na-grade.png",
+    "06-regra-inativa.png",
+    "07-regra-reativada.png",
+    "08-segunda-regra-preenchida.png",
+    "09-duas-regras-na-grade.png",
+    "10-estado-final.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "step": "sondas",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    }
+  ],
+  "notes": [],
+  "nonGetRequests": [
+    {
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "status": 200,
+      "step": "login"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/cost-rules",
+      "status": 201,
+      "step": "criar"
+    },
+    {
+      "method": "PUT",
+      "url": "/api/v1/commercial/cost-rules/8",
+      "status": 200,
+      "step": "editar"
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/v1/commercial/cost-rules/8/status",
+      "status": 200,
+      "step": "status"
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/v1/commercial/cost-rules/8/status",
+      "status": 200,
+      "step": "status"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/cost-rules",
+      "status": 201,
+      "step": "criar-b"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/cost-rules",
+      "status": 422,
+      "step": "sondas"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/cost-rules",
+      "status": 422,
+      "step": "sondas"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/cost-rules",
+      "status": 422,
+      "step": "sondas"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/cost-rules",
+      "status": 422,
+      "step": "sondas"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/cost-rules",
+      "status": 422,
+      "step": "sondas"
+    },
+    {
+      "method": "PUT",
+      "url": "/api/v1/commercial/cost-rules/999999",
+      "status": 404,
+      "step": "sondas"
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/v1/commercial/cost-rules/999999/status",
+      "status": 404,
+      "step": "sondas"
+    }
+  ],
+  "finishedAt": "2026-11-17T19:46:54.901Z",
+  "totalChecks": 45,
+  "passed": 45,
+  "failed": []
+}

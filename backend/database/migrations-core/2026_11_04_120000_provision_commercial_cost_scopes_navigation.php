@@ -44,6 +44,30 @@ use Illuminate\Support\Facades\Log;
  * Silêncio obrigatório: em base recém-migrada (`modules` vazia — CI e
  * `RefreshDatabase`) o `up()` retorna **sem log** (P2): logar ali poluiria
  * toda a suíte.
+ *
+ * **H2-P02/A1 (FIX-01) — classe B', o catálogo inicial.** Até o FIX-01 esta
+ * migration reconhecia apenas dois estados: catálogo vazio (P2, silêncio) e
+ * catálogo preenchido (P3, falha). Faltava o estado real de um `migrate` sobre
+ * banco vazio: a árvore `productive` é criada por migrations anteriores, logo
+ * `modules` **não** está vazia e `commercial`, que nasce no
+ * `CoreModuleSeeder`, ainda não existe — P3 disparava e o `migrate` abortava
+ * sem `gpros:provision-core` no meio. O estado intermediário passou a ser
+ * reconhecido pelas **testemunhas de provisionamento** (`dashboard`, `adm`,
+ * `cpanel`, criadas exclusivamente pelo seeder):
+ *
+ *  - **sem nenhuma testemunha** ⇒ catálogo **inicial** (só o que as migrations
+ *    criam): a raiz `commercial` é criada aqui, dentro da mesma transação, e a
+ *    criação é contada em `parent_module_created` e anunciada como anomalia
+ *    `parent_module_bootstrapped`;
+ *  - **com qualquer testemunha** ⇒ catálogo **provisionado** que perdeu a
+ *    raiz: P3 continua valendo, com `RuntimeException` e a lista de testemunhas
+ *    na mensagem.
+ *
+ * A criação excepcional **não** equivale ao provisionamento completo de uma
+ * instalação (clientes, catálogo, categorias, template e gestor continuam
+ * vindo de `gpros:provision-core`) e **não** resolve **D-3**: base migrada com
+ * `modules` vazia continua saindo por P2 sem escopos, pendência arquitetural
+ * registrada em separado.
  */
 return new class extends Migration
 {
@@ -63,6 +87,27 @@ return new class extends Migration
 
     private const CHILD_LEVEL = 3;
 
+    /**
+     * Definição da raiz criada no bootstrap (H2-P02/A1) — espelho literal do
+     * `CoreModuleSeeder`, para que um `provision-core` posterior não reescreva
+     * nome, ícone ou ordem: a raiz nasce já canônica.
+     */
+    private const PARENT_NAME = 'Comercial';
+
+    private const PARENT_ICON = 'commercial';
+
+    private const PARENT_ORDER = 2;
+
+    /**
+     * **Testemunhas de provisionamento** (H2-P02/A1): os três módulos que só
+     * existem depois de `gpros:provision-core` (`CoreModuleSeeder`). Nenhuma
+     * migration os cria — é o que distingue catálogo **inicial** de catálogo
+     * **provisionado**.
+     *
+     * @var array<int, string>
+     */
+    private const PROVISIONING_WITNESSES = ['dashboard', 'adm', 'cpanel'];
+
     public function up(): void
     {
         // Classe B (P2) — base recém-migrada: nada a provisionar, e isso NÃO é
@@ -73,25 +118,20 @@ return new class extends Migration
 
         $created = 0;
         $updated = 0;
+        $bootstrap = 0;   // 1 = raiz `commercial` criada nesta execução (H2-P02/A1)
         $anomalies = [];
 
         // DML dentro de transação (§4.3): sem ela o `throw` de P3/P5b deixaria
         // metade dos módulos criados com a migration **não registrada** — e o
-        // próximo `migrate` cairia justamente em P5b.
-        DB::transaction(function () use (&$created, &$updated, &$anomalies): void {
-            $parent = DB::table('modules')
-                ->where('slug', self::PARENT_SLUG)
-                ->first();                       // sem filtro de soft delete (R1-05/R8)
-
-            // Classe C (P3) — catálogo populado mas inconsistente: falhar alto
-            // e com instrução. Seguir em silêncio é o defeito que C-03 corrige.
-            if ($parent === null) {
-                throw new RuntimeException(
-                    'GRAF-COM-B1 (M-A): o catálogo de módulos não está vazio, mas não contém '
-                    . '"' . self::PARENT_SLUG . '". Provisione o catálogo comercial antes de aplicar '
-                    . 'esta migration (ver docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md §4.3).'
-                );
-            }
+        // próximo `migrate` cairia justamente em P5b. Vale igualmente para o
+        // bootstrap de H2-P02/A1: ou a raiz e os dois escopos entram juntos, ou
+        // nada é escrito.
+        DB::transaction(function () use (&$created, &$updated, &$bootstrap, &$anomalies): void {
+            // Classe B' (H2-P02/A1) × Classe C (P3): a raiz pode faltar por
+            // dois motivos opostos — catálogo inicial (criar) ou catálogo
+            // provisionado que a perdeu (falhar alto). A distinção é feita
+            // pelas testemunhas de provisionamento.
+            $parent = $this->resolveParentModule($bootstrap);
 
             // Classe C' (P4) — catálogo mexido à mão: registra e segue. Bloquear
             // o deploy por isso é desproporcional, mas o rastro é obrigatório.
@@ -147,12 +187,20 @@ return new class extends Migration
             }
         });
 
+        // H2-P02/A1 — criação excepcional da raiz entra no mesmo canal de
+        // anomalia do P4: é o que o suporte lê quando o catálogo não veio do
+        // seeder.
+        if ($bootstrap === 1) {
+            $anomalies[] = 'parent_module_bootstrapped';
+        }
+
         if ($anomalies !== []) {
             Log::warning('gpros.provision.commercial_navigation_anomaly', [
                 'migration' => 'M-A',
                 'anomalies' => array_values(array_unique($anomalies)),
                 'modules_created' => $created,
                 'modules_updated' => $updated,
+                'parent_module_created' => $bootstrap,
             ]);
         }
 
@@ -162,7 +210,77 @@ return new class extends Migration
             'modules_created' => $created,
             'modules_updated' => $updated,
             'modules_reactivated' => 0,   // invariante de R6: > 0 = o up() está errado
+            'parent_module_created' => $bootstrap,   // > 0 = catálogo inicial (H2-P02/A1)
         ]);
+    }
+
+    /**
+     * **H2-P02/A1 — catálogo inicial × catálogo provisionado inconsistente.**
+     *
+     * `modules` não vazia e sem `commercial` tem duas leituras possíveis, e elas
+     * exigem desfechos opostos:
+     *
+     *  - **catálogo inicial**: existem apenas os módulos que as **migrations**
+     *    criam (a árvore `productive`) e nenhuma testemunha de provisionamento.
+     *    Aqui criar a raiz é a própria instalação: sem ela `php artisan migrate`
+     *    não conclui em banco vazio e nenhum ambiente novo (CI, cliente novo,
+     *    restauração) sai do zero. A raiz nasce canônica (mesmo nome, ícone,
+     *    ordem e `level` do `CoreModuleSeeder`), **sem rota** e ativa;
+     *  - **catálogo provisionado inconsistente**: há testemunha e falta a raiz —
+     *    alguém apagou `commercial` de um catálogo que já foi provisionado.
+     *    Segue valendo P3: falhar alto, sem escrever nada.
+     *
+     * Sem filtro de soft delete na busca da raiz (R1-05/R8): linha descartada
+     * continua contando como existente.
+     */
+    private function resolveParentModule(int &$bootstrap): object
+    {
+        $parent = DB::table('modules')
+            ->where('slug', self::PARENT_SLUG)
+            ->first();
+
+        if ($parent !== null) {
+            return $parent;
+        }
+
+        $witnesses = DB::table('modules')
+            ->whereIn('slug', self::PROVISIONING_WITNESSES)
+            ->orderBy('slug')
+            ->pluck('slug')
+            ->all();
+
+        // Classe C (P3) — catálogo populado mas inconsistente: falhar alto e com
+        // instrução. Seguir em silêncio é o defeito que C-03 corrige.
+        if ($witnesses !== []) {
+            throw new RuntimeException(
+                'GRAF-COM-B1 (M-A): o catálogo de módulos não está vazio, mas não contém '
+                . '"' . self::PARENT_SLUG . '". O catálogo **foi provisionado** e perdeu o agrupador '
+                . '(testemunhas presentes: ' . implode(', ', $witnesses) . '). Provisione o catálogo '
+                . 'comercial antes de aplicar esta migration '
+                . '(ver docs/reports/GRAF-COM-B1-F2-08-fechamento-seguranca-b1.md §4.3).'
+            );
+        }
+
+        // Classe B' — catálogo inicial. `is_active` É escrito porque a linha não
+        // existe (R6 vale para linha existente).
+        $id = (int) DB::table('modules')->insertGetId([
+            'name' => self::PARENT_NAME,
+            'slug' => self::PARENT_SLUG,
+            'parent_id' => null,
+            'level' => self::PARENT_LEVEL,
+            'is_permissionable' => true,
+            'route' => null,
+            'icon' => self::PARENT_ICON,
+            'order' => self::PARENT_ORDER,
+            'role_required' => null,
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $bootstrap = 1;
+
+        return DB::table('modules')->where('id', $id)->first();
     }
 
     /**

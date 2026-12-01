@@ -1,0 +1,603 @@
+{
+  "generatedAt": "2026-11-19T10:48:01.379Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginPreenchimento": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24,
+      "tentativas": 2
+    },
+    "permissions": {
+      "view": true,
+      "create": true,
+      "update": true
+    },
+    "options": {
+      "status": 200,
+      "items": 4
+    },
+    "scan": [
+      {
+        "itemId": 6,
+        "status": 200,
+        "drafts": 0
+      },
+      {
+        "itemId": 3,
+        "status": 200,
+        "drafts": 6
+      },
+      {
+        "itemId": 5,
+        "status": 200,
+        "drafts": 8
+      },
+      {
+        "itemId": 4,
+        "status": 200,
+        "drafts": 0
+      }
+    ],
+    "apiRetries": [],
+    "listasDepois": {
+      "itemComSalvas": {
+        "status": 200,
+        "ids": [
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          7,
+          6
+        ],
+        "total": 8
+      },
+      "itemSemSalvas": {
+        "status": 200,
+        "ids": [],
+        "total": 0
+      }
+    },
+    "consoleErrors": []
+  },
+  "checks": [
+    {
+      "id": "V0.login-real",
+      "ok": true,
+      "detail": {
+        "pathnameAposLogin": "/login",
+        "hasToken": true,
+        "permissionsStatus": 200,
+        "camposDoLogin": {
+          "emailConfere": true,
+          "passwordLength": 24,
+          "tentativasDePreenchimento": 2
+        }
+      }
+    },
+    {
+      "id": "V1.escolha-pelo-dado-real",
+      "ok": true,
+      "detail": {
+        "itemComSalvas": {
+          "itemId": 5,
+          "itemLabel": "HML04B-LUM · Letreiro luminoso em LED (04.B)",
+          "salvas": [
+            18,
+            17,
+            16,
+            15,
+            14,
+            13,
+            7,
+            6
+          ],
+          "total": 8
+        },
+        "itemSemSalvas": {
+          "itemId": 6,
+          "itemLabel": "HML04B-ADE · Adesivacao veicular completa (04.B)"
+        },
+        "itensVarridos": 4,
+        "errosDeVarredura": [],
+        "retentativas": []
+      }
+    },
+    {
+      "id": "V2.duas-acoes-na-entrada",
+      "ok": true,
+      "detail": {
+        "ariaLabel": "Configurações salvas e novo preenchimento",
+        "tabs": [
+          {
+            "label": "Configurações salvas",
+            "selected": true
+          },
+          {
+            "label": "Preencher nova",
+            "selected": false
+          }
+        ],
+        "activeLabel": "Configurações salvas",
+        "formularioPresente": false,
+        "avisoNovo": null,
+        "painel": true
+      }
+    },
+    {
+      "id": "V3.grade-com-conteudo-real",
+      "ok": true,
+      "detail": {
+        "headers": [
+          "Configuração",
+          "Criado em",
+          "Ficha técnica fixada",
+          "Medidas",
+          "Características",
+          "Ações"
+        ],
+        "headersEsperados": [
+          "Configuração",
+          "Criado em",
+          "Ficha técnica fixada",
+          "Medidas",
+          "Características",
+          "Ações"
+        ],
+        "linhas": 8,
+        "esperadas": 8,
+        "identificadoresNaTela": [
+          "#18",
+          "#17",
+          "#16",
+          "#15",
+          "#14",
+          "#13",
+          "#7",
+          "#6"
+        ],
+        "identificadoresDaApi": [
+          "#18",
+          "#17",
+          "#16",
+          "#15",
+          "#14",
+          "#13",
+          "#7",
+          "#6"
+        ],
+        "divergencias": []
+      }
+    },
+    {
+      "id": "V4.resumo-do-registro-selecionado",
+      "ok": true,
+      "detail": {
+        "clique": "clicado",
+        "idSelecionado": 18,
+        "esperado": {
+          "criadoEm": "18/11/2026 13:10",
+          "ficha": "HML04B-LUM-407447 · v1",
+          "medidas": "0,8500 × 0,4500 m",
+          "caracteristicas": [],
+          "situacao": "draft"
+        },
+        "obtido": {
+          "titulo": "Resumo da configuração #18",
+          "situacao": "Rascunho",
+          "criadoEm": "18/11/2026 13:10",
+          "ficha": "HML04B-LUM-407447 · v1",
+          "medidas": {
+            "valor": "0,8500 × 0,4500 m",
+            "itens": [],
+            "dica": "Largura × altura em metros."
+          },
+          "caracteristicas": {
+            "valor": "Nenhuma característica informada",
+            "itens": [],
+            "dica": "Lido da listagem. Use \"Ver detalhes atualizados\" para confirmar no servidor."
+          },
+          "continuar": true,
+          "detalhes": true,
+          "marcadaSelecionada": true,
+          "consultasIndividuais": 0
+        },
+        "rolagemAteOResumo": "rolado",
+        "consultasIndividuaisAntesDosDetalhes": 0
+      }
+    },
+    {
+      "id": "V5.detalhes-sob-demanda",
+      "ok": true,
+      "detail": {
+        "clique": "clicado",
+        "consultasAntes": 0,
+        "consultasDepois": 1,
+        "consultas": [
+          {
+            "step": "ver-detalhes-atualizados",
+            "method": "GET",
+            "status": 200,
+            "url": "http://localhost:8090/api/v1/commercial/configurations/18"
+          }
+        ],
+        "confirmacaoNaTela": true,
+        "rolagemAteOResumo": "rolado"
+      }
+    },
+    {
+      "id": "V6.continuar-abre-o-mesmo-registro",
+      "ok": true,
+      "detail": {
+        "clique": "clicado",
+        "esperado": {
+          "pathname": "/configuracoes-comerciais/18",
+          "titulo": "Configuração #18",
+          "largura": "0.8500",
+          "altura": "0.4500"
+        },
+        "obtido": {
+          "pathname": "/configuracoes-comerciais/18",
+          "titulo": "Configuração #18",
+          "largura": "0.85",
+          "altura": "0.45"
+        }
+      }
+    },
+    {
+      "id": "V7.preencher-nova-nao-cria",
+      "ok": true,
+      "detail": {
+        "clique": "clicado",
+        "esperado": {
+          "abaAtiva": "Preencher nova",
+          "aviso": "Este item já tem 8 configurações salvas. O novo preenchimento cria um registro independente e não altera as existentes.",
+          "salvasDoItem": 8,
+          "botaoDeGravacao": "Criar rascunho"
+        },
+        "obtido": {
+          "tabs": [
+            {
+              "label": "Configurações salvas",
+              "selected": false
+            },
+            {
+              "label": "Preencher nova",
+              "selected": true
+            }
+          ],
+          "activeLabel": "Preencher nova",
+          "aviso": "Este item já tem 8 configurações salvas. O novo preenchimento cria um registro independente e não altera as existentes.",
+          "formularioPresente": true,
+          "acoesDoFormulario": [
+            "Criar rascunho"
+          ],
+          "resumoNaTela": 0,
+          "largura": "",
+          "caracteristicasNaTela": 0
+        },
+        "metodosNaoSeguros": 0
+      }
+    },
+    {
+      "id": "V8.item-sem-salvas",
+      "ok": true,
+      "detail": {
+        "itemId": 6,
+        "esperado": {
+          "abaAtiva": "Preencher nova",
+          "aviso": "O novo preenchimento cria um registro independente. Nada é gravado até você clicar em \"Criar rascunho\"."
+        },
+        "obtido": {
+          "tabs": [
+            {
+              "label": "Configurações salvas",
+              "selected": false
+            },
+            {
+              "label": "Preencher nova",
+              "selected": true
+            }
+          ],
+          "activeLabel": "Preencher nova",
+          "aviso": "O novo preenchimento cria um registro independente. Nada é gravado até você clicar em \"Criar rascunho\".",
+          "formularioPresente": true,
+          "listaVaziaVisivel": false
+        }
+      }
+    },
+    {
+      "id": "R1.nao-escreve-e-dados-preservados",
+      "ok": true,
+      "detail": {
+        "metodosNaoSeguros": [
+          {
+            "step": "login",
+            "method": "POST",
+            "url": "http://localhost:8090/api/v1/auth/login",
+            "status": 200
+          }
+        ],
+        "foraDoLogin": 0,
+        "antes": {
+          "itemComSalvas": [
+            18,
+            17,
+            16,
+            15,
+            14,
+            13,
+            7,
+            6
+          ],
+          "total": 8
+        },
+        "depois": {
+          "itemComSalvas": {
+            "status": 200,
+            "ids": [
+              18,
+              17,
+              16,
+              15,
+              14,
+              13,
+              7,
+              6
+            ],
+            "total": 8
+          },
+          "itemSemSalvas": {
+            "status": 200,
+            "ids": [],
+            "total": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "R2.console-limpo",
+      "ok": true,
+      "detail": {
+        "erros": 0,
+        "amostra": []
+      }
+    }
+  ],
+  "screenshots": [
+    "01-aba-configuracoes-salvas.png",
+    "02-resumo-do-registro.png",
+    "03-detalhes-atualizados.png",
+    "04-continuar-o-mesmo-registro.png",
+    "05-preencher-nova.png",
+    "06-item-sem-salvas.png"
+  ],
+  "consoleErrors": [],
+  "notes": [],
+  "summary": {
+    "checks": 11,
+    "passed": 11,
+    "failed": [],
+    "veredito": "APROVADO"
+  },
+  "network": {
+    "total": 193,
+    "unsafe": 1,
+    "sample": [
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=6&status=draft&per_page=100"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=3&status=draft&per_page=100"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100"
+      },
+      {
+        "step": "api-expectativa",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=4&status=draft&per_page=100"
+      },
+      {
+        "step": "duas-acoes",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "duas-acoes",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "duas-acoes",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "duas-acoes",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "duas-acoes",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100"
+      },
+      {
+        "step": "duas-acoes",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100"
+      },
+      {
+        "step": "ver-detalhes-atualizados",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/18"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/18"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/cost-rules?catalog_item_id=5&technical_sheet_version_id=37&per_page=100"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/cost-rules?catalog_item_id=5&technical_sheet_version_id=37&per_page=100"
+      },
+      {
+        "step": "continuar-configuracao",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/18"
+      },
+      {
+        "step": "preencher-nova",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "preencher-nova",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "preencher-nova",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "preencher-nova",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "preencher-nova",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100"
+      },
+      {
+        "step": "preencher-nova",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100"
+      },
+      {
+        "step": "item-sem-salvas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "item-sem-salvas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/permissions"
+      },
+      {
+        "step": "item-sem-salvas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "item-sem-salvas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=6&status=draft&per_page=100"
+      },
+      {
+        "step": "item-sem-salvas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations/options"
+      },
+      {
+        "step": "item-sem-salvas",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=6&status=draft&per_page=100"
+      },
+      {
+        "step": "nao-escreve",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=5&status=draft&per_page=100"
+      },
+      {
+        "step": "nao-escreve",
+        "method": "GET",
+        "status": 200,
+        "url": "/api/v1/commercial/configurations?catalog_item_id=6&status=draft&per_page=100"
+      }
+    ]
+  }
+}

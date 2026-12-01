@@ -1,0 +1,297 @@
+TAP version 13
+# (node:24541) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/frontend/lib/itemConfiguration.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P1: criação envia o payload completo com a medida na escala de 4 casas
+ok 1 - P1: criação envia o payload completo com a medida na escala de 4 casas
+  ---
+  duration_ms: 5.377125
+  type: 'test'
+  ...
+# Subtest: P2: o `PUT` não envia `catalog_item_id` — item e versão são imutáveis
+ok 2 - P2: o `PUT` não envia `catalog_item_id` — item e versão são imutáveis
+  ---
+  duration_ms: 0.643833
+  type: 'test'
+  ...
+# Subtest: P3: medida em branco vai como `null` — é assim que o `PUT` limpa
+ok 3 - P3: medida em branco vai como `null` — é assim que o `PUT` limpa
+  ---
+  duration_ms: 0.57625
+  type: 'test'
+  ...
+# Subtest: P4: atributo opcional sem valor é omitido das escolhas
+ok 4 - P4: atributo opcional sem valor é omitido das escolhas
+  ---
+  duration_ms: 0.34825
+  type: 'test'
+  ...
+# Subtest: P5: atributo obrigatório vazio bloqueia o envio com erro no próprio controle
+ok 5 - P5: atributo obrigatório vazio bloqueia o envio com erro no próprio controle
+  ---
+  duration_ms: 0.38325
+  type: 'test'
+  ...
+# Subtest: P6: medida zero é recusada antes do envio
+ok 6 - P6: medida zero é recusada antes do envio
+  ---
+  duration_ms: 0.673708
+  type: 'test'
+  ...
+# Subtest: P7: texto acima de 255 caracteres é recusado, nunca cortado
+ok 7 - P7: texto acima de 255 caracteres é recusado, nunca cortado
+  ---
+  duration_ms: 0.271916
+  type: 'test'
+  ...
+# Subtest: P8: texto exatamente no limite de 255 caracteres é aceito
+ok 8 - P8: texto exatamente no limite de 255 caracteres é aceito
+  ---
+  duration_ms: 0.228833
+  type: 'test'
+  ...
+# Subtest: P9: opção que não pertence ao atributo é recusada no formulário
+ok 9 - P9: opção que não pertence ao atributo é recusada no formulário
+  ---
+  duration_ms: 0.969958
+  type: 'test'
+  ...
+# Subtest: P10: `single_select` envia o id da opção como número
+ok 10 - P10: `single_select` envia o id da opção como número
+  ---
+  duration_ms: 1.740125
+  type: 'test'
+  ...
+# Subtest: P11: `boolean` envia `true`/`false` e recusa texto livre
+ok 11 - P11: `boolean` envia `true`/`false` e recusa texto livre
+  ---
+  duration_ms: 0.628209
+  type: 'test'
+  ...
+# Subtest: P12: `number` aceita negativo e vírgula, e grava com 4 casas
+ok 12 - P12: `number` aceita negativo e vírgula, e grava com 4 casas
+  ---
+  duration_ms: 0.386417
+  type: 'test'
+  ...
+# Subtest: P13: `number` com quinta casa decimal é recusado (nada de truncar)
+ok 13 - P13: `number` com quinta casa decimal é recusado (nada de truncar)
+  ---
+  duration_ms: 0.275209
+  type: 'test'
+  ...
+# Subtest: P14: tipo de característica desconhecido não inventa coluna de valor
+ok 14 - P14: tipo de característica desconhecido não inventa coluna de valor
+  ---
+  duration_ms: 0.193458
+  type: 'test'
+  ...
+# Subtest: P15: `submittedAttributeIds` só lista as escolhas incluídas, na ordem do payload
+ok 15 - P15: `submittedAttributeIds` só lista as escolhas incluídas, na ordem do payload
+  ---
+  duration_ms: 0.21625
+  type: 'test'
+  ...
+# Subtest: P16: erro de medida e erro de característica convivem no mesmo envio bloqueado
+ok 16 - P16: erro de medida e erro de característica convivem no mesmo envio bloqueado
+  ---
+  duration_ms: 0.23525
+  type: 'test'
+  ...
+# Subtest: D1: medida em branco não é erro — limpa o valor
+ok 17 - D1: medida em branco não é erro — limpa o valor
+  ---
+  duration_ms: 0.144958
+  type: 'test'
+  ...
+# Subtest: D2: vírgula decimal é aceita e normalizada para o ponto do contrato
+ok 18 - D2: vírgula decimal é aceita e normalizada para o ponto do contrato
+  ---
+  duration_ms: 0.15525
+  type: 'test'
+  ...
+# Subtest: D3: ponto e vírgula juntos são separador de milhar — recusados
+ok 19 - D3: ponto e vírgula juntos são separador de milhar — recusados
+  ---
+  duration_ms: 1.893375
+  type: 'test'
+  ...
+# Subtest: D4: quinta casa decimal e sete dígitos inteiros são recusados
+ok 20 - D4: quinta casa decimal e sete dígitos inteiros são recusados
+  ---
+  duration_ms: 0.196875
+  type: 'test'
+  ...
+# Subtest: D5: zero e expoente não passam na medida
+ok 21 - D5: zero e expoente não passam na medida
+  ---
+  duration_ms: 0.133834
+  type: 'test'
+  ...
+# Subtest: D6: `parseNumberInput` espelha a escala de `decimal(15,4)`
+ok 22 - D6: `parseNumberInput` espelha a escala de `decimal(15,4)`
+  ---
+  duration_ms: 0.184042
+  type: 'test'
+  ...
+# Subtest: D7: `decimalToInput` tira os zeros à direita sem mexer no valor
+ok 23 - D7: `decimalToInput` tira os zeros à direita sem mexer no valor
+  ---
+  duration_ms: 0.493542
+  type: 'test'
+  ...
+# Subtest: D8: formatação pt-BR é só de apresentação
+ok 24 - D8: formatação pt-BR é só de apresentação
+  ---
+  duration_ms: 0.302833
+  type: 'test'
+  ...
+# Subtest: I1: cada tipo de escolha volta para o controle com o valor que ele edita
+ok 25 - I1: cada tipo de escolha volta para o controle com o valor que ele edita
+  ---
+  duration_ms: 0.290709
+  type: 'test'
+  ...
+# Subtest: I2: configuração nula devolve formulário vazio
+ok 26 - I2: configuração nula devolve formulário vazio
+  ---
+  duration_ms: 0.121667
+  type: 'test'
+  ...
+# Subtest: I3: escolha `boolean` falsa continua sendo enviada como `false`
+ok 27 - I3: escolha `boolean` falsa continua sendo enviada como `false`
+  ---
+  duration_ms: 0.160917
+  type: 'test'
+  ...
+# Subtest: I4: `single_select` sem opção gravada não inventa valor no controle
+ok 28 - I4: `single_select` sem opção gravada não inventa valor no controle
+  ---
+  duration_ms: 0.374375
+  type: 'test'
+  ...
+# Subtest: E1: `403` é permissão, `404` é inexistente, `409` é bloqueio e `422` é validação
+ok 29 - E1: `403` é permissão, `404` é inexistente, `409` é bloqueio e `422` é validação
+  ---
+  duration_ms: 0.395041
+  type: 'test'
+  ...
+# Subtest: E2: `422` mantém o `code` do contrato e os erros por campo
+ok 30 - E2: `422` mantém o `code` do contrato e os erros por campo
+  ---
+  duration_ms: 0.228917
+  type: 'test'
+  ...
+# Subtest: E3: `errors` com valor escalar e sem `code` continua legível
+ok 31 - E3: `errors` com valor escalar e sem `code` continua legível
+  ---
+  duration_ms: 0.149125
+  type: 'test'
+  ...
+# Subtest: E4: erro sem resposta HTTP não é confundido com validação
+ok 32 - E4: erro sem resposta HTTP não é confundido com validação
+  ---
+  duration_ms: 0.169416
+  type: 'test'
+  ...
+# Subtest: E5: `choices.<índice>` é ancorado no atributo submetido naquela posição
+ok 33 - E5: `choices.<índice>` é ancorado no atributo submetido naquela posição
+  ---
+  duration_ms: 0.380541
+  type: 'test'
+  ...
+# Subtest: E6: `choices` sem índice e índice fora do payload não são mapeados
+ok 34 - E6: `choices` sem índice e índice fora do payload não são mapeados
+  ---
+  duration_ms: 0.125666
+  type: 'test'
+  ...
+# Subtest: E7: `pickMeasureFieldErrors` só transporta medida para o formulário
+ok 35 - E7: `pickMeasureFieldErrors` só transporta medida para o formulário
+  ---
+  duration_ms: 0.150709
+  type: 'test'
+  ...
+# Subtest: E8: chave de erro do atributo é simétrica
+ok 36 - E8: chave de erro do atributo é simétrica
+  ---
+  duration_ms: 0.190708
+  type: 'test'
+  ...
+# Subtest: S1: sem `CB1-E01` nada é anunciado — nem visualização
+ok 37 - S1: sem `CB1-E01` nada é anunciado — nem visualização
+  ---
+  duration_ms: 0.156459
+  type: 'test'
+  ...
+# Subtest: S2: rascunho livre não tem motivo de bloqueio
+ok 38 - S2: rascunho livre não tem motivo de bloqueio
+  ---
+  duration_ms: 0.131458
+  type: 'test'
+  ...
+# Subtest: S3: vínculo com orçamento, arquivamento e status não-rascunho bloqueiam a edição
+ok 39 - S3: vínculo com orçamento, arquivamento e status não-rascunho bloqueiam a edição
+  ---
+  duration_ms: 0.269125
+  type: 'test'
+  ...
+# Subtest: S4: vínculo com orçamento tem precedência sobre o status
+ok 40 - S4: vínculo com orçamento tem precedência sobre o status
+  ---
+  duration_ms: 0.117709
+  type: 'test'
+  ...
+# Subtest: S5: duas ou mais versões ativas impedem a criação e a tela não escolhe uma
+ok 41 - S5: duas ou mais versões ativas impedem a criação e a tela não escolhe uma
+  ---
+  duration_ms: 0.18775
+  type: 'test'
+  ...
+# Subtest: S6: item sem versão ativa também não cria
+ok 42 - S6: item sem versão ativa também não cria
+  ---
+  duration_ms: 0.11175
+  type: 'test'
+  ...
+# Subtest: S7: aviso da versão fixada aparece só quando ela deixou de ser a ativa
+ok 43 - S7: aviso da versão fixada aparece só quando ela deixou de ser a ativa
+  ---
+  duration_ms: 0.253667
+  type: 'test'
+  ...
+# Subtest: S8: rótulos e selos de situação vêm do contrato
+ok 44 - S8: rótulos e selos de situação vêm do contrato
+  ---
+  duration_ms: 0.229375
+  type: 'test'
+  ...
+# Subtest: S9: leitura da escolha salva prefere a opção e traduz booleano
+ok 45 - S9: leitura da escolha salva prefere a opção e traduz booleano
+  ---
+  duration_ms: 0.211125
+  type: 'test'
+  ...
+# Subtest: U1: identificador visível é o `id` da rota, sem zero-padding
+ok 46 - U1: identificador visível é o `id` da rota, sem zero-padding
+  ---
+  duration_ms: 0.173334
+  type: 'test'
+  ...
+# Subtest: U2: `id` inválido não vira `\#NaN` na tabela
+ok 47 - U2: `id` inválido não vira `\#NaN` na tabela
+  ---
+  duration_ms: 0.285084
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 391.514666
+TESTS_EXIT=0

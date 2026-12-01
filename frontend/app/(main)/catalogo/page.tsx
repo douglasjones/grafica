@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowPathIcon,
   CheckCircleIcon,
+  Cog6ToothIcon,
   MagnifyingGlassIcon,
   NoSymbolIcon,
   PencilSquareIcon,
@@ -20,6 +21,10 @@ import SuperAgentTrigger from '@/components/super-agent/SuperAgentTrigger';
 import Tabs, { type TabsItem } from '@/components/ui/Tabs';
 import { useAuth } from '@/hooks/useAuth';
 import {
+  emptyConfigurationPermissions,
+  type ConfigurationPermissions,
+} from '@/lib/itemConfiguration';
+import {
   CATALOG_MODALITY_OPTIONS,
   CATALOG_UNIT_OPTIONS,
   catalogItemService,
@@ -33,6 +38,7 @@ import {
   type CatalogStatus,
   type CatalogUnit,
 } from '@/services/catalogService';
+import itemConfigurationService from '@/services/itemConfigurationService';
 import type { MenuItem } from '@/types/menu';
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
@@ -82,6 +88,13 @@ function CatalogoListPage() {
   const [categories, setCategories] = useState<CatalogCategory[]>([]);
   const [meta, setMeta] = useState(emptyCatalogMeta());
   const [permissions, setPermissions] = useState<CatalogPermissions>(emptyCatalogPermissions());
+  /**
+   * `commercial.configurations` (GRAF-COM-B1-FE-01) é escopo **próprio**: ter
+   * `catalogo.*` não implica poder configurar o item. A ação "Configurar" só
+   * aparece quando o servidor confirma `view` em `CB1-E01`.
+   */
+  const [configurationPermissions, setConfigurationPermissions] =
+    useState<ConfigurationPermissions>(emptyConfigurationPermissions());
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [pageError, setPageError] = useState<string | null>(null);
@@ -121,9 +134,27 @@ function CatalogoListPage() {
     }
   }, [menu]);
 
+  /**
+   * Habilidades da configuração comercial do item.
+   *
+   * Falha aqui **não** é erro da tela de catálogo: sem o escopo o usuário
+   * simplesmente não vê a ação. O 403 do middleware vira conjunto vazio.
+   */
+  const loadConfigurationPermissions = useCallback(async () => {
+    try {
+      setConfigurationPermissions(await itemConfigurationService.permissions());
+    } catch {
+      setConfigurationPermissions(emptyConfigurationPermissions());
+    }
+  }, []);
+
   useEffect(() => {
     void loadPermissions();
   }, [loadPermissions, company?.company_id, user?.group_id]);
+
+  useEffect(() => {
+    void loadConfigurationPermissions();
+  }, [loadConfigurationPermissions, company?.company_id, user?.group_id]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -284,7 +315,7 @@ function CatalogoListPage() {
       {
         key: 'attributes',
         header: 'Características',
-        width: '14%',
+        width: '12%',
         render: (item) => attributesSummary(item),
       },
       {
@@ -300,10 +331,20 @@ function CatalogoListPage() {
       {
         key: 'actions',
         header: 'Ações',
-        width: '11%',
+        width: '13%',
         align: 'right',
         render: (item) => (
           <div className="table-actions">
+            {configurationPermissions.view && item.status === 'active' ? (
+              <IconActionButton
+                tooltip="Configurar item"
+                aria-label={`Configurar item ${item.name}`}
+                onClick={() => router.push(`/configuracoes-comerciais/nova?item=${item.id}`)}
+              >
+                <Cog6ToothIcon className="bi" />
+              </IconActionButton>
+            ) : null}
+
             {canUpdate ? (
               <IconActionButton
                 tooltip="Editar item"
@@ -331,7 +372,7 @@ function CatalogoListPage() {
         ),
       },
     ],
-    [canUpdate, router],
+    [canUpdate, configurationPermissions.view, router],
   );
 
   if (isLoading) {
@@ -364,6 +405,33 @@ function CatalogoListPage() {
             onClick={() => router.push('/catalogo/categorias')}
           >
             Categorias
+          </button>
+
+          {/* Atalho contextual da Precificação (`CB1-E12`/`CB1-E13`): o escopo
+              `commercial.pricing_policies` nasce com `route = NULL`, então não há
+              item de menu — a entrada é daqui. O atalho aparece sempre; quem não
+              tem o escopo cai no estado restrito explicativo da própria tela. */}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            id="catalog-pricing-link"
+            onClick={() => router.push('/configuracoes-comerciais/precificacao')}
+          >
+            Precificação
+          </button>
+
+          {/* Atalho do orçamento comercial (SPEC GRAF-COM-B2-ORC-02): o escopo
+              `commercial.quotes` também nasce com `route = NULL` — o orçamento é
+              ato comercial e entra por aqui, não por item de menu. Vale o mesmo
+              critério do atalho da Precificação: aparece sempre e a tela explica
+              o estado restrito para quem não tem o escopo. */}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            id="catalog-quotes-link"
+            onClick={() => router.push('/orcamentos')}
+          >
+            Orçamentos
           </button>
 
           {canCreate ? (

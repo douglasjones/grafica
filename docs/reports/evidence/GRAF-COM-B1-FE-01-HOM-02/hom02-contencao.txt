@@ -1,0 +1,79 @@
+== arquivos de produto com mtime na janela da fase (17/11 12:40 → agora) ==
+(fim da lista de arquivos recentes)
+
+== entradas modificadas em backend/frontend (herdadas, não desta rodada) ==
+ M backend/app/Modules/Commercial/Controllers/ItemCostRuleController.php
+ M backend/app/Modules/Commercial/Presenters/ItemCostRulePresenter.php
+ M backend/app/Modules/Commercial/Routes/api.php
+ M backend/app/Modules/Commercial/Services/CatalogItemService.php
+ M backend/app/Modules/Commercial/Services/ItemCostRuleService.php
+ M backend/app/Modules/Commercial/Services/QuoteItemCostSnapshotService.php
+ M backend/app/Modules/Commercial/Support/ItemCostCodes.php
+ M backend/app/Modules/TechnicalSheets/Support/Cost/CompositionHasher.php
+ M backend/app/Services/Audit/AuditLogService.php
+ M backend/database/migrations-core/2026_11_04_120000_provision_commercial_cost_scopes_navigation.php
+ M backend/database/migrations-core/2026_11_04_120100_provision_commercial_cost_rules_permissions.php
+ M backend/database/seeders/CoreAvailableServicesSeeder.php
+ M backend/database/seeders/CoreModuleSeeder.php
+ M backend/database/seeders/CoreProvisionSeeder.php
+ M backend/database/seeders/GroupTemplateSeeder.php
+ M backend/database/seeders/PlanSeeder.php
+ M backend/tests/Feature/BusinessDomainLegacyRemovalTest.php
+ M backend/tests/Feature/CommercialProvisioningTest.php
+ M backend/tests/Feature/ItemConfigurationServiceTest.php
+ M backend/tests/Feature/ItemCostRulePrecedenceConflictTest.php
+ M backend/tests/Unit/CoreContractStructureTest.php
+ M frontend/app/(main)/catalogo/page.tsx
+ M frontend/app/(main)/fichas-tecnicas/TechnicalSheetCostPanel.tsx
+ M frontend/app/(main)/fichas-tecnicas/TechnicalSheetStageCard.tsx
+ M frontend/app/(main)/fichas-tecnicas/TechnicalSheetVersionEditor.tsx
+ M frontend/app/(main)/fichas-tecnicas/[id]/page.tsx
+ M frontend/app/(main)/fichas-tecnicas/nova/page.tsx
+ M frontend/app/(main)/fichas-tecnicas/technicalSheetBlockerTargets.ts
+ M frontend/components/super-agent/SuperAgent.module.css
+ M frontend/components/super-agent/SuperAgentPanel.tsx
+ M frontend/lib/superAgent.ts
+ M frontend/package.json
+ M frontend/services/technicalSheetService.ts
+ M frontend/styles/ui-kit.css
+?? backend/app/Console/Commands/CreateSuperAdminCommand.php
+?? backend/app/Console/Commands/ProvisionInstanceCommand.php
+?? backend/app/Modules/Commercial/Controllers/PricingPolicyController.php
+?? backend/app/Modules/Commercial/Models/PricingPolicy.php
+?? backend/app/Modules/Commercial/Models/PricingPolicyItemMarkup.php
+?? backend/app/Modules/Commercial/Models/PricingPolicyVersion.php
+?? backend/app/Modules/Commercial/Models/QuoteItemPriceSnapshot.php
+?? backend/app/Modules/Commercial/Presenters/PricingPolicyPresenter.php
+?? backend/app/Modules/Commercial/Requests/ItemCostRuleIndexRequest.php
+?? backend/app/Modules/Commercial/Requests/ShowPricingPolicyRequest.php
+?? backend/app/Modules/Commercial/Requests/StorePricingPolicyRequest.php
+?? backend/app/Modules/Commercial/Requests/StorePricingPolicyVersionRequest.php
+?? backend/app/Modules/Commercial/Requests/UpdateItemCostRuleStatusRequest.php
+?? backend/app/Modules/Commercial/Services/PricingPolicyService.php
+?? backend/app/Modules/Commercial/Services/PricingService.php
+?? backend/app/Modules/Commercial/Services/QuoteItemPriceSnapshotService.php
+?? backend/app/Modules/Commercial/Support/Pricing/
+?? backend/app/Support/Provisioning/
+?? backend/database/migrations-core/2026_11_11_120000_create_pricing_policies_table.php
+?? backend/database/migrations-core/2026_11_11_120100_create_pricing_policy_versions_table.php
+?? backend/database/migrations-core/2026_11_11_120100_provision_commercial_pricing_policies_permission.php
+?? backend/database/migrations-core/2026_11_11_120200_create_pricing_policy_item_markups_table.php
+?? backend/database/migrations-core/2026_11_11_120300_create_quote_item_price_snapshots_table.php
+?? backend/database/seeders/InstanceCatalogSeeder.php
+?? backend/tests/Feature/CatalogOptionReferenceGuardTest.php
+?? backend/tests/Feature/CreateSuperAdminCommandTest.php
+?? backend/tests/Feature/InstanceProvisioningTest.php
+?? backend/tests/Feature/ItemCostRuleListStatusTest.php
+?? backend/tests/Feature/PricingEngineTest.php
+?? backend/tests/Feature/PricingPolicyHttpTest.php
+?? backend/tests/Feature/QuoteItemPriceSnapshotTest.php
+?? backend/tests/Support/BuildsPricingFixtures.php
+?? frontend/app/(main)/configuracoes-comerciais/
+?? frontend/app/(main)/fichas-tecnicas/technicalSheetSetupBreakdown.ts
+?? frontend/app/(main)/fichas-tecnicas/technicalSheetSetupCost.ts
+?? frontend/components/super-agent/SuperAgentAssistant.tsx
+?? frontend/lib/itemConfiguration.ts
+?? frontend/lib/superAgentDemo.ts
+?? frontend/lib/superAgentVoice.ts
+?? frontend/services/itemConfigurationService.ts
+?? frontend/tests/

@@ -1,0 +1,406 @@
+{
+  "generatedAt": "2026-11-19T12:16:08.834Z",
+  "baseUrl": "http://localhost:8090",
+  "viewport": "1600x1000",
+  "user": "admin@gpros-grafica.test",
+  "steps": {
+    "loginPreenchimento": {
+      "email": "admin@gpros-grafica.test",
+      "passwordLength": 24,
+      "tentativas": 2
+    },
+    "permissions": {
+      "status": 200,
+      "costRules": null
+    },
+    "options": {
+      "status": 200,
+      "items": 4
+    },
+    "scan": [
+      {
+        "configurationId": 12,
+        "itemId": 3,
+        "versionId": 35,
+        "status": 200,
+        "rules": 1
+      },
+      {
+        "configurationId": 11,
+        "itemId": 3,
+        "versionId": 35,
+        "status": 200,
+        "rules": 1
+      },
+      {
+        "configurationId": 10,
+        "itemId": 3,
+        "versionId": 35,
+        "status": 200,
+        "rules": 1
+      },
+      {
+        "configurationId": 9,
+        "itemId": 3,
+        "versionId": 35,
+        "status": 200,
+        "rules": 1
+      },
+      {
+        "configurationId": 8,
+        "itemId": 3,
+        "versionId": 35,
+        "status": 200,
+        "rules": 1
+      },
+      {
+        "configurationId": 1,
+        "itemId": 3,
+        "versionId": 35,
+        "status": 200,
+        "rules": 1
+      },
+      {
+        "configurationId": 18,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      },
+      {
+        "configurationId": 17,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      },
+      {
+        "configurationId": 16,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      },
+      {
+        "configurationId": 15,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      },
+      {
+        "configurationId": 14,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      },
+      {
+        "configurationId": 13,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      },
+      {
+        "configurationId": 7,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      },
+      {
+        "configurationId": 6,
+        "itemId": 5,
+        "versionId": 37,
+        "status": 200,
+        "rules": 0
+      }
+    ],
+    "apiRetries": [
+      {
+        "path": "/api/v1/commercial/configurations/1",
+        "status": 401,
+        "attempt": 1
+      }
+    ],
+    "expectativa": {
+      "versao": {
+        "status": 200,
+        "etapas": 1
+      },
+      "regra": {
+        "id": 11,
+        "catalog_item": {
+          "id": 3,
+          "code": "HML04B-DIG",
+          "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "unit": "thousand",
+          "unit_label": "Milheiro",
+          "status": "active"
+        },
+        "technical_sheet": {
+          "id": 30,
+          "code": "HML04B-DIG-407447",
+          "name": "Impressao digital — cartao de visita 4/4 407447",
+          "version_id": 35,
+          "version": 1,
+          "version_label": "v1",
+          "version_status": "active"
+        },
+        "code": "TESTE-CUSTO-01",
+        "name": "Teste de preparação - 10 minutos",
+        "notes": null,
+        "condition_type": "always",
+        "catalog_item_attribute_id": null,
+        "compare_option_id": null,
+        "compare_number_min": null,
+        "compare_number_max": null,
+        "compare_boolean": null,
+        "measure_field": null,
+        "options": [],
+        "effect_type": "set_setup_time",
+        "target_stage_id": 28,
+        "target_material_link_id": null,
+        "stage_key": null,
+        "value_material_id": null,
+        "value_resource_id": null,
+        "consumption_source": null,
+        "value_quantity": null,
+        "value_unit": null,
+        "factor_material_unit": null,
+        "factor_base_unit": null,
+        "value_minutes": "10.0000",
+        "quantity": null,
+        "is_primary": null,
+        "effect_payload": null,
+        "precedence": 1,
+        "is_active": true,
+        "created_at": "2026-11-18T16:34:17-03:00",
+        "updated_at": "2026-11-18T16:34:17-03:00"
+      },
+      "esperado": {
+        "ruleId": 11,
+        "name": "Teste de preparação - 10 minutos",
+        "technical": "código TESTE-CUSTO-01 · precedência 1",
+        "condition": "Sempre",
+        "effect": "Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 10 min",
+        "status": "Ativa",
+        "summary": "1 regra · 1 ativa(s)",
+        "rules": 1,
+        "ativas": 1
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "V0.login-e-permissoes",
+      "ok": true,
+      "detail": {
+        "pathnameAposLogin": "/login",
+        "hasToken": true,
+        "permissionsStatus": 200,
+        "camposDoLogin": {
+          "emailConfere": true,
+          "tentativasDePreenchimento": 2
+        }
+      }
+    },
+    {
+      "id": "V1.amostras-pelo-dado-real",
+      "ok": true,
+      "detail": {
+        "comRegra": {
+          "configurationId": 12,
+          "itemLabel": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)",
+          "versionId": 35
+        },
+        "semRegra": {
+          "configurationId": 18,
+          "itemLabel": "HML04B-LUM · Letreiro luminoso em LED (04.B)",
+          "versionId": 37
+        },
+        "varridas": 14
+      }
+    },
+    {
+      "id": "V2.area-recolhida-por-padrao-sem-requisicao",
+      "ok": false,
+      "detail": {
+        "secao": {
+          "presente": true,
+          "titulo": "Regras de custo",
+          "proposito": "Regras que o motor aplica sobre a ficha técnica quando a configuração corresponde à condição. Manutenção opcional: consultar o custo não exige abrir esta área.",
+          "toggleTexto": "Recolher manutenção",
+          "ariaExpanded": "true",
+          "ariaControls": "cost-rules-panel",
+          "panelId": "cost-rules-panel",
+          "panelHidden": false,
+          "panelDisplay": "block",
+          "panelAltura": 286,
+          "panelTextLength": 507,
+          "hintTexto": "O motor aplica as regras ativas da menor para a maior precedência; em caso de empate decidem o tipo de efeito e o identificador da regra.",
+          "resumo": "1 regra · 1 ativa(s) — Regras não são excluídas: inativar mantém o histórico e suspende o efeito. O cálculo e a prévia são do motor (ficha técnica) e não acontecem nesta tela.",
+          "temCriar": true,
+          "temAtualizar": true,
+          "temFormulario": false
+        },
+        "chamadasDeRegrasNaAbertura": 2,
+        "chamadasDeVersaoNaAbertura": 2,
+        "url": "http://localhost:8090/configuracoes-comerciais/12"
+      }
+    },
+    {
+      "id": "V3.abrir-carrega-uma-vez-sem-escrever",
+      "ok": false,
+      "detail": {
+        "aberta": {
+          "presente": true,
+          "titulo": "Regras de custo",
+          "proposito": "Regras que o motor aplica sobre a ficha técnica quando a configuração corresponde à condição. Manutenção opcional: consultar o custo não exige abrir esta área.",
+          "toggleTexto": "Abrir manutenção",
+          "ariaExpanded": "false",
+          "ariaControls": "cost-rules-panel",
+          "panelId": "cost-rules-panel",
+          "panelHidden": true,
+          "panelDisplay": "none",
+          "panelAltura": 0,
+          "panelTextLength": 507,
+          "hintTexto": "A prévia de custo usa as regras ativas desta versão. Abra a manutenção apenas para criar, alterar, ativar ou desativar uma regra.",
+          "resumo": "1 regra · 1 ativa(s) — Regras não são excluídas: inativar mantém o histórico e suspende o efeito. O cálculo e a prévia são do motor (ficha técnica) e não acontecem nesta tela.",
+          "temCriar": false,
+          "temAtualizar": false,
+          "temFormulario": false
+        },
+        "chamadasDeRegras": 0,
+        "chamadasDeVersao": 0,
+        "escritas": [],
+        "resumoEsperado": "1 regra · 1 ativa(s)"
+      }
+    },
+    {
+      "id": "V4.colunas-funcionais-com-dado-real",
+      "ok": true,
+      "detail": {
+        "headers": [
+          "Regra",
+          "Quando se aplica",
+          "O que altera",
+          "Situação",
+          "Ações"
+        ],
+        "esperados": [
+          "Regra",
+          "Quando se aplica",
+          "O que altera",
+          "Situação",
+          "Ações"
+        ],
+        "linhas": 1,
+        "regrasEsperadas": 1,
+        "primeiraLinha": [
+          "Teste de preparação - 10 minutoscódigo TESTE-CUSTO-01 · precedência 1",
+          "Sempre",
+          "Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 10 min",
+          "Ativa",
+          ""
+        ],
+        "nomeTecnico": "código TESTE-CUSTO-01 · precedência 1",
+        "tecnicoEsperado": "código TESTE-CUSTO-01 · precedência 1",
+        "condicaoEsperada": "Sempre",
+        "efeitoEsperado": "Tempo de preparação de 1. Impressao digital — cartao de visita 4/4 (HML FIX-01 Operacao criada 494329): 10 min"
+      }
+    },
+    {
+      "id": "V5.recolher-sem-requisicao",
+      "ok": false,
+      "detail": {
+        "recolhida": {
+          "presente": true,
+          "titulo": "Regras de custo",
+          "proposito": "Regras que o motor aplica sobre a ficha técnica quando a configuração corresponde à condição. Manutenção opcional: consultar o custo não exige abrir esta área.",
+          "toggleTexto": "Recolher manutenção",
+          "ariaExpanded": "true",
+          "ariaControls": "cost-rules-panel",
+          "panelId": "cost-rules-panel",
+          "panelHidden": false,
+          "panelDisplay": "block",
+          "panelAltura": 286,
+          "panelTextLength": 507,
+          "hintTexto": "O motor aplica as regras ativas da menor para a maior precedência; em caso de empate decidem o tipo de efeito e o identificador da regra.",
+          "resumo": "1 regra · 1 ativa(s) — Regras não são excluídas: inativar mantém o histórico e suspende o efeito. O cálculo e a prévia são do motor (ficha técnica) e não acontecem nesta tela.",
+          "temCriar": true,
+          "temAtualizar": true,
+          "temFormulario": false
+        },
+        "chamadasDeRegrasAoRecolher": 1,
+        "escritas": []
+      }
+    },
+    {
+      "id": "V5.atalho-do-cabecalho-abre-a-area",
+      "ok": false,
+      "detail": {
+        "atalho": {
+          "hash": "#configuration-cost-rules",
+          "ariaExpanded": "true",
+          "resumo": "1 regra · 1 ativa(s) — Regras não são excluídas: inativar mantém o histórico e suspende o efeito. O cálculo e a prévia são do motor (ficha técnica) e não acontecem nesta tela.",
+          "rotuloDoLink": "Regras de custo"
+        },
+        "chamadasDeRegrasPeloAtalho": 0
+      }
+    },
+    {
+      "id": "V5.atalho-nao-escreve",
+      "ok": true,
+      "detail": {
+        "escritas": []
+      }
+    },
+    {
+      "id": "V6.versao-sem-regra-mostra-vazio",
+      "ok": false,
+      "detail": {
+        "url": "http://localhost:8090/configuracoes-comerciais/18",
+        "recolhidaAntesDeAbrir": false,
+        "resumo": "Nenhuma regra cadastrada nesta versão. — Regras não são excluídas: inativar mantém o histórico e suspende o efeito. O cálculo e a prévia são do motor (ficha técnica) e não acontecem nesta tela.",
+        "vazioDaGrade": "Nenhuma regra de custo cadastrada para esta versão.",
+        "linhas": 1,
+        "escritas": []
+      }
+    }
+  ],
+  "screenshots": [
+    "01-w3-area-recolhida.png",
+    "02-w3-area-aberta.png",
+    "03-w3-listagem-colunas.png",
+    "04-w3-area-recolhida-de-novo.png",
+    "05-w3-atalho-do-cabecalho.png",
+    "06-w3-versao-sem-regra.png"
+  ],
+  "consoleErrors": [
+    {
+      "step": "api-expectativa",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "notes": [],
+  "aborted": {
+    "step": "V7-abrir-formulario",
+    "reason": "Falha ao avaliar no navegador: Uncaught"
+  },
+  "summary": {
+    "checks": 9,
+    "passed": 4,
+    "failed": [
+      "V2.area-recolhida-por-padrao-sem-requisicao",
+      "V3.abrir-carrega-uma-vez-sem-escrever",
+      "V5.recolher-sem-requisicao",
+      "V5.atalho-do-cabecalho-abre-a-area",
+      "V6.versao-sem-regra-mostra-vazio"
+    ],
+    "veredito": "REPROVADO",
+    "requests": 228,
+    "aborted": true
+  }
+}

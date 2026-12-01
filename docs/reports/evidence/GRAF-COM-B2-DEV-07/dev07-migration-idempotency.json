@@ -1,0 +1,65 @@
+{
+    "idempotent": true,
+    "before": {
+        "database": "gpros_grafica_tests",
+        "module": {
+            "count": 1,
+            "id": 1851,
+            "parent_id": 9,
+            "level": 3,
+            "order": 7,
+            "route": null,
+            "is_active": 1,
+            "name": "Formação de preço"
+        },
+        "layer2_template_rows": 1,
+        "layer3_grants": [
+            {
+                "id": 16903,
+                "company_id": 1,
+                "group_id": 1,
+                "module_id": 1851,
+                "can_view": 1,
+                "can_create": 1,
+                "can_update": 1,
+                "can_delete": 0,
+                "created_at": "2026-11-20 15:18:52",
+                "updated_at": "2026-11-20 15:18:52",
+                "created_by": null,
+                "updated_by": null,
+                "deleted_at": null
+            }
+        ]
+    },
+    "after": {
+        "database": "gpros_grafica_tests",
+        "module": {
+            "count": 1,
+            "id": 1851,
+            "parent_id": 9,
+            "level": 3,
+            "order": 7,
+            "route": null,
+            "is_active": 1,
+            "name": "Formação de preço"
+        },
+        "layer2_template_rows": 1,
+        "layer3_grants": [
+            {
+                "id": 16903,
+                "company_id": 1,
+                "group_id": 1,
+                "module_id": 1851,
+                "can_view": 1,
+                "can_create": 1,
+                "can_update": 1,
+                "can_delete": 0,
+                "created_at": "2026-11-20 15:18:52",
+                "updated_at": "2026-11-20 15:18:52",
+                "created_by": null,
+                "updated_by": null,
+                "deleted_at": null
+            }
+        ]
+    }
+}

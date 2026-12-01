@@ -1,0 +1,268 @@
+--- /tmp/head-raw.php	2026-11-04 10:17:30
++++ backend/app/Modules/TechnicalSheets/Services/TechnicalSheetReadinessService.php	2026-11-04 09:30:07
+@@ -4,8 +4,13 @@
+ 
+ use App\Modules\Commercial\Models\CatalogItem;
+ use App\Modules\TechnicalSheets\Models\TechnicalSheetStage;
+-use App\Modules\TechnicalSheets\Models\TechnicalSheetStageMaterial;
+ use App\Modules\TechnicalSheets\Models\TechnicalSheetVersion;
++use App\Modules\TechnicalSheets\Support\Cost\CompositionMaterialLink;
++use App\Modules\TechnicalSheets\Support\Cost\CompositionStage;
++use App\Modules\TechnicalSheets\Support\Cost\CostInsumoMap;
++use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostComposition;
++use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostCompositionProjector;
++use App\Modules\TechnicalSheets\Support\Cost\TechnicalSheetCostInsumoResolver;
+ use App\Modules\TechnicalSheets\Support\UnitVocabulary;
+ 
+ /**
+@@ -17,25 +22,54 @@
+  *
+  * Nenhum cálculo de custo ou tempo é feito aqui (04.C é a dona da conta); a
+  * aptidão apenas confirma que os dados declarados permitem calcular.
++ *
++ * SPEC GRAF-COM-B1-F1 §3.5 (aditivo): as 15 regras passaram a ser avaliadas
++ * sobre a **composição** (`evaluateComposition()`), com o insumo resolvido pelo
++ * `CostInsumoMap`; `evaluate()` continua com a assinatura e o resultado de
++ * sempre e virou um adaptador fino (projeta a versão e delega). Nenhuma regra
++ * foi criada, relaxada ou reordenada.
+  */
+ class TechnicalSheetReadinessService
+ {
++    public function __construct(
++        private readonly TechnicalSheetCostCompositionProjector $projector,
++        private readonly TechnicalSheetCostInsumoResolver $insumos
++    ) {
++    }
++
+     /**
+      * @return array{ready: bool, blockers: array<int, array{code: string, message: string, path: string}>}
+      */
+     public function evaluate(TechnicalSheetVersion $version, CatalogItem $item): array
+     {
+-        $stages = $version->relationLoaded('stages')
+-            ? $version->stages
+-            : $version->stages()->with([
+-                'operation',
+-                'resources.resource',
+-                'materials.material',
+-            ])->get();
++        return $this->evaluateComposition(
++            $this->projector->project($version),
++            $version,
++            $item,
++            // Sem consulta nova: usa as relações já carregadas da versão.
++            $this->insumos->fromRelations($version)
++        );
++    }
+ 
++    /**
++     * R-16 sobre a composição (§3.5): a mesma aptidão, sem exigir a versão
++     * persistida para tudo — `base_unit`, `base_quantity`, o fator comercial e o
++     * item continuam vindo do registro real, porque são condições da versão e do
++     * catálogo, não da composição.
++     *
++     * @return array{ready: bool, blockers: array<int, array{code: string, message: string, path: string}>}
++     */
++    public function evaluateComposition(
++        TechnicalSheetCostComposition $composition,
++        TechnicalSheetVersion $version,
++        CatalogItem $item,
++        CostInsumoMap $insumos
++    ): array {
++        $stages = $composition->stages;
++
+         $blockers = [];
+ 
+-        if ($stages->isEmpty()) {
++        if ($stages === []) {
+             $blockers[] = $this->blocker(
+                 'version.no_stages',
+                 'A versão não possui etapas.',
+@@ -67,8 +101,8 @@
+             );
+         }
+ 
+-        foreach ($stages->values() as $index => $stage) {
+-            foreach ($this->stageBlockers($stage, $index, $version) as $blocker) {
++        foreach ($stages as $index => $stage) {
++            foreach ($this->stageBlockers($stage, $index, $version, $insumos) as $blocker) {
+                 $blockers[] = $blocker;
+             }
+         }
+@@ -82,23 +116,27 @@
+     /**
+      * @return array<int, array{code: string, message: string, path: string}>
+      */
+-    private function stageBlockers(TechnicalSheetStage $stage, int $index, TechnicalSheetVersion $version): array
+-    {
++    private function stageBlockers(
++        CompositionStage $stage,
++        int $index,
++        TechnicalSheetVersion $version,
++        CostInsumoMap $insumos
++    ): array {
+         $blockers = [];
+-        $sequence = (int) $stage->sequence;
++        $sequence = $stage->sequence;
+         $prefix = 'stages.' . $index . '.';
+ 
+-        $operation = $stage->operation;
++        $operation = $insumos->operation($stage->productiveOperationId);
+ 
+-        if ($operation !== null && !$operation->isActive()) {
++        if ($operation !== null && !$operation['is_active']) {
+             $blockers[] = $this->blocker(
+                 'stage.operation_inactive',
+-                sprintf("Etapa %d: a operação '%s' está inativa.", $sequence, $operation->name),
++                sprintf("Etapa %d: a operação '%s' está inativa.", $sequence, $operation['name'] ?? ''),
+                 $prefix . 'productive_operation_id'
+             );
+         }
+ 
+-        if ($stage->setup_time_minutes === null) {
++        if ($stage->setupTimeMinutes === null) {
+             $blockers[] = $this->blocker(
+                 'stage.setup_time_missing',
+                 sprintf('Etapa %d: informe o tempo de preparação.', $sequence),
+@@ -106,15 +144,25 @@
+             );
+         }
+ 
+-        if ($stage->setup_cost === null) {
++        // SPEC GRAF-BASE-04.R13-F1 §2: o `setup_cost` declarado só é exigido nas
++        // modalidades em que ele é cobrado (`stage` e `stage_plus_resource`).
++        // Em `resource` o custo de preparação vem do custo fixo dos recursos
++        // vinculados, então `setup_cost` ausente não bloqueia a aptidão — mas
++        // continua proibido inventar valor (o `null` permanece `null`).
++        if ($stage->chargesDeclaredSetupCost() && $stage->setupCost === null) {
+             $blockers[] = $this->blocker(
+                 'stage.setup_cost_missing',
+-                sprintf('Etapa %d: informe o custo fixo de preparação.', $sequence),
++                $stage->resolvedSetupCostMode() === TechnicalSheetStage::SETUP_COST_MODE_STAGE_PLUS_RESOURCE
++                    ? sprintf(
++                        'Etapa %d: a modalidade etapa + recursos cobra o custo fixo de preparação da etapa; informe-o.',
++                        $sequence
++                    )
++                    : sprintf('Etapa %d: informe o custo fixo de preparação.', $sequence),
+                 $prefix . 'setup_cost'
+             );
+         }
+ 
+-        if ($stage->run_time_minutes === null) {
++        if ($stage->runTimeMinutes === null) {
+             $blockers[] = $this->blocker(
+                 'stage.run_time_missing',
+                 sprintf('Etapa %d: informe o tempo de execução por unidade.', $sequence),
+@@ -122,7 +170,7 @@
+             );
+         }
+ 
+-        if (!$stage->is_outsourced && !$stage->hasPrimaryResource()) {
++        if (!$stage->isOutsourced && !$stage->hasPrimaryResource()) {
+             $blockers[] = $this->blocker(
+                 'stage.primary_resource_missing',
+                 sprintf('Etapa %d: defina o recurso principal.', $sequence),
+@@ -131,13 +179,15 @@
+         }
+ 
+         foreach ($stage->resources as $resourceIndex => $resource) {
+-            if ($resource->resource !== null && !$resource->resource->isActive()) {
++            $resourceModel = $insumos->resource($resource->productiveResourceId);
++
++            if ($resourceModel !== null && !$resourceModel['is_active']) {
+                 $blockers[] = $this->blocker(
+                     'stage.resource_inactive',
+                     sprintf(
+                         "Etapa %d: o recurso '%s' está inativo.",
+                         $sequence,
+-                        $resource->resource->name
++                        $resourceModel['name'] ?? ''
+                     ),
+                     $prefix . 'resources.' . $resourceIndex . '.productive_resource_id'
+                 );
+@@ -145,13 +195,13 @@
+         }
+ 
+         foreach ($stage->materials as $materialIndex => $material) {
+-            foreach ($this->materialBlockers($stage, $material, $materialIndex, $version, $prefix) as $blocker) {
++            foreach ($this->materialBlockers($stage, $material, $materialIndex, $version, $prefix, $insumos) as $blocker) {
+                 $blockers[] = $blocker;
+             }
+         }
+ 
+-        if ($stage->is_outsourced) {
+-            if ($stage->outsourced_cost === null) {
++        if ($stage->isOutsourced) {
++            if ($stage->outsourcedCost === null) {
+                 $blockers[] = $this->blocker(
+                     'outsourced.cost_missing',
+                     sprintf('Etapa %d: informe o custo do serviço terceirizado.', $sequence),
+@@ -159,7 +209,7 @@
+                 );
+             }
+ 
+-            if ($stage->outsourced_cost_basis === null) {
++            if ($stage->outsourcedCostBasis === null) {
+                 $blockers[] = $this->blocker(
+                     'outsourced.basis_missing',
+                     sprintf('Etapa %d: informe a base de cobrança do serviço terceirizado.', $sequence),
+@@ -175,29 +225,30 @@
+      * @return array<int, array{code: string, message: string, path: string}>
+      */
+     private function materialBlockers(
+-        TechnicalSheetStage $stage,
+-        TechnicalSheetStageMaterial $material,
++        CompositionStage $stage,
++        CompositionMaterialLink $material,
+         int $materialIndex,
+         TechnicalSheetVersion $version,
+-        string $stagePrefix
++        string $stagePrefix,
++        CostInsumoMap $insumos
+     ): array {
+         $blockers = [];
+-        $sequence = (int) $stage->sequence;
++        $sequence = $stage->sequence;
+         $prefix = $stagePrefix . 'materials.' . $materialIndex . '.';
+-        $materialModel = $material->material;
++        $materialModel = $insumos->material($material->materialId);
+ 
+-        if ($materialModel !== null && $materialModel->status !== $materialModel::STATUS_ACTIVE) {
++        if ($materialModel !== null && !$materialModel['is_active']) {
+             $blockers[] = $this->blocker(
+                 'stage.material_inactive',
+-                sprintf("Etapa %d: o material '%s' está inativo.", $sequence, $materialModel->name),
++                sprintf("Etapa %d: o material '%s' está inativo.", $sequence, $materialModel['name'] ?? ''),
+                 $prefix . 'material_id'
+             );
+         }
+ 
+         if (
+             $materialModel !== null
+-            && $material->unit !== $materialModel->unit
+-            && $material->material_unit_factor === null
++            && $material->unit !== ($materialModel['unit'] ?? null)
++            && $material->materialUnitFactor === null
+         ) {
+             $blockers[] = $this->blocker(
+                 'material.material_unit_factor_missing',
+@@ -205,8 +256,8 @@
+                     "Etapa %d: informe a conversão entre '%s' e '%s' do material '%s'.",
+                     $sequence,
+                     UnitVocabulary::labelOf($material->unit) ?? (string) $material->unit,
+-                    UnitVocabulary::labelOf($materialModel->unit) ?? (string) $materialModel->unit,
+-                    $materialModel->name
++                    UnitVocabulary::labelOf($materialModel['unit'] ?? null) ?? (string) ($materialModel['unit'] ?? null),
++                    $materialModel['name'] ?? ''
+                 ),
+                 $prefix . 'material_unit_factor'
+             );
+@@ -215,7 +266,7 @@
+         if (
+             $material->unit !== $version->base_unit
+             && UnitVocabulary::sameDimension($material->unit, $version->base_unit)
+-            && $material->base_unit_factor === null
++            && $material->baseUnitFactor === null
+         ) {
+             $blockers[] = $this->blocker(
+                 'material.base_unit_factor_missing',

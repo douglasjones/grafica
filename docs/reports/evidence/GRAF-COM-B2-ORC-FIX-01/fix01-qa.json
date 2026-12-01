@@ -1,0 +1,483 @@
+{
+  "spec": "GRAF-COM-B2-ORC-FIX-01",
+  "baseUrl": "http://127.0.0.1:8090",
+  "generatedAt": "2026-11-25T19:25:17.140Z",
+  "cause404": {
+    "malformedUrl": "/orcamentos**?utm_source=chatgpt.com",
+    "malformedStatus": 404,
+    "realUrlWithQueryStatus": 200,
+    "plainUrlStatus": 200
+  },
+  "scope": {
+    "id": "46",
+    "slug": "commercial.quotes",
+    "route": "<NULL>",
+    "level": "3",
+    "parent": "commercial"
+  },
+  "menu": {
+    "sidebar": true,
+    "links": [
+      {
+        "name": "Meu Trabalho",
+        "href": "/meu-trabalho",
+        "current": "page"
+      },
+      {
+        "name": "Clientes",
+        "href": "/clientes",
+        "current": null
+      },
+      {
+        "name": "Catálogo",
+        "href": "/catalogo",
+        "current": null
+      },
+      {
+        "name": "Orçamentos",
+        "href": "/orcamentos",
+        "current": null
+      }
+    ],
+    "hasQuotesLink": true,
+    "quotesLabel": "Orçamentos",
+    "groupName": "Comercial",
+    "groupExpanded": "true",
+    "submenuItems": [
+      "Clientes",
+      "Catálogo",
+      "Orçamentos"
+    ],
+    "toggle": {
+      "found": true,
+      "expandedBeforeClick": "false"
+    }
+  },
+  "click": {
+    "pathname": "/orcamentos",
+    "sameDocument": true,
+    "notFound": false,
+    "heading": "Orçamentos",
+    "breadcrumb": "Comercial / Orçamentos",
+    "lookupInput": true,
+    "openButton": true,
+    "currentLink": "page",
+    "navigatedByMenu": true,
+    "pageReady": true
+  },
+  "direct": {
+    "pathname": "/orcamentos",
+    "openButton": true,
+    "heading": "Orçamentos",
+    "documentStatus": 200
+  },
+  "quote": {
+    "id": "1",
+    "expectedCustomer": "Douglas Jones Lopes",
+    "expectedStatus": "draft",
+    "expectedItems": 1,
+    "getStatus": 200,
+    "panel": {
+      "panelTitle": "Orçamento #1",
+      "internalId": "1",
+      "status": "Rascunho",
+      "customer": "Douglas Jones Lopes",
+      "total": "R$ 118.821,43",
+      "count": "1",
+      "error": null
+    }
+  },
+  "consoleErrors": [],
+  "unexpectedWrites": [],
+  "apiResponses": [
+    {
+      "step": "login",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/health",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "login",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/health",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "login",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/auth/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "login",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f3-clique",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f3-clique",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f3-clique",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f3-clique",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f3-clique",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f3-clique",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f4-url-direta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?per_page=100",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f5-consulta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/1",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "step": "f5-consulta",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/cost-snapshots/131",
+      "status": 200,
+      "type": "XHR"
+    }
+  ],
+  "findings": [
+    {
+      "step": "F1",
+      "title": "Causa do 404 — caminho com `**` versus rota real",
+      "assertions": [
+        {
+          "label": "URL malformada responde 404",
+          "ok": true,
+          "actual": 404,
+          "expected": 404
+        },
+        {
+          "label": "rota real com query responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "rota real limpa responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "escopo segue com route NULL (sem mudança de banco)",
+          "ok": true,
+          "actual": "<NULL>",
+          "expected": "<NULL>"
+        }
+      ]
+    },
+    {
+      "step": "F2",
+      "title": "Orçamentos no submenu de Comercial",
+      "assertions": [
+        {
+          "label": "agrupador Comercial encontrado",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "submenu aberto para leitura",
+          "ok": true,
+          "actual": {
+            "antes": "false",
+            "depois": "true"
+          },
+          "expected": "true"
+        },
+        {
+          "label": "barra lateral presente",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "link /orcamentos existe no menu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "rótulo \"Orçamentos\"",
+          "ok": true,
+          "actual": "Orçamentos",
+          "expected": "Orçamentos"
+        },
+        {
+          "label": "hospedado em Comercial",
+          "ok": true,
+          "actual": "Comercial",
+          "expected": "Comercial"
+        },
+        {
+          "label": "entrada única (sem duplicidade)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "demais itens preservados",
+          "ok": true,
+          "actual": [
+            "Clientes",
+            "Catálogo",
+            "Orçamentos"
+          ],
+          "expected": "Clientes + Catálogo + Orçamentos"
+        }
+      ]
+    },
+    {
+      "step": "F3",
+      "title": "Clique no menu abre a tela (navegação de cliente)",
+      "assertions": [
+        {
+          "label": "pathname /orcamentos",
+          "ok": true,
+          "actual": "/orcamentos",
+          "expected": "/orcamentos"
+        },
+        {
+          "label": "sem recarga completa (estado preservado)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nenhum not-found renderizado",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "formulário de entrada visível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "consulta de orçamento disponível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "item destacado (aria-current=page)",
+          "ok": true,
+          "actual": "page",
+          "expected": "page"
+        },
+        {
+          "label": "trilha \"Comercial / Orçamentos\"",
+          "ok": true,
+          "actual": "Comercial / Orçamentos",
+          "expected": "Comercial / Orçamentos"
+        }
+      ]
+    },
+    {
+      "step": "F4",
+      "title": "Acesso pela URL direta",
+      "assertions": [
+        {
+          "label": "documento /orcamentos responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "formulário de entrada visível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "título da página",
+          "ok": true,
+          "actual": "Orçamentos",
+          "expected": "Orçamentos"
+        }
+      ]
+    },
+    {
+      "step": "F5",
+      "title": "Consulta do orçamento existente #1",
+      "assertions": [
+        {
+          "label": "painel do orçamento aberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "GET do orçamento responde 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "identificador exibido = esperado",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "cliente exibido = banco",
+          "ok": true,
+          "actual": "Douglas Jones Lopes",
+          "expected": "Douglas Jones Lopes"
+        },
+        {
+          "label": "sem erro na tela",
+          "ok": true,
+          "actual": null,
+          "expected": null
+        }
+      ]
+    },
+    {
+      "step": "F6",
+      "title": "Contenção da rodada (somente leitura)",
+      "assertions": [
+        {
+          "label": "nenhuma escrita de negócio",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "label": "nenhum 404 em API",
+          "ok": true,
+          "actual": [],
+          "expected": "sem 404 de API"
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": [],
+          "expected": []
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "assertions": 30,
+    "failed": 0
+  },
+  "screenshots": [
+    "01-menu-comercial.png",
+    "02-orcamentos-pelo-menu.png",
+    "03-url-direta.png",
+    "04-orcamento-consultado.png"
+  ]
+}

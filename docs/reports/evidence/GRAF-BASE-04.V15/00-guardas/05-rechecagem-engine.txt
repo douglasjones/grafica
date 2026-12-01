@@ -1,0 +1,52 @@
+# Rechecagem do engine Docker — 2026-10-26T11:25:52Z
+# docker ps usa metadados em memoria do daemon e responde; qualquer leitura de blob/exec falha com I/O error.
+
+# Rechecagem do engine — 2026-10-26T11:25:46Z
+## docker images
+Error response from daemon: rpc error: code = Unknown desc = blob sha256:928eec57a08e4a8b515c6b711f0471f45de2dbd98a6fce1567194a7482977e71 expected at /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/928eec57a08e4a8b515c6b711f0471f45de2dbd98a6fce1567194a7482977e71: open /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/928eec57a08e4a8b515c6b711f0471f45de2dbd98a6fce1567194a7482977e71: input/output error
+## docker ps -a
+gpros_grafica_tests_mysql | Up 2 days (unhealthy)
+interno_web | Exited (137) 4 days ago
+interno_db | Exited (0) 4 days ago
+gpros_grafica_dev_worker | Up 2 days
+gpros_grafica_dev_scheduler | Up 2 days
+gpros_grafica_dev_backend | Up 2 days
+gpros_grafica_dev_nginx | Up 2 days
+gpros_grafica_dev_frontend | Up 2 days
+gpros_grafica_dev_redis | Up 2 days (unhealthy)
+gpros_grafica_dev_mysql | Up 2 days (healthy)
+G19-SEC-P2 | Exited (255) 12 days ago
+vistoriza-at-colaborador | Exited (137) 2 weeks ago
+vistoriza-at-php | Exited (0) 2 weeks ago
+placar-g13 | Exited (0) 4 weeks ago
+lk-colaborador | Exited (255) 3 weeks ago
+lk-php | Exited (255) 3 weeks ago
+appcrm_web | Exited (0) 11 days ago
+gpros_nginx | Exited (0) 5 weeks ago
+gpros_scheduler | Exited (137) 5 weeks ago
+gpros_backend | Exited (0) 5 weeks ago
+gpros_worker | Exited (0) 5 weeks ago
+gpros_redis | Exited (0) 5 weeks ago
+gpros_mysql | Exited (137) 5 weeks ago
+gpros_frontend | Exited (137) 5 weeks ago
+vistoriza-at-nginx | Exited (0) 2 weeks ago
+vistoriza-at-mysql | Exited (137) 2 weeks ago
+rh-restaurante-tilapia-php | Exited (0) 7 weeks ago
+lk-nginx | Exited (255) 3 weeks ago
+lk-mysql | Exited (255) 3 weeks ago
+appcrm_db | Exited (137) 11 days ago
+crm_web | Exited (0) 2 months ago
+crm_db | Exited (137) 2 months ago
+cs_web | Exited (0) 2 months ago
+xteam-web | Exited (137) 2 months ago
+xteam-db | Exited (137) 2 months ago
+rh-restaurante-tilapia-nginx | Exited (0) 7 weeks ago
+rh-restaurante-tilapia-mysql | Exited (137) 7 weeks ago
+america-php | Exited (255) 2 months ago
+cs_db | Exited (137) 2 months ago
+america-nginx | Exited (255) 2 months ago
+america-mysql | Exited (255) 2 months ago
+## healthcheck do mysql de testes
+{"Status":"unhealthy","FailingStreak":304,"Log":[{"Start":"2026-10-26T11:24:59.250579676Z","End":"2026-10-26T11:24:59.37506101Z","ExitCode":255,"Output":"exec /bin/sh: input/output error\n"},{"Start":"2026-10-26T11:25:09.377910042Z","End":"2026-10-26T11:25:09.52295025Z","ExitCode":255,"Output":"exec /bin/sh: input/output error\n"},{"Start":"2026-10-26T11:25:19.526606505Z","End":"2026-10-26T11:25:19.620631172Z","ExitCode":255,"Output":"exec /bin/sh: input/output error\n"},{"Start":"2026-10-26T11:25:29.626785551Z","End":"2026-10-26T11:25:29.762766343Z","ExitCode":255,"Output":"exec /bin/sh: inpu
+## ping mysql (somente leitura)
+exec /usr/bin/sh: input/output error

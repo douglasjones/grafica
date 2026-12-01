@@ -1,0 +1,66 @@
+{
+  "created_at": "2026-11-10T12:11:12+00:00",
+  "password": "<redacted>",
+  "module_id": 202,
+  "companies": {
+    "a": 43677,
+    "b": 43678
+  },
+  "actors": {
+    "admin_a": {
+      "id": 39514,
+      "email": "func02-admin-alfa-6af309dfba8de@example.com"
+    },
+    "view_a": {
+      "id": 39515,
+      "email": "func02-view-alfa-6af309dfbd203@example.com"
+    },
+    "none_a": {
+      "id": 39516,
+      "email": "func02-none-alfa-6af309dfbeaa4@example.com"
+    },
+    "admin_b": {
+      "id": 39517,
+      "email": "func02-admin-beta-6af309dfc0def@example.com"
+    }
+  },
+  "items": {
+    "a1": 14257,
+    "a2": 14258,
+    "b1": 14259
+  },
+  "attributes": {
+    "a1": 31930,
+    "a2": 31931,
+    "b1": 31932
+  },
+  "options": {
+    "a1_fosco": 23110,
+    "a1_brilhante": 23111,
+    "a2_mate": 23112,
+    "a2_brilho": 23113,
+    "b1_lisa": 23114,
+    "b1_texturizada": 23115
+  },
+  "sheets": {
+    "a1": {
+      "sheet_id": 11576,
+      "version_id": 16394,
+      "draft_version_id": 16395
+    },
+    "a2": {
+      "sheet_id": 11577,
+      "version_id": 16396,
+      "draft_version_id": 16397
+    },
+    "b1": {
+      "sheet_id": 11578,
+      "version_id": 16398,
+      "draft_version_id": 16399
+    }
+  },
+  "preseeded": {
+    "ready": 3676,
+    "archived": 3677
+  }
+}

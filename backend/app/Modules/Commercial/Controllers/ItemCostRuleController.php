@@ -4,19 +4,23 @@ namespace App\Modules\Commercial\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Commercial\Presenters\ItemCostRulePresenter;
+use App\Modules\Commercial\Requests\ItemCostRuleIndexRequest;
 use App\Modules\Commercial\Requests\StoreItemCostRuleRequest;
 use App\Modules\Commercial\Requests\UpdateItemCostRuleRequest;
+use App\Modules\Commercial\Requests\UpdateItemCostRuleStatusRequest;
 use App\Modules\Commercial\Services\ItemCostRuleService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * SPEC GRAF-COM-B1-ARQ-02 R6.1 §5.6 (`CB1-E10`) — HTTP de gestão das regras de
- * custo comercial.
+ * SPEC GRAF-COM-B1-ARQ-02 R6.3 §5.2/§5.6 — HTTP de gestão das regras de custo
+ * comercial.
  *
- * Duas rotas, e só duas: `POST` cria e `PUT` edita. Não há `DELETE` (§5.1 fecha
- * a convenção em “sem exclusão” — desligar a regra é `CB1-E11`) e não há `GET`
- * nesta fase (§5.6.2 lista `POST`/`PUT`; a leitura é da tela do gestor, B2).
+ * Quatro rotas, uma por operação do contrato: `GET` lista (`CB1-E09`), `POST`
+ * cria e `PUT` edita (`CB1-E10`), `PATCH /status` liga/desliga (`CB1-E11`).
+ *
+ * Não há `DELETE` (§5.1 fecha a convenção em “sem exclusão” — desligar a regra
+ * é `CB1-E11`, e o rastro da auditoria fica).
  *
  * Controller **fino**, como o da configuração de item: camada 1 no `*Request`,
  * camada 2 + persistência no `ItemCostRuleService`, resposta no `*Presenter`.
@@ -45,6 +49,24 @@ class ItemCostRuleController extends Controller
         private readonly ItemCostRuleService $ruleService,
         private readonly ItemCostRulePresenter $presenter
     ) {
+    }
+
+    /**
+     * `GET /api/v1/commercial/cost-rules` — lista as regras da empresa
+     * (`CB1-E09`), com filtros por item e por versão.
+     *
+     * Sem `message` e sem cálculo: o endpoint devolve o **estado persistido**
+     * (§5.6.2). Aplicabilidade e conflito são da avaliação (`CB1-E07`), que
+     * depende da configuração concreta e não do cadastro (`D-7`).
+     */
+    public function index(ItemCostRuleIndexRequest $request): JsonResponse
+    {
+        $paginator = $this->ruleService->paginate(
+            $this->companyId($request),
+            $request->validated()
+        );
+
+        return response()->json($this->presenter->paginated($paginator));
     }
 
     /**
@@ -90,6 +112,33 @@ class ItemCostRuleController extends Controller
         return response()->json([
             'data' => $this->presenter->toArray($rule),
             'message' => 'Regra de custo atualizada com sucesso.',
+        ]);
+    }
+
+    /**
+     * `PATCH /api/v1/commercial/cost-rules/{id}/status` — liga/desliga a regra
+     * (`CB1-E11`, `D-8`).
+     *
+     * `200` com o corpo completo, ativa ou inativa — a transição é idempotente no
+     * serviço (repetir o estado atual não grava auditoria) e a resposta diz em
+     * `message` qual foi o efeito. Desligar **não** apaga e **não** libera a
+     * precedência (§5.6.5).
+     */
+    public function updateStatus(UpdateItemCostRuleStatusRequest $request, int $id): JsonResponse
+    {
+        $rule = $this->ruleService->updateStatus(
+            $this->companyId($request),
+            $id,
+            (bool) $request->validated()['is_active'],
+            $request->user()?->id,
+            $request
+        );
+
+        return response()->json([
+            'data' => $this->presenter->toArray($rule),
+            'message' => $rule->is_active
+                ? 'Regra de custo ativada com sucesso.'
+                : 'Regra de custo inativada com sucesso.',
         ]);
     }
 

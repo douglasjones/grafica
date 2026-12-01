@@ -1,0 +1,695 @@
+{
+  "sheetStatus": 200,
+  "sheet": {
+    "id": 31,
+    "code": "HML04B-ACM-407447",
+    "name": "Comunicacao visual — placa ACM 3mm 407447",
+    "notes": "Cenario de homologacao da SPEC GRAF-BASE-04.B.",
+    "catalog_item_id": 4,
+    "catalog_item_code": "HML04B-ACM",
+    "catalog_item_name": "Placa ACM 3mm sob medida (04.B)",
+    "catalog_item_unit": "square_meter",
+    "status": "active",
+    "status_label": "Ativa",
+    "current_version": {
+      "id": 36,
+      "technical_sheet_id": 31,
+      "version": 1,
+      "origin_version_id": null,
+      "status": "active",
+      "status_label": "Ativa",
+      "is_editable": false,
+      "base_quantity": "1.0000",
+      "base_unit": "square_meter",
+      "base_unit_label": "Metro quadrado (m²)",
+      "commercial_unit": "square_meter",
+      "commercial_unit_label": "Metro quadrado (m²)",
+      "commercial_unit_factor": null,
+      "notes": null,
+      "effective_from": "2026-10-21",
+      "activated_at": "2026-10-21T11:37:09-03:00",
+      "inactivated_at": null,
+      "calculation_ready": true,
+      "calculation_blockers": [],
+      "stages": [
+        {
+          "id": 29,
+          "sequence": 1,
+          "label": "Comunicacao visual — placa ACM 3mm",
+          "productive_operation_id": 5,
+          "operation_code": "HMLF01-N-OP1494329",
+          "operation_name": "HML FIX-01 Operacao criada 494329",
+          "operation_is_active": true,
+          "setup_time_minutes": "15.00",
+          "setup_cost": "40.0000",
+          "setup_cost_mode": "stage",
+          "setup_cost_mode_label": "Somente custo da etapa",
+          "run_time_minutes": "2.5000",
+          "is_outsourced": false,
+          "is_parallelizable": false,
+          "outsourced_supplier_name": null,
+          "outsourced_cost": null,
+          "outsourced_cost_basis": null,
+          "outsourced_cost_basis_label": null,
+          "notes": null,
+          "resources": [
+            {
+              "id": 29,
+              "productive_resource_id": 1,
+              "resource_code": "HML-BASE02",
+              "resource_name": "Impressora digital HML",
+              "resource_type": "digital_printing",
+              "resource_is_active": true,
+              "quantity": "1.0000",
+              "is_primary": true,
+              "fixed_setup_cost": "0.0000",
+              "notes": null
+            }
+          ],
+          "materials": [
+            {
+              "id": 36,
+              "material_id": 3,
+              "material_code": "HML04B-ACM",
+              "material_name": "Placa ACM 3mm (04.B)",
+              "material_unit": "square_meter",
+              "material_unit_label": "Metro quadrado (m²)",
+              "material_is_active": true,
+              "consumption_mode": "per_unit",
+              "consumption_mode_label": "Por unidade produzida",
+              "quantity": "1.0500",
+              "unit": "square_meter",
+              "unit_label": "Metro quadrado (m²)",
+              "material_unit_factor": null,
+              "base_unit_factor": null,
+              "waste_percent": "5.00",
+              "notes": null
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "id": 34,
+          "name": "Espessura",
+          "source": "manual",
+          "source_label": "Manual",
+          "catalog_item_attribute_id": null,
+          "attribute_name": null,
+          "attribute_value_type": null,
+          "value_type": "text",
+          "value_type_label": "Texto livre",
+          "value": "3 mm",
+          "unit": null,
+          "unit_label": null,
+          "position": 1,
+          "notes": null
+        },
+        {
+          "id": 35,
+          "name": "Acabamento",
+          "source": "manual",
+          "source_label": "Manual",
+          "catalog_item_attribute_id": null,
+          "attribute_name": null,
+          "attribute_value_type": null,
+          "value_type": "text",
+          "value_type_label": "Texto livre",
+          "value": "Fosco",
+          "unit": null,
+          "unit_label": null,
+          "position": 2,
+          "notes": null
+        }
+      ],
+      "stages_count": 1,
+      "resources_count": 1,
+      "materials_count": 1,
+      "variables_count": 2,
+      "created_at": "2026-10-21T11:37:08-03:00",
+      "updated_at": "2026-10-21T11:37:09-03:00"
+    },
+    "draft_version": null,
+    "last_version_number": 1,
+    "versions_count": 1,
+    "updated_at": "2026-10-21T11:37:08-03:00",
+    "created_at": "2026-10-21T11:37:08-03:00",
+    "versions": [
+      {
+        "id": 36,
+        "version": 1,
+        "status": "active",
+        "status_label": "Ativa",
+        "origin_version_id": null,
+        "base_quantity": "1.0000",
+        "base_unit": "square_meter",
+        "base_unit_label": "Metro quadrado (m²)",
+        "stages_count": 1,
+        "calculation_ready": true,
+        "activated_at": "2026-10-21T11:37:09-03:00",
+        "inactivated_at": null,
+        "created_at": "2026-10-21T11:37:08-03:00",
+        "created_by_name": "Administrador de Teste"
+      }
+    ]
+  },
+  "versionStatus": 200,
+  "version": {
+    "id": 36,
+    "technical_sheet_id": 31,
+    "version": 1,
+    "origin_version_id": null,
+    "status": "active",
+    "status_label": "Ativa",
+    "is_editable": false,
+    "base_quantity": "1.0000",
+    "base_unit": "square_meter",
+    "base_unit_label": "Metro quadrado (m²)",
+    "commercial_unit": "square_meter",
+    "commercial_unit_label": "Metro quadrado (m²)",
+    "commercial_unit_factor": null,
+    "notes": null,
+    "effective_from": "2026-10-21",
+    "activated_at": "2026-10-21T11:37:09-03:00",
+    "inactivated_at": null,
+    "calculation_ready": true,
+    "calculation_blockers": [],
+    "stages": [
+      {
+        "id": 29,
+        "sequence": 1,
+        "label": "Comunicacao visual — placa ACM 3mm",
+        "productive_operation_id": 5,
+        "operation_code": "HMLF01-N-OP1494329",
+        "operation_name": "HML FIX-01 Operacao criada 494329",
+        "operation_is_active": true,
+        "setup_time_minutes": "15.00",
+        "setup_cost": "40.0000",
+        "setup_cost_mode": "stage",
+        "setup_cost_mode_label": "Somente custo da etapa",
+        "run_time_minutes": "2.5000",
+        "is_outsourced": false,
+        "is_parallelizable": false,
+        "outsourced_supplier_name": null,
+        "outsourced_cost": null,
+        "outsourced_cost_basis": null,
+        "outsourced_cost_basis_label": null,
+        "notes": null,
+        "resources": [
+          {
+            "id": 29,
+            "productive_resource_id": 1,
+            "resource_code": "HML-BASE02",
+            "resource_name": "Impressora digital HML",
+            "resource_type": "digital_printing",
+            "resource_is_active": true,
+            "quantity": "1.0000",
+            "is_primary": true,
+            "fixed_setup_cost": "0.0000",
+            "notes": null
+          }
+        ],
+        "materials": [
+          {
+            "id": 36,
+            "material_id": 3,
+            "material_code": "HML04B-ACM",
+            "material_name": "Placa ACM 3mm (04.B)",
+            "material_unit": "square_meter",
+            "material_unit_label": "Metro quadrado (m²)",
+            "material_is_active": true,
+            "consumption_mode": "per_unit",
+            "consumption_mode_label": "Por unidade produzida",
+            "quantity": "1.0500",
+            "unit": "square_meter",
+            "unit_label": "Metro quadrado (m²)",
+            "material_unit_factor": null,
+            "base_unit_factor": null,
+            "waste_percent": "5.00",
+            "notes": null
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "id": 34,
+        "name": "Espessura",
+        "source": "manual",
+        "source_label": "Manual",
+        "catalog_item_attribute_id": null,
+        "attribute_name": null,
+        "attribute_value_type": null,
+        "value_type": "text",
+        "value_type_label": "Texto livre",
+        "value": "3 mm",
+        "unit": null,
+        "unit_label": null,
+        "position": 1,
+        "notes": null
+      },
+      {
+        "id": 35,
+        "name": "Acabamento",
+        "source": "manual",
+        "source_label": "Manual",
+        "catalog_item_attribute_id": null,
+        "attribute_name": null,
+        "attribute_value_type": null,
+        "value_type": "text",
+        "value_type_label": "Texto livre",
+        "value": "Fosco",
+        "unit": null,
+        "unit_label": null,
+        "position": 2,
+        "notes": null
+      }
+    ],
+    "stages_count": 1,
+    "resources_count": 1,
+    "materials_count": 1,
+    "variables_count": 2,
+    "created_at": "2026-10-21T11:37:08-03:00",
+    "updated_at": "2026-10-21T11:37:09-03:00"
+  },
+  "optionsStatus": 200,
+  "options": {
+    "items": [
+      {
+        "id": 6,
+        "code": "HML04B-ADE",
+        "name": "Adesivacao veicular completa (04.B)",
+        "unit": "unit",
+        "unit_label": "Unidade (un)"
+      },
+      {
+        "id": 3,
+        "code": "HML04B-DIG",
+        "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "unit": "thousand",
+        "unit_label": "Milheiro"
+      },
+      {
+        "id": 5,
+        "code": "HML04B-LUM",
+        "name": "Letreiro luminoso em LED (04.B)",
+        "unit": "unit",
+        "unit_label": "Unidade (un)"
+      },
+      {
+        "id": 4,
+        "code": "HML04B-ACM",
+        "name": "Placa ACM 3mm sob medida (04.B)",
+        "unit": "square_meter",
+        "unit_label": "Metro quadrado (m²)"
+      }
+    ],
+    "operations": [
+      {
+        "id": 5,
+        "code": "HMLF01-N-OP1494329",
+        "name": "HML FIX-01 Operacao criada 494329",
+        "process_id": 7,
+        "process_name": "HML FIX-01 Processo criado 494329"
+      },
+      {
+        "id": 6,
+        "code": "HMLF01-N-OP1614534",
+        "name": "HML FIX-01 Operacao criada 614534",
+        "process_id": 8,
+        "process_name": "HML FIX-01 Processo criado 614534"
+      },
+      {
+        "id": 7,
+        "code": "HMLF01-N-OP1737086",
+        "name": "HML FIX-01 Operacao criada 737086",
+        "process_id": 9,
+        "process_name": "HML FIX-01 Processo criado 737086"
+      },
+      {
+        "id": 8,
+        "code": "HMLF01-N-OP1765662",
+        "name": "HML FIX-01 Operacao criada 765662",
+        "process_id": 10,
+        "process_name": "HML FIX-01 Processo criado 765662"
+      },
+      {
+        "id": 1,
+        "code": "HMLB03-OP1",
+        "name": "Acabamento final HML BASE03",
+        "process_id": 1,
+        "process_name": "Acabamento HML BASE03"
+      },
+      {
+        "id": 2,
+        "code": "HMLB03B-OP1",
+        "name": "Acabamento final HML BASE03 B",
+        "process_id": 2,
+        "process_name": "Acabamento HML BASE03"
+      },
+      {
+        "id": 3,
+        "code": "HMLB03C-OP1",
+        "name": "Acabamento final HML BASE03 C",
+        "process_id": 3,
+        "process_name": "Acabamento HML BASE03"
+      },
+      {
+        "id": 4,
+        "code": "HMLB03D-OP1",
+        "name": "Acabamento final HML BASE03 D",
+        "process_id": 4,
+        "process_name": "Acabamento HML BASE03"
+      }
+    ],
+    "resources": [
+      {
+        "id": 1,
+        "code": "HML-BASE02",
+        "name": "Impressora digital HML",
+        "type": "digital_printing",
+        "type_label": "Impressão digital",
+        "capacity_unit": "impressions",
+        "capacity_unit_label": "Impressões por hora",
+        "fixed_setup_cost": "0.0000"
+      },
+      {
+        "id": 9,
+        "code": "HML-021A",
+        "name": "Impressora digital HML 02.1",
+        "type": "digital_printing",
+        "type_label": "Impressão digital",
+        "capacity_unit": null,
+        "capacity_unit_label": null,
+        "fixed_setup_cost": "45.9000"
+      },
+      {
+        "id": 8,
+        "code": "HML-021B",
+        "name": "Impressora offset legada HML",
+        "type": "offset_printing",
+        "type_label": "Impressão offset",
+        "capacity_unit": "impressions",
+        "capacity_unit_label": "Impressões por hora",
+        "fixed_setup_cost": "35.7500"
+      }
+    ],
+    "materials": [
+      {
+        "id": 5,
+        "code": "HML04B-ADESIVO",
+        "name": "Adesivo vinilico (04.B)",
+        "unit": "square_meter",
+        "unit_label": "Metro quadrado (m²)"
+      },
+      {
+        "id": 4,
+        "code": "HML04B-LED",
+        "name": "Modulo LED branco (04.B)",
+        "unit": "unit",
+        "unit_label": "Unidade (un)"
+      },
+      {
+        "id": 2,
+        "code": "HML04B-PAPEL",
+        "name": "Papel couche 300g (04.B)",
+        "unit": "sheet",
+        "unit_label": "Folha"
+      },
+      {
+        "id": 1,
+        "code": "HML-BASE01",
+        "name": "Papel couché 300g (homologação)",
+        "unit": "sheet",
+        "unit_label": "Folha"
+      },
+      {
+        "id": 3,
+        "code": "HML04B-ACM",
+        "name": "Placa ACM 3mm (04.B)",
+        "unit": "square_meter",
+        "unit_label": "Metro quadrado (m²)"
+      }
+    ],
+    "units": [
+      {
+        "code": "unit",
+        "label": "Unidade (un)",
+        "dimension": "count"
+      },
+      {
+        "code": "thousand",
+        "label": "Milheiro",
+        "dimension": "count"
+      },
+      {
+        "code": "sheet",
+        "label": "Folha",
+        "dimension": "count"
+      },
+      {
+        "code": "ream",
+        "label": "Resma",
+        "dimension": "count"
+      },
+      {
+        "code": "kilogram",
+        "label": "Quilograma (kg)",
+        "dimension": "mass"
+      },
+      {
+        "code": "gram",
+        "label": "Grama (g)",
+        "dimension": "mass"
+      },
+      {
+        "code": "liter",
+        "label": "Litro (L)",
+        "dimension": "volume"
+      },
+      {
+        "code": "milliliter",
+        "label": "Mililitro (mL)",
+        "dimension": "volume"
+      },
+      {
+        "code": "linear_meter",
+        "label": "Metro linear (m)",
+        "dimension": "length"
+      },
+      {
+        "code": "square_meter",
+        "label": "Metro quadrado (m²)",
+        "dimension": "area"
+      },
+      {
+        "code": "service",
+        "label": "Serviço",
+        "dimension": "service"
+      }
+    ],
+    "attributes": [],
+    "setup_cost_modes": [
+      {
+        "value": "stage",
+        "label": "Somente custo da etapa"
+      },
+      {
+        "value": "resource",
+        "label": "Somente custo dos recursos"
+      },
+      {
+        "value": "stage_plus_resource",
+        "label": "Etapa + recursos"
+      }
+    ]
+  },
+  "catalogStatus": 200,
+  "catalog": [
+    {
+      "id": 6,
+      "catalog_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "teste",
+        "status": "active"
+      },
+      "code": "HML04B-ADE",
+      "name": "Adesivacao veicular completa (04.B)",
+      "description": "Item de homologacao da SPEC GRAF-BASE-04.B.",
+      "modality": "standardized",
+      "modality_label": "Padronizado",
+      "unit": "unit",
+      "unit_label": "Unidade",
+      "status": "active",
+      "notes": null,
+      "attributes_count": 0,
+      "attributes": [],
+      "created_at": "2026-10-21T10:20:35-03:00",
+      "updated_at": "2026-10-21T10:20:48-03:00"
+    },
+    {
+      "id": 3,
+      "catalog_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "teste",
+        "status": "active"
+      },
+      "code": "HML04B-DIG",
+      "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+      "description": "Item de homologacao da SPEC GRAF-BASE-04.B.",
+      "modality": "standardized",
+      "modality_label": "Padronizado",
+      "unit": "thousand",
+      "unit_label": "Milheiro",
+      "status": "active",
+      "notes": null,
+      "attributes_count": 0,
+      "attributes": [],
+      "created_at": "2026-10-21T10:20:35-03:00",
+      "updated_at": "2026-10-21T10:20:48-03:00"
+    },
+    {
+      "id": 5,
+      "catalog_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "teste",
+        "status": "active"
+      },
+      "code": "HML04B-LUM",
+      "name": "Letreiro luminoso em LED (04.B)",
+      "description": "Item de homologacao da SPEC GRAF-BASE-04.B.",
+      "modality": "standardized",
+      "modality_label": "Padronizado",
+      "unit": "unit",
+      "unit_label": "Unidade",
+      "status": "active",
+      "notes": null,
+      "attributes_count": 0,
+      "attributes": [],
+      "created_at": "2026-10-21T10:20:35-03:00",
+      "updated_at": "2026-10-21T10:20:48-03:00"
+    },
+    {
+      "id": 4,
+      "catalog_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "teste",
+        "status": "active"
+      },
+      "code": "HML04B-ACM",
+      "name": "Placa ACM 3mm sob medida (04.B)",
+      "description": "Item de homologacao da SPEC GRAF-BASE-04.B.",
+      "modality": "standardized",
+      "modality_label": "Padronizado",
+      "unit": "square_meter",
+      "unit_label": "m²",
+      "status": "active",
+      "notes": null,
+      "attributes_count": 0,
+      "attributes": [],
+      "created_at": "2026-10-21T10:20:35-03:00",
+      "updated_at": "2026-10-21T10:20:48-03:00"
+    },
+    {
+      "id": 1,
+      "catalog_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "teste",
+        "status": "active"
+      },
+      "code": "0001",
+      "name": "Ptoduto teste",
+      "description": "tesgte",
+      "modality": "standardized",
+      "modality_label": "Padronizado",
+      "unit": "unit",
+      "unit_label": "Unidade",
+      "status": "inactive",
+      "notes": null,
+      "attributes_count": 0,
+      "attributes": [],
+      "created_at": "2026-10-20T12:23:47-03:00",
+      "updated_at": "2026-10-20T12:23:47-03:00"
+    }
+  ],
+  "materialsStatus": 200,
+  "materials": [
+    {
+      "id": 5,
+      "material_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "Papéis HML",
+        "status": "active"
+      },
+      "code": "HML04B-ADESIVO",
+      "name": "Adesivo vinilico (04.B)",
+      "description": "Material de homologacao da SPEC GRAF-BASE-04.B.",
+      "type": "flexible_substrate",
+      "type_label": "Substrato flexível",
+      "unit": "square_meter",
+      "unit_label": "Metro quadrado (m²)",
+      "reference_cost": "38.9000",
+      "cost_updated_at": "2026-10-26",
+      "status": "active",
+      "status_label": "Ativo",
+      "notes": null,
+      "cost_history_count": 1,
+      "created_at": "2026-10-21T10:20:48-03:00",
+      "updated_at": "2026-10-26T15:18:46-03:00"
+    },
+    {
+      "id": 4,
+      "material_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "Papéis HML",
+        "status": "active"
+      },
+      "code": "HML04B-LED",
+      "name": "Modulo LED branco (04.B)",
+      "description": "Material de homologacao da SPEC GRAF-BASE-04.B.",
+      "type": "other",
+      "type_label": "Outro",
+      "unit": "unit",
+      "unit_label": "Unidade (un)",
+      "reference_cost": "12.7500",
+      "cost_updated_at": "2026-10-26",
+      "status": "active",
+      "status_label": "Ativo",
+      "notes": null,
+      "cost_history_count": 1,
+      "created_at": "2026-10-21T10:20:48-03:00",
+      "updated_at": "2026-10-26T15:18:39-03:00"
+    },
+    {
+      "id": 2,
+      "material_category_id": 1,
+      "category": {
+        "id": 1,
+        "name": "Papéis HML",
+        "status": "active"
+      },
+      "code": "HML04B-PAPEL",
+      "name": "Papel couche 300g (04.B)",
+      "description": "Material de homologacao da SPEC GRAF-BASE-04.B.",
+      "type": "paper",
+      "type_label": "Papel e cartão",
+      "unit": "sheet",
+      "unit_label": "Folha",
+      "reference_cost": "2.3470",
+      "cost_updated_at": "2026-10-26",
+      "status": "active",
+      "status_label": "Ativo",
+      "notes": null,
+      "cost_history_count": 1,
+      "created_at": "2026-10-21T10:20:48-03:00",
+      "updated_at": "2026-10-26T15:18:21-03:00"
+    }
+  ]
+}

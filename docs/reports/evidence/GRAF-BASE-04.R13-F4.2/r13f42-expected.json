@@ -1,0 +1,1102 @@
+{
+  "generatedAt": "2026-10-26T17:46:22.251Z",
+  "source": "technical_sheet_stage_materials / technical_sheet_stage_resources / materials / productive_resources (gpros_grafica_dev)",
+  "resource": {
+    "code": "HML-BASE02",
+    "hourlyCost": "192.4",
+    "multiplicity": "1",
+    "fixedSetupCostNow": "0",
+    "fixedSetupCostR1": "22.75"
+  },
+  "scenarios": [
+    {
+      "key": "S1",
+      "sheet": 31,
+      "version": 36,
+      "stage": 29,
+      "baseQuantity": "1",
+      "baseUnit": "square_meter",
+      "currentMode": "stage",
+      "cases": [
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage",
+          "materials": "206.6636",
+          "materialRows": [
+            {
+              "code": "HML04B-ACM",
+              "consumed": "1.0500",
+              "withWaste": "1.1025",
+              "cost": "206.6636"
+            }
+          ],
+          "time": "56.1167",
+          "setupStage": "40.0000",
+          "setupResource": "0.0000",
+          "setup": "40.0000",
+          "informative": "22.7500",
+          "total": "302.7803",
+          "unit": "302.780292",
+          "totalWithCurrentResourceCost": "302.7803",
+          "setupPerBatch": {
+            "stage": "40.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "resource",
+          "materials": "206.6636",
+          "materialRows": [
+            {
+              "code": "HML04B-ACM",
+              "consumed": "1.0500",
+              "withWaste": "1.1025",
+              "cost": "206.6636"
+            }
+          ],
+          "time": "56.1167",
+          "setupStage": "0.0000",
+          "setupResource": "22.7500",
+          "setup": "22.7500",
+          "informative": "40.0000",
+          "total": "285.5303",
+          "unit": "285.530292",
+          "totalWithCurrentResourceCost": "262.7803",
+          "setupPerBatch": {
+            "stage": "40.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage_plus_resource",
+          "materials": "206.6636",
+          "materialRows": [
+            {
+              "code": "HML04B-ACM",
+              "consumed": "1.0500",
+              "withWaste": "1.1025",
+              "cost": "206.6636"
+            }
+          ],
+          "time": "56.1167",
+          "setupStage": "40.0000",
+          "setupResource": "22.7500",
+          "setup": "62.7500",
+          "informative": "0.0000",
+          "total": "325.5303",
+          "unit": "325.530292",
+          "totalWithCurrentResourceCost": "302.7803",
+          "setupPerBatch": {
+            "stage": "40.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage",
+          "materials": "413.3273",
+          "materialRows": [
+            {
+              "code": "HML04B-ACM",
+              "consumed": "2.1000",
+              "withWaste": "2.2050",
+              "cost": "413.3273"
+            }
+          ],
+          "time": "112.2333",
+          "setupStage": "80.0000",
+          "setupResource": "0.0000",
+          "setup": "80.0000",
+          "informative": "45.5000",
+          "total": "605.5606",
+          "unit": "302.780292",
+          "totalWithCurrentResourceCost": "605.5606",
+          "setupPerBatch": {
+            "stage": "40.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "resource",
+          "materials": "413.3273",
+          "materialRows": [
+            {
+              "code": "HML04B-ACM",
+              "consumed": "2.1000",
+              "withWaste": "2.2050",
+              "cost": "413.3273"
+            }
+          ],
+          "time": "112.2333",
+          "setupStage": "0.0000",
+          "setupResource": "45.5000",
+          "setup": "45.5000",
+          "informative": "80.0000",
+          "total": "571.0606",
+          "unit": "285.530292",
+          "totalWithCurrentResourceCost": "525.5606",
+          "setupPerBatch": {
+            "stage": "40.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage_plus_resource",
+          "materials": "413.3273",
+          "materialRows": [
+            {
+              "code": "HML04B-ACM",
+              "consumed": "2.1000",
+              "withWaste": "2.2050",
+              "cost": "413.3273"
+            }
+          ],
+          "time": "112.2333",
+          "setupStage": "80.0000",
+          "setupResource": "45.5000",
+          "setup": "125.5000",
+          "informative": "0.0000",
+          "total": "651.0606",
+          "unit": "325.530292",
+          "totalWithCurrentResourceCost": "605.5606",
+          "setupPerBatch": {
+            "stage": "40.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "S2",
+      "sheet": 32,
+      "version": 37,
+      "stage": 30,
+      "baseQuantity": "1",
+      "baseUnit": "unit",
+      "currentMode": "stage",
+      "cases": [
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage",
+          "materials": "156.0600",
+          "materialRows": [
+            {
+              "code": "HML04B-LED",
+              "consumed": "12.0000",
+              "withWaste": "12.2400",
+              "cost": "156.0600"
+            }
+          ],
+          "time": "240.5000",
+          "setupStage": "60.0000",
+          "setupResource": "0.0000",
+          "setup": "60.0000",
+          "informative": "22.7500",
+          "total": "456.5600",
+          "unit": "456.560000",
+          "totalWithCurrentResourceCost": "456.5600",
+          "setupPerBatch": {
+            "stage": "60.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "resource",
+          "materials": "156.0600",
+          "materialRows": [
+            {
+              "code": "HML04B-LED",
+              "consumed": "12.0000",
+              "withWaste": "12.2400",
+              "cost": "156.0600"
+            }
+          ],
+          "time": "240.5000",
+          "setupStage": "0.0000",
+          "setupResource": "22.7500",
+          "setup": "22.7500",
+          "informative": "60.0000",
+          "total": "419.3100",
+          "unit": "419.310000",
+          "totalWithCurrentResourceCost": "396.5600",
+          "setupPerBatch": {
+            "stage": "60.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage_plus_resource",
+          "materials": "156.0600",
+          "materialRows": [
+            {
+              "code": "HML04B-LED",
+              "consumed": "12.0000",
+              "withWaste": "12.2400",
+              "cost": "156.0600"
+            }
+          ],
+          "time": "240.5000",
+          "setupStage": "60.0000",
+          "setupResource": "22.7500",
+          "setup": "82.7500",
+          "informative": "0.0000",
+          "total": "479.3100",
+          "unit": "479.310000",
+          "totalWithCurrentResourceCost": "456.5600",
+          "setupPerBatch": {
+            "stage": "60.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage",
+          "materials": "312.1200",
+          "materialRows": [
+            {
+              "code": "HML04B-LED",
+              "consumed": "24.0000",
+              "withWaste": "24.4800",
+              "cost": "312.1200"
+            }
+          ],
+          "time": "481.0000",
+          "setupStage": "120.0000",
+          "setupResource": "0.0000",
+          "setup": "120.0000",
+          "informative": "45.5000",
+          "total": "913.1200",
+          "unit": "456.560000",
+          "totalWithCurrentResourceCost": "913.1200",
+          "setupPerBatch": {
+            "stage": "60.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "resource",
+          "materials": "312.1200",
+          "materialRows": [
+            {
+              "code": "HML04B-LED",
+              "consumed": "24.0000",
+              "withWaste": "24.4800",
+              "cost": "312.1200"
+            }
+          ],
+          "time": "481.0000",
+          "setupStage": "0.0000",
+          "setupResource": "45.5000",
+          "setup": "45.5000",
+          "informative": "120.0000",
+          "total": "838.6200",
+          "unit": "419.310000",
+          "totalWithCurrentResourceCost": "793.1200",
+          "setupPerBatch": {
+            "stage": "60.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage_plus_resource",
+          "materials": "312.1200",
+          "materialRows": [
+            {
+              "code": "HML04B-LED",
+              "consumed": "24.0000",
+              "withWaste": "24.4800",
+              "cost": "312.1200"
+            }
+          ],
+          "time": "481.0000",
+          "setupStage": "120.0000",
+          "setupResource": "45.5000",
+          "setup": "165.5000",
+          "informative": "0.0000",
+          "total": "958.6200",
+          "unit": "479.310000",
+          "totalWithCurrentResourceCost": "913.1200",
+          "setupPerBatch": {
+            "stage": "60.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "S3",
+      "sheet": 33,
+      "version": 38,
+      "stage": 31,
+      "baseQuantity": "1",
+      "baseUnit": "unit",
+      "currentMode": "stage",
+      "cases": [
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage",
+          "materials": "273.0780",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "6.5000",
+              "withWaste": "7.0200",
+              "cost": "273.0780"
+            }
+          ],
+          "time": "272.5667",
+          "setupStage": "35.0000",
+          "setupResource": "0.0000",
+          "setup": "35.0000",
+          "informative": "22.7500",
+          "total": "580.6447",
+          "unit": "580.644667",
+          "totalWithCurrentResourceCost": "580.6447",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "resource",
+          "materials": "273.0780",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "6.5000",
+              "withWaste": "7.0200",
+              "cost": "273.0780"
+            }
+          ],
+          "time": "272.5667",
+          "setupStage": "0.0000",
+          "setupResource": "22.7500",
+          "setup": "22.7500",
+          "informative": "35.0000",
+          "total": "568.3947",
+          "unit": "568.394667",
+          "totalWithCurrentResourceCost": "545.6447",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage_plus_resource",
+          "materials": "273.0780",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "6.5000",
+              "withWaste": "7.0200",
+              "cost": "273.0780"
+            }
+          ],
+          "time": "272.5667",
+          "setupStage": "35.0000",
+          "setupResource": "22.7500",
+          "setup": "57.7500",
+          "informative": "0.0000",
+          "total": "603.3947",
+          "unit": "603.394667",
+          "totalWithCurrentResourceCost": "580.6447",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage",
+          "materials": "546.1560",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "13.0000",
+              "withWaste": "14.0400",
+              "cost": "546.1560"
+            }
+          ],
+          "time": "545.1333",
+          "setupStage": "70.0000",
+          "setupResource": "0.0000",
+          "setup": "70.0000",
+          "informative": "45.5000",
+          "total": "1161.2893",
+          "unit": "580.644667",
+          "totalWithCurrentResourceCost": "1161.2893",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "resource",
+          "materials": "546.1560",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "13.0000",
+              "withWaste": "14.0400",
+              "cost": "546.1560"
+            }
+          ],
+          "time": "545.1333",
+          "setupStage": "0.0000",
+          "setupResource": "45.5000",
+          "setup": "45.5000",
+          "informative": "70.0000",
+          "total": "1136.7893",
+          "unit": "568.394667",
+          "totalWithCurrentResourceCost": "1091.2893",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage_plus_resource",
+          "materials": "546.1560",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "13.0000",
+              "withWaste": "14.0400",
+              "cost": "546.1560"
+            }
+          ],
+          "time": "545.1333",
+          "setupStage": "70.0000",
+          "setupResource": "45.5000",
+          "setup": "115.5000",
+          "informative": "0.0000",
+          "total": "1206.7893",
+          "unit": "603.394667",
+          "totalWithCurrentResourceCost": "1161.2893",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "S4",
+      "sheet": 30,
+      "version": 35,
+      "stage": 28,
+      "baseQuantity": "1",
+      "baseUnit": "thousand",
+      "currentMode": "stage",
+      "cases": [
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage",
+          "materials": "24.1741",
+          "materialRows": [
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "10.0000",
+              "withWaste": "10.3000",
+              "cost": "24.1741"
+            }
+          ],
+          "time": "64.2937",
+          "setupStage": "35.0000",
+          "setupResource": "0.0000",
+          "setup": "35.0000",
+          "informative": "22.7500",
+          "total": "123.4678",
+          "unit": "123.467767",
+          "totalWithCurrentResourceCost": "123.4678",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "resource",
+          "materials": "24.1741",
+          "materialRows": [
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "10.0000",
+              "withWaste": "10.3000",
+              "cost": "24.1741"
+            }
+          ],
+          "time": "64.2937",
+          "setupStage": "0.0000",
+          "setupResource": "22.7500",
+          "setup": "22.7500",
+          "informative": "35.0000",
+          "total": "111.2178",
+          "unit": "111.217767",
+          "totalWithCurrentResourceCost": "88.4678",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1",
+          "lotLabel": "1 lote",
+          "mode": "stage_plus_resource",
+          "materials": "24.1741",
+          "materialRows": [
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "10.0000",
+              "withWaste": "10.3000",
+              "cost": "24.1741"
+            }
+          ],
+          "time": "64.2937",
+          "setupStage": "35.0000",
+          "setupResource": "22.7500",
+          "setup": "57.7500",
+          "informative": "0.0000",
+          "total": "146.2178",
+          "unit": "146.217767",
+          "totalWithCurrentResourceCost": "123.4678",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage",
+          "materials": "48.3482",
+          "materialRows": [
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "20.0000",
+              "withWaste": "20.6000",
+              "cost": "48.3482"
+            }
+          ],
+          "time": "128.5873",
+          "setupStage": "70.0000",
+          "setupResource": "0.0000",
+          "setup": "70.0000",
+          "informative": "45.5000",
+          "total": "246.9355",
+          "unit": "123.467767",
+          "totalWithCurrentResourceCost": "246.9355",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "resource",
+          "materials": "48.3482",
+          "materialRows": [
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "20.0000",
+              "withWaste": "20.6000",
+              "cost": "48.3482"
+            }
+          ],
+          "time": "128.5873",
+          "setupStage": "0.0000",
+          "setupResource": "45.5000",
+          "setup": "45.5000",
+          "informative": "70.0000",
+          "total": "222.4355",
+          "unit": "111.217767",
+          "totalWithCurrentResourceCost": "176.9355",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage_plus_resource",
+          "materials": "48.3482",
+          "materialRows": [
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "20.0000",
+              "withWaste": "20.6000",
+              "cost": "48.3482"
+            }
+          ],
+          "time": "128.5873",
+          "setupStage": "70.0000",
+          "setupResource": "45.5000",
+          "setup": "115.5000",
+          "informative": "0.0000",
+          "total": "292.4355",
+          "unit": "146.217767",
+          "totalWithCurrentResourceCost": "246.9355",
+          "setupPerBatch": {
+            "stage": "35.0000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "S5",
+      "sheet": 28,
+      "version": 32,
+      "stage": 26,
+      "baseQuantity": "1000",
+      "baseUnit": "unit",
+      "currentMode": "stage",
+      "cases": [
+        {
+          "quantity": "1000",
+          "lotLabel": "1 lote",
+          "mode": "stage",
+          "materials": "67061.3500",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "1050.0000",
+              "withWaste": "1102.5000",
+              "cost": "42887.2500"
+            },
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "10000.0000",
+              "withWaste": "10300.0000",
+              "cost": "24174.1000"
+            }
+          ],
+          "time": "6509.5333",
+          "setupStage": "25.5000",
+          "setupResource": "0.0000",
+          "setup": "25.5000",
+          "informative": "22.7500",
+          "total": "73596.3833",
+          "unit": "73.596383",
+          "totalWithCurrentResourceCost": "73596.3833",
+          "setupPerBatch": {
+            "stage": "25.5000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1000",
+          "lotLabel": "1 lote",
+          "mode": "resource",
+          "materials": "67061.3500",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "1050.0000",
+              "withWaste": "1102.5000",
+              "cost": "42887.2500"
+            },
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "10000.0000",
+              "withWaste": "10300.0000",
+              "cost": "24174.1000"
+            }
+          ],
+          "time": "6509.5333",
+          "setupStage": "0.0000",
+          "setupResource": "22.7500",
+          "setup": "22.7500",
+          "informative": "25.5000",
+          "total": "73593.6333",
+          "unit": "73.593633",
+          "totalWithCurrentResourceCost": "73570.8833",
+          "setupPerBatch": {
+            "stage": "25.5000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "1000",
+          "lotLabel": "1 lote",
+          "mode": "stage_plus_resource",
+          "materials": "67061.3500",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "1050.0000",
+              "withWaste": "1102.5000",
+              "cost": "42887.2500"
+            },
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "10000.0000",
+              "withWaste": "10300.0000",
+              "cost": "24174.1000"
+            }
+          ],
+          "time": "6509.5333",
+          "setupStage": "25.5000",
+          "setupResource": "22.7500",
+          "setup": "48.2500",
+          "informative": "0.0000",
+          "total": "73619.1333",
+          "unit": "73.619133",
+          "totalWithCurrentResourceCost": "73596.3833",
+          "setupPerBatch": {
+            "stage": "25.5000",
+            "resource": "22.7500",
+            "batches": 1
+          }
+        },
+        {
+          "quantity": "2000.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage",
+          "materials": "134122.7000",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "2100.0000",
+              "withWaste": "2205.0000",
+              "cost": "85774.5000"
+            },
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "20000.0000",
+              "withWaste": "20600.0000",
+              "cost": "48348.2000"
+            }
+          ],
+          "time": "13019.0667",
+          "setupStage": "51.0000",
+          "setupResource": "0.0000",
+          "setup": "51.0000",
+          "informative": "45.5000",
+          "total": "147192.7667",
+          "unit": "73.596383",
+          "totalWithCurrentResourceCost": "147192.7667",
+          "setupPerBatch": {
+            "stage": "25.5000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2000.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "resource",
+          "materials": "134122.7000",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "2100.0000",
+              "withWaste": "2205.0000",
+              "cost": "85774.5000"
+            },
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "20000.0000",
+              "withWaste": "20600.0000",
+              "cost": "48348.2000"
+            }
+          ],
+          "time": "13019.0667",
+          "setupStage": "0.0000",
+          "setupResource": "45.5000",
+          "setup": "45.5000",
+          "informative": "51.0000",
+          "total": "147187.2667",
+          "unit": "73.593633",
+          "totalWithCurrentResourceCost": "147141.7667",
+          "setupPerBatch": {
+            "stage": "25.5000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        },
+        {
+          "quantity": "2000.000000000000",
+          "lotLabel": "2 lotes",
+          "mode": "stage_plus_resource",
+          "materials": "134122.7000",
+          "materialRows": [
+            {
+              "code": "HML04B-ADESIVO",
+              "consumed": "2100.0000",
+              "withWaste": "2205.0000",
+              "cost": "85774.5000"
+            },
+            {
+              "code": "HML04B-PAPEL",
+              "consumed": "20000.0000",
+              "withWaste": "20600.0000",
+              "cost": "48348.2000"
+            }
+          ],
+          "time": "13019.0667",
+          "setupStage": "51.0000",
+          "setupResource": "45.5000",
+          "setup": "96.5000",
+          "informative": "0.0000",
+          "total": "147238.2667",
+          "unit": "73.619133",
+          "totalWithCurrentResourceCost": "147192.7667",
+          "setupPerBatch": {
+            "stage": "25.5000",
+            "resource": "22.7500",
+            "batches": 2
+          }
+        }
+      ]
+    }
+  ],
+  "modalitiesSheet": {
+    "note": "Ficha nova \"HML-R13F42-MOD\" (proposta; não existe no banco). 3 etapas, mesma base 1 m², material 3 e recurso 1.",
+    "baseQuantity": "1",
+    "baseUnit": "square_meter",
+    "stages": [
+      {
+        "seq": 1,
+        "mode": "stage",
+        "sc": "40",
+        "sm": "15",
+        "rt": "2.5",
+        "qty": "1.05",
+        "waste": "5"
+      },
+      {
+        "seq": 2,
+        "mode": "resource",
+        "sc": "60",
+        "sm": "30",
+        "rt": "45",
+        "qty": "1",
+        "waste": "0"
+      },
+      {
+        "seq": 3,
+        "mode": "stage_plus_resource",
+        "sc": "35",
+        "sm": "25",
+        "rt": "60",
+        "qty": "2",
+        "waste": "0"
+      }
+    ],
+    "cases": [
+      {
+        "quantity": "1",
+        "batches": 1,
+        "resourceFixedSetupCost": "0",
+        "stages": [
+          {
+            "sequence": 1,
+            "mode": "stage",
+            "materials": "206.6636",
+            "time": "56.1167",
+            "setupStage": "40.0000",
+            "setupResource": "0.0000"
+          },
+          {
+            "sequence": 2,
+            "mode": "resource",
+            "materials": "187.4500",
+            "time": "240.5000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          {
+            "sequence": 3,
+            "mode": "stage_plus_resource",
+            "materials": "374.9000",
+            "time": "272.5667",
+            "setupStage": "35.0000",
+            "setupResource": "0.0000"
+          }
+        ],
+        "materials": "769.0136",
+        "time": "569.1833",
+        "setupStage": "75.0000",
+        "setupResource": "0.0000",
+        "setup": "75.0000",
+        "informative": "60.0000",
+        "total": "1413.1970"
+      },
+      {
+        "quantity": "1",
+        "batches": 1,
+        "resourceFixedSetupCost": "22.75",
+        "stages": [
+          {
+            "sequence": 1,
+            "mode": "stage",
+            "materials": "206.6636",
+            "time": "56.1167",
+            "setupStage": "40.0000",
+            "setupResource": "0.0000"
+          },
+          {
+            "sequence": 2,
+            "mode": "resource",
+            "materials": "187.4500",
+            "time": "240.5000",
+            "setupStage": "0.0000",
+            "setupResource": "22.7500"
+          },
+          {
+            "sequence": 3,
+            "mode": "stage_plus_resource",
+            "materials": "374.9000",
+            "time": "272.5667",
+            "setupStage": "35.0000",
+            "setupResource": "22.7500"
+          }
+        ],
+        "materials": "769.0136",
+        "time": "569.1833",
+        "setupStage": "75.0000",
+        "setupResource": "45.5000",
+        "setup": "120.5000",
+        "informative": "82.7500",
+        "total": "1458.6970"
+      },
+      {
+        "quantity": "3",
+        "batches": 3,
+        "resourceFixedSetupCost": "0",
+        "stages": [
+          {
+            "sequence": 1,
+            "mode": "stage",
+            "materials": "619.9909",
+            "time": "168.3500",
+            "setupStage": "120.0000",
+            "setupResource": "0.0000"
+          },
+          {
+            "sequence": 2,
+            "mode": "resource",
+            "materials": "562.3500",
+            "time": "721.5000",
+            "setupStage": "0.0000",
+            "setupResource": "0.0000"
+          },
+          {
+            "sequence": 3,
+            "mode": "stage_plus_resource",
+            "materials": "1124.7000",
+            "time": "817.7000",
+            "setupStage": "105.0000",
+            "setupResource": "0.0000"
+          }
+        ],
+        "materials": "2307.0409",
+        "time": "1707.5500",
+        "setupStage": "225.0000",
+        "setupResource": "0.0000",
+        "setup": "225.0000",
+        "informative": "180.0000",
+        "total": "4239.5909"
+      },
+      {
+        "quantity": "3",
+        "batches": 3,
+        "resourceFixedSetupCost": "22.75",
+        "stages": [
+          {
+            "sequence": 1,
+            "mode": "stage",
+            "materials": "619.9909",
+            "time": "168.3500",
+            "setupStage": "120.0000",
+            "setupResource": "0.0000"
+          },
+          {
+            "sequence": 2,
+            "mode": "resource",
+            "materials": "562.3500",
+            "time": "721.5000",
+            "setupStage": "0.0000",
+            "setupResource": "68.2500"
+          },
+          {
+            "sequence": 3,
+            "mode": "stage_plus_resource",
+            "materials": "1124.7000",
+            "time": "817.7000",
+            "setupStage": "105.0000",
+            "setupResource": "68.2500"
+          }
+        ],
+        "materials": "2307.0409",
+        "time": "1707.5500",
+        "setupStage": "225.0000",
+        "setupResource": "136.5000",
+        "setup": "361.5000",
+        "informative": "248.2500",
+        "total": "4376.0909"
+      }
+    ]
+  }
+}

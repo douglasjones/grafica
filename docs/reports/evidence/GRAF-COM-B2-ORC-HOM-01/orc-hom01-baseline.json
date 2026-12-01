@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-11-26T12:24:25.405Z",
+  "catalogItem": {
+    "id": 3,
+    "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+    "code": "HML04B-DIG"
+  },
+  "probeCatalogItem": {
+    "id": 5,
+    "name": "Letreiro luminoso em LED (04.B)"
+  },
+  "customer": {
+    "id": 1,
+    "name": "Douglas Jones Lopes"
+  },
+  "policy": {
+    "id": 2,
+    "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+    "versionId": 3,
+    "version": "2",
+    "markup": "30.0000"
+  },
+  "quantity": "1000",
+  "baseline": {
+    "quote1": [
+      "1",
+      "118821.43",
+      "draft"
+    ],
+    "quotes": 5,
+    "maxQuoteId": 83,
+    "quoteItems": 5,
+    "costSnapshots": 9,
+    "priceSnapshots": 9,
+    "configurations": 14,
+    "configurationsArchived": 0,
+    "probeConfig": [
+      "18",
+      "draft",
+      "NULL",
+      "0",
+      "2026-11-18 13:10:37",
+      "5"
+    ]
+  },
+  "referenceItem": [
+    "1",
+    "1000.0000",
+    "91401.1000",
+    "91.401100",
+    "118821.43",
+    "118.821430",
+    "30.0000",
+    "3"
+  ]
+}
