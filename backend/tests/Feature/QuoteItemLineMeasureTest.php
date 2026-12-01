@@ -10,6 +10,7 @@ use App\Modules\Commercial\Models\QuoteItem;
 use App\Modules\Commercial\Models\QuoteItemCostSnapshot;
 use App\Modules\Commercial\Support\Cost\QuoteItemMeasureResolver;
 use App\Modules\Commercial\Support\CostRuleVocabulary;
+use App\Modules\Commercial\Support\ItemCostCodes;
 use App\Modules\Commercial\Support\Quote\QuoteCodes;
 use App\Modules\Permissions\Models\Group;
 use App\Modules\Permissions\Models\GroupModulePermission;
@@ -38,6 +39,16 @@ use Tests\TestCase;
  *    que a escrita não produziria;
  * 4. **nada muda** para quem não declara medida: a linha continua herdando a
  *    configuração e o `cost_hash` do caminho histórico continua o mesmo.
+ *
+ * A TAREFA 7 fechou as duas lacunas que sobraram na matriz (TAREFA 6 §6):
+ *
+ * 5. o **`drift`** refaz a execução com a medida **congelada** no snapshot, não
+ *    com a vigente na configuração nem com a coluna da linha: mudar a medida
+ *    depois do snapshot descreve outra execução e não vira desvio
+ *    (`T-LM-09`…`T-LM-13`);
+ * 6. o portão de §4.3 chegou ao **HTTP**: consumo por área sem medida é
+ *    `422 configuration.measure_missing` nas duas rotas do orçamento
+ *    (`T-LM-14`).
  *
  * ## Expectativas são externas
  *
@@ -488,6 +499,298 @@ class QuoteItemLineMeasureTest extends TestCase
             'subtotal' => '0.00',
             'total' => '0.00',
         ]);
+    }
+
+    // ---------------------------------------------------------------------
+    // Pacote 1A — lacunas de cobertura fechadas na TAREFA 7
+    // ---------------------------------------------------------------------
+
+    /**
+     * `T-LM-09` — o `drift` refaz a execução com a medida **congelada** (`A-01`).
+     *
+     * O snapshot nasce de uma linha que declarou `1,5000 × 0,5000` e a regra de
+     * largura (`[1, 2] m`) troca a chapa: 2,2 folhas × R$ 100,00 = R$ 220,00 de
+     * material e **R$ 1.270,00** de total. A configuração continua declarando
+     * `0,9000` — e é essa divergência que dá sentido ao caso: recompor pela
+     * medida vigente aplicaria a geometria errada, a regra não seria aplicada e
+     * um snapshot que ninguém tocou acusaria `composition_changed` **e**
+     * `cost_changed`, com `delta_total` de −R$ 31,90.
+     *
+     * Depois da correção o veredito é limpo nas duas dimensões, com os hashes
+     * atuais **idênticos** aos congelados e `delta_total` zero. E o `drift`
+     * continua sendo só aviso: um snapshot, inalterado (§6.4/§6.5).
+     */
+    public function test_t_lm_09_drift_usa_a_medida_congelada_e_nao_a_da_configuracao(): void
+    {
+        $scenario = $this->lineScenario('LM-09');
+        $companyId = (int) $scenario['company']->id;
+        $quoteId = $this->openQuoteId($scenario['token']);
+
+        $this->widthRule($scenario);
+
+        $item = $this->addItem($scenario, $quoteId, ['width_m' => '1.5000', 'height_m' => '0.5000'])
+            ->assertStatus(201)
+            ->json('data.item');
+
+        $snapshot = $this->costSnapshotOf($companyId, (int) $item['id']);
+
+        $this->assertSame('1270.0000', $snapshot->result['totals']['total']);
+        $this->assertSame('1.5000', $snapshot->measures['width_m']);
+        $this->assertSame(QuoteItemMeasureResolver::SOURCE_LINE, $snapshot->measures['source']);
+        $this->assertSame('0.9000', (string) $scenario['configuration']->refresh()->width_m);
+
+        $drift = $this->costSnapshots()->drift(
+            $companyId,
+            (int) $scenario['configuration']->id,
+            (int) $snapshot->id
+        );
+
+        $this->assertFalse($drift['composition_changed'], 'A estrutura congelada não mudou.');
+        $this->assertFalse($drift['cost_changed'], 'O dinheiro congelado não mudou.');
+        $this->assertSame('0.0000', $drift['delta_total']);
+        $this->assertSame($snapshot->composition_hash, $drift['current_composition_hash']);
+        $this->assertSame($snapshot->cost_hash, $drift['current_cost_hash']);
+
+        // Aviso, nunca reescrita (§6.4/§6.5).
+        $this->assertSame(1, QuoteItemCostSnapshot::query()->count());
+        $this->assertSame($snapshot->composition_hash, $snapshot->refresh()->composition_hash);
+    }
+
+    /**
+     * `T-LM-10` — mudar a medida da configuração **depois** do snapshot não vira drift.
+     *
+     * A configuração declarava `0,9000 × 0,5000` quando o snapshot nasceu
+     * (0,02 folha/m² → 0,0090 folha/peça → 9,9 folhas × R$ 85,50 = **R$ 846,45**
+     * de material). Depois ela passa a declarar `1,5000` de largura.
+     *
+     * O `drift` do snapshot antigo continua limpo: refazer a execução com
+     * `0,7500` m² não é "o mesmo orçamento mudou", é **outro** orçamento. E a
+     * prova de que a mudança é real — não um `no-op` do teste — é uma execução
+     * nova pela configuração de hoje: 0,0150 folha/peça → 16,5 folhas × R$ 85,50
+     * = **R$ 1.410,75**, com `cost_hash` diferente.
+     */
+    public function test_t_lm_10_drift_ignora_mudanca_posterior_da_medida_da_configuracao(): void
+    {
+        $scenario = $this->lineScenario('LM-10');
+        $companyId = (int) $scenario['company']->id;
+        $quoteId = $this->openQuoteId($scenario['token']);
+
+        $this->areaRule($scenario);
+
+        $item = $this->addItem($scenario, $quoteId)->assertStatus(201)->json('data.item');
+
+        $snapshot = $this->costSnapshotOf($companyId, (int) $item['id']);
+
+        $this->assertSame('846.4500', $snapshot->result['totals']['materials']);
+        $this->assertSame(QuoteItemMeasureResolver::SOURCE_CONFIGURATION, $snapshot->measures['source']);
+
+        $scenario['configuration']->forceFill(['width_m' => '1.5'])->save();
+
+        $drift = $this->costSnapshots()->drift(
+            $companyId,
+            (int) $scenario['configuration']->id,
+            (int) $snapshot->id
+        );
+
+        $this->assertFalse($drift['composition_changed']);
+        $this->assertFalse($drift['cost_changed']);
+        $this->assertSame('0.0000', $drift['delta_total']);
+        $this->assertSame($snapshot->cost_hash, $drift['current_cost_hash']);
+
+        // A medida de hoje é outra de verdade: uma execução nova prova isso.
+        $today = $this->costSnapshots()->snapshot(
+            $companyId,
+            (int) $scenario['configuration']->id,
+            '1000',
+            (int) $scenario['user']->id
+        );
+
+        $this->assertSame('1410.7500', $today->result['totals']['materials']);
+        $this->assertNotSame($snapshot->cost_hash, $today->cost_hash);
+
+        // E a execução nova não contamina o snapshot antigo.
+        $this->assertSame('0.0000', $this->costSnapshots()->drift(
+            $companyId,
+            (int) $scenario['configuration']->id,
+            (int) $snapshot->id
+        )['delta_total']);
+    }
+
+    /**
+     * `T-LM-11` — o `drift` continua detectando o que **deve** detectar.
+     *
+     * A medida congelada não pode virar um "sempre limpo": com a geometria fixa
+     * no snapshot, o que resta é exatamente o que §6.4 quer separar.
+     *
+     * Reajustar a chapa que a regra aplicou de R$ 100,00 para R$ 130,00 mantém a
+     * estrutura (2,2 folhas) e muda o dinheiro: `composition_changed = false`,
+     * `cost_changed = true` e `delta_total = 2,2 × (130 − 100) = R$ 66,00`.
+     */
+    public function test_t_lm_11_drift_continua_detectando_material_e_ficha(): void
+    {
+        $scenario = $this->lineScenario('LM-11');
+        $companyId = (int) $scenario['company']->id;
+        $quoteId = $this->openQuoteId($scenario['token']);
+
+        $this->widthRule($scenario);
+
+        $item = $this->addItem($scenario, $quoteId, ['width_m' => '1.5000', 'height_m' => '0.5000'])
+            ->assertStatus(201)
+            ->json('data.item');
+
+        $snapshot = $this->costSnapshotOf($companyId, (int) $item['id']);
+
+        $scenario['materialAlt']->update(['reference_cost' => '130']);
+
+        $repriced = $this->costSnapshots()->drift(
+            $companyId,
+            (int) $scenario['configuration']->id,
+            (int) $snapshot->id
+        );
+
+        $this->assertFalse($repriced['composition_changed'], 'A estrutura não mudou.');
+        $this->assertTrue($repriced['cost_changed'], 'O dinheiro mudou.');
+        $this->assertSame('66.0000', $repriced['delta_total']);
+        $this->assertSame($snapshot->composition_hash, $repriced['current_composition_hash']);
+    }
+
+    /**
+     * `T-LM-12` — mudança **estrutural** da ficha continua mudando os dois hashes.
+     *
+     * O snapshot nasce de `1,5000 × 0,5000` **sem** regra nenhuma (R$ 1.238,10) e
+     * depois recebe uma regra de substituição de chapa. O `drift` é refeito com a
+     * geometria congelada, mas a estrutura nova entra — `composition_changed` e
+     * `cost_changed` verdadeiros, como em `T-SN-04`.
+     */
+    public function test_t_lm_12_drift_detecta_mudanca_estrutural_da_ficha(): void
+    {
+        $scenario = $this->lineScenario('LM-12-e');
+        $companyId = (int) $scenario['company']->id;
+        $quoteId = $this->openQuoteId($scenario['token']);
+
+        $item = $this->addItem($scenario, $quoteId, ['width_m' => '1.5000', 'height_m' => '0.5000'])
+            ->assertStatus(201)
+            ->json('data.item');
+
+        $snapshot = $this->costSnapshotOf($companyId, (int) $item['id']);
+
+        $this->assertSame('1238.1000', $snapshot->result['totals']['total']);
+
+        $link = $this->costMaterialLink($scenario['fixture']['stages'][0]);
+
+        $this->costRule($scenario, $scenario['fixture'], [
+            'code' => 'RUB-LM-12-TROCA',
+            'effect_type' => CostRuleVocabulary::EFFECT_REPLACE_MATERIAL,
+            'target_material_link_id' => (int) $link->id,
+            'value_material_id' => (int) $scenario['materialAlt']->id,
+        ]);
+
+        $drift = $this->costSnapshots()->drift(
+            $companyId,
+            (int) $scenario['configuration']->id,
+            (int) $snapshot->id
+        );
+
+        $this->assertTrue($drift['composition_changed']);
+        $this->assertTrue($drift['cost_changed']);
+        $this->assertNotSame($snapshot->composition_hash, $drift['current_composition_hash']);
+    }
+
+    /**
+     * `T-LM-13` — snapshot **legado** (bloco sem `source`) continua válido no drift.
+     *
+     * Os snapshots gravados antes do Pacote 1A têm `width_m`/`height_m`/`area_m2`
+     * e nenhuma procedência. O bloco é lido como está — geometria congelada,
+     * procedência `configuration`, como na leitura do agregado (`T-LM-07`) — e o
+     * `drift` de um snapshot com medida de linha continua limpo.
+     */
+    public function test_t_lm_13_drift_de_snapshot_legado_sem_source_continua_limpo(): void
+    {
+        $scenario = $this->lineScenario('LM-13-l');
+        $companyId = (int) $scenario['company']->id;
+        $quoteId = $this->openQuoteId($scenario['token']);
+
+        $this->widthRule($scenario);
+
+        $item = $this->addItem($scenario, $quoteId, ['width_m' => '1.5000', 'height_m' => '0.5000'])
+            ->assertStatus(201)
+            ->json('data.item');
+
+        $snapshot = $this->costSnapshotOf($companyId, (int) $item['id']);
+
+        $legacy = $snapshot->measures;
+        unset($legacy['source']);
+
+        DB::table('quote_item_cost_snapshots')->where('id', (int) $snapshot->id)->update([
+            'measures' => json_encode($legacy, JSON_UNESCAPED_UNICODE),
+        ]);
+
+        $drift = $this->costSnapshots()->drift(
+            $companyId,
+            (int) $scenario['configuration']->id,
+            (int) $snapshot->id
+        );
+
+        $this->assertFalse($drift['composition_changed']);
+        $this->assertFalse($drift['cost_changed']);
+        $this->assertSame('0.0000', $drift['delta_total']);
+        $this->assertSame($snapshot->composition_hash, $drift['current_composition_hash']);
+    }
+
+    /**
+     * `T-LM-14` — consumo por área **sem medida** é `422 configuration.measure_missing`
+     * nas **duas** rotas; com a medida na linha, o mesmo corpo calcula.
+     *
+     * O código nasceu em L2 (`T-RL-07`) e nunca havia passado pelo caminho HTTP do
+     * orçamento. Aqui a configuração **não** declara medida e a regra
+     * `RUB-LM-AREA` consome por m²: inclusão (`POST .../items`) e prévia
+     * (`POST .../preview`) recusam com o **mesmo** `code`, a **mesma** mensagem
+     * (o rótulo é o `code` da regra) e o erro ancorado em `errors.measures` —
+     * nenhuma linha e nenhum snapshot nascem.
+     *
+     * Declarada a medida **na linha** (`0,9000 × 0,5000`), o mesmo cenário passa:
+     * 0,02 × 0,45 = 0,0090 folha/peça → 9,9 folhas × R$ 85,50 = **R$ 846,45**.
+     */
+    public function test_t_lm_14_consumo_por_area_sem_medida_e_recusado_pelas_duas_rotas(): void
+    {
+        $scenario = $this->lineScenario('LM-14', null, null);
+        $companyId = (int) $scenario['company']->id;
+        $quoteId = $this->openQuoteId($scenario['token']);
+
+        $this->areaRule($scenario);
+
+        $itemsBefore = QuoteItem::query()->count();
+        $costsBefore = QuoteItemCostSnapshot::query()->count();
+
+        $expected = 'Informe largura e altura: a regra RUB-LM-AREA consome por área.';
+
+        $write = $this->addItem($scenario, $quoteId)
+            ->assertStatus(422)
+            ->assertJsonPath('code', ItemCostCodes::MEASURE_MISSING)
+            ->assertJsonPath('message', $expected);
+
+        $this->assertArrayHasKey('measures', (array) $write->json('errors'));
+
+        $preview = $this->previewItem($scenario)
+            ->assertStatus(422)
+            ->assertJsonPath('code', ItemCostCodes::MEASURE_MISSING)
+            ->assertJsonPath('message', $expected);
+
+        $this->assertArrayHasKey('measures', (array) $preview->json('errors'));
+
+        $this->assertSame($itemsBefore, QuoteItem::query()->count());
+        $this->assertSame($costsBefore, QuoteItemCostSnapshot::query()->count());
+
+        $item = $this->addItem($scenario, $quoteId, ['width_m' => '0.9000', 'height_m' => '0.5000'])
+            ->assertStatus(201)
+            ->json('data.item');
+
+        $this->assertSame(QuoteItemMeasureResolver::SOURCE_LINE, $item['measure_source']);
+        $this->assertSame('0.4500', $item['area_m2']);
+
+        $snapshot = $this->costSnapshotOf($companyId, (int) $item['id']);
+
+        $this->assertSame('846.4500', $snapshot->result['totals']['materials']);
     }
 
     // ---------------------------------------------------------------------
