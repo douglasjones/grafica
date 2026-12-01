@@ -16,6 +16,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * `quote_item_price_snapshots` (`decimal(12,2)`). Duplicar qualquer um deles
  * criaria a segunda verdade que a R7 do B1 eliminou (`FINAL-01`/`D-F6-02`).
  *
+ * ## Medida da linha (Task 5 / Pacote 1A)
+ *
+ * `width_m`/`height_m` são a **declaração** da linha, não o valor efetivo:
+ * `null` significa "a linha não declarou" e o item herda a medida da
+ * configuração (`linha > configuração > ausente`, em
+ * `QuoteItemMeasureResolver`). O valor efetivo — e a procedência dele — fica
+ * congelado em `quote_item_cost_snapshots.measures`, junto com o número que ele
+ * produziu. Copiar o efetivo para cá criaria a segunda geometria, exatamente o
+ * que a linha não deve ser.
+ *
  * - **as quatro FKs de origem são `restrict` no banco**: a linha não pode
  *   perder a prova do que foi congelado, nem apontar configuração/snapshot de
  *   outra empresa (o serviço confere o `company_id` de cada um na escrita);
@@ -39,9 +49,26 @@ class QuoteItem extends Model
         'quote_item_configuration_id',
         'quote_item_cost_snapshot_id',
         'quote_item_price_snapshot_id',
+        'width_m',
+        'height_m',
         'created_by',
         'updated_by',
     ];
+
+    /**
+     * Espelho da escala do schema (`decimal(10,4)`): o acesso devolve sempre
+     * string decimal, do mesmo jeito que a configuração faz — nenhum valor de
+     * medida entra em aritmética de `float` neste produto.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'width_m' => 'decimal:4',
+            'height_m' => 'decimal:4',
+        ];
+    }
 
     public function scopeForCompany(Builder $query, int $companyId): Builder
     {
