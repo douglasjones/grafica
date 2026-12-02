@@ -23,6 +23,8 @@
 
 **Dois defeitos encontrados na própria entrega** (corrigidos antes do commit): um docblock órfão em `QuoteItemMeasureResolverTest` (o corpo de `T-MR-04` havia sido perdido numa edição anterior da tarefa — teste restaurado) e a **colisão de ID** `T-RL-17`, já usado por `ItemCostRulePrecedenceConflictTest`; o teste novo passou a `T-RL-26` e as referências cruzadas foram atualizadas.
 
+**Duas erratas posteriores (TAREFA 12, corrigidas na TAREFA 13)** — de **aritmética do relatório**, não de código: **E-1** o `unit_cost` de `Q = 8,4000` (`309,073107` → **`309,073149`**, §5.3) e **E-2** a tabela de §5.4, que declarou a peça de `1,0800` m² mas resolveu tempo e preparação com a aritmética de `Q = 1` (`56,1167`/`40,0000`/`308,6850`/`308,684967` → **`104,8580`/`80,0000`/`414,4318`/`383,733115`**, 2 lotes). Cada seção traz a nota da errata com a conta refeita; as conclusões de §5.7 (armadilha 2) já estavam corretas e foram a fonte da correção.
+
 ---
 
 ## 2. Parte A — `value_quantity` obrigatório em `consumption_source = area`
@@ -147,27 +149,32 @@ Fórmulas que o motor aplica (nenhuma reimplementada aqui — §5.1):
 | Tempo do recurso | `17,5` min → **`56,1167`** (18,53%) | `156,0` min¹ → **`500,2400`** (19,27%) |
 | Preparação (`40,0000` × lotes) | 1 lote → **`40,0000`** (13,21%) | 9 lotes → **`360,0000`** (13,87%) |
 | **Total** | **`302,7803`** | **`2.596,2145`** |
-| **Custo unitário** | **`302,780292`** | **`309,073107`** |
+| **Custo unitário** | **`302,780292`** | **`309,073149`** |
 
 ¹ `2,5 × 8,4 = 21` min de execução + `9 × 15 = 135` min de preparação = `156` min.
 
-Leitura: a conta **já é correta** para a peça de 1 m² (1,05 m² de chapa com 5% de perda é exatamente o esperado). O `unit_cost` **sobe** de `302,780292` para `309,073107` porque a preparação é por **lote** e o lote base é 1 m² — 8,4 m² compram 9 preparações.
+Leitura: a conta **já é correta** para a peça de 1 m² (1,05 m² de chapa com 5% de perda é exatamente o esperado). O `unit_cost` **sobe** de `302,780292` para `309,073149` porque a preparação é por **lote** e o lote base é 1 m² — 8,4 m² compram 9 preparações.
+
+> **Errata E-1 (TAREFA 12).** Este relatório publicou `309,073107` em `Q = 8,4000`. O valor correto é **`309,073149`**: o motor divide o **total exato** (`2596,21445 ÷ 8,4 = 309,0731488`), e não o total já arredondado (`2596,2145 ÷ 8,4 = 309,073155`) — o número publicado não saía de nenhuma das duas contas. Nenhuma fórmula, código ou leitura muda: só o dígito do relatório.
 
 ### 5.4 Item 4 — **com** uma regra de área (`value_quantity` = `1,0000` m²/m²)
 
-Peça de `0,90 × 1,20 = 1,0800` m². A regra substitui a quantidade declarada por `1,0000 × 1,0800 = 1,0800` m²:
+Peça de `0,90 × 1,20 = 1,0800` m², cotada em `Q = 1,0800` m². A regra substitui a quantidade declarada por `1,0000 × 1,0800 = 1,0800` m² — e o motor **multiplica pela quantidade da peça outra vez** (`consumido = q × Q`), como em qualquer regra:
 
-| Grandeza | Base (hoje) | Com regra de área | Δ |
+| Grandeza | Base, `Q = 1,0800` | Com regra de área, `Q = 1,0800` | Δ |
 | --- | --- | --- | --- |
-| Quantidade declarada | `1,0500` | `1,0800` | +`0,0300` m² |
-| Com perda de 5% | `1,102500` | `1,134000` | +2,86% |
-| Material | `206,6636` | **`212,5683`** | +`5,9047` |
-| Tempo do recurso | `56,1167` | `56,1167` | — (Q e lotes inalterados) |
-| Preparação | `40,0000` | `40,0000` | 1 lote |
-| **Total** | `302,7803` | **`308,6850`** | +`5,9047` (**+1,95%**) |
-| **Custo unitário** | `302,780292` | **`308,684967`** | +`5,9047` |
+| Quantidade declarada (`q`) | `1,0500` | `1,0800` | +`0,0300` m² |
+| Consumido (= q × Q) | `1,134000` | `1,166400` | +`0,0324` m² |
+| Com perda de 5% | `1,190700` | `1,224720` | +2,86% |
+| Material | `223,1967` | **`229,5738`** | +`6,3771` |
+| Tempo do recurso | `104,8580` | `104,8580` | — (`Q` e lotes idênticos) |
+| Preparação | `80,0000` | `80,0000` | 2 lotes em ambos |
+| **Total** | `408,0547` | **`414,4318`** | +`6,3771` (**+1,56%**) |
+| **Custo unitário** | `377,828440` | **`383,733115`** | +`5,904824` (**+1,56%**) |
 
-A área declarada (`1,0500`) e a área real da peça (`1,0800`) divergiam em `0,0300` m² — a regra de área fecha essa diferença por item, sem editar a ficha.
+A área declarada na ficha (`1,0500`) e a área real da peça (`1,0800`) divergiam em `0,0300` m², e a regra de área fecha essa diferença **sem editar a ficha** — mas o preço da peça de `1,08 m²` também carrega a área **duas** vezes (`1,0800 × 1,0800 = 1,1664` m² de chapa para uma peça de `1,08` m²), exatamente a armadilha 2 de §5.7. Com o lote base em `m²` (§5.2), a regra de área precisa de `value_quantity` interpretado como “consumo por **unidade** de peça”, não por m² (`T11-P01`/`T11-P02`).
+
+> **Errata E-2 (TAREFA 12).** A primeira versão desta tabela declarou a quantidade da peça (`1,0800`) mas resolveu **tempo e preparação com a aritmética de `Q = 1`**: publicou `56,1167` / `40,0000` (1 lote) / total `308,6850` / unitário `308,684967`, e comparou com uma coluna “Base (hoje)” também em `Q = 1`. Em `Q = 1,0800` são `ceil(1,08 ÷ 1) = **2** lotes`: tempo `2,7 + 30 = 32,7` min ⇒ **`104,8580`**, preparação **`80,0000`**, material (área duas vezes) **`229,5738`**, total **`414,4318`** e unitário **`383,733115`** — valores que já estavam certos na armadilha 2 de §5.7 e que o motor reproduz. Nenhuma fórmula, código ou ficha muda; muda a conta do relatório.
 
 
 ### 5.5 Item 5 (ficha 32 / v37) — o que o motor devolve **hoje**
@@ -232,6 +239,7 @@ Com `Q = 2,0000` un e a mesma regra (1,60 m² por peça): material `499,3920` ·
 | 1 | `5e1bc15` | `fix(comercial): exige consumo por m2 na regra de custo por area` | `CostRuleValidator.php`, `ItemCostRuleHttpTest.php`, `ItemCostRuleEvaluationTest.php`, `QuoteItemMeasureResolverTest.php` |
 | 2 | `14f3b43` | `docs(tarefa-11): relatorio da regra de area e da derivacao de custo` | `docs/reports/TAREFA-11-regra-area-e-derivacao.md` |
 | 3 | *(errata)* | `docs(tarefa-11): corrige os numeros de validacao do relatorio` | mesmo arquivo — substitui `7/89` por `6/76`, fixa `feature 592/10754` (autoritativo) e registra a divergência com a mensagem do commit `5e1bc15` |
+| 4 | *(errata E-1/E-2, TAREFA 13)* | `docs(tarefa-11): corrige a aritmetica de Q=8,4 e do cenario com regra de area` | mesmo arquivo — `309,073107` → `309,073149` (§5.3) e a tabela de §5.4 refeita em `Q = 1,0800` (`104,8580`/`80,0000`/`414,4318`/`383,733115`, 2 lotes), com notas de errata em §1/§5.3/§5.4 e §10 |
 
 `push` de `feat/comercial-regra-area` **sem** `--force`.
 
@@ -261,6 +269,6 @@ Com `Q = 2,0000` un e a mesma regra (1,60 m² por peça): material `499,3920` ·
 
 ## 10. Declaração final
 
-`T10-P02` está **fechado**: uma regra `consumption_source = area` sem `value_quantity` positivo **não entra mais** no sistema, e a recusa sai no envelope de camada 1 sem inventar código. Os testes (`T-RL-26`, `T-VL-04`, `T-MR-05…08`) provam a exigência pela rota HTTP e pelo serviço, e dois controles negativos mostram que eles falham quando a correção sai. A derivação de custo dos itens 4 e 5 foi **medida no motor real** e mostra contas coerentes com as fichas (ACM `302,7803` → `308,6850` com regra de área; letreiro `456,5600` → `550,1960`), com **quatro** armadilhas registradas — a mais séria sendo a dupla contagem de área quando o lote base já está em m² (`T11-P01`). Nada foi escrito em DEV, no schema ou no `frontend/`.
+`T10-P02` está **fechado**: uma regra `consumption_source = area` sem `value_quantity` positivo **não entra mais** no sistema, e a recusa sai no envelope de camada 1 sem inventar código. Os testes (`T-RL-26`, `T-VL-04`, `T-MR-05…08`) provam a exigência pela rota HTTP e pelo serviço, e dois controles negativos mostram que eles falham quando a correção sai. A derivação de custo dos itens 4 e 5 foi **medida no motor real** e mostra contas coerentes com as fichas (ACM: `302,7803` em `Q = 1` e `414,4318` em `Q = 1,08` com regra de área — contra `408,0547` sem ela; letreiro `456,5600` → `550,1960`), com **quatro** armadilhas registradas — a mais séria sendo a dupla contagem de área quando o lote base já está em m² (`T11-P01`). Nada foi escrito em DEV, no schema ou no `frontend/`. Os números de `Q = 8,4` e de `Q = 1,08` deste documento foram **corrigidos pela errata E-1/E-2** (§1, §5.3 e §5.4).
 
 
