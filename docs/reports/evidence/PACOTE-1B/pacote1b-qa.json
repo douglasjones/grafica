@@ -1,0 +1,1140 @@
+{
+  "driver": "gpros-pacote1b-qa.mjs",
+  "baseUrl": "http://localhost:8090",
+  "startedAt": "2026-12-02T11:41:15.500Z",
+  "operator": "a****@gpros-grafica.test",
+  "steps": {},
+  "checks": [
+    {
+      "id": "V0.login-e-expectativa",
+      "passed": true,
+      "pathnameAposLogin": "/meu-trabalho",
+      "redirecionouAposLogin": true,
+      "hasToken": true,
+      "tokenLength": 53,
+      "tokenIsNullString": false,
+      "rodadasDeLogin": 1,
+      "camposDoLogin": {
+        "emailConfere": true,
+        "tentativasDePreenchimento": 2
+      },
+      "policiesStatus": 200,
+      "policies": 2,
+      "politicaEsperada": {
+        "id": 1,
+        "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+        "versao": 1
+      },
+      "politicaSemVersaoPublicada": null,
+      "configurationsStatus": 200,
+      "configuracoes": 14,
+      "configuracaoAlvo": {
+        "id": 18,
+        "catalogItemId": 5
+      },
+      "rascunhosAntes": 2
+    },
+    {
+      "id": "V1.rascunho-aberto",
+      "passed": true,
+      "clientesAtivos": 1,
+      "clienteEscolhido": {
+        "id": 1,
+        "name": "Douglas Jones Lopes"
+      },
+      "clienteSelecionavel": true,
+      "tituloDoPainel": "Orçamento #90",
+      "orcamentoId": 90,
+      "aberturaMs": 118,
+      "rascunhosDurante": 3,
+      "rascunhosAntes": 2
+    },
+    {
+      "id": "V2.politica-pre-selecionada",
+      "passed": true,
+      "textoDoSeletor": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30v1▾",
+      "esperado": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30v1",
+      "politicaSemVersaoPublicada": null,
+      "naoPreSelecionouPoliticaSemVersao": true,
+      "seletorHabilitado": true
+    },
+    {
+      "id": "V3.procedencia-mista",
+      "passed": true,
+      "nota": "Este orçamento mistura medida própria e medida herdada. Procedência da medida nas linhas: 1 com medida da linha · 1 herdando a medida da configuração.",
+      "notaEsperada": "Este orçamento mistura medida própria e medida herdada. Procedência da medida nas linhas: 1 com medida da linha · 1 herdando a medida da configuração.",
+      "origens": [
+        "line",
+        "configuration"
+      ],
+      "celulas": [
+        "0,9 × 0,5 m0,45 m²medida da linha",
+        "1,2 × 2 m2,4 m²medida da configuração"
+      ]
+    },
+    {
+      "id": "V4.procedencia-homogenea",
+      "passed": true,
+      "nota": "Procedência da medida nas linhas: 2 herdando a medida da configuração.",
+      "notaEsperada": "Procedência da medida nas linhas: 2 herdando a medida da configuração.",
+      "origens": [
+        "configuration",
+        "configuration"
+      ]
+    },
+    {
+      "id": "V5.custo-bloqueado-barra-inclusao",
+      "passed": true,
+      "configuracaoSelecionavel": true,
+      "textoDaConfiguracao": "Letreiro luminoso em LED (04.B)HML04B-LUM · Rascunho▾",
+      "motivos": "O material M1 está sem custo de referência. (material.zero_cost); O recurso preparação está sem custo fixo informado. (stage.resource_zero_cost)",
+      "motivosEsperados": "O material M1 está sem custo de referência. (material.zero_cost); O recurso preparação está sem custo fixo informado. (stage.resource_zero_cost)",
+      "bloqueiosNaSimulacao": 2,
+      "botaoIncluir": {
+        "disabled": true,
+        "title": "Inclusão indisponível: a simulação desta seleção não conseguiu calcular o custo."
+      },
+      "botaoSimular": {
+        "disabled": false
+      },
+      "precoTotal": "—",
+      "avisoDeSimulacaoAnterior": false
+    },
+    {
+      "id": "V6.rajada-um-unico-pedido",
+      "passed": true,
+      "teclas": [
+        "300",
+        "600",
+        "900"
+      ],
+      "pedidosDeSimulacao": 1,
+      "corpos": [
+        {
+          "quote_item_configuration_id": 18,
+          "catalog_item_id": 5,
+          "quantity": "900",
+          "pricing_policy_version_id": 1
+        }
+      ],
+      "quantidadeExibida": "900",
+      "latenciaAtePintar": 312,
+      "bloqueioSumiu": true,
+      "botaoIncluir": {
+        "disabled": false,
+        "title": null
+      },
+      "custoTotal": "R$ 1.238,10",
+      "precoTotal": "R$ 1.485,72",
+      "markup": "20%policy",
+      "politicaDaSimulacao": "Política v1"
+    },
+    {
+      "id": "V7.resposta-atrasada-nao-pinta",
+      "passed": true,
+      "quantidadeFinal": "1.800",
+      "pedidosDaSegundaFase": [
+        "1500",
+        "1800"
+      ],
+      "pedidosCancelados": [
+        "/api/v1/commercial/quotes/preview"
+      ],
+      "erroNaTela": null
+    },
+    {
+      "id": "V8.resultado-velho-nao-bloqueia",
+      "passed": true,
+      "aviso": "Esta simulação é de uma seleção anterior: complete os campos para simular de novo.",
+      "avisoEsperado": "Esta simulação é de uma seleção anterior: complete os campos para simular de novo.",
+      "bloqueioVisivel": false,
+      "botaoIncluir": {
+        "disabled": false
+      }
+    },
+    {
+      "id": "V9.falha-nao-descarta-rascunho",
+      "passed": true,
+      "erroNaTela": "O custo da configuração está bloqueado: material sem custo.material.zero_cost",
+      "avisoDeRascunhoMantido": "O rascunho continua aberto e a seleção foi mantida: nada foi gravado. Corrija o motivo acima e inclua de novo.",
+      "avisoEsperado": "O rascunho continua aberto e a seleção foi mantida: nada foi gravado. Corrija o motivo acima e inclua de novo.",
+      "rotuloDoBotao": "Tentar incluir de novo",
+      "quantidadeMantida": "900",
+      "configuracaoMantida": true,
+      "painelVisivel": true,
+      "telaRestrita": false,
+      "situacao": "Rascunho",
+      "inclusoesEnviadas": 1,
+      "corpoDaInclusao": {
+        "quote_item_configuration_id": 18,
+        "catalog_item_id": 5,
+        "quantity": "900",
+        "pricing_policy_version_id": 1
+      }
+    },
+    {
+      "id": "V10.descarte-do-rascunho",
+      "passed": true,
+      "confirmacaoEmDoisPassos": true,
+      "situacaoFinal": "Descartado",
+      "rascunhosAntes": 2,
+      "rascunhosDurante": 3,
+      "rascunhosDepois": 2,
+      "botaoDescartarSumiu": true,
+      "descarteMs": 111,
+      "pedidoDeDescarte": [
+        {
+          "url": "/api/v1/commercial/quotes/90/discard",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "V11.higiene",
+      "passed": true,
+      "metodosNaoSeguros": 8,
+      "escritasEsperadas": [
+        {
+          "method": "POST",
+          "url": "/api/v1/commercial/quotes",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "url": "/api/v1/commercial/quotes/preview",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "url": "/api/v1/commercial/quotes/preview",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "url": "/api/v1/commercial/quotes/preview",
+          "status": null
+        },
+        {
+          "method": "POST",
+          "url": "/api/v1/commercial/quotes/preview",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "url": "/api/v1/commercial/quotes/preview",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "url": "/api/v1/commercial/quotes/90/items",
+          "status": 422
+        },
+        {
+          "method": "PATCH",
+          "url": "/api/v1/commercial/quotes/90/discard",
+          "status": 200
+        }
+      ],
+      "escritasInesperadas": [],
+      "pedidosDeSimulacao": 5,
+      "respostasInjetadasQueFalharam": 1,
+      "pedidoCanceladoPeloAgendador": 0,
+      "errosDeConsoleInesperados": [],
+      "promessasNaoTratadas": [],
+      "alertaDeSimulacaoNoFim": false
+    }
+  ],
+  "finishedAt": "2026-12-02T11:41:25.973Z",
+  "credential": {
+    "email": "a****@gpros-grafica.test",
+    "password": "***"
+  },
+  "totals": {
+    "checks": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "consoleErrors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/login",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_gppros_branco.svg",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_19036e.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_afb9db.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_7d0625._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/icon.svg?icon.249485d5.svg",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": "{\"email\":\"a****@gpros-grafica.test\",\"password\":\"***\",\"company_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/meu-trabalho?_rsc=7khhj",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_70160c._.css",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo-gpros.png",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_g_branco.png",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies?per_page=100",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/meu-trabalho?_rsc=1yg1v",
+      "status": 200,
+      "step": "login",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d706f9._.js",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?per_page=100&exclude_archived=1&page=1",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d706f9._.js",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?status=draft&per_page=100&page=1",
+      "status": 200,
+      "step": "api-expectativa",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/orcamentos",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_aad7d9._.css",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo-gpros.png",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_70160c._.css",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_g_branco.png",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_19036e.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_7d0625._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_afb9db.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_@heroicons_react_24_outline_esm_9ea465._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_orcamentos_page_tsx_edd969._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_51c8db._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_9ea465._.js",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes",
+      "status": 201,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": "{\"customer_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?status=draft&per_page=100&page=1",
+      "status": 200,
+      "step": "abrir-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes/90",
+      "status": 200,
+      "step": "a-procedencia",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/cost-snapshots/9001",
+      "status": 200,
+      "step": "a-procedencia",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/cost-snapshots/9003",
+      "status": 200,
+      "step": "a-procedencia",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes/90",
+      "status": 200,
+      "step": "a-procedencia",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/cost-snapshots/9005",
+      "status": 200,
+      "step": "a-procedencia",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "step": "c-bloqueado",
+      "aborted": false,
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"1000\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "step": "e-rajada",
+      "aborted": false,
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"900\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": null,
+      "step": "e-resposta-atrasada",
+      "aborted": true,
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"1500\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "step": "e-resposta-atrasada",
+      "aborted": false,
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"1800\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "step": "e-resultado-velho",
+      "aborted": false,
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"900\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/90/items",
+      "status": 422,
+      "step": "d-falha-inclusao",
+      "aborted": false,
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"900\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/v1/commercial/quotes/90/discard",
+      "status": 200,
+      "step": "descartar-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "step": "descartar-rascunho",
+      "aborted": false,
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?status=draft&per_page=100&page=1",
+      "status": 200,
+      "step": "descartar-rascunho",
+      "aborted": false,
+      "postData": null
+    }
+  ]
+}
