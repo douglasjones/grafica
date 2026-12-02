@@ -1,0 +1,1034 @@
+{
+  "driver": "gpros-tarefa10-cb1e03-qa.mjs",
+  "baseUrl": "http://localhost:8090",
+  "startedAt": "2026-12-02T14:33:38.996Z",
+  "operator": "a****@gpros-grafica.test",
+  "injection": "nenhuma (Fetch desabilitado)",
+  "steps": {
+    "envelope": {
+      "status": 200,
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "rows": 14,
+      "meta_total": 14,
+      "meta": {
+        "current_page": 1,
+        "per_page": 100,
+        "total": 14,
+        "last_page": 1,
+        "from": 1,
+        "to": 14
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "V0-login",
+      "passed": true,
+      "operator": "a****@gpros-grafica.test",
+      "login_attempts_to_hydrate": 2,
+      "login_rounds": 1,
+      "redirected_after_login": true,
+      "logged_in": {
+        "pathname": "/meu-trabalho",
+        "hasToken": true,
+        "tokenLength": 53,
+        "tokenIsNullString": false
+      }
+    },
+    {
+      "id": "V1-entrada-pelo-catalogo",
+      "passed": true,
+      "entry_selector": "#catalog-configurations-link",
+      "entry_label": "Configurações salvas",
+      "expected_label": "Configurações salvas",
+      "clicked": true,
+      "pathname_after_click": "/configuracoes-comerciais",
+      "expected_pathname": "/configuracoes-comerciais"
+    },
+    {
+      "id": "V2-cabecalho-e-portao",
+      "passed": true,
+      "settled": true,
+      "h1": "Configurações de item",
+      "expected_h1": "Configurações de item",
+      "card_title": "Configurações salvas da empresa",
+      "expected_card_title": "Configurações salvas da empresa",
+      "restricted_visible": false,
+      "gate_error_visible": false,
+      "list_error_visible": false
+    },
+    {
+      "id": "V3-grid-contra-api",
+      "passed": true,
+      "headers": [
+        "Item",
+        "Configuração",
+        "Situação",
+        "Medidas",
+        "Área",
+        "Ficha fixada",
+        "Criada em",
+        "Ações"
+      ],
+      "expected_headers": [
+        "Item",
+        "Configuração",
+        "Situação",
+        "Medidas",
+        "Área",
+        "Ficha fixada",
+        "Criada em",
+        "Ações"
+      ],
+      "rows_on_screen": 14,
+      "rows_from_api": 14,
+      "ids_on_screen": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "ids_from_api": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "badge": "14 configurações",
+      "expected_badge": "14 configurações",
+      "search_placeholder": "Buscar por item, código ou configuração…",
+      "expected_search_placeholder": "Buscar por item, código ou configuração…",
+      "row_mismatches": []
+    },
+    {
+      "id": "V4-filtro-situacao",
+      "passed": true,
+      "initial_value": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Todas as situações"
+        },
+        {
+          "value": "draft",
+          "label": "Rascunho"
+        },
+        {
+          "value": "ready",
+          "label": "Pronta"
+        }
+      ],
+      "expected_first_option": {
+        "value": "all",
+        "label": "Todas as situações"
+      },
+      "draft_rows": {
+        "screen": 14,
+        "api": 14
+      },
+      "ready_rows": {
+        "screen": 1,
+        "api": 0
+      },
+      "all_rows": {
+        "screen": 14,
+        "api": 14
+      },
+      "ready_rows_while_draft": 0,
+      "draft_rows_while_ready": 0,
+      "ready_filter_shows_empty_message": true,
+      "badge_after_clear": "14 configurações",
+      "expected_badge_after_clear": "14 configurações"
+    },
+    {
+      "id": "V5-busca-sem-resultado",
+      "passed": true,
+      "search_term": "zzz-nao-existe-no-catalogo",
+      "rows_with_message": 1,
+      "message_cells": [
+        "Nenhuma configuração corresponde aos filtros."
+      ],
+      "expected_message": "Nenhuma configuração corresponde aos filtros.",
+      "open_buttons_while_empty": 0,
+      "rows_after_clearing_search": 14,
+      "api_rows": 14
+    },
+    {
+      "id": "V6-nota-de-truncamento",
+      "passed": true,
+      "total_from_api": 14,
+      "rows_from_api": 14,
+      "truncation_expected": false,
+      "note_on_screen": null,
+      "expected_note": null,
+      "badge_on_screen": "14 configurações"
+    },
+    {
+      "id": "V7-sem-escrita",
+      "passed": true,
+      "total_requests": 102,
+      "writes_attempted": [],
+      "unexpected_api_errors": [],
+      "console_errors": [],
+      "response_injection_used": false,
+      "cdp_commands_sent": 71
+    }
+  ],
+  "finishedAt": "2026-12-02T14:33:44.425Z",
+  "totals": {
+    "checks": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "cdpCalls": {
+    "Target.createTarget": 1,
+    "Target.attachToTarget": 1,
+    "Page.enable": 1,
+    "Network.enable": 1,
+    "Runtime.enable": 1,
+    "Network.setCacheDisabled": 1,
+    "Page.addScriptToEvaluateOnNewDocument": 1,
+    "Page.navigate": 2,
+    "Runtime.evaluate": 57,
+    "Page.captureScreenshot": 5
+  },
+  "consoleErrors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/login",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_gppros_branco.svg",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_f09fd1.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_5ab664.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_7d0625._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/icon.svg?icon.249485d5.svg",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": "{\"email\":\"a****@gpros-grafica.test\",\"password\":\"***\",\"company_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/meu-trabalho?_rsc=7khhj",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_70160c._.css",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo-gpros.png",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_g_branco.png",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/meu-trabalho?_rsc=1yg1v",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d706f9._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d706f9._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo-gpros.png",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/catalogo",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_70160c._.css",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_8bad90._.css",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_g_branco.png",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_f09fd1.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_5ab664.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_7d0625._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_@heroicons_react_24_outline_esm_374d80._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_catalogo_page_tsx_9db652._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_14003d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_374d80._.js",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/catalog/items/options",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/catalog/items/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/configuracoes-comerciais?_rsc=5aewu",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/configuracoes-comerciais?_rsc=1kcwi",
+      "status": 200,
+      "failure": null,
+      "step": "entrada-catalogo",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_configuracoes-comerciais_page_tsx_cce2c4._.js",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_051e1a._.css",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_1b9c38._.js",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_377bb9._.js",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_configuracoes-comerciais_page_tsx_cce2c4._.js",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_1b9c38._.js",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_377bb9._.js",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "failure": null,
+      "step": "listagem",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "failure": null,
+      "step": "expectativa-api",
+      "postData": null
+    }
+  ]
+}

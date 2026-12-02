@@ -1,0 +1,1623 @@
+{
+  "driver": "gpros-tarefa9-qa.mjs",
+  "baseUrl": "http://localhost:8090",
+  "startedAt": "2026-12-02T12:47:42.168Z",
+  "operator": "a****@gpros-grafica.test",
+  "injection": "nenhuma (Fetch desabilitado)",
+  "steps": {},
+  "checks": [
+    {
+      "id": "V0-login",
+      "passed": true,
+      "operator": "a****@gpros-grafica.test",
+      "login_attempts_to_hydrate": 2,
+      "login_rounds": 1,
+      "redirected_to": "/meu-trabalho",
+      "redirected_after_login": true,
+      "token_length": 53,
+      "token_is_null_string": false,
+      "auth_me_status": "200"
+    },
+    {
+      "id": "V1-expectativa",
+      "passed": true,
+      "policy": {
+        "id": 1,
+        "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+        "version_id": 1,
+        "version": 1
+      },
+      "customer": {
+        "id": 1,
+        "name": "Douglas Jones Lopes"
+      },
+      "configurations_available": 14,
+      "candidates": {
+        "measured": 8,
+        "unmeasured": 6
+      },
+      "drafts_before": 2,
+      "lines": [
+        {
+          "configuration_id": 18,
+          "catalog_item_id": 5,
+          "quantity": "1",
+          "measures": null,
+          "expected": {
+            "cost_total": "456.5600",
+            "cost_unit": "456.560000",
+            "price_total": "570.70",
+            "price_unit": "570.700000",
+            "measure_source": "configuration",
+            "measures": {
+              "width_m": "0.8500",
+              "height_m": "0.4500",
+              "area_m2": "0.3825",
+              "source": "configuration"
+            }
+          },
+          "tried": [
+            {
+              "configuration_id": 18,
+              "catalog_item_id": 5,
+              "status": 200,
+              "source": "configuration",
+              "ready": true,
+              "blockers": [],
+              "total_price": "570.70"
+            }
+          ]
+        },
+        {
+          "configuration_id": 18,
+          "catalog_item_id": 5,
+          "quantity": "2",
+          "measures": {
+            "width": "1.5",
+            "height": "0.5"
+          },
+          "expected": {
+            "cost_total": "913.1200",
+            "cost_unit": "456.560000",
+            "price_total": "1141.40",
+            "price_unit": "570.700000",
+            "measure_source": "line",
+            "measures": {
+              "width_m": "1.5000",
+              "height_m": "0.5000",
+              "area_m2": "0.7500",
+              "source": "line"
+            }
+          },
+          "tried": [
+            {
+              "configuration_id": 18,
+              "catalog_item_id": 5,
+              "status": 200,
+              "source": "line",
+              "ready": true,
+              "blockers": [],
+              "total_price": "1141.40"
+            }
+          ]
+        },
+        {
+          "configuration_id": 12,
+          "catalog_item_id": 3,
+          "quantity": "1",
+          "measures": null,
+          "expected": {
+            "cost_total": "91.4011",
+            "cost_unit": "91.401100",
+            "price_total": "114.25",
+            "price_unit": "114.250000",
+            "measure_source": "none",
+            "measures": {
+              "width_m": null,
+              "height_m": null,
+              "area_m2": null,
+              "source": "none"
+            }
+          },
+          "tried": [
+            {
+              "configuration_id": 12,
+              "catalog_item_id": 3,
+              "status": 200,
+              "source": "none",
+              "ready": true,
+              "blockers": [],
+              "total_price": "114.25"
+            }
+          ]
+        }
+      ],
+      "expected_subtotal": "1826.35"
+    },
+    {
+      "id": "V2-rascunho-aberto",
+      "passed": true,
+      "panel_before_open": false,
+      "customer_option_clicked": true,
+      "open_button_label": "Abrir rascunho",
+      "quote_id": 92,
+      "panel_title": "Orçamento #92",
+      "status_badge": "Rascunho",
+      "items_empty_state": true,
+      "blocked_banner_at_open": false,
+      "provenance_absent_without_items": true
+    },
+    {
+      "id": "V3-politica-preselecionada",
+      "passed": true,
+      "expected_policy": {
+        "id": 1,
+        "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+        "version_id": 1,
+        "version": 1
+      },
+      "expected_text_shape": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30 · v1",
+      "policy_control_text": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30v1▾",
+      "policy_version_fallback_visible": false
+    },
+    {
+      "id": "V4-linha-1-configuration",
+      "passed": true,
+      "configuration_id": 18,
+      "catalog_item_id": 5,
+      "catalog_item": "HML04B-LUM · Letreiro luminoso em LED (04.B)",
+      "quantity": "1",
+      "measures": null,
+      "expected": {
+        "measure_source": "configuration",
+        "cost_total": "456.5600",
+        "cost_unit": "456.560000",
+        "price_total": "570.70",
+        "quantity": "1.0000",
+        "screen": {
+          "quantity": "1",
+          "cost_total": "R$ 456,56",
+          "cost_unit": "R$ 456,56",
+          "price_total": "R$ 570,70"
+        }
+      },
+      "measure_reference": "A configuração #18 traz 0,85 × 0,45 m (0,3825 m²); declarar a medida aqui a sobrepõe.",
+      "preview": {
+        "quantity": "1",
+        "cost_total": "R$ 456,56",
+        "cost_unit": "R$ 456,56",
+        "price_total": "R$ 570,70",
+        "price_unit": "R$ 570,70",
+        "markup": "25%markup padrão",
+        "policy": "Política v1",
+        "stale": false,
+        "blocked": false,
+        "error": false
+      },
+      "persisted_in_grid": 1,
+      "grid_rows_before": 0,
+      "quantity_cleared": true,
+      "submit_enabled_after": true,
+      "item_note": null,
+      "item_error": null,
+      "blocked_after": false
+    },
+    {
+      "id": "V5-linha-2-line",
+      "passed": true,
+      "configuration_id": 18,
+      "catalog_item_id": 5,
+      "catalog_item": "HML04B-LUM · Letreiro luminoso em LED (04.B)",
+      "quantity": "2",
+      "measures": {
+        "width": "1.5",
+        "height": "0.5"
+      },
+      "expected": {
+        "measure_source": "line",
+        "cost_total": "913.1200",
+        "cost_unit": "456.560000",
+        "price_total": "1141.40",
+        "quantity": "2.0000",
+        "screen": {
+          "quantity": "2",
+          "cost_total": "R$ 913,12",
+          "cost_unit": "R$ 456,56",
+          "price_total": "R$ 1.141,40"
+        }
+      },
+      "measure_reference": "A configuração #18 traz 0,85 × 0,45 m (0,3825 m²); declarar a medida aqui a sobrepõe.",
+      "preview": {
+        "quantity": "2",
+        "cost_total": "R$ 913,12",
+        "cost_unit": "R$ 456,56",
+        "price_total": "R$ 1.141,40",
+        "price_unit": "R$ 570,70",
+        "markup": "25%markup padrão",
+        "policy": "Política v1",
+        "stale": false,
+        "blocked": false,
+        "error": false
+      },
+      "persisted_in_grid": 2,
+      "grid_rows_before": 1,
+      "quantity_cleared": true,
+      "submit_enabled_after": true,
+      "item_note": null,
+      "item_error": null,
+      "blocked_after": false
+    },
+    {
+      "id": "V6-linha-3-none",
+      "passed": true,
+      "configuration_id": 12,
+      "catalog_item_id": 3,
+      "catalog_item": "HML04B-DIG · Cartao de visita 4/4 - impressao digital (04.B)",
+      "quantity": "1",
+      "measures": null,
+      "expected": {
+        "measure_source": "none",
+        "cost_total": "91.4011",
+        "cost_unit": "91.401100",
+        "price_total": "114.25",
+        "quantity": "1.0000",
+        "screen": {
+          "quantity": "1",
+          "cost_total": "R$ 91,40",
+          "cost_unit": "R$ 91,4011",
+          "price_total": "R$ 114,25"
+        }
+      },
+      "measure_reference": "A configuração #12 não tem medida informada: sem medida na linha, a inclusão é recusada (configuration.measure_missing).",
+      "preview": {
+        "quantity": "1",
+        "cost_total": "R$ 91,40",
+        "cost_unit": "R$ 91,4011",
+        "price_total": "R$ 114,25",
+        "price_unit": "R$ 114,25",
+        "markup": "25%markup padrão",
+        "policy": "Política v1",
+        "stale": false,
+        "blocked": false,
+        "error": false
+      },
+      "persisted_in_grid": 3,
+      "grid_rows_before": 2,
+      "quantity_cleared": true,
+      "submit_enabled_after": true,
+      "item_note": null,
+      "item_error": null,
+      "blocked_after": false
+    },
+    {
+      "id": "V7-grade-procedencia",
+      "passed": true,
+      "grid_rows": [
+        {
+          "source": "configuration",
+          "text": "0,85 × 0,45 m0,3825 m²medida da configuração"
+        },
+        {
+          "source": "line",
+          "text": "1,5 × 0,5 m0,75 m²medida da linha"
+        },
+        {
+          "source": "none",
+          "text": "Sem medida—sem medida"
+        }
+      ],
+      "expected_rows": [
+        {
+          "source": "configuration",
+          "measure": "0,85 × 0,45 m",
+          "area": "0,3825 m²",
+          "sourceLabel": "medida da configuração"
+        },
+        {
+          "source": "line",
+          "measure": "1,5 × 0,5 m",
+          "area": "0,75 m²",
+          "sourceLabel": "medida da linha"
+        },
+        {
+          "source": "none",
+          "measure": "Sem medida",
+          "area": "—",
+          "sourceLabel": "sem medida"
+        }
+      ],
+      "matches": [
+        {
+          "expected": {
+            "source": "configuration",
+            "measure": "0,85 × 0,45 m",
+            "area": "0,3825 m²",
+            "sourceLabel": "medida da configuração"
+          },
+          "hits": 1,
+          "row": {
+            "source": "configuration",
+            "text": "0,85 × 0,45 m0,3825 m²medida da configuração"
+          }
+        },
+        {
+          "expected": {
+            "source": "line",
+            "measure": "1,5 × 0,5 m",
+            "area": "0,75 m²",
+            "sourceLabel": "medida da linha"
+          },
+          "hits": 1,
+          "row": {
+            "source": "line",
+            "text": "1,5 × 0,5 m0,75 m²medida da linha"
+          }
+        },
+        {
+          "expected": {
+            "source": "none",
+            "measure": "Sem medida",
+            "area": "—",
+            "sourceLabel": "sem medida"
+          },
+          "hits": 1,
+          "row": {
+            "source": "none",
+            "text": "Sem medida—sem medida"
+          }
+        }
+      ],
+      "expected_provenance": "Este orçamento mistura medida própria e medida herdada. Procedência da medida nas linhas: 1 com medida da linha · 1 herdando a medida da configuração · 1 sem medida.",
+      "screen_provenance": "Este orçamento mistura medida própria e medida herdada. Procedência da medida nas linhas: 1 com medida da linha · 1 herdando a medida da configuração · 1 sem medida.",
+      "provenance_ok": true
+    },
+    {
+      "id": "V8-persistencia",
+      "passed": true,
+      "quote_id": 92,
+      "quote_status": "draft",
+      "items_expected": 3,
+      "items_persisted": 3,
+      "item_comparisons": [
+        {
+          "line": 1,
+          "configuration_id": 18,
+          "quantity": "1",
+          "found": true,
+          "item_id": 39,
+          "expected": {
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "measure_source": "configuration",
+            "quantity": "1.0000",
+            "unit_price": "570.700000",
+            "total_price": "570.70",
+            "cost_snapshot_id": null
+          },
+          "persisted": {
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "measure_source": "configuration",
+            "quantity": "1.0000",
+            "unit_price": "570.700000",
+            "total_price": "570.70",
+            "cost_snapshot_id": 227
+          }
+        },
+        {
+          "line": 2,
+          "configuration_id": 18,
+          "quantity": "2",
+          "found": true,
+          "item_id": 40,
+          "expected": {
+            "width_m": "1.5000",
+            "height_m": "0.5000",
+            "area_m2": "0.7500",
+            "measure_source": "line",
+            "quantity": "2.0000",
+            "unit_price": "570.700000",
+            "total_price": "1141.40",
+            "cost_snapshot_id": null
+          },
+          "persisted": {
+            "width_m": "1.5000",
+            "height_m": "0.5000",
+            "area_m2": "0.7500",
+            "measure_source": "line",
+            "quantity": "2.0000",
+            "unit_price": "570.700000",
+            "total_price": "1141.40",
+            "cost_snapshot_id": 228
+          }
+        },
+        {
+          "line": 3,
+          "configuration_id": 12,
+          "quantity": "1",
+          "found": true,
+          "item_id": 41,
+          "expected": {
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "measure_source": "none",
+            "quantity": "1.0000",
+            "unit_price": "114.250000",
+            "total_price": "114.25",
+            "cost_snapshot_id": null
+          },
+          "persisted": {
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "measure_source": "none",
+            "quantity": "1.0000",
+            "unit_price": "114.250000",
+            "total_price": "114.25",
+            "cost_snapshot_id": 229
+          }
+        }
+      ],
+      "item_comparisons_ok": true,
+      "screen": {
+        "subtotal": "R$ 1.826,35",
+        "total": "R$ 1.826,35"
+      },
+      "expected": {
+        "subtotal": "1826.35",
+        "label": "1.826,35"
+      },
+      "screen_subtotal_ok": true,
+      "screen_total_ok": true,
+      "api_subtotal": "1826.35",
+      "api_total": "1826.35",
+      "api_subtotal_ok": true,
+      "api_total_ok": true,
+      "snapshot_ids": [
+        {
+          "item_id": 39,
+          "cost_snapshot_id": 227,
+          "price_snapshot_id": 47
+        },
+        {
+          "item_id": 40,
+          "cost_snapshot_id": 228,
+          "price_snapshot_id": 48
+        },
+        {
+          "item_id": 41,
+          "cost_snapshot_id": 229,
+          "price_snapshot_id": 49
+        }
+      ]
+    },
+    {
+      "id": "V9-descarte",
+      "passed": true,
+      "status_before": "Rascunho",
+      "status_after_badge": "Descartado",
+      "status_after_api": "discarded",
+      "items_after_discard": 3,
+      "discard_hint": "O orçamento sai da lista e não aceita mais itens; o registro continua consultável pela identificação interna.",
+      "item_form_removed": true,
+      "drafts_before": 2,
+      "drafts_after": 2,
+      "draft_balance_ok": true
+    },
+    {
+      "id": "V10-sem-injecao-sem-escrita-extra",
+      "passed": true,
+      "cdp_methods": {
+        "Target.createTarget": 1,
+        "Target.attachToTarget": 1,
+        "Page.enable": 1,
+        "Network.enable": 1,
+        "Runtime.enable": 1,
+        "Network.setCacheDisabled": 1,
+        "Page.addScriptToEvaluateOnNewDocument": 1,
+        "Page.navigate": 2,
+        "Runtime.evaluate": 174,
+        "Page.captureScreenshot": 7
+      },
+      "fetch_domain_methods": [],
+      "injection_used": false,
+      "write_count": 12,
+      "writes": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "status": 200,
+          "step": "login"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/preview",
+          "status": 200,
+          "step": "api-expectativa"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/preview",
+          "status": 200,
+          "step": "api-expectativa"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/preview",
+          "status": 200,
+          "step": "api-expectativa"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes",
+          "status": 201,
+          "step": "abrir-rascunho"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/preview",
+          "status": 200,
+          "step": "linha-1"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/92/items",
+          "status": 201,
+          "step": "linha-1"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/preview",
+          "status": 200,
+          "step": "linha-2"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/92/items",
+          "status": 201,
+          "step": "linha-2"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/preview",
+          "status": 200,
+          "step": "linha-3"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/commercial/quotes/92/items",
+          "status": 201,
+          "step": "linha-3"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/commercial/quotes/92/discard",
+          "status": 200,
+          "step": "descartar"
+        }
+      ],
+      "unexpected_writes": [],
+      "server_errors": 0,
+      "failed_requests": 0,
+      "item_posts": 3,
+      "discard_patches": 1
+    },
+    {
+      "id": "V11-medida-ux",
+      "passed": true,
+      "clicks_from_open_to_third_item": 10,
+      "click_sequence": [
+        "quote-open-submit",
+        "quote-item-configuration",
+        "quote-item-configuration-listbox-option-18",
+        "quote-item-submit",
+        "quote-item-configuration",
+        "quote-item-configuration-listbox-option-18",
+        "quote-item-submit",
+        "quote-item-configuration",
+        "quote-item-configuration-listbox-option-12",
+        "quote-item-submit"
+      ],
+      "elapsed_ms_open_to_third_item": 4511,
+      "elapsed_seconds": 4.5,
+      "per_line_preview_to_persist_ms": [
+        {
+          "line": 1,
+          "measure_source": "configuration",
+          "preview_to_persist_ms": 294
+        },
+        {
+          "line": 2,
+          "measure_source": "line",
+          "preview_to_persist_ms": 282
+        },
+        {
+          "line": 3,
+          "measure_source": "none",
+          "preview_to_persist_ms": 286
+        }
+      ],
+      "first_preview_ms": 1040,
+      "third_preview_at": 1796215671834,
+      "unhandled_rejections": [],
+      "timeline": [
+        {
+          "key": "expectation-start",
+          "at": 1796215665814
+        },
+        {
+          "key": "open-click",
+          "at": 1796215667609
+        },
+        {
+          "key": "draft-opened",
+          "at": 1796215667719
+        },
+        {
+          "key": "line1-preview-shown",
+          "at": 1796215668649
+        },
+        {
+          "key": "line1-persisted",
+          "at": 1796215668943
+        },
+        {
+          "key": "line2-preview-shown",
+          "at": 1796215670250
+        },
+        {
+          "key": "line2-persisted",
+          "at": 1796215670532
+        },
+        {
+          "key": "line3-preview-shown",
+          "at": 1796215671834
+        },
+        {
+          "key": "line3-persisted",
+          "at": 1796215672120
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-02T12:47:54.053Z",
+  "totals": {
+    "checks": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "consoleErrors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/login",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_gppros_branco.svg",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_cd2aae.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_7d0625._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_388fb5.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(auth)_login_page_tsx_d522a7._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d6ebdc._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/icon.svg?icon.249485d5.svg",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": "{\"email\":\"a****@gpros-grafica.test\",\"password\":\"***\",\"company_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/meu-trabalho?_rsc=7khhj",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_70160c._.css",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo-gpros.png",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_g_branco.png",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/meu-trabalho?_rsc=1yg1v",
+      "status": 200,
+      "failure": null,
+      "step": "login",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d706f9._.js",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_9e36a3._.css",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_meu-trabalho_page_tsx_7b4ad2._.js",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_d706f9._.js",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?per_page=100&exclude_archived=1",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?status=draft&per_page=1",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"1\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"2\",\"pricing_policy_version_id\":1,\"width_m\":\"1.5\",\"height_m\":\"0.5\"}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "failure": null,
+      "step": "api-expectativa",
+      "postData": "{\"quote_item_configuration_id\":12,\"catalog_item_id\":3,\"quantity\":\"1\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/orcamentos",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo-gpros.png",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_70160c._.css",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/styles_7830ef._.css",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/components_aad7d9._.css",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react_a1d82d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_87a050._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/images/logo_g_branco.png",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_38ecb8._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_e13b54._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_23f2be._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_00636a._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_cd2aae.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_7d0625._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_client_8bb71d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_layout_tsx_637df3._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_esm_build_templates_app-page_388fb5.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_layout_tsx_431b01._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_839020._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_@heroicons_react_24_outline_esm_9ea465._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/app_(main)_orcamentos_page_tsx_edd969._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_3cc383._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/_51c8db._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_cf9d93._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_cjs_react-dom_development_c9a189.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_hmr-client_ts_ddc16d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/%5Bturbopack%5D_dev_client_dcbd7d._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/_next/static/chunks/node_modules_%40heroicons_react_24_outline_esm_9ea465._.js",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes",
+      "status": 201,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": "{\"customer_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "failure": null,
+      "step": "abrir-rascunho",
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "failure": null,
+      "step": "linha-1",
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"1\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/92/items",
+      "status": 201,
+      "failure": null,
+      "step": "linha-1",
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"1\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/cost-snapshots/227",
+      "status": 200,
+      "failure": null,
+      "step": "linha-1",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "failure": null,
+      "step": "linha-1",
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "failure": null,
+      "step": "linha-2",
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"2\",\"pricing_policy_version_id\":1,\"width_m\":\"1.5000\",\"height_m\":\"0.5000\"}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/92/items",
+      "status": 201,
+      "failure": null,
+      "step": "linha-2",
+      "postData": "{\"quote_item_configuration_id\":18,\"catalog_item_id\":5,\"quantity\":\"2\",\"pricing_policy_version_id\":1,\"width_m\":\"1.5000\",\"height_m\":\"0.5000\"}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "failure": null,
+      "step": "linha-2",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/cost-snapshots/228",
+      "status": 200,
+      "failure": null,
+      "step": "linha-2",
+      "postData": null
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "failure": null,
+      "step": "linha-3",
+      "postData": "{\"quote_item_configuration_id\":12,\"catalog_item_id\":3,\"quantity\":\"1\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/92/items",
+      "status": 201,
+      "failure": null,
+      "step": "linha-3",
+      "postData": "{\"quote_item_configuration_id\":12,\"catalog_item_id\":3,\"quantity\":\"1\",\"pricing_policy_version_id\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/cost-snapshots/229",
+      "status": 200,
+      "failure": null,
+      "step": "linha-3",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "failure": null,
+      "step": "linha-3",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes/92",
+      "status": 200,
+      "failure": null,
+      "step": "leitura-persistida",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes/92",
+      "status": 200,
+      "failure": null,
+      "step": "leitura-persistida",
+      "postData": null
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/v1/commercial/quotes/92/discard",
+      "status": 200,
+      "failure": null,
+      "step": "descartar",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "failure": null,
+      "step": "descartar",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes/92",
+      "status": 200,
+      "failure": null,
+      "step": "descartar",
+      "postData": null
+    },
+    {
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?status=draft&per_page=1",
+      "status": 200,
+      "failure": null,
+      "step": "descartar",
+      "postData": null
+    }
+  ]
+}
