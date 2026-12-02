@@ -167,10 +167,12 @@ import {
   quoteMeasureAreaLabel,
   quoteMeasureFromInput,
   quoteMeasureLabel,
+  quoteMeasureProvenanceNote,
   quoteMeasureSourceLabel,
   quotePolicyVersionLabel,
   quoteQuantityFromInput,
   quoteStatusLabel,
+  readQuoteMeasureProvenance,
   type CommercialQuote,
   type CommercialQuoteCost,
   type CommercialQuoteItem,
@@ -1067,7 +1069,7 @@ export default function QuotesPage() {
         header: QUOTE_COLUMNS.measure,
         accessor: (row) => row.area_m2 ?? '',
         render: (row) => (
-          <div className="quote-item-cell">
+          <div className="quote-item-cell" data-measure-source={row.measure_source ?? ''}>
             {/* Medida **efetiva** do snapshot: a tela mostra o que o servidor
                 congelou e de onde veio, sem recalcular área. */}
             <span title={QUOTE_MEASURE_CELL_NOTE}>{quoteMeasureLabel(row)}</span>
@@ -1155,6 +1157,21 @@ export default function QuotesPage() {
     ],
     [costs, handleRemoveItem, itemLabel, itemSubmitting, quote, quoteBusy, removingItemId],
   )
+
+  /**
+   * Resumo da procedência da medida do orçamento (`Task 5`).
+   *
+   * O mesmo orçamento pode ter linha com medida própria e linha herdada da
+   * configuração — a grade mostra origem por linha, e este resumo impede a
+   * leitura errada de que duas linhas do mesmo orçamento medem igual. Lido só
+   * dos campos do snapshot (`measure_source`), sem deduzir geometria.
+   */
+  const measureProvenance = useMemo(
+    () => readQuoteMeasureProvenance(quote?.items ?? []),
+    [quote?.items],
+  )
+
+  const measureProvenanceNote = quoteMeasureProvenanceNote(measureProvenance)
 
   /**
    * Colunas da lista (`GET /quotes`). "Continuar" carrega o rascunho pelo id
@@ -1629,16 +1646,28 @@ export default function QuotesPage() {
                 <p className="form-hint">{QUOTE_ITEMS_EMPTY_HINT}</p>
               </div>
             ) : (
-              <DataGrid
-                data={quote.items}
-                columns={columns}
-                rowKey={(row) => String(row.id)}
-                searchable
-                searchPlaceholder={QUOTE_SEARCH_PLACEHOLDER}
-                searchBy={[(row) => itemLabel(row)]}
-                emptyMessage={QUOTE_ITEMS_EMPTY}
-                initialPageSize={25}
-              />
+              <>
+                {measureProvenanceNote !== '' ? (
+                  <p
+                    className="form-hint"
+                    id="quote-measure-provenance"
+                    title={QUOTE_MEASURE_CELL_NOTE}
+                  >
+                    {measureProvenanceNote}
+                  </p>
+                ) : null}
+
+                <DataGrid
+                  data={quote.items}
+                  columns={columns}
+                  rowKey={(row) => String(row.id)}
+                  searchable
+                  searchPlaceholder={QUOTE_SEARCH_PLACEHOLDER}
+                  searchBy={[(row) => itemLabel(row)]}
+                  emptyMessage={QUOTE_ITEMS_EMPTY}
+                  initialPageSize={25}
+                />
+              </>
             )}
           </div>
         </section>

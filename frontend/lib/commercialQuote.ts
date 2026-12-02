@@ -1100,6 +1100,99 @@ export const QUOTE_ITEM_MEASURE_CLEAR = 'Usar a medida da configuração'
 export const QUOTE_MEASURE_CELL_NOTE =
   'Medida efetiva congelada no snapshot da linha; a origem diz se veio da linha, da configuração ou de nenhuma das duas.'
 
+/**
+ * Procedência da medida somada nas linhas do orçamento.
+ *
+ * Um orçamento pode ter, ao mesmo tempo, linha que **herdou** a medida da
+ * configuração e linha que **declarou** a própria (`Task 5`, `Pacote 1A`). A
+ * grade mostra a origem linha a linha; esta leitura existe para a tela poder
+ * dizer isso no topo, sem que o operador conclua que todas as linhas medem
+ * igual por estarem no mesmo orçamento.
+ */
+export interface QuoteMeasureProvenance {
+  total: number
+  /** Linhas com medida declarada na própria linha. */
+  line: number
+  /** Linhas que herdaram a medida da configuração. */
+  configuration: number
+  /** Linhas sem medida (o custo usou só a quantidade). */
+  none: number
+  /** Linhas com origem fora do vocabulário do resolvedor — valor cru na coluna. */
+  other: number
+  /** Há medida própria **e** medida herdada no mesmo orçamento. */
+  mixed: boolean
+}
+
+export const readQuoteMeasureProvenance = (
+  items: readonly { measure_source: string | null }[],
+): QuoteMeasureProvenance => {
+  const provenance: QuoteMeasureProvenance = {
+    total: items.length,
+    line: 0,
+    configuration: 0,
+    none: 0,
+    other: 0,
+    mixed: false,
+  }
+
+  items.forEach((item) => {
+    if (item.measure_source === QUOTE_MEASURE_SOURCE_LINE) provenance.line += 1
+    else if (item.measure_source === QUOTE_MEASURE_SOURCE_CONFIGURATION) provenance.configuration += 1
+    else if (item.measure_source === QUOTE_MEASURE_SOURCE_NONE) provenance.none += 1
+    else provenance.other += 1
+  })
+
+  provenance.mixed = provenance.line > 0 && provenance.configuration > 0
+
+  return provenance
+}
+
+export const QUOTE_MEASURE_PROVENANCE_MIXED =
+  'Este orçamento mistura medida própria e medida herdada.'
+
+export const QUOTE_MEASURE_PROVENANCE_HEAD =
+  'Procedência da medida nas linhas:'
+
+export const QUOTE_MEASURE_PROVENANCE_LINE = '{count} com medida da linha'
+
+export const QUOTE_MEASURE_PROVENANCE_CONFIGURATION =
+  '{count} herdando a medida da configuração'
+
+export const QUOTE_MEASURE_PROVENANCE_NONE = '{count} sem medida'
+
+export const QUOTE_MEASURE_PROVENANCE_OTHER = '{count} com origem não reconhecida'
+
+/** Frase do resumo; vazio quando não há linha (nada a resumir). */
+export const quoteMeasureProvenanceNote = (provenance: QuoteMeasureProvenance): string => {
+  if (provenance.total === 0) return ''
+
+  const parts: string[] = []
+
+  if (provenance.line > 0) {
+    parts.push(QUOTE_MEASURE_PROVENANCE_LINE.replace('{count}', String(provenance.line)))
+  }
+
+  if (provenance.configuration > 0) {
+    parts.push(
+      QUOTE_MEASURE_PROVENANCE_CONFIGURATION.replace('{count}', String(provenance.configuration)),
+    )
+  }
+
+  if (provenance.none > 0) {
+    parts.push(QUOTE_MEASURE_PROVENANCE_NONE.replace('{count}', String(provenance.none)))
+  }
+
+  if (provenance.other > 0) {
+    parts.push(QUOTE_MEASURE_PROVENANCE_OTHER.replace('{count}', String(provenance.other)))
+  }
+
+  const head = provenance.mixed
+    ? `${QUOTE_MEASURE_PROVENANCE_MIXED} ${QUOTE_MEASURE_PROVENANCE_HEAD}`
+    : QUOTE_MEASURE_PROVENANCE_HEAD
+
+  return `${head} ${parts.join(' · ')}.`
+}
+
 export const QUOTE_ITEM_MEASURE_REFERENCE_EMPTY =
   'Selecione a configuração para ver a medida que ela traz.'
 

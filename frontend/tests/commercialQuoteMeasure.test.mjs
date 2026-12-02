@@ -44,8 +44,10 @@ import {
   quoteMeasureAreaLabel,
   quoteMeasureFromInput,
   quoteMeasureLabel,
+  quoteMeasureProvenanceNote,
   quoteMeasureSourceLabel,
   readCommercialQuoteItem,
+  readQuoteMeasureProvenance,
 } from '../lib/commercialQuote.ts'
 
 /* -------------------------------------------------------------------------
@@ -353,5 +355,117 @@ test('QUOTE_COLUMNS: a medida tem coluna própria e a nota aponta o snapshot', (
   assert.equal(QUOTE_COLUMNS.measure, 'Medida')
   assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('snapshot da linha'))
   assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('origem'))
+})
+
+
+/* -------------------------------------------------------------------------
+ * Pacote 1B (commit 4) — procedência da medida no **mesmo** orçamento
+ *
+ * Um rascunho pode ter duas linhas da mesma configuração: uma que declarou a
+ * própria medida e outra que herdou a da configuração. A coluna Medida mostra
+ * a origem por linha (`measure_source` do snapshot); o resumo existe para a
+ * tela não deixar o operador concluir que as duas medem igual.
+ * ---------------------------------------------------------------------- */
+
+const itemRaw = (overrides) => readCommercialQuoteItem({ ...ITEM_RAW, ...overrides })
+
+test('readQuoteMeasureProvenance: duas linhas com origens diferentes no mesmo orçamento', () => {
+  const ownMeasure = itemRaw({ id: 41, measure_source: QUOTE_MEASURE_SOURCE_LINE })
+  const inherited = itemRaw({
+    id: 42,
+    measure_source: QUOTE_MEASURE_SOURCE_CONFIGURATION,
+    width_m: '1.2000',
+    height_m: '2.0000',
+    area_m2: '2.4000',
+  })
+
+  const provenance = readQuoteMeasureProvenance([ownMeasure, inherited])
+
+  assert.deepEqual(provenance, {
+    total: 2,
+    line: 1,
+    configuration: 1,
+    none: 0,
+    other: 0,
+    mixed: true,
+  })
+
+  // Frase única e determinística: a mistura é dita antes da contagem.
+  assert.equal(
+    quoteMeasureProvenanceNote(provenance),
+    'Este orçamento mistura medida própria e medida herdada. Procedência da medida nas linhas: 1 com medida da linha · 1 herdando a medida da configuração.',
+  )
+
+  // A origem continua legível **por linha**, que é o que a coluna mostra.
+  assert.equal(quoteMeasureSourceLabel(ownMeasure.measure_source), QUOTE_MEASURE_LINE_LABEL)
+  assert.equal(
+    quoteMeasureSourceLabel(inherited.measure_source),
+    QUOTE_MEASURE_CONFIGURATION_LABEL,
+  )
+  assert.equal(quoteMeasureAreaLabel(ownMeasure.area_m2), '0,45 m²')
+  assert.equal(quoteMeasureAreaLabel(inherited.area_m2), '2,4 m²')
+})
+
+
+test('readQuoteMeasureProvenance: uma origem só não é mistura', () => {
+  const allInherited = readQuoteMeasureProvenance([
+    itemRaw({ id: 41, measure_source: QUOTE_MEASURE_SOURCE_CONFIGURATION }),
+    itemRaw({ id: 42, measure_source: QUOTE_MEASURE_SOURCE_CONFIGURATION }),
+  ])
+
+  assert.equal(allInherited.mixed, false)
+  assert.equal(allInherited.configuration, 2)
+  assert.equal(
+    quoteMeasureProvenanceNote(allInherited),
+    'Procedência da medida nas linhas: 2 herdando a medida da configuração.',
+  )
+
+  const allOwn = readQuoteMeasureProvenance([
+    itemRaw({ id: 41, measure_source: QUOTE_MEASURE_SOURCE_LINE }),
+  ])
+
+  assert.equal(allOwn.mixed, false)
+  assert.equal(
+    quoteMeasureProvenanceNote(allOwn),
+    'Procedência da medida nas linhas: 1 com medida da linha.',
+  )
+})
+
+test('readQuoteMeasureProvenance: sem medida e origem desconhecida são contadas à parte', () => {
+  const provenance = readQuoteMeasureProvenance([
+    itemRaw({
+      id: 41,
+      measure_source: QUOTE_MEASURE_SOURCE_NONE,
+      width_m: null,
+      height_m: null,
+      area_m2: null,
+    }),
+    itemRaw({ id: 42, measure_source: 'snapshot_v2' }),
+  ])
+
+  assert.equal(provenance.none, 1)
+  assert.equal(provenance.other, 1)
+  assert.equal(provenance.mixed, false)
+
+  const note = quoteMeasureProvenanceNote(provenance)
+
+  assert.ok(note.includes('1 sem medida'))
+  assert.ok(note.includes('1 com origem não reconhecida'))
+  // Origem fora do vocabulário nunca é adivinhada: segue crua na coluna.
+  assert.equal(quoteMeasureSourceLabel('snapshot_v2'), 'snapshot_v2')
+})
+
+test('readQuoteMeasureProvenance: orçamento sem linha não inventa resumo', () => {
+  const provenance = readQuoteMeasureProvenance([])
+
+  assert.deepEqual(provenance, {
+    total: 0,
+    line: 0,
+    configuration: 0,
+    none: 0,
+    other: 0,
+    mixed: false,
+  })
+  assert.equal(quoteMeasureProvenanceNote(provenance), '')
 })
 
