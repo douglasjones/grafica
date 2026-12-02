@@ -389,6 +389,34 @@ export const COST_RULE_DECIMAL_HINTS = {
 
 export type CostRuleDecimalField = keyof typeof COST_RULE_DECIMAL_PATTERNS;
 
+/**
+ * Rótulo e dica de `value_quantity` — o campo muda de **sentido** quando a
+ * origem do consumo é `area` (TAREFA 13, item 8).
+ *
+ * Em `fixed` a quantidade vale **por unidade do item** e o texto do campo é o
+ * mesmo desde a FE-02 (`Quantidade consumida`). Em `area` o aplicador
+ * multiplica a quantidade pela **área da configuração** (`width_m × height_m`),
+ * logo o número digitado é uma densidade: unidades de consumo por m² da peça.
+ * Mantê-lo rotulado como "quantidade consumida" faria o vendedor digitar o
+ * consumo do lote inteiro e receber esse consumo multiplicado pela área.
+ *
+ * O texto nasce aqui, e não na tela, porque o formulário é reconstruído a partir
+ * do estado: uma frase que descreve a conta não pode ter duas fontes. `fixed`
+ * continua com o texto original — nada muda para as regras já cadastradas.
+ */
+export const COST_RULE_QUANTITY_LABEL_FIXED = 'Quantidade consumida';
+export const COST_RULE_QUANTITY_LABEL_AREA = 'Consumo por m²';
+/** Dica adicional de `area`: o "por unidade" do texto padrão vira "por m²". */
+export const COST_RULE_QUANTITY_AREA_HINT = 'Em unidades de consumo por m² da peça.';
+
+export const costRuleQuantityLabel = (consumptionSource: string | null | undefined): string =>
+  consumptionSource === 'area' ? COST_RULE_QUANTITY_LABEL_AREA : COST_RULE_QUANTITY_LABEL_FIXED;
+
+export const costRuleQuantityHint = (consumptionSource: string | null | undefined): string =>
+  consumptionSource === 'area'
+    ? `${COST_RULE_QUANTITY_AREA_HINT} ${COST_RULE_DECIMAL_HINTS.value_quantity}`
+    : COST_RULE_DECIMAL_HINTS.value_quantity;
+
 // ---------------------------------------------------------------------------
 // Estado do formulário
 // ---------------------------------------------------------------------------

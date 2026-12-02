@@ -16,6 +16,8 @@ import {
   COST_RULE_CLOSE_LABEL,
   COST_RULE_CODE_MAX,
   COST_RULE_CONDITIONS,
+  COST_RULE_CONSUMPTION_SOURCES,
+  COST_RULE_DECIMAL_HINTS,
   COST_RULE_EFFECTS,
   COST_RULE_FORM_STEPS,
   COST_RULE_LIST_COLUMNS,
@@ -36,6 +38,8 @@ import {
   costRuleFormStepOf,
   costRuleFormValues,
   costRuleListSummary,
+  costRuleQuantityHint,
+  costRuleQuantityLabel,
   costRuleStatusActionLabel,
   costRuleTechnicalLabel,
   describeCostRuleError,
@@ -886,5 +890,38 @@ test('W3-04: cópia da área recolhida não promete recálculo nem escrita autom
   /* A precedência exibida descreve o motor: menor primeiro, desempate total. */
   assert.match(COST_RULE_PRECEDENCE_NOTE, /menor para a maior precedência/)
   assert.match(COST_RULE_PRECEDENCE_NOTE, /tipo de efeito/)
+})
+
+/**
+ * TAREFA 13 (item 8) — o campo `value_quantity` muda de sentido em `area`.
+ *
+ * O texto de `fixed` é o da FE-02 e **não** pode mudar: as regras já cadastradas
+ * continuam lendo "Quantidade consumida". Em `area` o mesmo campo passa a ser
+ * uma densidade (unidades por m² da peça), então rótulo e dica mudam juntos —
+ * deixar o rótulo antigo faria digitar o consumo do lote e receber o consumo
+ * multiplicado pela área.
+ */
+test('T13: rótulo e dica de value_quantity por origem do consumo', () => {
+  /* `fixed` (e o estado inicial, sem origem escolhida) mantêm o texto original. */
+  assert.equal(costRuleQuantityLabel('fixed'), 'Quantidade consumida')
+  assert.equal(costRuleQuantityLabel(''), 'Quantidade consumida')
+  assert.equal(costRuleQuantityLabel(null), 'Quantidade consumida')
+  assert.equal(costRuleQuantityLabel(undefined), 'Quantidade consumida')
+
+  assert.equal(costRuleQuantityHint('fixed'), COST_RULE_DECIMAL_HINTS.value_quantity)
+  assert.equal(costRuleQuantityHint(null), COST_RULE_DECIMAL_HINTS.value_quantity)
+
+  /* `area` troca o rótulo e diz, na dica, que a unidade é por m² da peça. */
+  assert.equal(costRuleQuantityLabel('area'), 'Consumo por m²')
+  assert.equal(costRuleQuantityHint('area'), `Em unidades de consumo por m² da peça. ${COST_RULE_DECIMAL_HINTS.value_quantity}`)
+  assert.match(costRuleQuantityHint('area'), /unidades de consumo por m² da peça/)
+  /* A restrição de formato continua na dica: o motor espera até 4 casas. */
+  assert.match(costRuleQuantityHint('area'), /4 casas/)
+
+  /* Nenhuma origem do vocabulário fica sem texto. */
+  for (const source of COST_RULE_CONSUMPTION_SOURCES) {
+    assert.ok(costRuleQuantityLabel(source.value).length > 0, `rótulo de ${source.value}`)
+    assert.ok(costRuleQuantityHint(source.value).length > 0, `dica de ${source.value}`)
+  }
 })
 

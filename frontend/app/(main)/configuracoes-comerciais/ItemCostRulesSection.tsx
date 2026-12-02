@@ -48,6 +48,8 @@ import {
   costRuleFormStepOf,
   costRuleFormValues,
   costRuleListSummary,
+  costRuleQuantityHint,
+  costRuleQuantityLabel,
   costRuleStatusActionLabel,
   costRuleTechnicalLabel,
   describeCostRuleError,
@@ -1384,7 +1386,7 @@ function CostRuleForm({
             {effectRequiresQuantity(values.effect_type) ? (
               field(
                 'value_quantity',
-                'Quantidade consumida',
+                costRuleQuantityLabel(values.consumption_source),
                 <input
                   id={`${formId}-value_quantity`}
                   className="form-input"
@@ -1395,7 +1397,7 @@ function CostRuleForm({
                   disabled={isSaving}
                   onChange={(event) => onChange({ value_quantity: event.target.value })}
                 />,
-                COST_RULE_DECIMAL_HINTS.value_quantity,
+                costRuleQuantityHint(values.consumption_source),
               )
             ) : null}
 
