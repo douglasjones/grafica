@@ -44,8 +44,8 @@
 | `Q` (m²) | v36 — `BQ = 1 m²` | v1300 — `BQ = 100 m²` | Efeito |
 | --- | --- | --- | --- |
 | `1,0000` | `302,7803` / `302,780292` | `302,7803` / `302,780292` | idêntico (1 lote nos dois) |
-| `1,0800` | `408,0547` / `377,828440` (**2** lotes) | `319,9547` / **`296,254366`** (1 lote) | `−27,3%` no unitário |
-| `8,4000` | `2596,2145` / `309,073149` (**9** lotes) | `1891,4145` / **`225,168387`** (1 lote) | `−27,1%` no unitário |
+| `1,0800` | `408,0547` / `377,828440` (**2** lotes) | `319,9547` / **`296,254366`** (1 lote) | `−21,6%` no unitário |
+| `8,4000` | `2596,2145` / `309,073149` (**9** lotes) | `1891,4145` / **`225,168387`** (1 lote) | `−27,2%` no unitário |
 
 Os valores de `BQ = 1` são os da Tarefa 12 §5.2 — inclusive o `309,073149` da **errata E-1**, agora corroborado pela rota HTTP no mesmo motor. A conclusão de `T11-P03`/`T12-P03` fica confirmada com dado persistido: em item cotado por área, `BQ = 1 m²` faz a preparação dominar o preço.
 
@@ -141,7 +141,7 @@ Varredura de segredos antes de cada commit (`node docs/reports/evidence/GRAF-SEG
 | --- | --- | --- |
 | **T13-P01** | Item 4 com 4 versões ativas (§4): escolher o caminho A/B/C de desbloqueio | **sim**, para os passos 6–7 e para o aceite do 1C com dado persistido |
 | **T13-P02** | `unit_price`/`total_price` e aplicação de markup (política 2/v2/30%) **não medidos** — dependem de `T13-P01` | sim, para o fecho do 1C |
-| **T13-P03** | `base_quantity` como decisão comercial por tipo de item (`BQ = 100 m²` muda o preço em `−27%`) — `T11-P03`/`T12-P03` seguem abertas | sim, para produção |
+| **T13-P03** | `base_quantity` como decisão comercial por tipo de item (`BQ = 100 m²` muda o preço unitário em `−21,6%` a `−27,2%`) — `T11-P03`/`T12-P03` seguem abertas | sim, para produção |
 | **T13-P04** | `T11-P01`/`T11-P02` intactas: com `base_unit = m²` a regra de área conta a área **duas** vezes (§5.4 da Tarefa 11, agora com a conta corrigida) | sim, para usar regra de área em ficha medida em m² |
 | **T13-P05** | Sem teste de tela para o rótulo novo (não há runner de frontend) — coberto por teste do módulo puro + `tsc` + `build` | não |
 | **T13-P06** | v1300 **ativa** em DEV ao fim da rodada (`v36` inativa); reverter pela via de §6 se o aceite exigir | não |
