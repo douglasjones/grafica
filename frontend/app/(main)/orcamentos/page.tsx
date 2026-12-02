@@ -114,8 +114,11 @@ import {
   QUOTE_DISCARD_ERROR,
   QUOTE_DISCARD_LABEL,
   QUOTE_DISCARD_TEXT,
+  QUOTE_ITEM_BLOCKED_ADD,
   QUOTE_ITEM_CONFIGURATION_TRUNCATED,
+  QUOTE_ITEM_KEPT_DRAFT,
   QUOTE_ITEM_POLICY_MISSING_CTA,
+  QUOTE_ITEM_RETRY,
   QUOTE_ITEM_REMOVE_ERROR,
   QUOTE_ITEM_REMOVE_LABEL,
   QUOTE_ITEM_REMOVED_NOTE,
@@ -153,6 +156,7 @@ import {
   QUOTE_STATUS_DISCARDED,
   QUOTE_STATUS_DRAFT,
   buildQuoteItemPayload,
+  defaultQuotePolicyId,
   describeQuoteError,
   formatQuoteDate,
   formatQuoteInstant,
@@ -162,7 +166,9 @@ import {
   formatQuoteUnitPrice,
   markupSourceLabel,
   parseQuoteIdInput,
+  quoteBlockersSummary,
   quoteConfigurationMeasureReference,
+  quoteItemFailureAction,
   quoteListCountNote,
   quoteMeasureAreaLabel,
   quoteMeasureFromInput,
@@ -373,6 +379,10 @@ export default function QuotesPage() {
         if (!active) return
 
         setPolicies(result)
+        // Pré-seleção: a primeira política **com versão publicada** (na prática
+        // a v2 da política 2). O operador não deve escolher de novo a cada item,
+        // e a escolha dele, se houver, vence o padrão.
+        setPolicyId((current) => current ?? defaultQuotePolicyId(result))
         setPoliciesState('ready')
       })
       .catch(() => {
@@ -807,7 +817,16 @@ export default function QuotesPage() {
       } catch (error) {
         const info = readFailure(error, QUOTE_ITEM_ERROR)
 
-        if (!handleFailure(info)) setItemFailure(info)
+        // A inclusão é o **segundo passo** (o rascunho já existe): falhar aqui
+        // não descarta o rascunho nem limpa a seleção — só `403` tira a tela,
+        // porque aí a capacidade de ler o orçamento também saiu.
+        if (quoteItemFailureAction(info) === 'leave-quote') {
+          handleFailure(info)
+
+          return
+        }
+
+        setItemFailure(info)
       } finally {
         setItemSubmitting(false)
       }
@@ -883,6 +902,20 @@ export default function QuotesPage() {
    * mas de outro corpo: a tela avisa em vez de deixar parecer atual.
    */
   const previewStale = preview !== null && previewSource !== previewPayloadKey
+
+  /**
+   * Bloqueio de custo **da seleção atual**.
+   *
+   * Só vale para a simulação que corresponde ao corpo que está no formulário
+   * agora (`previewSource === previewPayloadKey`): número velho não bloqueia
+   * nada. Com o custo bloqueado a inclusão fica desabilitada e o motivo do motor
+   * aparece no formulário, em vez de o operador descobrir num `422` depois do
+   * clique.
+   */
+  const previewBlocked = preview !== null && !previewStale && !preview.cost.ready
+
+  const blockedReasons =
+    previewBlocked && preview !== null ? quoteBlockersSummary(preview.cost.blockers) : ''
 
   /** "Limpar simulação": esquece o resultado **e** a origem dele. */
   const clearPreview = useCallback(() => {
@@ -1998,12 +2031,32 @@ export default function QuotesPage() {
               type="submit"
               className="btn btn-primary"
               id="quote-item-submit"
-              disabled={itemSubmitting || quoteBusy !== null}
+              disabled={itemSubmitting || quoteBusy !== null || previewBlocked}
+              title={previewBlocked ? QUOTE_ITEM_BLOCKED_ADD : undefined}
             >
               <PlusIcon className="bi" aria-hidden="true" />{' '}
-              {itemSubmitting ? QUOTE_ITEM_SUBMITTING : QUOTE_ITEM_SUBMIT}
+              {itemSubmitting
+                ? QUOTE_ITEM_SUBMITTING
+                : itemFailure !== null
+                  ? QUOTE_ITEM_RETRY
+                  : QUOTE_ITEM_SUBMIT}
             </button>
           </div>
+
+          {previewBlocked ? (
+            <div className="alert alert-warning" id="quote-item-blocked" role="status">
+              <strong>{QUOTE_ITEM_BLOCKED_ADD}</strong>
+              <p className="form-hint" id="quote-item-blocked-reasons">
+                {blockedReasons}
+              </p>
+            </div>
+          ) : null}
+
+          {itemFailure !== null ? (
+            <p className="form-hint" id="quote-item-kept-draft">
+              {QUOTE_ITEM_KEPT_DRAFT}
+            </p>
+          ) : null}
 
           <p className="form-hint">{QUOTE_PREVIEW_TEXT}</p>
 

@@ -1352,6 +1352,61 @@ export const QUOTE_PREVIEW_AUTO_NOTE =
 export const QUOTE_PREVIEW_STALE_NOTE =
   'Esta simulação é de uma seleção anterior: complete os campos para simular de novo.'
 
+/**
+ * Inclusão recusada **antes** da requisição: a simulação atual da própria
+ * seleção já disse que o custo está bloqueado.
+ *
+ * Sem este portão o operador clicava em "Incluir item" com o custo bloqueado e
+ * só descobria o motivo depois de um `422` que fala do mesmo bloqueio — o
+ * número não existiria e a linha não seria criada.
+ */
+export const QUOTE_ITEM_BLOCKED_ADD =
+  'Inclusão indisponível: a simulação desta seleção não conseguiu calcular o custo.'
+
+/** Motivo do bloqueio como a tela mostra: a mensagem do motor e o código. */
+export const quoteBlockerLabel = (blocker: { code: string; message: string }): string =>
+  `${blocker.message} (${blocker.code})`
+
+/** Motivos do bloqueio em uma linha, na ordem publicada pelo motor. */
+export const quoteBlockersSummary = (
+  blockers: readonly { code: string; message: string }[],
+): string => blockers.map(quoteBlockerLabel).join('; ')
+
+/**
+ * Política inicial do formulário de item.
+ *
+ * A lista pode trazer política sem versão publicada (a que ainda não pode
+ * precificar). Pré-selecionar essa deixaria o operador com um erro de
+ * `pricing.policy_version_missing` que ele não causou; por isso o padrão é a
+ * **primeira política com versão publicada**, e a escolha do operador sempre
+ * vence (o chamador só aplica o padrão quando nada foi escolhido).
+ */
+export const defaultQuotePolicyId = (
+  policies: readonly { id: number; latest_version: { id: number } | null }[],
+): number | null => {
+  const priced = policies.find((policy) => policy.latest_version !== null)
+
+  return priced === undefined ? null : priced.id
+}
+
+/**
+ * O que fazer quando a inclusão do item falha (§ `D-AUD-05`/`D-AUD-06`).
+ *
+ * `403` tira a capacidade — a tela inteira sai. Qualquer outro erro deixa o
+ * rascunho **aberto e vazio, como estava**: nada foi gravado, a seleção
+ * digitada continua no formulário e o operador corrige e reenvia sem reabrir o
+ * orçamento do zero.
+ */
+export const quoteItemFailureAction = (info: QuoteErrorInfo): 'keep-draft' | 'leave-quote' =>
+  info.isForbidden ? 'leave-quote' : 'keep-draft'
+
+/** Aviso de que a falha não descartou o rascunho nem a seleção. */
+export const QUOTE_ITEM_KEPT_DRAFT =
+  'O rascunho continua aberto e a seleção foi mantida: nada foi gravado. Corrija o motivo acima e inclua de novo.'
+
+/** Rótulo do reenvio depois de uma falha — a mesma ação, sem reabrir nada. */
+export const QUOTE_ITEM_RETRY = 'Tentar incluir de novo'
+
 
 /** Data do congelamento na grade de itens (`D-AUD-11`). */
 export const QUOTE_COST_DATE_PREFIX = 'Congelado em'

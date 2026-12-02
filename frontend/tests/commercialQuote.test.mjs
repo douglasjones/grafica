@@ -26,6 +26,8 @@ import {
   QUOTE_CURRENCY_NOTE,
   QUOTE_DISMISS_LABEL,
   QUOTE_EMPTY_VALUE,
+  QUOTE_ITEM_BLOCKED_ADD,
+  QUOTE_ITEM_KEPT_DRAFT,
   QUOTE_ITEM_POLICY_VERSION_MISSING,
   QUOTE_ITEM_POLICY_VERSION_REQUIRED,
   QUOTE_ITEM_QUANTITY_INVALID,
@@ -38,6 +40,7 @@ import {
   QUOTE_STATUS_DRAFT_LABEL,
   QUOTE_TOTALS_NOTE,
   buildQuoteItemPayload,
+  defaultQuotePolicyId,
   describeQuoteError,
   formatQuoteDate,
   formatQuoteInstant,
@@ -47,10 +50,14 @@ import {
   formatQuoteUnitPrice,
   markupSourceLabel,
   parseQuoteIdInput,
+  quoteBlockerLabel,
+  quoteBlockersSummary,
+  quoteItemFailureAction,
   quoteListCountNote,
   quotePolicyVersionLabel,
   quoteQuantityFromInput,
   quoteStatusLabel,
+  QUOTE_ITEM_RETRY,
   readCommercialQuote,
   readCommercialQuoteItem,
   readCommercialQuoteItemRemoval,
@@ -625,3 +632,71 @@ test('readCommercialQuoteItem: as três datas de `D-AUD-11` são lidas como vier
   assert.equal(item.price_calculated_at, '2026-11-25T12:00:30.000000Z')
   assert.equal(readCommercialQuoteItem(ITEM_RAW).cost_created_at, null)
 })
+
+/* -------------------------------------------------------------------------
+ * Pacote 1B (commit 5) — padrão de política, custo bloqueado e falha do 2º passo
+ * ---------------------------------------------------------------------- */
+
+const policySummary = (id, latestVersionId) => ({
+  id,
+  name: `Política ${id}`,
+  latest_version:
+    latestVersionId === null
+      ? null
+      : { id: latestVersionId, version: latestVersionId, status: 'published' },
+  created_at: null,
+  updated_at: null,
+})
+
+test('defaultQuotePolicyId: a primeira política publicada, ignorando a rascunho', () => {
+  // A lista real traz política sem versão publicada antes da que precifica.
+  const policies = [
+    policySummary(1, null),
+    policySummary(2, 21),
+    policySummary(3, 31),
+  ]
+
+  assert.equal(defaultQuotePolicyId(policies), 2)
+
+  // Só a sem versão: nenhum padrão inventado — o erro aparece no portão.
+  assert.equal(defaultQuotePolicyId([policySummary(1, null)]), null)
+  assert.equal(defaultQuotePolicyId([]), null)
+
+  // Escolha do operador vence: o padrão só se aplica quando nada foi escolhido.
+  assert.equal(defaultQuotePolicyId(policies) === 2, true)
+})
+
+test('quoteBlockerLabel/quoteBlockersSummary: motivo do motor com o código', () => {
+  const blockers = [
+    { code: 'material.zero_cost', message: 'Material sem custo de referência.', path: 'materials.0' },
+    { code: 'stage.resource_zero_cost', message: 'Recurso sem custo.', path: 'stages.1' },
+  ]
+
+  assert.equal(
+    quoteBlockerLabel(blockers[0]),
+    'Material sem custo de referência. (material.zero_cost)',
+  )
+  assert.equal(
+    quoteBlockersSummary(blockers),
+    'Material sem custo de referência. (material.zero_cost); Recurso sem custo. (stage.resource_zero_cost)',
+  )
+  assert.equal(quoteBlockersSummary([]), '')
+  // A tela diz que a inclusão está indisponível antes do clique.
+  assert.ok(QUOTE_ITEM_BLOCKED_ADD.includes('Inclusão indisponível'))
+})
+
+test('quoteItemFailureAction: só 403 abandona o rascunho do 2º passo', () => {
+  const info = (status) => describeQuoteError({ response: { status, data: { code: 'x', message: 'y' } } }, 'falha')
+
+  assert.equal(quoteItemFailureAction(info(403)), 'leave-quote')
+
+  // Erros de negócio do segundo passo mantêm o rascunho aberto e a seleção.
+  assert.equal(quoteItemFailureAction(info(422)), 'keep-draft')
+  assert.equal(quoteItemFailureAction(info(409)), 'keep-draft')
+  assert.equal(quoteItemFailureAction(info(404)), 'keep-draft')
+  assert.equal(quoteItemFailureAction(describeQuoteError(new Error('rede'), 'falha')), 'keep-draft')
+
+  assert.ok(QUOTE_ITEM_KEPT_DRAFT.includes('rascunho continua aberto'))
+  assert.equal(QUOTE_ITEM_RETRY, 'Tentar incluir de novo')
+})
+
