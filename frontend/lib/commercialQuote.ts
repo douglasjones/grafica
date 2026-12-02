@@ -602,9 +602,17 @@ export const quoteMeasureSourceLabel = (source: string | null | undefined): stri
  * O que a configuração escolhida traz de medida — texto de referência do
  * formulário, para o operador decidir se declara uma medida na linha.
  *
- * Não é decoração: quando a configuração **não** tem medida, a inclusão só
- * passa se a linha declarar a sua (`422 configuration.measure_missing`), e o
- * texto diz isso antes do clique, não depois do erro.
+ * Não é decoração: quando a configuração **não** tem o par completo, a área não
+ * é calculada, e a inclusão só passa se a linha declarar a sua — mas **apenas**
+ * quando o custo do item depende de área (`requireArea()` só roda para regra com
+ * `measure_field`). Por isso os textos de ausência são condicionais: dizem o
+ * risco e o código do `422`, sem afirmar uma recusa que a tela não pode prever.
+ *
+ * Três estados, distinguidos como o servidor os distingue:
+ *
+ * - par ausente (`width_m` **e** `height_m` nulos) → `REFERENCE_NONE`;
+ * - par incompleto (uma das duas) → `REFERENCE_PARTIAL`, nomeando o que falta;
+ * - par completo → `REFERENCE_WITH`/`REFERENCE_WITH_AREA`.
  */
 export const quoteConfigurationMeasureReference = (
   configuration: {
@@ -616,8 +624,22 @@ export const quoteConfigurationMeasureReference = (
 ): string => {
   if (configuration === null) return QUOTE_ITEM_MEASURE_REFERENCE_EMPTY
 
-  if (configuration.width_m === null || configuration.height_m === null) {
+  const hasWidth = configuration.width_m !== null && configuration.width_m !== ''
+  const hasHeight = configuration.height_m !== null && configuration.height_m !== ''
+
+  if (!hasWidth && !hasHeight) {
     return QUOTE_ITEM_MEASURE_REFERENCE_NONE.replace('{id}', String(configuration.id))
+  }
+
+  // Medida meio publicada não é geometria: `area_m2` é `null` e a frase precisa
+  // dizer **qual** dimensão falta, em vez de repetir "não tem medida".
+  if (!hasWidth || !hasHeight) {
+    const missing = hasWidth ? QUOTE_MEASURE_HEIGHT_FIELD_LABEL : QUOTE_MEASURE_WIDTH_FIELD_LABEL
+    const informed = hasWidth ? QUOTE_MEASURE_WIDTH_FIELD_LABEL : QUOTE_MEASURE_HEIGHT_FIELD_LABEL
+
+    return QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL.replace('{id}', String(configuration.id))
+      .replace('{informed}', informed)
+      .replace('{missing}', missing)
   }
 
   const measure = `${formatQuoteMeasure(configuration.width_m)} × ${formatQuoteMeasure(configuration.height_m)} m`
@@ -1196,8 +1218,39 @@ export const quoteMeasureProvenanceNote = (provenance: QuoteMeasureProvenance): 
 export const QUOTE_ITEM_MEASURE_REFERENCE_EMPTY =
   'Selecione a configuração para ver a medida que ela traz.'
 
+/**
+ * Configuração **sem** largura e **sem** altura.
+ *
+ * O primeiro período é fato (`width_m` e `height_m` nulos). O segundo é
+ * **condicional** de propósito: `422 configuration.measure_missing` não é
+ * consequência de a configuração não ter medida — ele nasce de
+ * `QuoteItemMeasureResolver::requireArea()`, que só é chamado quando uma regra
+ * de custo do item consome geometria (`measure_field`). Prometer recusa
+ * incondicional seria falso para item cujo custo não depende de área, e a tela
+ * não tem esse dado: a frase diz o risco, não o veredito.
+ */
 export const QUOTE_ITEM_MEASURE_REFERENCE_NONE =
-  'A configuração #{id} não tem medida informada: sem medida na linha, a inclusão é recusada (configuration.measure_missing).'
+  'A configuração #{id} não tem medida informada. Se o custo deste item depender de área, a inclusão é recusada até a medida ser declarada (configuration.measure_missing).'
+
+/**
+ * Configuração com **metade** do par (`width_m` ou `height_m`, nunca os dois).
+ *
+ * `area_m2` fica `null` nesse caso (`QuoteItemMeasureResolver::measures()`), e a
+ * regra que consome por área recusa do mesmo jeito — mas dizer "não tem medida"
+ * aqui seria impreciso: uma das dimensões está lá. A frase nomeia o que falta.
+ */
+export const QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL =
+  'A configuração #{id} tem medida incompleta: {informed} informada e {missing} em falta, então a área não é calculada. Se o custo deste item depender de área, declare largura e altura na linha (configuration.measure_missing).'
+
+/**
+ * Nome do campo de medida como o formulário o chama (`quote_items.width_m`).
+ * Existe para a frase da medida incompleta dizer **qual** dimensão falta, sem
+ * repetir a lista de rótulos em dois lugares.
+ */
+export const QUOTE_MEASURE_WIDTH_FIELD_LABEL = 'largura'
+
+/** Nome do campo de medida como o formulário o chama (`quote_items.height_m`). */
+export const QUOTE_MEASURE_HEIGHT_FIELD_LABEL = 'altura'
 
 export const QUOTE_ITEM_MEASURE_REFERENCE_WITH =
   'A configuração #{id} traz {measure}; declarar a medida aqui a sobrepõe.'

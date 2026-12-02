@@ -23,6 +23,7 @@ import {
   QUOTE_ITEM_MEASURE_HINT,
   QUOTE_ITEM_MEASURE_REFERENCE_EMPTY,
   QUOTE_ITEM_MEASURE_REFERENCE_NONE,
+  QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL,
   QUOTE_ITEM_MEASURE_REFERENCE_WITH,
   QUOTE_ITEM_MEASURE_REFERENCE_WITH_AREA,
   QUOTE_ITEM_WIDTH_LABEL,
@@ -325,7 +326,7 @@ test('quoteConfigurationMeasureReference: sem área, o texto não inventa parên
   )
 })
 
-test('quoteConfigurationMeasureReference: configuração sem medida avisa a recusa antes do clique', () => {
+test('quoteConfigurationMeasureReference: configuração sem medida avisa o risco, sem prometer recusa', () => {
   const withoutMeasure = quoteConfigurationMeasureReference({
     id: 12,
     width_m: null,
@@ -335,20 +336,63 @@ test('quoteConfigurationMeasureReference: configuração sem medida avisa a recu
 
   assert.equal(
     withoutMeasure,
-    'A configuração #12 não tem medida informada: sem medida na linha, a inclusão é recusada (configuration.measure_missing).',
+    'A configuração #12 não tem medida informada. Se o custo deste item depender de área, a inclusão é recusada até a medida ser declarada (configuration.measure_missing).',
   )
-  assert.ok(withoutMeasure.includes('configuration.measure_missing'))
-  assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_NONE.includes('{id}'))
 
-  // Medida meio publicada não é geometria: vale o mesmo aviso da medida ausente.
-  const halfMeasure = quoteConfigurationMeasureReference({
+  // O aviso continua antes do clique, e continua citando o código do `422`…
+  assert.ok(withoutMeasure.includes('configuration.measure_missing'))
+
+  // …mas de forma **condicional**: `requireArea()` só roda para regra com
+  // `measure_field`, então "a inclusão é recusada" sem o "se" seria falso para
+  // item cujo custo não depende de geometria.
+  assert.ok(withoutMeasure.includes('Se o custo deste item depender de área'))
+  assert.ok(!withoutMeasure.includes('a inclusão é recusada ('))
+
+  assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_NONE.includes('{id}'))
+  assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_NONE.includes('Se o custo deste item depender de área'))
+})
+
+test('quoteConfigurationMeasureReference: medida meio publicada é dita incompleta, não ausente', () => {
+  const halfWidth = quoteConfigurationMeasureReference({
     id: 12,
     width_m: '0.9000',
     height_m: null,
     area_m2: null,
   })
 
-  assert.equal(halfMeasure, withoutMeasure)
+  // Nomeia **qual** dimensão falta; não repete "não tem medida", que seria
+  // impreciso com uma das duas declarada.
+  assert.equal(
+    halfWidth,
+    'A configuração #12 tem medida incompleta: largura informada e altura em falta, então a área não é calculada. Se o custo deste item depender de área, declare largura e altura na linha (configuration.measure_missing).',
+  )
+  assert.ok(halfWidth.includes('altura em falta'))
+  assert.ok(!halfWidth.includes('não tem medida informada'))
+
+  const halfHeight = quoteConfigurationMeasureReference({
+    id: 12,
+    width_m: null,
+    height_m: '0.5000',
+    area_m2: null,
+  })
+
+  assert.ok(halfHeight.includes('altura informada'))
+  assert.ok(halfHeight.includes('largura em falta'))
+  assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL.includes('{id}'))
+  assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL.includes('{informed}'))
+  assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL.includes('{missing}'))
+
+  // Valor vazio é ausência: o contrato devolve `null`, mas a tela não pode
+  // imprimir "largura informada" para uma string em branco.
+  assert.equal(
+    quoteConfigurationMeasureReference({
+      id: 12,
+      width_m: '',
+      height_m: null,
+      area_m2: null,
+    }),
+    quoteConfigurationMeasureReference({ id: 12, width_m: null, height_m: null, area_m2: null }),
+  )
 })
 
 test('QUOTE_COLUMNS: a medida tem coluna própria e a nota aponta o snapshot', () => {
