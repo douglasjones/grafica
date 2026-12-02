@@ -1305,6 +1305,191 @@ export const configurationChoicesPreview = (
 }
 
 // ---------------------------------------------------------------------------
+// Listagem consolidada da empresa — `/configuracoes-comerciais`
+// `GET /commercial/configurations?exclude_archived=1` (§5.2, T-IS-02)
+//
+// É a **porta de entrada** da configuração de item: até aqui a tela existia
+// apenas escopada a um item (`/nova?item=<id>` e `/{id}`), então quem tinha 14
+// configurações salvas não tinha onde vê-las juntas. Tudo abaixo usa só campos
+// que `QuoteItemConfigurationPresenter::toArray` já devolve; nada é calculado
+// (área e medidas vêm do servidor, `DA-03`).
+// ---------------------------------------------------------------------------
+
+/** Trilha da listagem consolidada (a mesma família de "Catálogo"). */
+export const ALL_CONFIGURATIONS_BREADCRUMB = 'Comercial / Configurações de item'
+
+export const ALL_CONFIGURATIONS_TITLE = 'Configurações de item'
+
+export const ALL_CONFIGURATIONS_SUBTITLE =
+  'Configurações comerciais salvas pela empresa. Abra uma para consultar ou continuar o preenchimento.'
+
+export const ALL_CONFIGURATIONS_CARD_TITLE = 'Configurações salvas da empresa'
+
+/**
+ * O que a lista é — e o que ela **não** traz. As arquivadas saem do conjunto e
+ * da contagem por `exclude_archived` (`D-AUD-01`): a tela não filtra o arquivado
+ * no cliente, ela pede o conjunto vivo ao servidor.
+ */
+export const ALL_CONFIGURATIONS_CARD_DESCRIPTION =
+  'Lista consolidada das configurações de item da empresa. As arquivadas ficam fora da lista e da contagem.'
+
+export const ALL_CONFIGURATIONS_LOADING = 'Carregando as configurações salvas da empresa…'
+
+/**
+ * Contagem do cabeçalho: `meta.total` do envelope, não `data.length`.
+ *
+ * A lista chega truncada em `PAGE_SIZE`, então contar as linhas em tela diria
+ * "100 configurações" para uma empresa com 140 — e a contagem é justamente o
+ * número que a tela usa para avisar do truncamento.
+ */
+export const ALL_CONFIGURATIONS_COUNT_SINGULAR = '1 configuração'
+
+export const ALL_CONFIGURATIONS_COUNT_PLURAL = '{total} configurações'
+
+export const allConfigurationsCountLabel = (total: number): string =>
+  total === 1
+    ? ALL_CONFIGURATIONS_COUNT_SINGULAR
+    : ALL_CONFIGURATIONS_COUNT_PLURAL.replace('{total}', String(total))
+
+/**
+ * Nota de truncamento — só aparece quando `meta.total` é maior que o que veio.
+ *
+ * Silenciar seria pior: o operador veria 100 linhas e concluiria que são todas.
+ */
+export const ALL_CONFIGURATIONS_TRUNCATED = 'Exibindo {shown} de {total} configurações.'
+
+export const allConfigurationsTruncatedLabel = (shown: number, total: number): string =>
+  ALL_CONFIGURATIONS_TRUNCATED.replace('{shown}', String(shown)).replace('{total}', String(total))
+
+/** Título do card de falha de leitura das capacidades (falha fechada). */
+export const ALL_CONFIGURATIONS_CHECK_ERROR_TITLE = 'Permissões não verificadas'
+
+export const ALL_CONFIGURATIONS_EMPTY =
+  'Nenhuma configuração salva nesta empresa ainda. A configuração nasce de um item do catálogo, pela ação "Configurar".'
+
+export const ALL_CONFIGURATIONS_EMPTY_SEARCH = 'Nenhuma configuração corresponde aos filtros.'
+
+export const ALL_CONFIGURATIONS_EMPTY_ACTION_LABEL = 'Ir para o catálogo'
+
+/**
+ * Quem tem `view` mas não `create` continua vendo a lista; o caminho de criação
+ * é explicado, não escondido atrás de um botão morto.
+ */
+export const ALL_CONFIGURATIONS_EMPTY_OWNER_HINT =
+  'Seu perfil pode consultar configurações, mas não criar novas. A criação é feita no catálogo, pela ação "Configurar", por quem tem permissão de criação.'
+
+export const ALL_CONFIGURATIONS_RESTRICTED_TITLE = 'Acesso restrito'
+
+export const ALL_CONFIGURATIONS_RESTRICTED_TEXT =
+  'Esta tela exige a permissão de visualização das configurações comerciais.'
+
+export const ALL_CONFIGURATIONS_RESTRICTED_HELP =
+  'Peça a quem administra os perfis da empresa para conceder a permissão de visualização das configurações comerciais ao seu perfil.'
+
+/**
+ * Escopo nomeado na tela restrita: quem vai pedir a permissão precisa saber
+ * **qual** pedir. O código é o mesmo da rota (`module.permission:`).
+ */
+export const ALL_CONFIGURATIONS_RESTRICTED_SCOPE_NOTE =
+  'Seu perfil não tem permissão para visualizar configurações de item (commercial.configurations.view).'
+
+export const ALL_CONFIGURATIONS_RESTRICTED_CODE_NOTE =
+  'Sem essa permissão, nenhuma configuração é listada — nem a contagem é exibida.'
+
+export const ALL_CONFIGURATIONS_CHECK_ERROR =
+  'Falha ao verificar as permissões de configuração de item.'
+
+export const ALL_CONFIGURATIONS_CHECK_CLOSED_NOTE =
+  'A tela não assume acesso liberado: enquanto as permissões não puderem ser lidas, nenhuma configuração é exibida.'
+
+export const ALL_CONFIGURATIONS_LIST_ERROR =
+  'Falha ao carregar as configurações salvas da empresa.'
+
+/** Prefixo do código de erro (`code` do envelope) nas duas telas de falha. */
+export const ALL_CONFIGURATIONS_ERROR_CODE_LABEL = 'Código'
+
+export const ALL_CONFIGURATIONS_RETRY_LABEL = 'Tentar novamente'
+
+export const ALL_CONFIGURATIONS_RELOAD_LABEL = 'Atualizar'
+
+export const ALL_CONFIGURATIONS_BACK_LABEL = 'Voltar ao catálogo'
+
+/**
+ * Atalho de entrada da listagem consolidada, no cabeçalho do catálogo.
+ *
+ * O escopo `commercial.configurations` nasce com `route = NULL`
+ * (`2026_11_04_120000_*`, decisão do F3: a matriz de perfis não publica menu),
+ * então a listagem não tem item de menu. Sem este atalho a rota existiria e
+ * ninguém chegaria nela — a entrada fica onde a configuração nasce, ao lado de
+ * Precificação e Orçamentos.
+ */
+export const ALL_CONFIGURATIONS_ENTRY_LABEL = 'Configurações salvas'
+
+/** Ação de linha: abre a configuração **existente** (não cria outra). */
+export const ALL_CONFIGURATIONS_OPEN_ACTION = 'Abrir'
+
+export const ALL_CONFIGURATIONS_SEARCH_PLACEHOLDER =
+  'Buscar por item, código ou configuração…'
+
+/** Rótulos das colunas da listagem consolidada. */
+export const ALL_CONFIGURATION_COLUMNS = {
+  item: 'Item',
+  identifier: 'Configuração',
+  status: 'Situação',
+  measures: 'Medidas',
+  area: 'Área',
+  sheet: 'Ficha fixada',
+  createdAt: 'Criada em',
+  actions: 'Ações',
+} as const
+
+/**
+ * Rótulo do item de catálogo na listagem consolidada: `código · nome`.
+ *
+ * Usa **apenas** o que o presenter devolve. Código ausente cai para o nome e
+ * nome ausente cai para o código; sem os dois, o texto diz que o item é o da
+ * configuração — a tela não inventa item nem esconde a linha.
+ */
+export const configurationCatalogItemLabel = (
+  item: ConfigurationItemSummary | null,
+  configurationId?: number,
+): string => {
+  const code = item?.code?.trim() ?? ''
+  const name = item?.name?.trim() ?? ''
+
+  if (code !== '' && name !== '') return `${code} · ${name}`
+  if (name !== '') return name
+  if (code !== '') return code
+
+  return configurationId !== undefined && configurationId > 0
+    ? `Item de catálogo da configuração ${formatConfigurationIdentifier(configurationId)}`
+    : 'Item de catálogo'
+}
+
+/**
+ * Situação que a listagem consolidada pode exibir: só as **vivas**. Arquivada
+ * não aparece porque o conjunto pedido ao servidor já a exclui — se ela chegar
+ * mesmo assim (resposta antiga em cache), a linha continua legível.
+ */
+export const ALL_CONFIGURATION_STATUS_FILTERS = [
+  { value: 'draft', label: configurationStatusLabel('draft') },
+  { value: 'ready', label: configurationStatusLabel('ready') },
+] as const
+
+/**
+ * Opção "sem filtro" do filtro de situação.
+ *
+ * `DataGrid` guarda `'all'` como valor inicial de todo filtro, mas **não**
+ * acrescenta a opção correspondente ao `<select>` (o legado `Table.tsx`
+ * acrescentava). Sem esta opção o controle abre em branco — parecendo um filtro
+ * ativo — e, depois de escolher "Rascunho", não há como voltar ao conjunto
+ * completo sem recarregar a tela. A opção nasce aqui, na página, para que a
+ * constante `ALL_CONFIGURATION_STATUS_FILTERS` continue descrevendo apenas as
+ * situações que o servidor devolve.
+ */
+export const ALL_CONFIGURATIONS_STATUS_FILTER_ALL = 'Todas as situações'
+
+// ---------------------------------------------------------------------------
 // `CB1-E08` — cópia para rascunho
 // `POST /commercial/configurations/{id}/copy` (§5.2)
 // ---------------------------------------------------------------------------

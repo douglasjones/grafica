@@ -13,6 +13,15 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import {
+  ALL_CONFIGURATION_COLUMNS,
+  ALL_CONFIGURATION_STATUS_FILTERS,
+  ALL_CONFIGURATIONS_CARD_DESCRIPTION,
+  ALL_CONFIGURATIONS_EMPTY,
+  ALL_CONFIGURATIONS_EMPTY_OWNER_HINT,
+  ALL_CONFIGURATIONS_ENTRY_LABEL,
+  ALL_CONFIGURATIONS_RESTRICTED_SCOPE_NOTE,
+  ALL_CONFIGURATIONS_SEARCH_PLACEHOLDER,
+  ALL_CONFIGURATIONS_STATUS_FILTER_ALL,
   CHOICES_EMPTY_LABEL,
   CONFIGURATION_ITEM_MULTIPLE_ACTIVE_VERSIONS_MESSAGE,
   CONFIGURATION_ITEM_WITHOUT_ACTIVE_VERSION_MESSAGE,
@@ -27,7 +36,10 @@ import {
   SAVE_ONLY_DATA_NOTE,
   attributeErrorKey,
   attributeIdFromErrorKey,
+  allConfigurationsCountLabel,
+  allConfigurationsTruncatedLabel,
   buildItemConfigurationPayload,
+  configurationCatalogItemLabel,
   configurationChoiceLabel,
   configurationChoiceSummary,
   configurationChoicesPreview,
@@ -1130,5 +1142,120 @@ test('W2-6: a chave da prévia muda com o formulário, com a gravação e com as
     configurationPreviewContextKey({ signature, savedAt: null, costRulesVersion: 0 }),
     `${signature}@-#0`,
   )
+})
+
+/* -------------------------------------------------------------------------
+ * TAREFA 10 / Pacote 1B — listagem consolidada `/configuracoes-comerciais`
+ * `GET /commercial/configurations?exclude_archived=1` (§5.2, `CB1-E03`)
+ *
+ * A tela é a porta de entrada que faltava: até aqui a configuração só existia
+ * escopada a um item. O que se prova aqui é a **cópia e a leitura** — a página
+ * em si (portões, grid, estados) é do roteiro CDP, não do Node puro.
+ * ---------------------------------------------------------------------- */
+
+test('T-LC-01 — colunas da listagem consolidada, na ordem que a tela monta', () => {
+  assert.deepEqual(ALL_CONFIGURATION_COLUMNS, {
+    item: 'Item',
+    identifier: 'Configuração',
+    status: 'Situação',
+    measures: 'Medidas',
+    area: 'Área',
+    sheet: 'Ficha fixada',
+    createdAt: 'Criada em',
+    actions: 'Ações',
+  })
+
+  // Nenhum rótulo vazio: a coluna sem cabeçalho quebra a leitura do grid.
+  for (const [key, label] of Object.entries(ALL_CONFIGURATION_COLUMNS)) {
+    assert.ok(label.trim() !== '', `coluna ${key} sem rótulo`)
+  }
+})
+
+test('T-LC-02 — a contagem do cabeçalho usa o total do envelope, não as linhas', () => {
+  assert.equal(allConfigurationsCountLabel(0), '0 configurações')
+  assert.equal(allConfigurationsCountLabel(1), '1 configuração')
+  assert.equal(allConfigurationsCountLabel(14), '14 configurações')
+
+  // A lista chega truncada em 100; a contagem continua dizendo o total real.
+  assert.equal(allConfigurationsCountLabel(140), '140 configurações')
+})
+
+test('T-LC-03 — truncamento é dito em voz alta quando `meta.total` excede as linhas', () => {
+  assert.equal(allConfigurationsTruncatedLabel(100, 140), 'Exibindo 100 de 140 configurações.')
+
+  // Sem os dois números não há nota (a tela só a renderiza quando truncou).
+  assert.ok(!allConfigurationsTruncatedLabel(100, 140).includes('{'))
+})
+
+test('T-LC-04 — o filtro de situação oferece só as vivas', () => {
+  assert.deepEqual(
+    ALL_CONFIGURATION_STATUS_FILTERS.map((option) => option.value),
+    ['draft', 'ready'],
+  )
+  assert.deepEqual(
+    ALL_CONFIGURATION_STATUS_FILTERS.map((option) => option.label),
+    ['Rascunho', 'Pronta'],
+  )
+
+  // Arquivada não é oferecida: `exclude_archived` já a tirou do conjunto, e um
+  // filtro que nunca casa é promessa falsa.
+  assert.ok(!ALL_CONFIGURATION_STATUS_FILTERS.some((option) => option.value === 'archived'))
+})
+
+test('T-LC-04b — o filtro abre em "Todas as situações" e pode ser desfeito', () => {
+  // `DataGrid` inicializa todo filtro em `'all'`, mas **não** cria a opção; sem
+  // ela o `<select>` abre em branco e o filtro deixa de ser removível.
+  assert.equal(ALL_CONFIGURATIONS_STATUS_FILTER_ALL, 'Todas as situações')
+  assert.ok(ALL_CONFIGURATIONS_STATUS_FILTER_ALL.trim() !== '')
+
+  // A opção "sem filtro" não é uma situação: por isso vive fora da constante
+  // que descreve o que o servidor devolve.
+  assert.ok(
+    !ALL_CONFIGURATION_STATUS_FILTERS.some(
+      (option) => option.label === ALL_CONFIGURATIONS_STATUS_FILTER_ALL,
+    ),
+  )
+})
+
+test('T-LC-05 — `configurationCatalogItemLabel` resolve item parcial sem inventar dado', () => {
+  const item = { id: 5, code: 'IND-001', name: 'Banner', unit: 'unit', unit_label: 'Unidade (un)' }
+
+  assert.equal(configurationCatalogItemLabel(item, 7), 'IND-001 · Banner')
+
+  // Só um dos dois: o rótulo é o que existe, sem separador solto.
+  assert.equal(configurationCatalogItemLabel({ ...item, name: null }, 7), 'IND-001')
+  assert.equal(configurationCatalogItemLabel({ ...item, code: null }, 7), 'Banner')
+
+  // Espaço em branco não é dado.
+  assert.equal(configurationCatalogItemLabel({ ...item, code: '   ', name: 'Banner' }, 7), 'Banner')
+
+  // Sem os dois, a linha continua identificável pela configuração — e não some.
+  assert.equal(
+    configurationCatalogItemLabel({ ...item, code: null, name: null }, 7),
+    'Item de catálogo da configuração #7',
+  )
+  assert.equal(configurationCatalogItemLabel(null), 'Item de catálogo')
+  assert.equal(configurationCatalogItemLabel(null, 0), 'Item de catálogo')
+})
+
+test('T-LC-06 — a cópia da listagem não promete cálculo nem criação', () => {
+  // Nada de número na tela: área e medidas vêm do servidor (`DA-03`).
+  assert.ok(!ALL_CONFIGURATIONS_CARD_DESCRIPTION.includes('R$'))
+  assert.ok(!ALL_CONFIGURATIONS_SEARCH_PLACEHOLDER.includes('R$'))
+
+  // A criação **não** acontece aqui: ela nasce do item, pela ação "Configurar".
+  assert.match(ALL_CONFIGURATIONS_EMPTY, /Configurar/)
+  assert.match(ALL_CONFIGURATIONS_EMPTY_OWNER_HINT, /não criar/)
+  assert.match(ALL_CONFIGURATIONS_EMPTY_OWNER_HINT, /catálogo/)
+
+  // Arquivada fica fora da lista **e** da contagem (o servidor exclui).
+  assert.match(ALL_CONFIGURATIONS_CARD_DESCRIPTION, /arquivadas/)
+  assert.match(ALL_CONFIGURATIONS_CARD_DESCRIPTION, /contagem/)
+
+  // A tela restrita nomeia o escopo, para o pedido de permissão ser acionável.
+  assert.match(ALL_CONFIGURATIONS_RESTRICTED_SCOPE_NOTE, /commercial\.configurations\.view/)
+
+  // A entrada existe porque o escopo não publica menu.
+  assert.equal(ALL_CONFIGURATIONS_ENTRY_LABEL, 'Configurações salvas')
 })
 

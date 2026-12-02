@@ -21,6 +21,7 @@ import SuperAgentTrigger from '@/components/super-agent/SuperAgentTrigger';
 import Tabs, { type TabsItem } from '@/components/ui/Tabs';
 import { useAuth } from '@/hooks/useAuth';
 import {
+  ALL_CONFIGURATIONS_ENTRY_LABEL,
   emptyConfigurationPermissions,
   type ConfigurationPermissions,
 } from '@/lib/itemConfiguration';
@@ -420,11 +421,15 @@ function CatalogoListPage() {
             Precificação
           </button>
 
-          {/* Atalho do orçamento comercial (SPEC GRAF-COM-B2-ORC-02): o escopo
-              `commercial.quotes` também nasce com `route = NULL` — o orçamento é
-              ato comercial e entra por aqui, não por item de menu. Vale o mesmo
-              critério do atalho da Precificação: aparece sempre e a tela explica
-              o estado restrito para quem não tem o escopo. */}
+          {/* Atalho do orçamento comercial (SPEC GRAF-COM-B2-ORC-02). O escopo
+              `commercial.quotes` nasce com `route = NULL`
+              (`2026_11_25_120100_*`) e ganha item de menu em
+              `2026_11_25_120200_*`, que publica `/orcamentos` — logo o atalho
+              **não** é a única entrada: ele existe porque o orçamento quase
+              sempre começa no item de catálogo, e some da dúvida de qual item
+              foi escolhido. Vale o critério do atalho da Precificação: aparece
+              sempre e a tela explica o estado restrito de quem não tem o
+              escopo. */}
           <button
             type="button"
             className="btn btn-secondary"
@@ -432,6 +437,18 @@ function CatalogoListPage() {
             onClick={() => router.push('/orcamentos')}
           >
             Orçamentos
+          </button>
+
+          {/* Entrada da listagem consolidada de configurações (`CB1-E03`): o
+              escopo `commercial.configurations` não tem item de menu, então a
+              porta fica aqui — a mesma tela onde a configuração nasce. */}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            id="catalog-configurations-link"
+            onClick={() => router.push('/configuracoes-comerciais')}
+          >
+            {ALL_CONFIGURATIONS_ENTRY_LABEL}
           </button>
 
           {canCreate ? (
