@@ -95,14 +95,13 @@ O ID `T-RL-17` **já existia** em `ItemCostRulePrecedenceConflictTest` (e era ci
 | --- | --- | --- |
 | Sintaxe | `php -l` nos 4 arquivos | **4/4** `No syntax errors detected` |
 | Integridade do diff | `git diff --check` | `CHECK_OK` (sem espaço em branco pendente) |
-| Seleção direcionada (6 IDs) | `phpunit --filter 'test_t_mr_0[5-8]\|test_t_rl_26\|test_t_vl_04'` | **7/7, 89 asserções**¹ |
-| Regressão das 4 classes afetadas | `phpunit --filter 'ItemCostRuleHttpTest\|ItemCostRuleEvaluationTest\|QuoteItemMeasureResolverTest\|ItemCostRulePrecedenceConflictTest'` | **42/42, 597 asserções** `OK` |
-| Fluxo oficial completo | `infrastructure/tests/run-suites.sh` (infra → migrations → provision → checks → suites → provas de isolamento) | `checks EXIT=0` · **unit 44/529** · **feature 592/10768** · **full 636/11283** · `steps_failed=0 suite_exit=0 suites_ran=1` |
-| Ambiente de DEV | `dev-up.sh` após o `teardown` do TESTE | 7 contêineres `Up` (mysql/redis `healthy`) |
+| Seleção direcionada (6 IDs novos) | `phpunit --filter 'test_t_mr_0[5-8]\|test_t_rl_26\|test_t_vl_04'` | **6/6, 76 asserções** `OK` (`/private/tmp/t11b-targeted6.log`) |
+| Regressão das 4 classes afetadas | `phpunit --filter 'ItemCostRuleHttpTest\|ItemCostRuleEvaluationTest\|QuoteItemMeasureResolverTest\|ItemCostRulePrecedenceConflictTest'` | **42/42, 597 asserções** `OK` (`/private/tmp/t11b-targeted4.log`) |
+| Fluxo oficial completo (reexecução **no commit**) | `infrastructure/tests/run-suites.sh infra → migrate → provision → suites → teardown` | `unit EXIT=0` **44/529** · `feature EXIT=0` **592/10754** · `full EXIT=0` **636/11283** · `steps_failed=0 suite_exit=0 suites_ran=1` (`/private/tmp/t11b-suites.log`) |
+| Ambiente de DEV | `dev-up.sh` após o `teardown` do TESTE | 7 contêineres `Up` (mysql/redis `healthy`), dados intactos (regras `1`, `MAX(updated_at)` `2026-11-18 16:34:17`, versões `13`) |
 
-¹ a seleção por `--filter` também casa `test_t_rl_17_post_precedence_race_is_translated_and_rolled_back` de `ItemCostRulePrecedenceConflictTest` (prefixo comum `test_t_rl_1`), daí 7 e não 6 — a execução por classe acima é a que fecha o número.
+**Errata medida (não silenciada):** a mensagem do commit de código (`5e1bc15`) cita `feature 592/10768`; a **reexecução sobre o commit** (§4 acima) deu `feature 592/10754`. A conta fecha por este número — `unit 529 + feature 10754 = 11283 = full` —, enquanto `529 + 10768 = 11297 ≠ 11283`, o que mostra que o `10768` era leitura inconsistente de log (o `full` sempre foi `11283`). **Números autoritativos:** `unit 44/529` · `feature 592/10754` · `full 636/11283`. Em todas as rodadas a contagem de **testes** foi idêntica e **zero** falhas; só a contagem de **asserções** oscila entre execuções com banco de teste recriado (há testes que contam asserções sobre dados pré-existentes).
 
-**Observação medida:** duas execuções completas nesta tarefa deram `feature 592/10754` e `feature 592/10768` — **mesma** contagem de testes e **zero** falhas; a diferença de 14 asserções vem de testes que contam asserções sobre dados pré-existentes no banco, e a segunda rodada usou banco de teste **recriado do zero** (o `teardown` do fluxo anterior removeu o volume). Nenhum resultado é instável; o número autoritativo é o da última rodada, no estado final da árvore.
 
 ---
 
@@ -231,7 +230,8 @@ Com `Q = 2,0000` un e a mesma regra (1,60 m² por peça): material `499,3920` ·
 | Ordem | Hash | Assunto | Arquivos |
 | --- | --- | --- | --- |
 | 1 | `5e1bc15` | `fix(comercial): exige consumo por m2 na regra de custo por area` | `CostRuleValidator.php`, `ItemCostRuleHttpTest.php`, `ItemCostRuleEvaluationTest.php`, `QuoteItemMeasureResolverTest.php` |
-| 2 | *(este relatório)* | `docs(tarefa-11): relatorio da regra de area e da derivacao de custo` | `docs/reports/TAREFA-11-regra-area-e-derivacao.md` |
+| 2 | `14f3b43` | `docs(tarefa-11): relatorio da regra de area e da derivacao de custo` | `docs/reports/TAREFA-11-regra-area-e-derivacao.md` |
+| 3 | *(errata)* | `docs(tarefa-11): corrige os numeros de validacao do relatorio` | mesmo arquivo — substitui `7/89` por `6/76`, fixa `feature 592/10754` (autoritativo) e registra a divergência com a mensagem do commit `5e1bc15` |
 
 `push` de `feat/comercial-regra-area` **sem** `--force`.
 
