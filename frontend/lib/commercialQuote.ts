@@ -35,6 +35,22 @@ export interface CommercialQuoteItem {
   quote_item_price_snapshot_id: number
   /** Escala do snapshot de custo (`decimal(12,4)`), como string. */
   quantity: string | null
+  /**
+   * Medida **efetiva** da linha, publicada a partir do snapshot de custo
+   * (`cost_snapshot.measures`) — a que o motor realmente usou, não a coluna
+   * `quote_items.width_m` (declaração). `null` = a composição não tem medida.
+   */
+  width_m: string | null
+  height_m: string | null
+  /** Área derivada pelo motor (`decimal(10,4)`) — só leitura, nunca recalculada. */
+  area_m2: string | null
+  /**
+   * De onde veio a geometria: `line` (declarada no item), `configuration`
+   * (herdada da configuração) ou `none`. Snapshots anteriores ao Pacote 1A não
+   * gravavam `source` e o apresentador devolve `configuration` — a tela repete o
+   * que veio, sem inferir procedência do valor.
+   */
+  measure_source: string | null
   cost_hash: string | null
   price_hash: string | null
   pricing_policy_version_id: number | null
@@ -67,13 +83,28 @@ export interface CommercialQuote {
   items: CommercialQuoteItem[]
 }
 
-/** As quatro chaves aceitas por `POST /quotes/{id}/items`. */
+/**
+ * Chaves aceitas por `POST /quotes/{id}/items` e pela prévia.
+ *
+ * As quatro originais mais a **medida da linha** (Task 5 / Pacote 1A), que é
+ * opcional e só existe **em par**: `StoreQuoteItemRequest` recusa largura sem
+ * altura (`required_with`) porque a medida declarada vale para o item inteiro.
+ */
 export interface CommercialQuoteItemPayload {
   quote_item_configuration_id: number
   catalog_item_id: number
   quantity: string
   pricing_policy_version_id?: number
+  width_m?: string
+  height_m?: string
 }
+
+/** Medida declarada na linha, já normalizada para o contrato. */
+export interface QuoteMeasureInput {
+  width: string
+  height: string
+}
+
 
 /**
  * Resumo da **listagem** (`QuotePresenter::toSummaryArray`).
@@ -238,6 +269,12 @@ export const readCommercialQuoteItem = (payload: unknown): CommercialQuoteItem |
     quote_item_cost_snapshot_id: costSnapshotId,
     quote_item_price_snapshot_id: priceSnapshotId,
     quantity: asString(record.quantity),
+    width_m: asString(record.width_m),
+    height_m: asString(record.height_m),
+    area_m2: asString(record.area_m2),
+    // O apresentador já resolve o legado (`configuration`); repetir o padrão aqui
+    // só cobre envelope sem a chave, sem inventar procedência nova.
+    measure_source: asString(record.measure_source) ?? QUOTE_MEASURE_SOURCE_CONFIGURATION,
     cost_hash: asString(record.cost_hash),
     price_hash: asString(record.price_hash),
     pricing_policy_version_id: positiveId(record.pricing_policy_version_id),
@@ -530,6 +567,52 @@ export const formatQuoteMarkup = (value: string | number | null | undefined): st
 export const formatQuoteQuantity = (value: string | number | null | undefined): string =>
   formatDecimal(value, 0, 4)
 
+/**
+ * Medida em metros (`decimal(10,4)`) sem zero à direita:
+ * `0.9000` → `0,9`. Nada é arredondado — a escala do contrato é 4 casas.
+ */
+export const formatQuoteMeasure = (value: string | number | null | undefined): string =>
+  formatDecimal(value, 0, 4)
+
+/** Área derivada pelo motor (`decimal(10,4)`), com a unidade. */
+export const quoteMeasureAreaLabel = (area: string | null | undefined): string => {
+  const formatted = formatQuoteMeasure(area)
+
+  return formatted === QUOTE_EMPTY_VALUE ? formatted : `${formatted} m²`
+}
+
+/**
+ * Procedência da geometria, como o snapshot gravou.
+ *
+ * `line`/`configuration`/`none` são os três valores do resolvedor do servidor
+ * (`QuoteItemMeasureResolver::SOURCE_*`); qualquer outro vem **cru**, porque
+ * adivinhar de onde veio a medida é exatamente o que a tela não pode fazer.
+ */
+export const quoteMeasureSourceLabel = (source: string | null | undefined): string => {
+  if (source === null || source === undefined || source === '') return QUOTE_EMPTY_VALUE
+
+  if (source === QUOTE_MEASURE_SOURCE_LINE) return QUOTE_MEASURE_LINE_LABEL
+  if (source === QUOTE_MEASURE_SOURCE_CONFIGURATION) return QUOTE_MEASURE_CONFIGURATION_LABEL
+  if (source === QUOTE_MEASURE_SOURCE_NONE) return QUOTE_MEASURE_NONE_LABEL
+
+  return source
+}
+
+/**
+ * `0,9 × 0,5 m` — a medida **efetiva** publicada pela linha.
+ *
+ * Sem as duas dimensões não há medida a mostrar (`Sem medida`), e a tela não
+ * completa a que falta com traço: medida meio publicada não é geometria.
+ */
+export const quoteMeasureLabel = (item: {
+  width_m: string | null
+  height_m: string | null
+}): string => {
+  if (item.width_m === null || item.height_m === null) return QUOTE_MEASURE_ABSENT
+
+  return `${formatQuoteMeasure(item.width_m)} × ${formatQuoteMeasure(item.height_m)} m`
+}
+
 /** `created_at`/`updated_at` (ISO) → data/hora local pt-BR. */
 export const formatQuoteInstant = (value: string | null | undefined): string => {
   if (!value) return QUOTE_EMPTY_VALUE
@@ -625,6 +708,69 @@ export const quoteQuantityFromInput = (input: string): QuoteQuantityResult => {
   return { value: normalized, error: null }
 }
 
+/**
+ * Espelho de `StoreQuoteItemRequest::MEASURE_PATTERN`: até 6 dígitos inteiros e
+ * até 4 casas, sem separador de milhar e sem notação científica.
+ *
+ * É o mesmo vocabulário da medida da configuração — depois de resolvidas, as
+ * duas medidas são indistinguíveis no snapshot.
+ */
+export const QUOTE_MEASURE_PATTERN = /^\d{1,6}(\.\d{1,4})?$/
+
+const padMeasure = (raw: string, scale: number): string => {
+  const [integer, fraction = ''] = raw.split('.')
+
+  return fraction.length >= scale ? raw : `${integer}.${fraction.padEnd(scale, '0')}`
+}
+
+const isEmptyMeasure = (candidate: string): boolean => /^0(\.0+)?$/.test(candidate)
+
+export interface QuoteMeasureResult {
+  /** Largura normalizada (`null` quando a linha não declara medida). */
+  width: string | null
+  /** Altura normalizada (`null` quando a linha não declara medida). */
+  height: string | null
+  /** Uma mensagem para o par — a medida vale para o item inteiro. */
+  error: string | null
+}
+
+/**
+ * Medida **declarada na linha** (`width_m`/`height_m`), espelhando o `Request`.
+ *
+ * As duas chaves são **ambas ou nenhuma**: o servidor recusa o par incompleto
+ * (`required_with`) porque uma medida meio declarada, meio herdada, tiraria da
+ * área derivada uma origem única. Campo vazio nas duas é o caso legítimo de
+ * **não declarar** — a linha herda a configuração (ou fica sem medida).
+ *
+ * A vírgula do teclado pt-BR é normalizada e o valor é completado em 4 casas,
+ * como a tela da configuração faz: o que sai daqui é o que o servidor congela.
+ */
+export const quoteMeasureFromInput = (
+  widthInput: string,
+  heightInput: string,
+): QuoteMeasureResult => {
+  const width = String(widthInput ?? '').trim().replace(/\s+/g, '').replace(',', '.')
+  const height = String(heightInput ?? '').trim().replace(/\s+/g, '').replace(',', '.')
+
+  if (width === '' && height === '') {
+    return { width: null, height: null, error: null }
+  }
+
+  if (width === '' || height === '') {
+    return { width: null, height: null, error: QUOTE_MEASURE_PAIR_REQUIRED }
+  }
+
+  if (!QUOTE_MEASURE_PATTERN.test(width) || !QUOTE_MEASURE_PATTERN.test(height)) {
+    return { width: null, height: null, error: QUOTE_MEASURE_INVALID }
+  }
+
+  if (isEmptyMeasure(width) || isEmptyMeasure(height)) {
+    return { width: null, height: null, error: QUOTE_MEASURE_ZERO }
+  }
+
+  return { width: padMeasure(width, 4), height: padMeasure(height, 4), error: null }
+}
+
 /** Identificação interna de consulta: inteiro positivo. */
 export const parseQuoteIdInput = (input: string): { value: number | null; error: string | null } => {
   const trimmed = String(input ?? '').trim()
@@ -641,17 +787,22 @@ export const parseQuoteIdInput = (input: string): { value: number | null; error:
 }
 
 /**
- * Corpo de `POST /quotes/{id}/items` — **exatamente** as quatro chaves aceitas.
+ * Corpo de `POST /quotes/{id}/items` — **exatamente** as chaves aceitas.
  *
  * `pricing_policy_version_id` só entra quando escolhida: mandar `null` explícito
  * seria enviar um campo que o contrato trata como ausente, e a política é
  * obrigatória de fato na precificação (`422 pricing.policy_missing`).
+ *
+ * A medida entra **em par ou não entra** (`StoreQuoteItemRequest`: `required_with`
+ * nas duas chaves). Linha sem medida declarada não envia nenhuma das duas: a
+ * herança da configuração é resolvida no servidor, não aqui.
  */
 export const buildQuoteItemPayload = (params: {
   configurationId: number
   catalogItemId: number
   quantity: string
   pricingPolicyVersionId: number | null
+  measures?: QuoteMeasureInput | null
 }): CommercialQuoteItemPayload => {
   const payload: CommercialQuoteItemPayload = {
     quote_item_configuration_id: params.configurationId,
@@ -661,6 +812,11 @@ export const buildQuoteItemPayload = (params: {
 
   if (params.pricingPolicyVersionId !== null) {
     payload.pricing_policy_version_id = params.pricingPolicyVersionId
+  }
+
+  if (params.measures !== null && params.measures !== undefined) {
+    payload.width_m = params.measures.width
+    payload.height_m = params.measures.height
   }
 
   return payload
@@ -870,6 +1026,49 @@ export const QUOTE_ITEM_QUANTITY_INVALID =
   'A quantidade deve ser um número decimal com até 4 casas (ex.: 1000 ou 250.5).'
 
 export const QUOTE_ITEM_QUANTITY_ZERO = 'A quantidade deve ser maior que zero.'
+
+/* ── Medida da linha (Task 5 / Pacote 1A) ──────────────────────────────────── */
+
+/** Valores de `measure_source` no snapshot — os mesmos do resolvedor do servidor. */
+export const QUOTE_MEASURE_SOURCE_LINE = 'line'
+
+export const QUOTE_MEASURE_SOURCE_CONFIGURATION = 'configuration'
+
+export const QUOTE_MEASURE_SOURCE_NONE = 'none'
+
+export const QUOTE_MEASURE_LINE_LABEL = 'medida da linha'
+
+export const QUOTE_MEASURE_CONFIGURATION_LABEL = 'medida da configuração'
+
+export const QUOTE_MEASURE_NONE_LABEL = 'sem medida'
+
+export const QUOTE_MEASURE_ABSENT = 'Sem medida'
+
+export const QUOTE_ITEM_WIDTH_LABEL = 'Largura (m)'
+
+export const QUOTE_ITEM_HEIGHT_LABEL = 'Altura (m)'
+
+export const QUOTE_ITEM_WIDTH_PLACEHOLDER = 'Ex.: 0,9'
+
+export const QUOTE_ITEM_HEIGHT_PLACEHOLDER = 'Ex.: 0,5'
+
+export const QUOTE_ITEM_MEASURE_LEGEND = 'Medida da linha (opcional)'
+
+export const QUOTE_ITEM_MEASURE_HINT =
+  'Informe largura e altura para a linha usar esta medida no lugar da medida da configuração. Em branco, a linha herda a configuração.'
+
+export const QUOTE_ITEM_MEASURE_PRECEDENCE =
+  'Precedência resolvida no servidor: medida da linha > medida da configuração > sem medida.'
+
+export const QUOTE_ITEM_MEASURE_CLEAR = 'Usar a medida da configuração'
+
+export const QUOTE_MEASURE_PAIR_REQUIRED =
+  'Informe largura e altura juntas, ou nenhuma das duas.'
+
+export const QUOTE_MEASURE_INVALID =
+  'A medida deve ser um número decimal com até 4 casas e sem separador de milhar (ex.: 0.9000).'
+
+export const QUOTE_MEASURE_ZERO = 'A medida deve ser maior que zero.'
 
 export const QUOTE_ITEM_SUBMIT = 'Incluir item'
 
