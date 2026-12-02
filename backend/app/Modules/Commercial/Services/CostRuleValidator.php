@@ -54,6 +54,7 @@ use Illuminate\Validation\ValidationException;
  * | alvo duplo / alvo do tipo errado / valor obrigatório faltando | `configuration.rule_target_foreign` / `rule_effect_unsupported` | 422 |
  * | chave monetária em qualquer profundidade | `configuration.rule_money_forbidden` | 422 |
  * | `precedence` repetida no item+versão | `configuration.rule_precedence_duplicated` | 422 |
+ * | `consumption_source = area` sem `value_quantity` (ou fora de 4 casas) | — (**sem** `code`: erro de forma) | 422 |
  */
 final class CostRuleValidator
 {
@@ -61,6 +62,17 @@ final class CostRuleValidator
     public const MIN_PRECEDENCE = 1;
 
     public const MAX_PRECEDENCE = 65535;
+
+    /**
+     * Consumo por m² ausente em `consumption_source = area` (T10-P02).
+     *
+     * Mensagem de **forma**, em pt-BR, sem `code`: ver
+     * {@see CostRuleValidator::assertAreaConsumption()}.
+     */
+    public const AREA_CONSUMPTION_REQUIRED = 'Informe o consumo por m² da regra.';
+
+    /** Consumo por m² com mais casas do que a coluna `decimal(12,4)` aceita. */
+    public const AREA_CONSUMPTION_SCALE = 'O consumo por m² da regra aceita até 4 casas decimais.';
 
     /** Colunas de `item_cost_effect_rules` que o payload pode trazer (F2). */
     private const COLUMNS = [
@@ -309,10 +321,16 @@ final class CostRuleValidator
                     $this->rejectValue($effect, 'consumption_source');
                 }
 
-                // Consumo por geometria não declara quantidade: ela vem da
-                // medida da configuração (§4.3, T-CF-09). Consumo fixo exige.
-                if ($source === CostRuleVocabulary::CONSUMPTION_FIXED
-                    && ! $this->isPositive($payload['value_quantity'] ?? null, false)) {
+                // Os **dois** modos declaram `value_quantity`; o que muda é o
+                // papel dela. `fixed`: a quantidade declarada do vínculo.
+                // `area`: o consumo **por m²**, e a quantidade passa a ser
+                // `value_quantity × area_m2` (§4.3/T-CF-09), como
+                // `ItemCostEffectApplier::setMaterialConsumption()` já exige.
+                // Aceitar a ausência aqui criava um cadastro que o cálculo
+                // jamais aprovava (`T10-P02`, mesma classe de defeito do `A-1`).
+                if ($source === CostRuleVocabulary::CONSUMPTION_AREA) {
+                    $this->assertAreaConsumption($payload['value_quantity'] ?? null);
+                } elseif (! $this->isPositive($payload['value_quantity'] ?? null, false)) {
                     $this->rejectValue($effect, 'value_quantity');
                 }
 
@@ -355,6 +373,68 @@ final class CostRuleValidator
 
                 return;
         }
+    }
+
+    /**
+     * Consumo **por m²** obrigatório na regra por área (T10-P02).
+     *
+     * `consumption_source = area` não dispensa `value_quantity`: ela é o consumo
+     * por metro quadrado e o aplicador multiplica pela área da configuração
+     * (`ItemCostEffectApplier::setMaterialConsumption()`, `declarado =
+     * value_quantity × area_m2` em 4 casas). Sem ela — e sem largura/altura — a
+     * regra era aceita no cadastro e recusada só no cálculo, com
+     * `422 configuration.rule_effect_unsupported`; é a mesma classe de defeito
+     * que `A-1` fechou para `remove_resource`, agora na borda de escrita.
+     *
+     * ## Por que a recusa não carrega `code`
+     *
+     * O efeito é suportado e o vocabulário é conhecido — o que falta é um
+     * **valor obrigatório**. Nenhum `configuration.*` de §8.2 descreve isso sem
+     * afirmar que o efeito é inválido, e o envelope de códigos é **fechado**
+     * (`ItemCostCodes`: inventar um alargaria §11.1). A recusa sai, portanto, no
+     * envelope de camada 1 (`message` + `errors.value_quantity`, **sem**
+     * `code`), como a faixa de `precedence` em
+     * {@see CostRuleValidator::assertPrecedence()}.
+     *
+     * O ramo `fixed` **não** muda: continua em `rule_effect_unsupported`,
+     * exatamente como antes (`consumption_source = fixed` é contrato fechado).
+     *
+     * ## Escala
+     *
+     * A coluna é `decimal(12,4)`. A camada 1 (`StoreItemCostRuleRequest`,
+     * `DECIMAL_12_4`) já recusa a quinta casa; a checagem aqui existe para quem
+     * chama o validador **sem** o `Request` (serviço, seed, teste) e recusa com
+     * a mesma âncora `value_quantity`.
+     *
+     * @throws ValidationException
+     */
+    private function assertAreaConsumption(mixed $raw): void
+    {
+        $decimal = $this->decimalString($raw);
+
+        if ($decimal === null || ! $this->isPositive($decimal, false)) {
+            throw ValidationException::withMessages([
+                'value_quantity' => [self::AREA_CONSUMPTION_REQUIRED],
+            ]);
+        }
+
+        if (! $this->fitsScale($decimal, CostRuleVocabulary::MEASURE_SCALE)) {
+            throw ValidationException::withMessages([
+                'value_quantity' => [self::AREA_CONSUMPTION_SCALE],
+            ]);
+        }
+    }
+
+    /**
+     * O decimal cabe na escala da coluna? (texto já validado como decimal)
+     *
+     * Conta as casas no texto — nenhum `float` toca o valor (`D-B1-08`).
+     */
+    private function fitsScale(string $decimal, int $scale): bool
+    {
+        $position = strpos($decimal, '.');
+
+        return $position === false || strlen($decimal) - $position - 1 <= $scale;
     }
 
     /**

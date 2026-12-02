@@ -40,6 +40,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 /**
@@ -64,7 +65,9 @@ use Tests\TestCase;
  *   interna determinística, §6.3);
  * - **T-VL** — validador de escrita (`CostRuleValidator`): payload válido
  *   normalizado sem `float` (D-B1-08), as recusas do envelope congelado e o
- *   pertencimento de atributo/opção ao item **e** à empresa (`T-VL-03`).
+ *   pertencimento de atributo/opção ao item **e** à empresa (`T-VL-03`), mais o
+ *   consumo por m² obrigatório e dentro da escala da coluna **sem** `Request`
+ *   (`T-VL-04`).
  *
  * Os cenários são montados pelas vias oficiais (`TechnicalSheetService::create`
  * para a ficha, Eloquent para as regras) porque o objeto do teste é o motor; a
@@ -1242,6 +1245,75 @@ class ItemCostRuleEvaluationTest extends TestCase
     }
 
     // ---------------------------------------------------------------------
+    // T-VL-04 — consumo por m²: obrigatório e dentro da escala da coluna
+    // ---------------------------------------------------------------------
+
+    /**
+     * `T10-P02` no **validador**: `consumption_source = area` exige o consumo
+     * por m² **positivo** e com até 4 casas — a escala de `decimal(12,4)`.
+     *
+     * A camada 1 (`StoreItemCostRuleRequest`, `DECIMAL_12_4`) já recusa a quinta
+     * casa no caminho HTTP; esta prova chama o validador **direto**, como fazem
+     * o serviço, um seed ou um teste — sem o `Request`, o texto de escala do
+     * `assertAreaConsumption()` seria código morto.
+     *
+     * As duas recusas saem no envelope de camada 1 (`ValidationException` em
+     * `value_quantity`, **sem** `code`): o efeito é suportado, o que falta é um
+     * valor obrigatório — nenhum `configuration.*` de §8.2 diz isso sem afirmar
+     * que o efeito é inválido. O ramo `fixed` continua com o código congelado.
+     */
+    public function test_t_vl_04_validator_requires_area_consumption_within_scale(): void
+    {
+        $context = $this->context('VL-04');
+        $fixture = $this->fixture($context);
+        $link = $this->firstMaterialLink($fixture);
+
+        $base = [
+            'company_id' => (int) $context['company']->id,
+            'catalog_item_id' => (int) $context['item']->id,
+            'technical_sheet_version_id' => (int) $fixture['version']->id,
+            'code' => 'RUB-VL-04',
+            'name' => 'Consumo por área',
+            'is_active' => true,
+            'precedence' => 12,
+            'condition_type' => CostRuleVocabulary::CONDITION_ALWAYS,
+            'effect_type' => CostRuleVocabulary::EFFECT_SET_MATERIAL_CONSUMPTION,
+            'target_material_link_id' => (int) $link->id,
+            'consumption_source' => CostRuleVocabulary::CONSUMPTION_AREA,
+        ];
+
+        // Caminho positivo: o consumo por m² é normalizado como decimal textual,
+        // sem passar por `float` (D-B1-08).
+        $normalized = $this->validator()->validate(array_merge($base, ['value_quantity' => '2.5000']));
+
+        $this->assertSame(CostRuleVocabulary::CONSUMPTION_AREA, $normalized['consumption_source']);
+        $this->assertSame('2.5000', $normalized['value_quantity']);
+
+        // Ausente, zero e negativo: a mesma exigência de consumo positivo.
+        foreach ([null, '0', '0.0000', '-1'] as $invalid) {
+            $this->assertValidationMessage(
+                array_merge($base, ['value_quantity' => $invalid]),
+                'value_quantity',
+                CostRuleValidator::AREA_CONSUMPTION_REQUIRED
+            );
+        }
+
+        // Quinta casa: recusa de escala (o `Request` já faria isso no HTTP).
+        $this->assertValidationMessage(
+            array_merge($base, ['value_quantity' => '2.50001']),
+            'value_quantity',
+            CostRuleValidator::AREA_CONSUMPTION_SCALE
+        );
+
+        // `fixed` inalterado: sem quantidade continua o código congelado.
+        $this->assertRejected(
+            array_merge($base, ['consumption_source' => CostRuleVocabulary::CONSUMPTION_FIXED, 'value_quantity' => null]),
+            ItemCostCodes::RULE_EFFECT_UNSUPPORTED,
+            'value_quantity'
+        );
+    }
+
+    // ---------------------------------------------------------------------
     // Apoio de cenário — montado pelas vias oficiais
     // ---------------------------------------------------------------------
 
@@ -1765,6 +1837,26 @@ class ItemCostRuleEvaluationTest extends TestCase
         } catch (ItemConfigurationException $exception) {
             $this->assertSame($code, $exception->itemCostCode());
             $this->assertSame($field, $exception->field());
+            $this->assertSame(ItemCostCodes::HTTP_UNPROCESSABLE, $exception->status);
+        }
+    }
+
+    /**
+     * O validador recusou o payload na **camada 1** (sem `code`)?
+     *
+     * É o envelope de forma (`ValidationException`): `message` + `errors.<campo>`,
+     * o mesmo das recusas do `StoreItemCostRuleRequest`.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    private function assertValidationMessage(array $payload, string $field, string $message): void
+    {
+        try {
+            $this->validator()->validate($payload);
+            $this->fail(sprintf('O payload deveria ser recusado em "%s" com "%s".', $field, $message));
+        } catch (ValidationException $exception) {
+            $this->assertSame([$message], $exception->errors()[$field] ?? []);
+            $this->assertSame($message, $exception->getMessage());
             $this->assertSame(ItemCostCodes::HTTP_UNPROCESSABLE, $exception->status);
         }
     }

@@ -10,6 +10,7 @@ use App\Modules\Commercial\Models\CatalogItemAttribute;
 use App\Modules\Commercial\Models\ItemCostEffectRule;
 use App\Modules\Commercial\Models\ItemCostEffectRuleOption;
 use App\Modules\Commercial\Services\CompositionAssembler;
+use App\Modules\Commercial\Services\CostRuleValidator;
 use App\Modules\Commercial\Support\CostRuleVocabulary;
 use App\Modules\Commercial\Support\ItemConfigurationException;
 use App\Modules\Commercial\Support\ItemCostCodes;
@@ -50,6 +51,7 @@ use Tests\TestCase;
  * | `T-RL-14` | referência inexistente **e** estrangeira ⇒ `404 configuration.reference_not_found` indistinguível; alvo fora da versão ⇒ `422 configuration.rule_target_foreign` |
  * | `T-RL-15` | insumo de valor **fora da composição** (`replace_material`, `add_resource` e `remove_resource` de recurso ausente) ⇒ `201`; o motor só registra o que mudou a composição |
  * | `T-RL-16` | `remove_resource` **sem** `value_resource_id` ⇒ `422 configuration.rule_effect_unsupported` **sem** gravar, no `POST` e no `PUT`; o caminho válido continua avaliável |
+ * | `T-RL-26` | `consumption_source = area` **sem** `value_quantity` (nula, omitida, zero ou negativa) ⇒ `422` **sem** `code`, com `errors.value_quantity`; com o consumo por m² ⇒ `201` e a prévia calcula; `fixed` inalterado |
  *
  * ## Insumo de valor × alvo (matriz `R6.2` de §5.6.6)
  *
@@ -1024,6 +1026,128 @@ class ItemCostRuleHttpTest extends TestCase
                 $exception->getMessage()
             );
         }
+    }
+
+    /**
+     * `T-RL-26` (`T10-P02`) — `consumption_source = area` **exige** `value_quantity`.
+     *
+     * O defeito fechado aqui é o simétrico do `A-1`: o motor
+     * (`ItemCostEffectApplier::setMaterialConsumption()`) multiplica o consumo
+     * **por m²** declarado pela área da configuração e recusa a regra sem ele
+     * (`422 configuration.rule_effect_unsupported`), mas o cadastro aceitava a
+     * ausência — a regra nascia com `201` e só falhava na prévia (`T10-P02`).
+     *
+     * A recusa é de **forma** (camada 1): o efeito é suportado e o catálogo de
+     * códigos é fechado (§8.2), então a resposta traz `message` pt-BR e
+     * `errors.value_quantity` **sem** `code` — como a faixa de `precedence`.
+     *
+     * O ramo `fixed` **não** muda: sem quantidade continua
+     * `422 rule_effect_unsupported` (com `code`, como em `T-RL-16`), e a regra
+     * `fixed` válida continua `201`.
+     */
+    public function test_t_rl_26_area_consumption_requires_value_quantity(): void
+    {
+        $scene = $this->ruleScene('Consumo por área');
+        $link = $this->costMaterialLink($scene['stages'][0]);
+
+        $body = static fn (mixed $quantity): array => [
+            'effect_type' => CostRuleVocabulary::EFFECT_SET_MATERIAL_CONSUMPTION,
+            'target_stage_id' => null,
+            'target_material_link_id' => (int) $link->id,
+            'consumption_source' => CostRuleVocabulary::CONSUMPTION_AREA,
+            'value_minutes' => null,
+            'value_quantity' => $quantity,
+        ];
+
+        $refused = $this->costAsUser($scene['token'])
+            ->postJson(self::ROUTE, $this->rulePayload($scene, $body(null)))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', CostRuleValidator::AREA_CONSUMPTION_REQUIRED)
+            ->assertJsonPath('errors.value_quantity.0', CostRuleValidator::AREA_CONSUMPTION_REQUIRED)
+            ->assertJsonMissingPath('code');
+
+        // `D-3`: chave omitida e chave nula são a mesma afirmação.
+        $omitted = $this->rulePayload($scene, $body(null));
+        unset($omitted['value_quantity']);
+
+        $this->assertSame(
+            $refused->json(),
+            $this->costAsUser($scene['token'])->postJson(self::ROUTE, $omitted)->assertUnprocessable()->json(),
+            'Chave omitida e chave nula precisam produzir a mesma recusa (D-3).'
+        );
+
+        // Zero e negativo passam a camada 1 (`DECIMAL_12_4` aceita sinal) e caem
+        // na mesma exigência: o consumo por m² tem de ser **positivo**.
+        foreach (['0', '0.0000', '-1'] as $invalid) {
+            $this->costAsUser($scene['token'])
+                ->postJson(self::ROUTE, $this->rulePayload($scene, $body($invalid)))
+                ->assertUnprocessable()
+                ->assertJsonPath('errors.value_quantity.0', CostRuleValidator::AREA_CONSUMPTION_REQUIRED);
+        }
+
+        $this->assertSame(
+            0,
+            ItemCostEffectRule::query()
+                ->where('company_id', (int) $scene['company']->id)
+                ->where('consumption_source', CostRuleVocabulary::CONSUMPTION_AREA)
+                ->count(),
+            'Recusa de consumo por m² não pode ter gravado regra.'
+        );
+
+        // O caminho válido não foi fechado: com o consumo por m² a regra nasce
+        // `201` e a **prévia calcula** com ela — 0,4500 m² × 2,5 = 1,1250 folha
+        // por peça (mesmos números de `T-PV-06`).
+        $configuration = $this->costConfiguration($scene, '0.9000', '0.5000');
+
+        $this->costGrant($scene['company'], $scene['group'], ['view' => true, 'update' => true]);
+
+        $created = $this->costAsUser($scene['token'])
+            ->postJson(self::ROUTE, $this->rulePayload($scene, $body('2.5000')))
+            ->assertCreated()
+            ->assertJsonPath('data.effect_type', CostRuleVocabulary::EFFECT_SET_MATERIAL_CONSUMPTION)
+            ->assertJsonPath('data.consumption_source', CostRuleVocabulary::CONSUMPTION_AREA)
+            ->assertJsonPath('data.value_quantity', '2.5000');
+
+        $preview = $this->costAsUser($scene['token'])
+            ->postJson(
+                '/api/v1/commercial/configurations/' . (int) $configuration->id . '/preview',
+                ['quantity' => '100']
+            )
+            ->assertOk();
+
+        $this->assertSame('0.4500', $preview->json('data.composition.measures.area_m2'));
+        $this->assertSame('1.1250', $preview->json('data.result.stages.0.materials.0.declared_quantity'));
+        $this->assertSame('10580.6250', $preview->json('data.result.totals.materials'));
+        $this->assertSame('130.0000', $preview->json('data.result.totals.time'));
+        $this->assertSame('20.0000', $preview->json('data.result.totals.setup'));
+        $this->assertSame('10730.6250', $preview->json('data.result.totals.total'));
+        $this->assertSame(
+            [(string) $created->json('data.code')],
+            array_column((array) $preview->json('data.composition.applied_rules'), 'code'),
+            'A regra criada pelo HTTP é a que a prévia aplica.'
+        );
+
+        // `fixed` inalterado, sem e com quantidade.
+        $this->costAsUser($scene['token'])
+            ->postJson(self::ROUTE, $this->rulePayload($scene, array_merge($body(null), [
+                'consumption_source' => CostRuleVocabulary::CONSUMPTION_FIXED,
+                'precedence' => 2,
+            ])))
+            ->assertUnprocessable()
+            ->assertJsonPath('code', ItemCostCodes::RULE_EFFECT_UNSUPPORTED)
+            ->assertJsonPath(
+                'message',
+                'Efeito de custo não suportado: set_material_consumption (falta value_quantity).'
+            );
+
+        $this->costAsUser($scene['token'])
+            ->postJson(self::ROUTE, $this->rulePayload($scene, array_merge($body('4.0000'), [
+                'consumption_source' => CostRuleVocabulary::CONSUMPTION_FIXED,
+                'precedence' => 3,
+            ])))
+            ->assertCreated()
+            ->assertJsonPath('data.consumption_source', CostRuleVocabulary::CONSUMPTION_FIXED)
+            ->assertJsonPath('data.value_quantity', '4.0000');
     }
 
     // ---------------------------------------------------------------------
