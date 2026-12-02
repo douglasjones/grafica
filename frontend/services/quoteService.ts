@@ -116,9 +116,17 @@ const quoteService = {
    * bloqueado vem em `data.cost.blockers` com `data.price = null`. `422
    * pricing.policy_missing`/`policy_incomplete` sobe como erro: falta de
    * política é decisão de preço e a tela oferece o CTA a partir do `code`.
+   *
+   * `signal` existe porque a simulação é disparada enquanto o operador digita:
+   * a chamada superada é cancelada no fio (`AbortController` em
+   * `lib/quotePreviewScheduler.ts`), e o axios devolve `CanceledError` —
+   * cancelamento não é falha e não vira alerta na tela.
    */
-  async preview(payload: CommercialQuoteItemPayload): Promise<CommercialQuotePreview> {
-    const response = await api.post('/commercial/quotes/preview', payload)
+  async preview(
+    payload: CommercialQuoteItemPayload,
+    signal?: AbortSignal,
+  ): Promise<CommercialQuotePreview> {
+    const response = await api.post('/commercial/quotes/preview', payload, { signal })
     const preview = readCommercialQuotePreview(response.data?.data)
 
     if (preview === null) {

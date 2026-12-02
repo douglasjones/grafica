@@ -137,6 +137,7 @@ import {
   QUOTE_PREVIEW_COST_DATE,
   QUOTE_PREVIEW_COST_TOTAL,
   QUOTE_PREVIEW_COST_UNIT,
+  QUOTE_PREVIEW_AUTO_NOTE,
   QUOTE_PREVIEW_ERROR,
   QUOTE_PREVIEW_MARKUP,
   QUOTE_PREVIEW_NOT_PERSISTED,
@@ -145,6 +146,7 @@ import {
   QUOTE_PREVIEW_PRICE_UNIT,
   QUOTE_PREVIEW_QUANTITY,
   QUOTE_PREVIEW_RUNNING,
+  QUOTE_PREVIEW_STALE_NOTE,
   QUOTE_PREVIEW_SUBMIT,
   QUOTE_PREVIEW_TEXT,
   QUOTE_PREVIEW_TITLE,
@@ -177,6 +179,7 @@ import {
   type QuoteErrorInfo,
 } from '@/lib/commercialQuote'
 import { configurationStatusLabel, type ItemConfiguration } from '@/lib/itemConfiguration'
+import { createQuotePreviewScheduler } from '@/lib/quotePreviewScheduler'
 import type { PricingPolicySummary } from '@/lib/pricingPolicy'
 import customerService, { type Customer } from '@/services/customerService'
 import itemConfigurationService from '@/services/itemConfigurationService'
@@ -297,6 +300,14 @@ export default function QuotesPage() {
   const [preview, setPreview] = useState<CommercialQuotePreview | null>(null)
   const [previewFailure, setPreviewFailure] = useState<QuoteErrorInfo | null>(null)
   const [previewBusy, setPreviewBusy] = useState(false)
+  /**
+   * Corpo que **produziu** a simulação exibida (JSON do payload, ordem de chaves
+   * fixa pelo `buildQuoteItemPayload`). Comparado com o corpo atual, é o que
+   * distingue "simulação desta seleção" de "simulação anterior ainda na tela" —
+   * sem isso, apagar a quantidade deixaria números de outro formulário visíveis.
+   */
+  const [previewSource, setPreviewSource] = useState<string | null>(null)
+
   const [configurationTotal, setConfigurationTotal] = useState(0)
 
   /* Custos congelados, por id de linha. `undefined` = ainda não lido. */
@@ -475,6 +486,55 @@ export default function QuotesPage() {
     },
     [forgetQuote],
   )
+
+  /**
+   * Simulação automática (`POST /quotes/preview`) — **debounce + abort + ticket**.
+   *
+   * Simular a cada tecla mandaria quatro cálculos completos por quantidade e
+   * deixaria a resposta mais lenta pintar o número da tecla anterior. O
+   * agendador (ver `lib/quotePreviewScheduler.ts`) resolve os três defeitos:
+   * 400 ms de silêncio, `AbortController` na chamada superada e número de
+   * submissão descartando resposta (ou erro) atrasada.
+   *
+   * O resultado **não** mexe em nada do orçamento: `200` devolve custo e preço
+   * com `persisted = false`, nenhum snapshot nasce.
+   */
+  const previewScheduler = useMemo(
+    () =>
+      createQuotePreviewScheduler({
+        run: (payload, signal) => quoteService.preview(payload, signal),
+        onBusy: (busy) => {
+          setPreviewBusy(busy)
+
+          // Simulação nova apaga o erro da anterior: o alerta é do corpo que
+          // já não está mais no formulário.
+          if (busy) setPreviewFailure(null)
+        },
+        onResult: (result, payload) => {
+          setPreview(result)
+          setPreviewSource(JSON.stringify(payload))
+        },
+        onError: (error) => {
+          const info = readFailure(error, QUOTE_PREVIEW_ERROR)
+
+          if (!handleFailure(info)) setPreviewFailure(info)
+        },
+      }),
+    [handleFailure, readFailure],
+  )
+
+  const previewQuoteId = quote === null ? null : quote.id
+
+  /**
+   * Trocar de rascunho invalida a simulação em voo **e** a que está na tela: o
+   * número é de outra seleção, de outro orçamento. Sem isso, abrir um orçamento
+   * novo logo depois de simular mostraria o custo do anterior.
+   */
+  useEffect(() => {
+    previewScheduler.cancel()
+    setPreview(null)
+    setPreviewSource(null)
+  }, [previewQuoteId, previewScheduler])
 
   const loadQuote = useCallback(
     async (quoteId: number, mode: 'lookup' | 'reload'): Promise<boolean> => {
@@ -761,43 +821,72 @@ export default function QuotesPage() {
    * Custo bloqueado volta como **dado** (`cost.blockers`, `price = null`) para o
    * operador corrigir a seleção; `422 pricing.*` sobe como erro e a tela mostra o
    * CTA da política a partir do `code`.
+   *
+   * O corpo é o **mesmo** da inclusão (`buildQuoteItemPayload`), e é `null`
+   * enquanto a seleção não passa no portão de `readItemForm`: simular um corpo
+   * que a inclusão recusaria ensinaria o operador a ver um número que ele não
+   * consegue gravar.
    */
-  const handlePreview = useCallback(async () => {
+  const previewPayload = useMemo(() => {
+    const form = readItemForm()
+
+    if (Object.keys(form.errors).length > 0) return null
+    if (form.selected === null || form.selected.catalog_item === null) return null
+    if (form.policyVersionId === null || form.quantity === null) return null
+
+    return buildQuoteItemPayload({
+      configurationId: form.selected.id,
+      catalogItemId: form.selected.catalog_item.id,
+      quantity: form.quantity,
+      pricingPolicyVersionId: form.policyVersionId,
+      measures: form.measures,
+    })
+  }, [readItemForm])
+
+  const previewPayloadKey = previewPayload === null ? null : JSON.stringify(previewPayload)
+
+  /**
+   * Simulação automática: 400 ms depois da última alteração. Só em rascunho —
+   * orçamento descartado não recebe item, logo não tem o que simular.
+   */
+  useEffect(() => {
+    if (previewQuoteId === null) return
+    if (quote?.status !== QUOTE_STATUS_DRAFT) return
+    if (previewPayload === null) return
+
+    previewScheduler.submit(previewPayload)
+  }, [previewPayload, previewQuoteId, previewScheduler, quote?.status])
+
+  /**
+   * Clique em **Simular** — mesma simulação, sem esperar a janela. Com a seleção
+   * incompleta o clique não chama o servidor: mostra o que falta no formulário
+   * (o automático não faz isso para não piscar erro enquanto se digita).
+   */
+  const handlePreview = useCallback(() => {
     if (quote === null) return
 
-    setPreviewFailure(null)
     setItemFailure(null)
     setItemNote(null)
 
-    const form = readItemForm()
-
-    setItemErrors(form.errors)
-
-    if (form.selected === null || form.selected.catalog_item === null) return
-    if (form.policyVersionId === null || form.quantity === null) return
-
-    setPreviewBusy(true)
-
-    try {
-      const result = await quoteService.preview(
-        buildQuoteItemPayload({
-          configurationId: form.selected.id,
-          catalogItemId: form.selected.catalog_item.id,
-          quantity: form.quantity,
-          pricingPolicyVersionId: form.policyVersionId,
-          measures: form.measures,
-        }),
-      )
-
-      setPreview(result)
-    } catch (error) {
-      const info = readFailure(error, QUOTE_PREVIEW_ERROR)
-
-      if (!handleFailure(info)) setPreviewFailure(info)
-    } finally {
-      setPreviewBusy(false)
+    if (previewPayload === null) {
+      setItemErrors(readItemForm().errors)
+      return
     }
-  }, [handleFailure, quote, readFailure, readItemForm])
+
+    previewScheduler.submit(previewPayload, 0)
+  }, [previewPayload, previewScheduler, quote, readItemForm])
+
+  /**
+   * Simulação de uma seleção que já não está no formulário — número correto,
+   * mas de outro corpo: a tela avisa em vez de deixar parecer atual.
+   */
+  const previewStale = preview !== null && previewSource !== previewPayloadKey
+
+  /** "Limpar simulação": esquece o resultado **e** a origem dele. */
+  const clearPreview = useCallback(() => {
+    setPreview(null)
+    setPreviewSource(null)
+  }, [])
 
   /**
    * `DELETE /quotes/{id}/items/{item}` (`D-AUD-05`).
@@ -1864,13 +1953,14 @@ export default function QuotesPage() {
 
           <div className="header-actions">
             {/* `D-AUD-07`: simular **antes** de gravar — mesmo corpo, mesmo motor,
-                nenhuma escrita. */}
+                nenhuma escrita. O clique força a hora (`delayMs = 0`); enquanto a
+                simulação automática roda, ele a substitui em vez de esperar. */}
             <button
               type="button"
               className="btn btn-secondary"
               id="quote-preview-submit"
-              onClick={() => void handlePreview()}
-              disabled={previewBusy || itemSubmitting || quoteBusy !== null}
+              onClick={handlePreview}
+              disabled={itemSubmitting || quoteBusy !== null}
             >
               {previewBusy ? QUOTE_PREVIEW_RUNNING : QUOTE_PREVIEW_SUBMIT}
             </button>
@@ -1879,7 +1969,7 @@ export default function QuotesPage() {
               type="submit"
               className="btn btn-primary"
               id="quote-item-submit"
-              disabled={itemSubmitting || previewBusy || quoteBusy !== null}
+              disabled={itemSubmitting || quoteBusy !== null}
             >
               <PlusIcon className="bi" aria-hidden="true" />{' '}
               {itemSubmitting ? QUOTE_ITEM_SUBMITTING : QUOTE_ITEM_SUBMIT}
@@ -1887,6 +1977,10 @@ export default function QuotesPage() {
           </div>
 
           <p className="form-hint">{QUOTE_PREVIEW_TEXT}</p>
+
+          <p className="form-hint" id="quote-preview-auto-note">
+            {QUOTE_PREVIEW_AUTO_NOTE}
+          </p>
 
           {previewFailure !== null ? (
             <div className="alert alert-danger" id="quote-preview-error" role="alert">
@@ -1917,6 +2011,12 @@ export default function QuotesPage() {
               <p className="form-hint" id="quote-preview-note">
                 {QUOTE_PREVIEW_NOT_PERSISTED}
               </p>
+
+              {previewStale ? (
+                <p className="alert alert-warning" id="quote-preview-stale" role="status">
+                  {QUOTE_PREVIEW_STALE_NOTE}
+                </p>
+              ) : null}
 
               <dl className="quote-facts">
                 <div>
@@ -2003,7 +2103,7 @@ export default function QuotesPage() {
                 type="button"
                 className="btn btn-secondary btn-sm"
                 id="quote-preview-clear"
-                onClick={() => setPreview(null)}
+                onClick={clearPreview}
               >
                 {QUOTE_PREVIEW_CLEAR}
               </button>

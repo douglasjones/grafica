@@ -16,7 +16,7 @@
     "test:pricing-policy-detail": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/pricingPolicyDetail.test.mjs",
     "test:pricing-policy-create": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/pricingPolicyCreate.test.mjs",
     "test:pricing-policy-version": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/pricingPolicyVersion.test.mjs",
-    "test:commercial-quote": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/commercialQuote.test.mjs tests/commercialQuoteMeasure.test.mjs"
+    "test:commercial-quote": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/commercialQuote.test.mjs tests/commercialQuoteMeasure.test.mjs tests/quotePreviewScheduler.test.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

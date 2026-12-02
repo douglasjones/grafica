@@ -1252,6 +1252,13 @@ export const QUOTE_PREVIEW_PRICE_UNIT = 'Preço unitário'
 export const QUOTE_PREVIEW_MARKUP = 'Markup aplicado'
 export const QUOTE_PREVIEW_POLICY = 'Versão da política'
 export const QUOTE_PREVIEW_BLOCKED_TITLE = 'Custo bloqueado: não há preço a simular'
+/** Simulação automática: a tela simula sozinha depois da última alteração. */
+export const QUOTE_PREVIEW_AUTO_NOTE =
+  'A simulação é automática: roda 0,4 s depois da última alteração e cancela a anterior.'
+/** Número na tela de uma seleção que já mudou — correto, mas não é o atual. */
+export const QUOTE_PREVIEW_STALE_NOTE =
+  'Esta simulação é de uma seleção anterior: complete os campos para simular de novo.'
+
 
 /** Data do congelamento na grade de itens (`D-AUD-11`). */
 export const QUOTE_COST_DATE_PREFIX = 'Congelado em'
