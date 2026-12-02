@@ -45,7 +45,13 @@ import {
   QUOTE_ITEM_CONFIGURATION_REQUIRED,
   QUOTE_ITEM_CONFIGURATION_UNAVAILABLE,
   QUOTE_ITEM_ERROR,
+  QUOTE_ITEM_HEIGHT_LABEL,
+  QUOTE_ITEM_HEIGHT_PLACEHOLDER,
   QUOTE_ITEM_LABEL_PREFIX,
+  QUOTE_ITEM_MEASURE_CLEAR,
+  QUOTE_ITEM_MEASURE_HINT,
+  QUOTE_ITEM_MEASURE_LEGEND,
+  QUOTE_ITEM_MEASURE_PRECEDENCE,
   QUOTE_ITEM_POLICY_EMPTY,
   QUOTE_ITEM_POLICY_LABEL,
   QUOTE_ITEM_POLICY_LOADING,
@@ -63,6 +69,8 @@ import {
   QUOTE_ITEM_QUANTITY_PLACEHOLDER,
   QUOTE_ITEM_SUBMIT,
   QUOTE_ITEM_SUBMITTING,
+  QUOTE_ITEM_WIDTH_LABEL,
+  QUOTE_ITEM_WIDTH_PLACEHOLDER,
   QUOTE_ITEMS_EMPTY,
   QUOTE_ITEMS_EMPTY_HINT,
   QUOTE_ITEMS_TITLE,
@@ -75,6 +83,7 @@ import {
   QUOTE_LOOKUP_TEXT,
   QUOTE_LOOKUP_TITLE,
   QUOTE_LOOKING_UP,
+  QUOTE_MEASURE_CELL_NOTE,
   QUOTE_NEW_DRAFT_LABEL,
   QUOTE_NOT_FOUND,
   QUOTE_OPEN_ERROR,
@@ -151,7 +160,12 @@ import {
   formatQuoteUnitPrice,
   markupSourceLabel,
   parseQuoteIdInput,
+  quoteConfigurationMeasureReference,
   quoteListCountNote,
+  quoteMeasureAreaLabel,
+  quoteMeasureFromInput,
+  quoteMeasureLabel,
+  quoteMeasureSourceLabel,
   quotePolicyVersionLabel,
   quoteQuantityFromInput,
   quoteStatusLabel,
@@ -244,6 +258,8 @@ interface ItemFormErrors {
   configuration?: string
   policy?: string
   quantity?: string
+  /** Uma mensagem para o **par** largura/altura: a medida vale para o item inteiro. */
+  measure?: string
 }
 
 const emptyItemFormErrors = (): ItemFormErrors => ({})
@@ -294,6 +310,9 @@ export default function QuotesPage() {
   const [policyId, setPolicyId] = useState<number | null>(null)
   const [policyVersionInput, setPolicyVersionInput] = useState('')
   const [quantity, setQuantity] = useState('')
+  /* Medida **declarada na linha** — em branco, a linha herda a configuração. */
+  const [itemWidth, setItemWidth] = useState('')
+  const [itemHeight, setItemHeight] = useState('')
   const [itemErrors, setItemErrors] = useState<ItemFormErrors>(() => emptyItemFormErrors())
   const [itemFailure, setItemFailure] = useState<QuoteErrorInfo | null>(null)
   const [itemSubmitting, setItemSubmitting] = useState(false)
@@ -429,6 +448,10 @@ export default function QuotesPage() {
     setPreview(null)
     setPreviewFailure(null)
     setDiscardConfirming(false)
+    // Trocar de orçamento não pode levar junto a medida digitada no anterior:
+    // a linha é deste rascunho, não da tela.
+    setItemWidth('')
+    setItemHeight('')
   }, [])
 
   /** Recarrega a lista de orçamentos depois de um ato que muda o agregado. */
@@ -639,15 +662,18 @@ export default function QuotesPage() {
    * Simular com uma seleção que a inclusão recusaria ensinaria o operador a ver
    * um número que ele não consegue gravar; por isso as duas ações passam por
    * este portão, que espelha o `Request` (configuração presente, versão
-   * presente, quantidade `^\d{1,10}(\.\d{1,4})?$` e `> 0`). A quantidade sai
-   * como a string normalizada, sem conversão para `number` — arredondar no
-   * navegador mudaria o que o servidor congela.
+   * presente, quantidade `^\d{1,10}(\.\d{1,4})?$` e `> 0`, medida da linha em
+   * par ou ausente). A quantidade sai como a string normalizada, sem conversão
+   * para `number` — arredondar no navegador mudaria o que o servidor congela.
    */
   const readItemForm = useCallback(() => {
     const selected =
       configurations.find((configuration) => configuration.id === configurationId) ?? null
     const quantityResult = quoteQuantityFromInput(quantity)
     const versionResult = resolvePolicyVersionId()
+    // A medida é **opcional**, mas o par é indivisível: largura sem altura é
+    // recusada pelo `Request` (`required_with`), e a tela recusa antes.
+    const measureResult = quoteMeasureFromInput(itemWidth, itemHeight)
     const errors: ItemFormErrors = {}
 
     if (selected === null) {
@@ -658,14 +684,19 @@ export default function QuotesPage() {
 
     if (versionResult.error !== null) errors.policy = versionResult.error
     if (quantityResult.error !== null) errors.quantity = quantityResult.error
+    if (measureResult.error !== null) errors.measure = measureResult.error
 
     return {
       selected,
       quantity: quantityResult.value,
       policyVersionId: versionResult.value,
+      measures:
+        measureResult.error === null && measureResult.width !== null && measureResult.height !== null
+          ? { width: measureResult.width, height: measureResult.height }
+          : null,
       errors,
     }
-  }, [configurationId, configurations, quantity, resolvePolicyVersionId])
+  }, [configurationId, configurations, itemHeight, itemWidth, quantity, resolvePolicyVersionId])
 
   /**
    * Valida **antes** da requisição: as mesmas três regras do `Request`
@@ -699,6 +730,7 @@ export default function QuotesPage() {
             catalogItemId: form.selected.catalog_item.id,
             quantity: form.quantity,
             pricingPolicyVersionId: form.policyVersionId,
+            measures: form.measures,
           }),
         )
 
@@ -706,6 +738,8 @@ export default function QuotesPage() {
         // que veio em vez de recalcular subtotal/total por conta própria.
         applyQuote(written.quote)
         setQuantity('')
+        setItemWidth('')
+        setItemHeight('')
         setPreview(null)
         refreshQuoteList()
       } catch (error) {
@@ -751,6 +785,7 @@ export default function QuotesPage() {
           catalogItemId: form.selected.catalog_item.id,
           quantity: form.quantity,
           pricingPolicyVersionId: form.policyVersionId,
+          measures: form.measures,
         }),
       )
 
@@ -894,6 +929,16 @@ export default function QuotesPage() {
     [policies],
   )
 
+  // O que a configuração escolhida traz de medida. Derivado da lista já
+  // carregada — a tela não guarda cópia em estado nem consulta de novo.
+  const measureReference = useMemo(
+    () =>
+      quoteConfigurationMeasureReference(
+        configurationId === null ? null : (configurationById.get(configurationId) ?? null),
+      ),
+    [configurationById, configurationId],
+  )
+
   const itemLabel = useCallback(
     (item: CommercialQuoteItem): string => {
       const configuration = configurationById.get(item.quote_item_configuration_id) ?? null
@@ -927,6 +972,20 @@ export default function QuotesPage() {
         align: 'right',
         accessor: (row) => row.quantity ?? '',
         render: (row) => formatQuoteQuantity(row.quantity),
+      },
+      {
+        key: 'measure',
+        header: QUOTE_COLUMNS.measure,
+        accessor: (row) => row.area_m2 ?? '',
+        render: (row) => (
+          <div className="quote-item-cell">
+            {/* Medida **efetiva** do snapshot: a tela mostra o que o servidor
+                congelou e de onde veio, sem recalcular área. */}
+            <span title={QUOTE_MEASURE_CELL_NOTE}>{quoteMeasureLabel(row)}</span>
+            <span className="quote-item-meta">{quoteMeasureAreaLabel(row.area_m2)}</span>
+            <span className="quote-item-meta">{quoteMeasureSourceLabel(row.measure_source)}</span>
+          </div>
+        ),
       },
       {
         key: 'cost',
@@ -1700,6 +1759,107 @@ export default function QuotesPage() {
               )}
             </div>
           </div>
+
+          {/* Medida **declarada na linha** (`StoreQuoteItemRequest::width_m`/
+              `height_m`). Em branco, a linha herda a medida da configuração — e o
+              texto de referência diz o que ela traz, inclusive quando não traz
+              nada (`configuration.measure_missing`). */}
+          <div className="form-grid-3" id="quote-item-measure">
+            <div className={`form-group${itemErrors.measure ? ' has-error' : ''}`}>
+              <label className="form-label" htmlFor="quote-item-width">
+                {QUOTE_ITEM_WIDTH_LABEL}
+              </label>
+
+              <input
+                id="quote-item-width"
+                className="form-input"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={itemWidth}
+                placeholder={QUOTE_ITEM_WIDTH_PLACEHOLDER}
+                disabled={itemSubmitting}
+                aria-invalid={itemErrors.measure !== undefined ? true : undefined}
+                aria-describedby={
+                  itemErrors.measure !== undefined
+                    ? 'quote-item-measure-error'
+                    : 'quote-item-measure-hint'
+                }
+                onChange={(event) => {
+                  setItemWidth(event.target.value)
+                  setItemErrors((previous) => ({ ...previous, measure: undefined }))
+                }}
+              />
+            </div>
+
+            <div className={`form-group${itemErrors.measure ? ' has-error' : ''}`}>
+              <label className="form-label" htmlFor="quote-item-height">
+                {QUOTE_ITEM_HEIGHT_LABEL}
+              </label>
+
+              <input
+                id="quote-item-height"
+                className="form-input"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={itemHeight}
+                placeholder={QUOTE_ITEM_HEIGHT_PLACEHOLDER}
+                disabled={itemSubmitting}
+                aria-invalid={itemErrors.measure !== undefined ? true : undefined}
+                aria-describedby={
+                  itemErrors.measure !== undefined
+                    ? 'quote-item-measure-error'
+                    : 'quote-item-measure-hint'
+                }
+                onChange={(event) => {
+                  setItemHeight(event.target.value)
+                  setItemErrors((previous) => ({ ...previous, measure: undefined }))
+                }}
+              />
+            </div>
+
+            <div className="form-group">
+              <span className="form-label" id="quote-item-measure-legend">
+                {QUOTE_ITEM_MEASURE_LEGEND}
+              </span>
+
+              <p className="form-hint" id="quote-item-measure-reference">
+                {measureReference}
+              </p>
+
+              {itemWidth !== '' || itemHeight !== '' ? (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  id="quote-item-measure-clear"
+                  disabled={itemSubmitting}
+                  onClick={() => {
+                    setItemWidth('')
+                    setItemHeight('')
+                    setItemErrors((previous) => ({ ...previous, measure: undefined }))
+                  }}
+                >
+                  {QUOTE_ITEM_MEASURE_CLEAR}
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          {itemErrors.measure !== undefined ? (
+            <div className="form-error" id="quote-item-measure-error" role="alert">
+              {itemErrors.measure}
+            </div>
+          ) : (
+            <p className="form-hint" id="quote-item-measure-hint">
+              {QUOTE_ITEM_MEASURE_HINT}
+            </p>
+          )}
+
+          <p className="form-hint" id="quote-item-measure-precedence">
+            {QUOTE_ITEM_MEASURE_PRECEDENCE}
+          </p>
+
           <p className="form-hint">{QUOTE_ITEM_POLICY_NOTE}</p>
 
           <div className="header-actions">

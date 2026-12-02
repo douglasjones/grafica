@@ -18,10 +18,16 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import {
+  QUOTE_COLUMNS,
   QUOTE_ITEM_HEIGHT_LABEL,
   QUOTE_ITEM_MEASURE_HINT,
+  QUOTE_ITEM_MEASURE_REFERENCE_EMPTY,
+  QUOTE_ITEM_MEASURE_REFERENCE_NONE,
+  QUOTE_ITEM_MEASURE_REFERENCE_WITH,
+  QUOTE_ITEM_MEASURE_REFERENCE_WITH_AREA,
   QUOTE_ITEM_WIDTH_LABEL,
   QUOTE_MEASURE_ABSENT,
+  QUOTE_MEASURE_CELL_NOTE,
   QUOTE_MEASURE_CONFIGURATION_LABEL,
   QUOTE_MEASURE_INVALID,
   QUOTE_MEASURE_LINE_LABEL,
@@ -34,6 +40,7 @@ import {
   QUOTE_MEASURE_ZERO,
   buildQuoteItemPayload,
   formatQuoteMeasure,
+  quoteConfigurationMeasureReference,
   quoteMeasureAreaLabel,
   quoteMeasureFromInput,
   quoteMeasureLabel,
@@ -277,3 +284,74 @@ test('buildQuoteItemPayload: `measures: null` é ausência, não par vazio', () 
     quantity: '1000',
   })
 })
+
+/* -------------------------------------------------------------------------
+ * Texto de referência do formulário — o que a configuração traz de medida
+ * ---------------------------------------------------------------------- */
+
+test('quoteConfigurationMeasureReference: sem configuração escolhida, pede a escolha', () => {
+  assert.equal(quoteConfigurationMeasureReference(null), QUOTE_ITEM_MEASURE_REFERENCE_EMPTY)
+  assert.equal(
+    quoteConfigurationMeasureReference(null),
+    'Selecione a configuração para ver a medida que ela traz.',
+  )
+})
+
+test('quoteConfigurationMeasureReference: medida completa sai pt-BR e com a área publicada', () => {
+  const text = quoteConfigurationMeasureReference({
+    id: 12,
+    width_m: '0.9000',
+    height_m: '0.5000',
+    area_m2: '0.4500',
+  })
+
+  assert.equal(
+    text,
+    'A configuração #12 traz 0,9 × 0,5 m (0,45 m²); declarar a medida aqui a sobrepõe.',
+  )
+})
+
+test('quoteConfigurationMeasureReference: sem área, o texto não inventa parênteses', () => {
+  assert.equal(
+    quoteConfigurationMeasureReference({
+      id: 12,
+      width_m: '0.9000',
+      height_m: '0.5000',
+      area_m2: null,
+    }),
+    'A configuração #12 traz 0,9 × 0,5 m; declarar a medida aqui a sobrepõe.',
+  )
+})
+
+test('quoteConfigurationMeasureReference: configuração sem medida avisa a recusa antes do clique', () => {
+  const withoutMeasure = quoteConfigurationMeasureReference({
+    id: 12,
+    width_m: null,
+    height_m: null,
+    area_m2: null,
+  })
+
+  assert.equal(
+    withoutMeasure,
+    'A configuração #12 não tem medida informada: sem medida na linha, a inclusão é recusada (configuration.measure_missing).',
+  )
+  assert.ok(withoutMeasure.includes('configuration.measure_missing'))
+  assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_NONE.includes('{id}'))
+
+  // Medida meio publicada não é geometria: vale o mesmo aviso da medida ausente.
+  const halfMeasure = quoteConfigurationMeasureReference({
+    id: 12,
+    width_m: '0.9000',
+    height_m: null,
+    area_m2: null,
+  })
+
+  assert.equal(halfMeasure, withoutMeasure)
+})
+
+test('QUOTE_COLUMNS: a medida tem coluna própria e a nota aponta o snapshot', () => {
+  assert.equal(QUOTE_COLUMNS.measure, 'Medida')
+  assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('snapshot da linha'))
+  assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('origem'))
+})
+

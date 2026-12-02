@@ -599,6 +599,41 @@ export const quoteMeasureSourceLabel = (source: string | null | undefined): stri
 }
 
 /**
+ * O que a configuração escolhida traz de medida — texto de referência do
+ * formulário, para o operador decidir se declara uma medida na linha.
+ *
+ * Não é decoração: quando a configuração **não** tem medida, a inclusão só
+ * passa se a linha declarar a sua (`422 configuration.measure_missing`), e o
+ * texto diz isso antes do clique, não depois do erro.
+ */
+export const quoteConfigurationMeasureReference = (
+  configuration: {
+    id: number
+    width_m: string | null
+    height_m: string | null
+    area_m2: string | null
+  } | null,
+): string => {
+  if (configuration === null) return QUOTE_ITEM_MEASURE_REFERENCE_EMPTY
+
+  if (configuration.width_m === null || configuration.height_m === null) {
+    return QUOTE_ITEM_MEASURE_REFERENCE_NONE.replace('{id}', String(configuration.id))
+  }
+
+  const measure = `${formatQuoteMeasure(configuration.width_m)} × ${formatQuoteMeasure(configuration.height_m)} m`
+  const area = quoteMeasureAreaLabel(configuration.area_m2)
+
+  return area === QUOTE_EMPTY_VALUE
+    ? QUOTE_ITEM_MEASURE_REFERENCE_WITH.replace('{id}', String(configuration.id)).replace(
+        '{measure}',
+        measure,
+      )
+    : QUOTE_ITEM_MEASURE_REFERENCE_WITH_AREA.replace('{id}', String(configuration.id))
+        .replace('{measure}', measure)
+        .replace('{area}', area)
+}
+
+/**
  * `0,9 × 0,5 m` — a medida **efetiva** publicada pela linha.
  *
  * Sem as duas dimensões não há medida a mostrar (`Sem medida`), e a tela não
@@ -1062,6 +1097,21 @@ export const QUOTE_ITEM_MEASURE_PRECEDENCE =
 
 export const QUOTE_ITEM_MEASURE_CLEAR = 'Usar a medida da configuração'
 
+export const QUOTE_MEASURE_CELL_NOTE =
+  'Medida efetiva congelada no snapshot da linha; a origem diz se veio da linha, da configuração ou de nenhuma das duas.'
+
+export const QUOTE_ITEM_MEASURE_REFERENCE_EMPTY =
+  'Selecione a configuração para ver a medida que ela traz.'
+
+export const QUOTE_ITEM_MEASURE_REFERENCE_NONE =
+  'A configuração #{id} não tem medida informada: sem medida na linha, a inclusão é recusada (configuration.measure_missing).'
+
+export const QUOTE_ITEM_MEASURE_REFERENCE_WITH =
+  'A configuração #{id} traz {measure}; declarar a medida aqui a sobrepõe.'
+
+export const QUOTE_ITEM_MEASURE_REFERENCE_WITH_AREA =
+  'A configuração #{id} traz {measure} ({area}); declarar a medida aqui a sobrepõe.'
+
 export const QUOTE_MEASURE_PAIR_REQUIRED =
   'Informe largura e altura juntas, ou nenhuma das duas.'
 
@@ -1098,6 +1148,7 @@ export const QUOTE_CUSTOMER_NONE_BOUND = 'Sem cliente vinculado'
 export const QUOTE_COLUMNS = {
   item: 'Item',
   quantity: 'Quantidade',
+  measure: 'Medida',
   cost: 'Custo',
   markup: 'Markup',
   unitPrice: 'Preço unitário',

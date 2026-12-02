@@ -425,10 +425,12 @@ test('describeQuoteError: erro sem `response` (defeito local) não inventa statu
  * Vocabulário — o que a tela afirma
  * ---------------------------------------------------------------------- */
 
-test('vocabulário: o grid cobre composição, valores, custo e ação, nessa ordem', () => {
+test('vocabulário: o grid cobre composição, medida, valores, custo e ação, nessa ordem', () => {
   assert.deepEqual(Object.keys(QUOTE_COLUMNS), [
     'item',
     'quantity',
+    // Pacote 1B: a medida efetiva da linha tem coluna própria.
+    'measure',
     'cost',
     'markup',
     'unitPrice',
@@ -436,6 +438,7 @@ test('vocabulário: o grid cobre composição, valores, custo e ação, nessa or
     // GRAF-COM-B2-ORC-FINAL-01 (`D-AUD-05`): a linha ganhou remoção.
     'actions',
   ])
+  assert.equal(QUOTE_COLUMNS.measure, 'Medida')
   assert.equal(QUOTE_COLUMNS.totalPrice, 'Total')
   assert.equal(QUOTE_COLUMNS.actions, 'Ações')
 })
