@@ -92,7 +92,7 @@ O `unit_cost` só volta a `302,780292` quando `Q` é **múltiplo exato** do lote
 | 100 | 1 | 21556,1292 | 215,561292 |
 | 100,01 | 2 | 21646,3760 | 216,442115 |
 
-Com `BQ = 100`, a preparação de `40,00` deixa de ser “`40,00` por lote” e passa a **`0,40/m²`** — o custo unitário passa a **cair** com o tamanho (`302,780292 → 215,561292` até o lote cheio) e só sobe quando entra o 2º lote (`100,01 m²` ⇒ `216,442115`). É a prova de que **`base_quantity` é a variável de controle do custo por área**, não a regra de consumo.
+Com `BQ = 100`, os `40,00` de preparação deixam de ser cobrados **a cada 1 m²** e passam a ser cobrados **uma única vez por pedido de até 100 m²** (`100,01 m²` já abre o 2º lote e cobra outros `40,00`) — o custo unitário passa a **cair** com o tamanho (`302,780292 → 215,561292` até o lote cheio) e só sobe quando entra o 2º lote (`100,01 m²` ⇒ `216,442115`). A queda é **diluição do valor fixo**: quem compra `1 m²` e quem compra `100 m²` pagam os **mesmos** `40,00` de preparação — não existe uma tarifa de `0,40/m²` sendo aplicada. É a prova de que **`base_quantity` é a variável de controle do custo por área**, não a regra de consumo.
 
 ### 5.4 Item 5 (ficha 32 v37) com a regra de área — `12 un/m²`
 
@@ -181,7 +181,7 @@ Objetivo: provar o custo por área **em DEV com dados reais**, mudando o lote ba
 | 4 | Conferir custo | `GET …/{nova}/cost?quantity=1.08` | esperar `319,9547` / `296,254366` (§5.3) |
 | 5 | Ativar | `PATCH …/{nova}/status {"status":"active"}` | inativa a v36; snapshots na v36 = **0** (medido) |
 | 6 | Configurar o item 4 | `POST /api/v1/commercial/configurations` com `catalog_item_id = 4`, `technical_sheet_version_id = {nova}`, `width_m = 0.90`, `height_m = 1.20` | item 4 **não tem** configuração hoje (a base tem **14**: ids **1** e **6–18**) |
-| 7 | Provar | `POST /api/v1/commercial/configurations/{id}/preview` (quantidades 1 / 1,08 / 2) | `preview` **grava snapshot** (`CB1-E07`) — único ato que escreve |
+| 7 | Provar | `POST /api/v1/commercial/configurations/{id}/preview` (quantidades 1 / 1,08 / 2) | `preview` **não grava nada** (`CB1-E07`, mesmo contrato do `POST /commercial/quotes/preview`): `CompositionAssembler::preview` não tem escrita, e o snapshot só nasce na linha de orçamento (`POST /commercial/quotes/{id}/items`) — provado na TAREFA 14 (S5–S7: contagem de snapshots idêntica antes e depois de cada prévia) |
 
 **Riscos abertos para o aceite da Parte C**
 
@@ -190,8 +190,8 @@ Objetivo: provar o custo por área **em DEV com dados reais**, mudando o lote ba
 | **R-1** | `PUT` é documento inteiro: corpo parcial apaga etapas/recursos/materiais (`TechnicalSheetService.php:1188`) |
 | **R-2** | Ativar a nova versão **inativa** a v36; as 6 linhas de snapshot de hoje apontam para **v35/v37** e não são afetadas, mas todo `preview` futuro fixado na v36 mudaria de resultado |
 | **R-3** | Regras de custo apontam **link de material** da v37 (ficha 32); a Parte C mexe **só** na ficha 31, logo os alvos existentes não são invalidados |
-| **R-4** | `BQ = 100 m²` muda o preço do item 4 de `40,00/lote` para `0,40/m²` — **decisão comercial**, não de engenharia |
-| **R-5** | Passo 7 é o **único** com escrita (snapshot append-only); 0–5 é produto/documento |
+| **R-4** | `BQ = 100 m²` muda o preço do item 4: os `40,00` de preparação, hoje cobrados **a cada 1 m²**, passariam a ser cobrados **uma vez por pedido de até 100 m²** (o 2º lote só entra em `100,01 m²`) — **decisão comercial**, não de engenharia |
+| **R-5** | Nenhum passo desta sequência escreve snapshot: `preview` não persiste (0–7 são produto/documento). O snapshot append-only nasce na **linha de orçamento** (`POST /commercial/quotes/{id}/items`), fora deste roteiro — ver TAREFA 14 |
 
 ## 8. Guardas de base
 
