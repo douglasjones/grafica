@@ -1,0 +1,4987 @@
+{
+  "generatedAt": "2026-12-03T11:22:32.836Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "quoteId": 96,
+  "baseline": {
+    "quotes": 17,
+    "maxQuoteId": 95,
+    "quoteItems": 21,
+    "configurations": 15,
+    "costSnapshots": 26,
+    "priceSnapshots": 26,
+    "versions": 14,
+    "costRules": 1
+  },
+  "after": {
+    "quotes": 18,
+    "quoteItems": 24,
+    "configurations": 15,
+    "costSnapshots": 29,
+    "priceSnapshots": 29,
+    "versions": 14,
+    "costRules": 1,
+    "activeVersion36": "0"
+  },
+  "input": {
+    "item4": {
+      "code": "HML04B-ACM",
+      "name": "Placa ACM 3mm sob medida (04.B)"
+    },
+    "item5": {
+      "code": "HML04B-LUM",
+      "name": "Letreiro luminoso em LED (04.B)"
+    },
+    "sheet4": {
+      "code": "HML04B-ACM-407447",
+      "name": "Comunicacao visual � placa ACM 3mm 407447"
+    },
+    "customer": {
+      "id": 1,
+      "name": "Douglas Jones Lopes"
+    },
+    "configuration4": [
+      "570",
+      "2",
+      "4",
+      "1300",
+      "draft",
+      "NULL",
+      "NULL",
+      "0",
+      "2026-12-03 07:58:58"
+    ],
+    "configuration5": [
+      "18",
+      "2",
+      "5",
+      "37",
+      "draft",
+      "0.8500",
+      "0.4500"
+    ],
+    "versions": [
+      [
+        "36",
+        "1",
+        "inactive",
+        "1.0000",
+        "square_meter",
+        "2026-12-02 18:12:02",
+        "2026-12-02 18:12:02"
+      ],
+      [
+        "1300",
+        "2",
+        "active",
+        "100.0000",
+        "square_meter",
+        "NULL",
+        "2026-12-02 18:12:02"
+      ]
+    ],
+    "activeVersionsItem4": [
+      [
+        "1300",
+        "2",
+        "100.0000"
+      ]
+    ],
+    "defaultPolicy": [
+      "1",
+      "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+      "1",
+      "1",
+      "25.0000"
+    ],
+    "anchor": {
+      "item4Q108": {
+        "total": "319.9547",
+        "unitCost": "296.254366"
+      },
+      "item4Q84": {
+        "total": "1891.4145",
+        "unitCost": "225.168387"
+      },
+      "item5Q1": {
+        "total": "456.5600"
+      }
+    }
+  },
+  "interaction": {
+    "clicksAndFills": 26,
+    "elapsedMs": {
+      "line1": 4092,
+      "line2": 4172,
+      "line3": 4026
+    },
+    "allowedConfigurations": {
+      "line1": 1,
+      "line2": 1,
+      "line3": 8
+    },
+    "labels": {
+      "line1": {
+        "configuration": [
+          "Placa ACM 3mm sob medida (04.B)",
+          "HML04B-ACM · Rascunho"
+        ],
+        "policy": [
+          "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+          "v1"
+        ],
+        "reference": "A configuração #570 não tem medida informada. Se o custo deste item depender de área, a inclusão é recusada até a medida ser declarada (configuration.measure_missing)."
+      },
+      "line2": {
+        "configuration": [
+          "Placa ACM 3mm sob medida (04.B)",
+          "HML04B-ACM · Rascunho"
+        ],
+        "policy": [
+          "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+          "v1"
+        ],
+        "reference": "A configuração #570 não tem medida informada. Se o custo deste item depender de área, a inclusão é recusada até a medida ser declarada (configuration.measure_missing)."
+      },
+      "line3": {
+        "configuration": [
+          "Letreiro luminoso em LED (04.B)",
+          "HML04B-LUM · Rascunho"
+        ],
+        "policy": [
+          "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+          "v1"
+        ],
+        "reference": "A configuração #18 traz 0,85 × 0,45 m (0,3825 m²); declarar a medida aqui a sobrepõe."
+      }
+    },
+    "previews": [
+      {
+        "configuration_id": 570,
+        "catalog_item_id": 4,
+        "technical_sheet_id": 31,
+        "technical_sheet_version_id": 1300,
+        "quantity": "1.0800",
+        "persisted": false,
+        "cost": {
+          "ready": true,
+          "status": "active",
+          "blockers": [],
+          "total": "319.9547",
+          "unit_cost": "296.254366",
+          "calculated_at": "2026-12-03T08:22:19-03:00",
+          "measures": {
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "source": "none"
+          }
+        },
+        "price": {
+          "pricing_policy_version_id": 1,
+          "pricing_policy_version": 1,
+          "markup_percent": "25.0000",
+          "markup_source": "policy_default",
+          "total_price": "399.94",
+          "unit_price": "370.314815",
+          "commercial_unit_price": null,
+          "base_quantity": "1.0800",
+          "base_unit": "square_meter",
+          "commercial_factor": null,
+          "currency": "BRL"
+        }
+      },
+      {
+        "configuration_id": 570,
+        "catalog_item_id": 4,
+        "technical_sheet_id": 31,
+        "technical_sheet_version_id": 1300,
+        "quantity": "8.4000",
+        "persisted": false,
+        "cost": {
+          "ready": true,
+          "status": "active",
+          "blockers": [],
+          "total": "1891.4145",
+          "unit_cost": "225.168387",
+          "calculated_at": "2026-12-03T08:22:23-03:00",
+          "measures": {
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "source": "none"
+          }
+        },
+        "price": {
+          "pricing_policy_version_id": 1,
+          "pricing_policy_version": 1,
+          "markup_percent": "25.0000",
+          "markup_source": "policy_default",
+          "total_price": "2364.27",
+          "unit_price": "281.460714",
+          "commercial_unit_price": null,
+          "base_quantity": "8.4000",
+          "base_unit": "square_meter",
+          "commercial_factor": null,
+          "currency": "BRL"
+        }
+      },
+      {
+        "configuration_id": 18,
+        "catalog_item_id": 5,
+        "technical_sheet_id": 32,
+        "technical_sheet_version_id": 37,
+        "quantity": "1.0000",
+        "persisted": false,
+        "cost": {
+          "ready": true,
+          "status": "active",
+          "blockers": [],
+          "total": "456.5600",
+          "unit_cost": "456.560000",
+          "calculated_at": "2026-12-03T08:22:27-03:00",
+          "measures": {
+            "width_m": "1.5000",
+            "height_m": "0.5000",
+            "area_m2": "0.7500",
+            "source": "line"
+          }
+        },
+        "price": {
+          "pricing_policy_version_id": 1,
+          "pricing_policy_version": 1,
+          "markup_percent": "25.0000",
+          "markup_source": "policy_default",
+          "total_price": "570.70",
+          "unit_price": "570.700000",
+          "commercial_unit_price": null,
+          "base_quantity": "1.0000",
+          "base_unit": "unit",
+          "commercial_factor": null,
+          "currency": "BRL"
+        }
+      }
+    ],
+    "previewUi": [
+      {
+        "quantity": "1,08",
+        "costTotal": "R$ 319,95",
+        "costUnit": "R$ 296,254366",
+        "priceTotal": "R$ 399,94",
+        "priceUnit": "R$ 370,314815",
+        "markup": "25%",
+        "policy": "Política v1",
+        "blocked": false,
+        "addDisabled": false
+      },
+      {
+        "quantity": "8,4",
+        "costTotal": "R$ 1.891,41",
+        "costUnit": "R$ 225,168387",
+        "priceTotal": "R$ 2.364,27",
+        "priceUnit": "R$ 281,460714",
+        "markup": "25%",
+        "policy": "Política v1",
+        "blocked": false,
+        "addDisabled": false
+      },
+      {
+        "quantity": "1",
+        "costTotal": "R$ 456,56",
+        "costUnit": "R$ 456,56",
+        "priceTotal": "R$ 570,70",
+        "priceUnit": "R$ 570,70",
+        "markup": "25%",
+        "policy": "Política v1",
+        "blocked": false,
+        "addDisabled": false
+      }
+    ],
+    "writtenItems": [
+      {
+        "id": 51,
+        "catalog_item_id": 4,
+        "quote_item_configuration_id": 570,
+        "quote_item_cost_snapshot_id": 239,
+        "quote_item_price_snapshot_id": 59,
+        "quantity": "1.0800",
+        "width_m": null,
+        "height_m": null,
+        "area_m2": null,
+        "measure_source": "none",
+        "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+        "price_hash": "eaccdc855f8a74079de92b0483ef0f235687f12151b137cb1f5e2b8c34662534",
+        "pricing_policy_version_id": 1,
+        "markup_percent": "25.0000",
+        "markup_source": "policy_default",
+        "total_price": "399.94",
+        "unit_price": "370.314815",
+        "commercial_unit_price": null,
+        "cost_created_at": "2026-12-03T08:22:20-03:00",
+        "cost_calculated_at": "2026-12-03T08:22:20-03:00",
+        "price_calculated_at": "2026-12-03T08:22:20-03:00"
+      },
+      {
+        "id": 52,
+        "catalog_item_id": 4,
+        "quote_item_configuration_id": 570,
+        "quote_item_cost_snapshot_id": 240,
+        "quote_item_price_snapshot_id": 60,
+        "quantity": "8.4000",
+        "width_m": null,
+        "height_m": null,
+        "area_m2": null,
+        "measure_source": "none",
+        "cost_hash": "75f03807961a3529da2843cc1e4f692a0a9775d672c79a42d27a3de66a7619cd",
+        "price_hash": "2f4ad72fee5e1088b3ca2350cf6aa7e3e1e5aacf0369451918cad521795f501a",
+        "pricing_policy_version_id": 1,
+        "markup_percent": "25.0000",
+        "markup_source": "policy_default",
+        "total_price": "2364.27",
+        "unit_price": "281.460714",
+        "commercial_unit_price": null,
+        "cost_created_at": "2026-12-03T08:22:24-03:00",
+        "cost_calculated_at": "2026-12-03T08:22:24-03:00",
+        "price_calculated_at": "2026-12-03T08:22:24-03:00"
+      },
+      {
+        "id": 53,
+        "catalog_item_id": 5,
+        "quote_item_configuration_id": 18,
+        "quote_item_cost_snapshot_id": 241,
+        "quote_item_price_snapshot_id": 61,
+        "quantity": "1.0000",
+        "width_m": "1.5000",
+        "height_m": "0.5000",
+        "area_m2": "0.7500",
+        "measure_source": "line",
+        "cost_hash": "cb296ceb0a6b77d74ca56942fcbcde229b2328eb6511a8fc83f21094d88ac48c",
+        "price_hash": "46905300f62128eb922decf4cce326921d95a6f85b369d780d162d1f3b13e788",
+        "pricing_policy_version_id": 1,
+        "markup_percent": "25.0000",
+        "markup_source": "policy_default",
+        "total_price": "570.70",
+        "unit_price": "570.700000",
+        "commercial_unit_price": null,
+        "cost_created_at": "2026-12-03T08:22:28-03:00",
+        "cost_calculated_at": "2026-12-03T08:22:28-03:00",
+        "price_calculated_at": "2026-12-03T08:22:28-03:00"
+      }
+    ],
+    "grid": [
+      {
+        "headers": [
+          "Item",
+          "Quantidade",
+          "Medida",
+          "Custo",
+          "Markup",
+          "Preço unitário",
+          "Total",
+          "Ações"
+        ],
+        "body": [
+          {
+            "Item": "HML04B-ACM · Placa ACM 3mm sob medida (04.B)Configuração #570 · custo congelado #239",
+            "Quantidade": "1,08",
+            "Medida": "Sem medida—sem medida",
+            "Custo": "R$ 319,95Congelado em 03/12/2026",
+            "Markup": "25%markup padrãoPolítica #1",
+            "Preço unitário": "R$ 370,314815",
+            "Total": "R$ 399,94",
+            "Ações": "Remover",
+            "__link": null,
+            "__first": {
+              "Item": "Configuração #570 · custo congelado #239",
+              "Quantidade": "1,08",
+              "Medida": "Sem medida",
+              "Custo": "R$ 319,95",
+              "Markup": "25%",
+              "Preço unitário": "R$ 370,314815",
+              "Total": "R$ 399,94",
+              "Ações": "Remover"
+            },
+            "__spans": [
+              [
+                "Configuração #570 · custo congelado #239"
+              ],
+              [],
+              [
+                "Sem medida",
+                "—",
+                "sem medida"
+              ],
+              [
+                "R$ 319,95",
+                "Congelado em 03/12/2026"
+              ],
+              [
+                "25%",
+                "markup padrão",
+                "Política #1"
+              ],
+              [],
+              [],
+              []
+            ]
+          }
+        ]
+      },
+      {
+        "headers": [
+          "Item",
+          "Quantidade",
+          "Medida",
+          "Custo",
+          "Markup",
+          "Preço unitário",
+          "Total",
+          "Ações"
+        ],
+        "body": [
+          {
+            "Item": "HML04B-ACM · Placa ACM 3mm sob medida (04.B)Configuração #570 · custo congelado #239",
+            "Quantidade": "1,08",
+            "Medida": "Sem medida—sem medida",
+            "Custo": "R$ 319,95Congelado em 03/12/2026",
+            "Markup": "25%markup padrãoPolítica #1",
+            "Preço unitário": "R$ 370,314815",
+            "Total": "R$ 399,94",
+            "Ações": "Remover",
+            "__link": null,
+            "__first": {
+              "Item": "Configuração #570 · custo congelado #239",
+              "Quantidade": "1,08",
+              "Medida": "Sem medida",
+              "Custo": "R$ 319,95",
+              "Markup": "25%",
+              "Preço unitário": "R$ 370,314815",
+              "Total": "R$ 399,94",
+              "Ações": "Remover"
+            },
+            "__spans": [
+              [
+                "Configuração #570 · custo congelado #239"
+              ],
+              [],
+              [
+                "Sem medida",
+                "—",
+                "sem medida"
+              ],
+              [
+                "R$ 319,95",
+                "Congelado em 03/12/2026"
+              ],
+              [
+                "25%",
+                "markup padrão",
+                "Política #1"
+              ],
+              [],
+              [],
+              []
+            ]
+          },
+          {
+            "Item": "HML04B-ACM · Placa ACM 3mm sob medida (04.B)Configuração #570 · custo congelado #240",
+            "Quantidade": "8,4",
+            "Medida": "Sem medida—sem medida",
+            "Custo": "R$ 1.891,41Congelado em 03/12/2026",
+            "Markup": "25%markup padrãoPolítica #1",
+            "Preço unitário": "R$ 281,460714",
+            "Total": "R$ 2.364,27",
+            "Ações": "Remover",
+            "__link": null,
+            "__first": {
+              "Item": "Configuração #570 · custo congelado #240",
+              "Quantidade": "8,4",
+              "Medida": "Sem medida",
+              "Custo": "R$ 1.891,41",
+              "Markup": "25%",
+              "Preço unitário": "R$ 281,460714",
+              "Total": "R$ 2.364,27",
+              "Ações": "Remover"
+            },
+            "__spans": [
+              [
+                "Configuração #570 · custo congelado #240"
+              ],
+              [],
+              [
+                "Sem medida",
+                "—",
+                "sem medida"
+              ],
+              [
+                "R$ 1.891,41",
+                "Congelado em 03/12/2026"
+              ],
+              [
+                "25%",
+                "markup padrão",
+                "Política #1"
+              ],
+              [],
+              [],
+              []
+            ]
+          }
+        ]
+      },
+      {
+        "headers": [
+          "Item",
+          "Quantidade",
+          "Medida",
+          "Custo",
+          "Markup",
+          "Preço unitário",
+          "Total",
+          "Ações"
+        ],
+        "body": [
+          {
+            "Item": "HML04B-ACM · Placa ACM 3mm sob medida (04.B)Configuração #570 · custo congelado #239",
+            "Quantidade": "1,08",
+            "Medida": "Sem medida—sem medida",
+            "Custo": "R$ 319,95Congelado em 03/12/2026",
+            "Markup": "25%markup padrãoPolítica #1",
+            "Preço unitário": "R$ 370,314815",
+            "Total": "R$ 399,94",
+            "Ações": "Remover",
+            "__link": null,
+            "__first": {
+              "Item": "Configuração #570 · custo congelado #239",
+              "Quantidade": "1,08",
+              "Medida": "Sem medida",
+              "Custo": "R$ 319,95",
+              "Markup": "25%",
+              "Preço unitário": "R$ 370,314815",
+              "Total": "R$ 399,94",
+              "Ações": "Remover"
+            },
+            "__spans": [
+              [
+                "Configuração #570 · custo congelado #239"
+              ],
+              [],
+              [
+                "Sem medida",
+                "—",
+                "sem medida"
+              ],
+              [
+                "R$ 319,95",
+                "Congelado em 03/12/2026"
+              ],
+              [
+                "25%",
+                "markup padrão",
+                "Política #1"
+              ],
+              [],
+              [],
+              []
+            ]
+          },
+          {
+            "Item": "HML04B-ACM · Placa ACM 3mm sob medida (04.B)Configuração #570 · custo congelado #240",
+            "Quantidade": "8,4",
+            "Medida": "Sem medida—sem medida",
+            "Custo": "R$ 1.891,41Congelado em 03/12/2026",
+            "Markup": "25%markup padrãoPolítica #1",
+            "Preço unitário": "R$ 281,460714",
+            "Total": "R$ 2.364,27",
+            "Ações": "Remover",
+            "__link": null,
+            "__first": {
+              "Item": "Configuração #570 · custo congelado #240",
+              "Quantidade": "8,4",
+              "Medida": "Sem medida",
+              "Custo": "R$ 1.891,41",
+              "Markup": "25%",
+              "Preço unitário": "R$ 281,460714",
+              "Total": "R$ 2.364,27",
+              "Ações": "Remover"
+            },
+            "__spans": [
+              [
+                "Configuração #570 · custo congelado #240"
+              ],
+              [],
+              [
+                "Sem medida",
+                "—",
+                "sem medida"
+              ],
+              [
+                "R$ 1.891,41",
+                "Congelado em 03/12/2026"
+              ],
+              [
+                "25%",
+                "markup padrão",
+                "Política #1"
+              ],
+              [],
+              [],
+              []
+            ]
+          },
+          {
+            "Item": "HML04B-LUM · Letreiro luminoso em LED (04.B)Configuração #18 · custo congelado #241",
+            "Quantidade": "1",
+            "Medida": "1,5 × 0,5 m0,75 m²medida da linha",
+            "Custo": "R$ 456,56Congelado em 03/12/2026",
+            "Markup": "25%markup padrãoPolítica #1",
+            "Preço unitário": "R$ 570,70",
+            "Total": "R$ 570,70",
+            "Ações": "Remover",
+            "__link": null,
+            "__first": {
+              "Item": "Configuração #18 · custo congelado #241",
+              "Quantidade": "1",
+              "Medida": "1,5 × 0,5 m",
+              "Custo": "R$ 456,56",
+              "Markup": "25%",
+              "Preço unitário": "R$ 570,70",
+              "Total": "R$ 570,70",
+              "Ações": "Remover"
+            },
+            "__spans": [
+              [
+                "Configuração #18 · custo congelado #241"
+              ],
+              [],
+              [
+                "1,5 × 0,5 m",
+                "0,75 m²",
+                "medida da linha"
+              ],
+              [
+                "R$ 456,56",
+                "Congelado em 03/12/2026"
+              ],
+              [
+                "25%",
+                "markup padrão",
+                "Política #1"
+              ],
+              [],
+              [],
+              []
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "frozenLines": [
+    [
+      "51",
+      "4",
+      "570",
+      "1300",
+      "1.0800",
+      "319.9547",
+      "296.254366",
+      "399.94",
+      "370.314815",
+      "25.0000",
+      "none"
+    ],
+    [
+      "52",
+      "4",
+      "570",
+      "1300",
+      "8.4000",
+      "1891.4145",
+      "225.168387",
+      "2364.27",
+      "281.460714",
+      "25.0000",
+      "none"
+    ],
+    [
+      "53",
+      "5",
+      "18",
+      "37",
+      "1.0000",
+      "456.5600",
+      "456.560000",
+      "570.70",
+      "570.700000",
+      "25.0000",
+      "line"
+    ]
+  ],
+  "apiCalls": [
+    {
+      "seq": 1,
+      "step": "S2",
+      "requestId": "65580.74",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/health",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/health"
+    },
+    {
+      "seq": 2,
+      "step": "S2",
+      "requestId": "65580.75",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/health",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/health"
+    },
+    {
+      "seq": 3,
+      "step": "S2",
+      "requestId": "65580.76",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/auth/login",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/auth/login"
+    },
+    {
+      "seq": 4,
+      "step": "S2",
+      "requestId": "65580.77",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "seq": 5,
+      "step": "S3",
+      "requestId": "65580.186",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "seq": 6,
+      "step": "S3",
+      "requestId": "65580.187",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "seq": 7,
+      "step": "S3",
+      "requestId": "65580.188",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "seq": 8,
+      "step": "S3",
+      "requestId": "65580.191",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/configurations/permissions"
+    },
+    {
+      "seq": 9,
+      "step": "S3",
+      "requestId": "65580.192",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations/permissions",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/configurations/permissions"
+    },
+    {
+      "seq": 10,
+      "step": "S3",
+      "requestId": "65580.193",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "seq": 11,
+      "step": "S3",
+      "requestId": "65580.194",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "body": {
+        "unavailable": true
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "seq": 12,
+      "step": "S4",
+      "requestId": "65580.284",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me",
+      "status": 200,
+      "body": {
+        "data": {
+          "user": {
+            "id": 2,
+            "pk": 2,
+            "company_id": 2,
+            "group_id": 2,
+            "name": "Administrador de Teste",
+            "ds_usuario": "Administrador de Teste",
+            "email": "admin@gpros-grafica.test",
+            "role": "admin"
+          },
+          "company": {
+            "id": 2,
+            "company_id": 2,
+            "name": "GPROS Gráfica (Teste)",
+            "cnpj": "11222333000181",
+            "plan": "Essencial",
+            "status": "active",
+            "is_default": true
+          },
+          "companies": [
+            {
+              "id": 2,
+              "company_id": 2,
+              "name": "GPROS Gráfica (Teste)",
+              "cnpj": "11222333000181",
+              "plan": "Essencial",
+              "status": "active",
+              "is_default": true
+            }
+          ],
+          "needsPasswordChange": false
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "seq": 13,
+      "step": "S4",
+      "requestId": "65580.285",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me",
+      "status": 200,
+      "body": {
+        "data": {
+          "user": {
+            "id": 2,
+            "pk": 2,
+            "company_id": 2,
+            "group_id": 2,
+            "name": "Administrador de Teste",
+            "ds_usuario": "Administrador de Teste",
+            "email": "admin@gpros-grafica.test",
+            "role": "admin"
+          },
+          "company": {
+            "id": 2,
+            "company_id": 2,
+            "name": "GPROS Gráfica (Teste)",
+            "cnpj": "11222333000181",
+            "plan": "Essencial",
+            "status": "active",
+            "is_default": true
+          },
+          "companies": [
+            {
+              "id": 2,
+              "company_id": 2,
+              "name": "GPROS Gráfica (Teste)",
+              "cnpj": "11222333000181",
+              "plan": "Essencial",
+              "status": "active",
+              "is_default": true
+            }
+          ],
+          "needsPasswordChange": false
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "seq": 14,
+      "step": "S4",
+      "requestId": "65580.286",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Dashboard",
+            "slug": "dashboard",
+            "route": "/dashboard",
+            "icon": "home",
+            "children": []
+          },
+          {
+            "id": 31,
+            "name": "Comercial",
+            "slug": "commercial",
+            "route": null,
+            "icon": "commercial",
+            "children": [
+              {
+                "id": 32,
+                "name": "Clientes",
+                "slug": "commercial.customers",
+                "route": "/clientes",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 33,
+                "name": "Catálogo",
+                "slug": "commercial.catalog",
+                "route": "/catalogo",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 46,
+                "name": "Orçamentos",
+                "slug": "commercial.quotes",
+                "route": "/orcamentos",
+                "icon": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 35,
+            "name": "Recursos produtivos",
+            "slug": "productive",
+            "route": null,
+            "icon": "productive",
+            "children": [
+              {
+                "id": 41,
+                "name": "Fichas técnicas",
+                "slug": "productive.technical_sheets",
+                "route": "/fichas-tecnicas",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 36,
+                "name": "Materiais e insumos",
+                "slug": "productive.materials",
+                "route": "/materiais",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 38,
+                "name": "Máquinas e equipamentos",
+                "slug": "productive.resources",
+                "route": "/recursos-produtivos",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 39,
+                "name": "Processos de produção",
+                "slug": "productive.processes",
+                "route": "/processos-produtivos",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 40,
+                "name": "Operações e acabamentos",
+                "slug": "productive.operations",
+                "route": "/operacoes-produtivas",
+                "icon": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "name": "ADM SaaS",
+            "slug": "adm",
+            "route": null,
+            "icon": "shield",
+            "children": [
+              {
+                "id": 7,
+                "name": "Usuários",
+                "slug": "users",
+                "route": "/usuarios",
+                "icon": "user-plus",
+                "children": []
+              },
+              {
+                "id": 8,
+                "name": "Configurações",
+                "slug": "settings",
+                "route": "/configuracoes",
+                "icon": "settings",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "seq": 15,
+      "step": "S4",
+      "requestId": "65580.289",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "person_type": "pf",
+            "name": "Douglas Jones Lopes",
+            "trade_name": null,
+            "document": "27745725844",
+            "document_formatted": "277.457.258-44",
+            "email": "douglas.jones.lopes@gmail.com",
+            "phone": "11994503033",
+            "status": "active",
+            "notes": "teste",
+            "contacts_count": 1,
+            "address": {
+              "id": 1,
+              "zip_code": "13400310",
+              "street": "Rua Prudente de Morais",
+              "number": "525",
+              "complement": "Ap 53",
+              "district": "Centro",
+              "city": "Piracicaba",
+              "state": "SP",
+              "is_primary": true
+            },
+            "contacts": [],
+            "created_at": "2026-10-20T11:19:46-03:00",
+            "updated_at": "2026-10-20T11:19:46-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 100,
+          "total": 1,
+          "last_page": 1,
+          "from": 1,
+          "to": 1
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "seq": 16,
+      "step": "S4",
+      "requestId": "65580.290",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 570,
+            "catalog_item": {
+              "id": 4,
+              "code": "HML04B-ACM",
+              "name": "Placa ACM 3mm sob medida (04.B)",
+              "unit": "square_meter",
+              "unit_label": "m²",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 31,
+              "code": "HML04B-ACM-407447",
+              "name": "Comunicacao visual — placa ACM 3mm 407447",
+              "version_id": 1300,
+              "version": 2,
+              "version_label": "v2",
+              "version_status": "active",
+              "base_quantity": "100.0000",
+              "base_unit": "square_meter"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-12-03T07:58:58-03:00",
+            "updated_at": "2026-12-03T07:58:58-03:00"
+          },
+          {
+            "id": 18,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T13:10:37-03:00",
+            "updated_at": "2026-11-18T13:10:37-03:00"
+          },
+          {
+            "id": 17,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T13:10:02-03:00",
+            "updated_at": "2026-11-18T13:10:02-03:00"
+          },
+          {
+            "id": 16,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T13:03:21-03:00",
+            "updated_at": "2026-11-18T13:03:21-03:00"
+          },
+          {
+            "id": 15,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T12:35:03-03:00",
+            "updated_at": "2026-11-18T12:35:03-03:00"
+          },
+          {
+            "id": 14,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T12:28:01-03:00",
+            "updated_at": "2026-11-18T12:28:01-03:00"
+          },
+          {
+            "id": 13,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T12:13:16-03:00",
+            "updated_at": "2026-11-18T12:13:16-03:00"
+          },
+          {
+            "id": 12,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 23,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:46:24-03:00",
+            "updated_at": "2026-11-18T08:46:24-03:00"
+          },
+          {
+            "id": 11,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 22,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:45:29-03:00",
+            "updated_at": "2026-11-18T08:45:29-03:00"
+          },
+          {
+            "id": 10,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 21,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:38:49-03:00",
+            "updated_at": "2026-11-18T08:38:49-03:00"
+          },
+          {
+            "id": 9,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 20,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:36:37-03:00",
+            "updated_at": "2026-11-18T08:36:37-03:00"
+          },
+          {
+            "id": 8,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 19,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:34:48-03:00",
+            "updated_at": "2026-11-18T08:34:48-03:00"
+          },
+          {
+            "id": 7,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:09:53-03:00",
+            "updated_at": "2026-11-18T08:09:53-03:00"
+          },
+          {
+            "id": 6,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:03:12-03:00",
+            "updated_at": "2026-11-18T08:03:12-03:00"
+          },
+          {
+            "id": 1,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 18,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-17T12:48:23-03:00",
+            "updated_at": "2026-11-17T12:48:23-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 100,
+          "total": 15,
+          "last_page": 1,
+          "from": 1,
+          "to": 15
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "seq": 17,
+      "step": "S4",
+      "requestId": "65580.291",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+            "latest_version": {
+              "id": 1,
+              "version": 1,
+              "default_markup_percent": "25.0000",
+              "policy_hash": "2ec6ad38625a1f304c9c5fdcc37af18d50ab4d987d694d2ee14ddee73a946cca",
+              "created_at": "2026-11-20T11:30:32-03:00"
+            },
+            "created_at": "2026-11-20T11:30:32-03:00",
+            "updated_at": "2026-11-20T11:30:32-03:00"
+          },
+          {
+            "id": 2,
+            "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+            "latest_version": {
+              "id": 3,
+              "version": 2,
+              "default_markup_percent": "30.0000",
+              "policy_hash": "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0",
+              "created_at": "2026-11-20T11:32:43-03:00"
+            },
+            "created_at": "2026-11-20T11:32:36-03:00",
+            "updated_at": "2026-11-20T11:32:36-03:00"
+          }
+        ]
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies"
+    },
+    {
+      "seq": 18,
+      "step": "S4",
+      "requestId": "65580.292",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 80,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-26T09:09:17-03:00",
+            "updated_at": "2026-11-26T09:09:33-03:00"
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-25T15:49:30-03:00",
+            "updated_at": "2026-11-25T15:49:34-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 50,
+          "total": 2,
+          "last_page": 1,
+          "from": 1,
+          "to": 2
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "seq": 19,
+      "step": "S4",
+      "requestId": "65580.293",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "person_type": "pf",
+            "name": "Douglas Jones Lopes",
+            "trade_name": null,
+            "document": "27745725844",
+            "document_formatted": "277.457.258-44",
+            "email": "douglas.jones.lopes@gmail.com",
+            "phone": "11994503033",
+            "status": "active",
+            "notes": "teste",
+            "contacts_count": 1,
+            "address": {
+              "id": 1,
+              "zip_code": "13400310",
+              "street": "Rua Prudente de Morais",
+              "number": "525",
+              "complement": "Ap 53",
+              "district": "Centro",
+              "city": "Piracicaba",
+              "state": "SP",
+              "is_primary": true
+            },
+            "contacts": [],
+            "created_at": "2026-10-20T11:19:46-03:00",
+            "updated_at": "2026-10-20T11:19:46-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 100,
+          "total": 1,
+          "last_page": 1,
+          "from": 1,
+          "to": 1
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "seq": 20,
+      "step": "S4",
+      "requestId": "65580.294",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 570,
+            "catalog_item": {
+              "id": 4,
+              "code": "HML04B-ACM",
+              "name": "Placa ACM 3mm sob medida (04.B)",
+              "unit": "square_meter",
+              "unit_label": "m²",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 31,
+              "code": "HML04B-ACM-407447",
+              "name": "Comunicacao visual — placa ACM 3mm 407447",
+              "version_id": 1300,
+              "version": 2,
+              "version_label": "v2",
+              "version_status": "active",
+              "base_quantity": "100.0000",
+              "base_unit": "square_meter"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-12-03T07:58:58-03:00",
+            "updated_at": "2026-12-03T07:58:58-03:00"
+          },
+          {
+            "id": 18,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T13:10:37-03:00",
+            "updated_at": "2026-11-18T13:10:37-03:00"
+          },
+          {
+            "id": 17,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T13:10:02-03:00",
+            "updated_at": "2026-11-18T13:10:02-03:00"
+          },
+          {
+            "id": 16,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.8500",
+            "height_m": "0.4500",
+            "area_m2": "0.3825",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T13:03:21-03:00",
+            "updated_at": "2026-11-18T13:03:21-03:00"
+          },
+          {
+            "id": 15,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T12:35:03-03:00",
+            "updated_at": "2026-11-18T12:35:03-03:00"
+          },
+          {
+            "id": 14,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T12:28:01-03:00",
+            "updated_at": "2026-11-18T12:28:01-03:00"
+          },
+          {
+            "id": 13,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T12:13:16-03:00",
+            "updated_at": "2026-11-18T12:13:16-03:00"
+          },
+          {
+            "id": 12,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 23,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:46:24-03:00",
+            "updated_at": "2026-11-18T08:46:24-03:00"
+          },
+          {
+            "id": 11,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 22,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:45:29-03:00",
+            "updated_at": "2026-11-18T08:45:29-03:00"
+          },
+          {
+            "id": 10,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 21,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:38:49-03:00",
+            "updated_at": "2026-11-18T08:38:49-03:00"
+          },
+          {
+            "id": 9,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 20,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:36:37-03:00",
+            "updated_at": "2026-11-18T08:36:37-03:00"
+          },
+          {
+            "id": 8,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 19,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:34:48-03:00",
+            "updated_at": "2026-11-18T08:34:48-03:00"
+          },
+          {
+            "id": 7,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:09:53-03:00",
+            "updated_at": "2026-11-18T08:09:53-03:00"
+          },
+          {
+            "id": 6,
+            "catalog_item": {
+              "id": 5,
+              "code": "HML04B-LUM",
+              "name": "Letreiro luminoso em LED (04.B)",
+              "unit": "unit",
+              "unit_label": "Unidade",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 32,
+              "code": "HML04B-LUM-407447",
+              "name": "Letreiro luminoso em LED 407447",
+              "version_id": 37,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "unit"
+            },
+            "width_m": "0.9000",
+            "height_m": "0.5000",
+            "area_m2": "0.4500",
+            "choices": [],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-18T08:03:12-03:00",
+            "updated_at": "2026-11-18T08:03:12-03:00"
+          },
+          {
+            "id": 1,
+            "catalog_item": {
+              "id": 3,
+              "code": "HML04B-DIG",
+              "name": "Cartao de visita 4/4 - impressao digital (04.B)",
+              "unit": "thousand",
+              "unit_label": "Milheiro",
+              "status": "active"
+            },
+            "technical_sheet": {
+              "id": 30,
+              "code": "HML04B-DIG-407447",
+              "name": "Impressao digital — cartao de visita 4/4 407447",
+              "version_id": 35,
+              "version": 1,
+              "version_label": "v1",
+              "version_status": "active",
+              "base_quantity": "1.0000",
+              "base_unit": "thousand"
+            },
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "choices": [
+              {
+                "id": 18,
+                "catalog_item_attribute_id": 185,
+                "attribute": "Acabamento",
+                "value_type": "single_select",
+                "value_type_label": "Seleção única",
+                "option_id": 191,
+                "option": "Brilhante",
+                "value": "Brilhante"
+              }
+            ],
+            "status": "draft",
+            "linked_to_quote_item": false,
+            "archived_at": null,
+            "created_at": "2026-11-17T12:48:23-03:00",
+            "updated_at": "2026-11-17T12:48:23-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 100,
+          "total": 15,
+          "last_page": 1,
+          "from": 1,
+          "to": 15
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "seq": 21,
+      "step": "S4",
+      "requestId": "65580.295",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:30",
+            "latest_version": {
+              "id": 1,
+              "version": 1,
+              "default_markup_percent": "25.0000",
+              "policy_hash": "2ec6ad38625a1f304c9c5fdcc37af18d50ab4d987d694d2ee14ddee73a946cca",
+              "created_at": "2026-11-20T11:30:32-03:00"
+            },
+            "created_at": "2026-11-20T11:30:32-03:00",
+            "updated_at": "2026-11-20T11:30:32-03:00"
+          },
+          {
+            "id": 2,
+            "name": "HOMOLOG B2-DEV-05 - 20/11/2026 11:32",
+            "latest_version": {
+              "id": 3,
+              "version": 2,
+              "default_markup_percent": "30.0000",
+              "policy_hash": "451387b90aeb86c017594f7a209d419a51c823a3c68e113d6571be51405c7aa0",
+              "created_at": "2026-11-20T11:32:43-03:00"
+            },
+            "created_at": "2026-11-20T11:32:36-03:00",
+            "updated_at": "2026-11-20T11:32:36-03:00"
+          }
+        ]
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies"
+    },
+    {
+      "seq": 22,
+      "step": "S4",
+      "requestId": "65580.296",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 80,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-26T09:09:17-03:00",
+            "updated_at": "2026-11-26T09:09:33-03:00"
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-25T15:49:30-03:00",
+            "updated_at": "2026-11-25T15:49:34-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 50,
+          "total": 2,
+          "last_page": 1,
+          "from": 1,
+          "to": 2
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "seq": 23,
+      "step": "S4",
+      "requestId": "65580.297",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Dashboard",
+            "slug": "dashboard",
+            "route": "/dashboard",
+            "icon": "home",
+            "children": []
+          },
+          {
+            "id": 31,
+            "name": "Comercial",
+            "slug": "commercial",
+            "route": null,
+            "icon": "commercial",
+            "children": [
+              {
+                "id": 32,
+                "name": "Clientes",
+                "slug": "commercial.customers",
+                "route": "/clientes",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 33,
+                "name": "Catálogo",
+                "slug": "commercial.catalog",
+                "route": "/catalogo",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 46,
+                "name": "Orçamentos",
+                "slug": "commercial.quotes",
+                "route": "/orcamentos",
+                "icon": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 35,
+            "name": "Recursos produtivos",
+            "slug": "productive",
+            "route": null,
+            "icon": "productive",
+            "children": [
+              {
+                "id": 41,
+                "name": "Fichas técnicas",
+                "slug": "productive.technical_sheets",
+                "route": "/fichas-tecnicas",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 36,
+                "name": "Materiais e insumos",
+                "slug": "productive.materials",
+                "route": "/materiais",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 38,
+                "name": "Máquinas e equipamentos",
+                "slug": "productive.resources",
+                "route": "/recursos-produtivos",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 39,
+                "name": "Processos de produção",
+                "slug": "productive.processes",
+                "route": "/processos-produtivos",
+                "icon": null,
+                "children": []
+              },
+              {
+                "id": 40,
+                "name": "Operações e acabamentos",
+                "slug": "productive.operations",
+                "route": "/operacoes-produtivas",
+                "icon": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "name": "ADM SaaS",
+            "slug": "adm",
+            "route": null,
+            "icon": "shield",
+            "children": [
+              {
+                "id": 7,
+                "name": "Usuários",
+                "slug": "users",
+                "route": "/usuarios",
+                "icon": "user-plus",
+                "children": []
+              },
+              {
+                "id": 8,
+                "name": "Configurações",
+                "slug": "settings",
+                "route": "/configuracoes",
+                "icon": "settings",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "seq": 24,
+      "step": "S4",
+      "requestId": "65580.299",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes",
+      "status": 201,
+      "body": {
+        "data": {
+          "id": 96,
+          "customer_id": 1,
+          "status": "draft",
+          "currency": "BRL",
+          "subtotal": "0.00",
+          "total": "0.00",
+          "created_at": "2026-12-03T08:22:16-03:00",
+          "updated_at": "2026-12-03T08:22:16-03:00",
+          "items": []
+        },
+        "message": "Orçamento criado em rascunho."
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes"
+    },
+    {
+      "seq": 25,
+      "step": "S4",
+      "requestId": "65580.300",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 96,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 0,
+            "subtotal": "0.00",
+            "total": "0.00",
+            "created_at": "2026-12-03T08:22:16-03:00",
+            "updated_at": "2026-12-03T08:22:16-03:00"
+          },
+          {
+            "id": 80,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-26T09:09:17-03:00",
+            "updated_at": "2026-11-26T09:09:33-03:00"
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-25T15:49:30-03:00",
+            "updated_at": "2026-11-25T15:49:34-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 50,
+          "total": 3,
+          "last_page": 1,
+          "from": 1,
+          "to": 3
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "seq": 26,
+      "step": "S5",
+      "requestId": "65580.301",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "body": {
+        "data": {
+          "configuration_id": 570,
+          "catalog_item_id": 4,
+          "technical_sheet_id": 31,
+          "technical_sheet_version_id": 1300,
+          "quantity": "1.0800",
+          "persisted": false,
+          "cost": {
+            "ready": true,
+            "status": "active",
+            "blockers": [],
+            "total": "319.9547",
+            "unit_cost": "296.254366",
+            "calculated_at": "2026-12-03T08:22:18-03:00",
+            "measures": {
+              "width_m": null,
+              "height_m": null,
+              "area_m2": null,
+              "source": "none"
+            }
+          },
+          "price": {
+            "pricing_policy_version_id": 1,
+            "pricing_policy_version": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "399.94",
+            "unit_price": "370.314815",
+            "commercial_unit_price": null,
+            "base_quantity": "1.0800",
+            "base_unit": "square_meter",
+            "commercial_factor": null,
+            "currency": "BRL"
+          }
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview"
+    },
+    {
+      "seq": 27,
+      "step": "S5",
+      "requestId": "65580.302",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "body": {
+        "data": {
+          "configuration_id": 570,
+          "catalog_item_id": 4,
+          "technical_sheet_id": 31,
+          "technical_sheet_version_id": 1300,
+          "quantity": "1.0800",
+          "persisted": false,
+          "cost": {
+            "ready": true,
+            "status": "active",
+            "blockers": [],
+            "total": "319.9547",
+            "unit_cost": "296.254366",
+            "calculated_at": "2026-12-03T08:22:19-03:00",
+            "measures": {
+              "width_m": null,
+              "height_m": null,
+              "area_m2": null,
+              "source": "none"
+            }
+          },
+          "price": {
+            "pricing_policy_version_id": 1,
+            "pricing_policy_version": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "399.94",
+            "unit_price": "370.314815",
+            "commercial_unit_price": null,
+            "base_quantity": "1.0800",
+            "base_unit": "square_meter",
+            "commercial_factor": null,
+            "currency": "BRL"
+          }
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview"
+    },
+    {
+      "seq": 28,
+      "step": "S5",
+      "requestId": "65580.303",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/items",
+      "status": 201,
+      "body": {
+        "data": {
+          "quote": {
+            "id": 96,
+            "customer_id": 1,
+            "status": "draft",
+            "currency": "BRL",
+            "subtotal": "399.94",
+            "total": "399.94",
+            "created_at": "2026-12-03T08:22:16-03:00",
+            "updated_at": "2026-12-03T08:22:20-03:00",
+            "items": [
+              {
+                "id": 51,
+                "catalog_item_id": 4,
+                "quote_item_configuration_id": 570,
+                "quote_item_cost_snapshot_id": 239,
+                "quote_item_price_snapshot_id": 59,
+                "quantity": "1.0800",
+                "width_m": null,
+                "height_m": null,
+                "area_m2": null,
+                "measure_source": "none",
+                "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+                "price_hash": "eaccdc855f8a74079de92b0483ef0f235687f12151b137cb1f5e2b8c34662534",
+                "pricing_policy_version_id": 1,
+                "markup_percent": "25.0000",
+                "markup_source": "policy_default",
+                "total_price": "399.94",
+                "unit_price": "370.314815",
+                "commercial_unit_price": null,
+                "cost_created_at": "2026-12-03T08:22:20-03:00",
+                "cost_calculated_at": "2026-12-03T08:22:20-03:00",
+                "price_calculated_at": "2026-12-03T08:22:20-03:00"
+              }
+            ]
+          },
+          "item": {
+            "id": 51,
+            "catalog_item_id": 4,
+            "quote_item_configuration_id": 570,
+            "quote_item_cost_snapshot_id": 239,
+            "quote_item_price_snapshot_id": 59,
+            "quantity": "1.0800",
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "measure_source": "none",
+            "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+            "price_hash": "eaccdc855f8a74079de92b0483ef0f235687f12151b137cb1f5e2b8c34662534",
+            "pricing_policy_version_id": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "399.94",
+            "unit_price": "370.314815",
+            "commercial_unit_price": null,
+            "cost_created_at": "2026-12-03T08:22:20-03:00",
+            "cost_calculated_at": "2026-12-03T08:22:20-03:00",
+            "price_calculated_at": "2026-12-03T08:22:20-03:00"
+          }
+        },
+        "message": "Item incluído no orçamento."
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/items"
+    },
+    {
+      "seq": 29,
+      "step": "S5",
+      "requestId": "65580.304",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 96,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "399.94",
+            "total": "399.94",
+            "created_at": "2026-12-03T08:22:16-03:00",
+            "updated_at": "2026-12-03T08:22:20-03:00"
+          },
+          {
+            "id": 80,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-26T09:09:17-03:00",
+            "updated_at": "2026-11-26T09:09:33-03:00"
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-25T15:49:30-03:00",
+            "updated_at": "2026-11-25T15:49:34-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 50,
+          "total": 3,
+          "last_page": 1,
+          "from": 1,
+          "to": 3
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "seq": 30,
+      "step": "S5",
+      "requestId": "65580.305",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/cost-snapshots/239",
+      "status": 200,
+      "body": {
+        "data": {
+          "id": 239,
+          "quote_item_configuration_id": 570,
+          "technical_sheet_version_id": 1300,
+          "quantity": "1.0800",
+          "result": {
+            "stages": [
+              {
+                "id": 776,
+                "label": "Comunicacao visual — placa ACM 3mm",
+                "total": "319.9547",
+                "sequence": 1,
+                "materials": [
+                  {
+                    "id": 692,
+                    "cost": "223.1967",
+                    "unit": "square_meter",
+                    "unit_cost": "187.4500",
+                    "unit_label": "Metro quadrado (m²)",
+                    "material_id": 3,
+                    "material_code": "HML04B-ACM",
+                    "material_name": "Placa ACM 3mm (04.B)",
+                    "material_unit": "square_meter",
+                    "waste_percent": "5.00",
+                    "consumption_mode": "per_unit",
+                    "declared_quantity": "1.0500",
+                    "material_unit_label": "Metro quadrado (m²)",
+                    "material_unit_factor": null,
+                    "consumed_base_quantity": "1.134000",
+                    "consumption_mode_label": "Por unidade produzida",
+                    "consumed_material_quantity": "1.134000",
+                    "consumed_with_waste_quantity": "1.190700"
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": 772,
+                    "code": "HML-BASE02",
+                    "cost": "56.7580",
+                    "name": "Impressora digital HML",
+                    "minutes": "17.7000",
+                    "quantity": "1.0000",
+                    "is_primary": true,
+                    "setup_cost": "22.7500",
+                    "hourly_cost": "192.4000",
+                    "setup_per_batch": "22.7500",
+                    "fixed_setup_cost": "22.7500",
+                    "setup_cost_charged": false,
+                    "productive_resource_id": 1
+                  }
+                ],
+                "time_cost": "56.7580",
+                "setup_cost": "40.0000",
+                "run_minutes": "2.7000",
+                "is_outsourced": false,
+                "setup_minutes": "15.0000",
+                "total_minutes": "17.7000",
+                "materials_cost": "223.1967",
+                "operation_code": "HMLF01-N-OP1494329",
+                "operation_name": "HML FIX-01 Operacao criada 494329",
+                "outsourced_cost": "0.0000",
+                "setup_breakdown": {
+                  "mode": "stage",
+                  "stage": {
+                    "amount": "40.0000",
+                    "charged": true,
+                    "declared": true,
+                    "per_batch": "40.0000"
+                  },
+                  "batches": 1,
+                  "resources": {
+                    "count": 1,
+                    "amount": "22.7500",
+                    "charged": false,
+                    "per_batch": "22.7500"
+                  },
+                  "mode_label": "Somente custo da etapa",
+                  "charged_total": "40.0000",
+                  "not_charged_total": "22.7500"
+                },
+                "setup_cost_mode": "stage",
+                "setup_cost_stage": "40.0000",
+                "setup_cost_declared": "40.0000",
+                "setup_cost_resource": "0.0000",
+                "outsourced_cost_basis": null,
+                "setup_cost_mode_label": "Somente custo da etapa",
+                "productive_operation_id": 5,
+                "outsourced_cost_basis_label": null
+              }
+            ],
+            "status": "active",
+            "totals": {
+              "time": "56.7580",
+              "setup": "40.0000",
+              "total": "319.9547",
+              "materials": "223.1967",
+              "unit_cost": "296.254366",
+              "outsourced": "0.0000",
+              "setup_stage": "40.0000",
+              "setup_resource": "0.0000"
+            },
+            "version": 2,
+            "quantity": "1.0800",
+            "base_unit": "square_meter",
+            "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+            "status_label": "Ativa",
+            "applied_rules": [],
+            "base_quantity": "100.0000",
+            "calculated_at": "2026-12-03T08:22:20-03:00",
+            "setup_batches": 1,
+            "base_unit_label": "Metro quadrado (m²)",
+            "commercial_unit": "square_meter",
+            "composition_hash": "3077e0fe6fb80385d73c816a24215511250f73bfab3e82000fb7d411c82f6631",
+            "rule_substitutions": [],
+            "technical_sheet_id": 31,
+            "commercial_quantity": null,
+            "commercial_unit_label": "Metro quadrado (m²)",
+            "commercial_unit_factor": null,
+            "technical_sheet_version_id": 1300
+          },
+          "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+          "composition_hash": "3077e0fe6fb80385d73c816a24215511250f73bfab3e82000fb7d411c82f6631",
+          "calculated_at": "2026-12-03T08:22:20-03:00"
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/cost-snapshots/239"
+    },
+    {
+      "seq": 31,
+      "step": "S6",
+      "requestId": "65580.306",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "body": {
+        "data": {
+          "configuration_id": 570,
+          "catalog_item_id": 4,
+          "technical_sheet_id": 31,
+          "technical_sheet_version_id": 1300,
+          "quantity": "8.4000",
+          "persisted": false,
+          "cost": {
+            "ready": true,
+            "status": "active",
+            "blockers": [],
+            "total": "1891.4145",
+            "unit_cost": "225.168387",
+            "calculated_at": "2026-12-03T08:22:23-03:00",
+            "measures": {
+              "width_m": null,
+              "height_m": null,
+              "area_m2": null,
+              "source": "none"
+            }
+          },
+          "price": {
+            "pricing_policy_version_id": 1,
+            "pricing_policy_version": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "2364.27",
+            "unit_price": "281.460714",
+            "commercial_unit_price": null,
+            "base_quantity": "8.4000",
+            "base_unit": "square_meter",
+            "commercial_factor": null,
+            "currency": "BRL"
+          }
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview"
+    },
+    {
+      "seq": 32,
+      "step": "S6",
+      "requestId": "65580.307",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "body": {
+        "data": {
+          "configuration_id": 570,
+          "catalog_item_id": 4,
+          "technical_sheet_id": 31,
+          "technical_sheet_version_id": 1300,
+          "quantity": "8.4000",
+          "persisted": false,
+          "cost": {
+            "ready": true,
+            "status": "active",
+            "blockers": [],
+            "total": "1891.4145",
+            "unit_cost": "225.168387",
+            "calculated_at": "2026-12-03T08:22:23-03:00",
+            "measures": {
+              "width_m": null,
+              "height_m": null,
+              "area_m2": null,
+              "source": "none"
+            }
+          },
+          "price": {
+            "pricing_policy_version_id": 1,
+            "pricing_policy_version": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "2364.27",
+            "unit_price": "281.460714",
+            "commercial_unit_price": null,
+            "base_quantity": "8.4000",
+            "base_unit": "square_meter",
+            "commercial_factor": null,
+            "currency": "BRL"
+          }
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview"
+    },
+    {
+      "seq": 33,
+      "step": "S6",
+      "requestId": "65580.308",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/items",
+      "status": 201,
+      "body": {
+        "data": {
+          "quote": {
+            "id": 96,
+            "customer_id": 1,
+            "status": "draft",
+            "currency": "BRL",
+            "subtotal": "2764.21",
+            "total": "2764.21",
+            "created_at": "2026-12-03T08:22:16-03:00",
+            "updated_at": "2026-12-03T08:22:24-03:00",
+            "items": [
+              {
+                "id": 51,
+                "catalog_item_id": 4,
+                "quote_item_configuration_id": 570,
+                "quote_item_cost_snapshot_id": 239,
+                "quote_item_price_snapshot_id": 59,
+                "quantity": "1.0800",
+                "width_m": null,
+                "height_m": null,
+                "area_m2": null,
+                "measure_source": "none",
+                "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+                "price_hash": "eaccdc855f8a74079de92b0483ef0f235687f12151b137cb1f5e2b8c34662534",
+                "pricing_policy_version_id": 1,
+                "markup_percent": "25.0000",
+                "markup_source": "policy_default",
+                "total_price": "399.94",
+                "unit_price": "370.314815",
+                "commercial_unit_price": null,
+                "cost_created_at": "2026-12-03T08:22:20-03:00",
+                "cost_calculated_at": "2026-12-03T08:22:20-03:00",
+                "price_calculated_at": "2026-12-03T08:22:20-03:00"
+              },
+              {
+                "id": 52,
+                "catalog_item_id": 4,
+                "quote_item_configuration_id": 570,
+                "quote_item_cost_snapshot_id": 240,
+                "quote_item_price_snapshot_id": 60,
+                "quantity": "8.4000",
+                "width_m": null,
+                "height_m": null,
+                "area_m2": null,
+                "measure_source": "none",
+                "cost_hash": "75f03807961a3529da2843cc1e4f692a0a9775d672c79a42d27a3de66a7619cd",
+                "price_hash": "2f4ad72fee5e1088b3ca2350cf6aa7e3e1e5aacf0369451918cad521795f501a",
+                "pricing_policy_version_id": 1,
+                "markup_percent": "25.0000",
+                "markup_source": "policy_default",
+                "total_price": "2364.27",
+                "unit_price": "281.460714",
+                "commercial_unit_price": null,
+                "cost_created_at": "2026-12-03T08:22:24-03:00",
+                "cost_calculated_at": "2026-12-03T08:22:24-03:00",
+                "price_calculated_at": "2026-12-03T08:22:24-03:00"
+              }
+            ]
+          },
+          "item": {
+            "id": 52,
+            "catalog_item_id": 4,
+            "quote_item_configuration_id": 570,
+            "quote_item_cost_snapshot_id": 240,
+            "quote_item_price_snapshot_id": 60,
+            "quantity": "8.4000",
+            "width_m": null,
+            "height_m": null,
+            "area_m2": null,
+            "measure_source": "none",
+            "cost_hash": "75f03807961a3529da2843cc1e4f692a0a9775d672c79a42d27a3de66a7619cd",
+            "price_hash": "2f4ad72fee5e1088b3ca2350cf6aa7e3e1e5aacf0369451918cad521795f501a",
+            "pricing_policy_version_id": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "2364.27",
+            "unit_price": "281.460714",
+            "commercial_unit_price": null,
+            "cost_created_at": "2026-12-03T08:22:24-03:00",
+            "cost_calculated_at": "2026-12-03T08:22:24-03:00",
+            "price_calculated_at": "2026-12-03T08:22:24-03:00"
+          }
+        },
+        "message": "Item incluído no orçamento."
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/items"
+    },
+    {
+      "seq": 34,
+      "step": "S6",
+      "requestId": "65580.309",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 96,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 2,
+            "subtotal": "2764.21",
+            "total": "2764.21",
+            "created_at": "2026-12-03T08:22:16-03:00",
+            "updated_at": "2026-12-03T08:22:24-03:00"
+          },
+          {
+            "id": 80,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-26T09:09:17-03:00",
+            "updated_at": "2026-11-26T09:09:33-03:00"
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-25T15:49:30-03:00",
+            "updated_at": "2026-11-25T15:49:34-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 50,
+          "total": 3,
+          "last_page": 1,
+          "from": 1,
+          "to": 3
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "seq": 35,
+      "step": "S6",
+      "requestId": "65580.310",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/cost-snapshots/240",
+      "status": 200,
+      "body": {
+        "data": {
+          "id": 240,
+          "quote_item_configuration_id": 570,
+          "technical_sheet_version_id": 1300,
+          "quantity": "8.4000",
+          "result": {
+            "stages": [
+              {
+                "id": 776,
+                "label": "Comunicacao visual — placa ACM 3mm",
+                "total": "1891.4145",
+                "sequence": 1,
+                "materials": [
+                  {
+                    "id": 692,
+                    "cost": "1735.9745",
+                    "unit": "square_meter",
+                    "unit_cost": "187.4500",
+                    "unit_label": "Metro quadrado (m²)",
+                    "material_id": 3,
+                    "material_code": "HML04B-ACM",
+                    "material_name": "Placa ACM 3mm (04.B)",
+                    "material_unit": "square_meter",
+                    "waste_percent": "5.00",
+                    "consumption_mode": "per_unit",
+                    "declared_quantity": "1.0500",
+                    "material_unit_label": "Metro quadrado (m²)",
+                    "material_unit_factor": null,
+                    "consumed_base_quantity": "8.820000",
+                    "consumption_mode_label": "Por unidade produzida",
+                    "consumed_material_quantity": "8.820000",
+                    "consumed_with_waste_quantity": "9.261000"
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": 772,
+                    "code": "HML-BASE02",
+                    "cost": "115.4400",
+                    "name": "Impressora digital HML",
+                    "minutes": "36.0000",
+                    "quantity": "1.0000",
+                    "is_primary": true,
+                    "setup_cost": "22.7500",
+                    "hourly_cost": "192.4000",
+                    "setup_per_batch": "22.7500",
+                    "fixed_setup_cost": "22.7500",
+                    "setup_cost_charged": false,
+                    "productive_resource_id": 1
+                  }
+                ],
+                "time_cost": "115.4400",
+                "setup_cost": "40.0000",
+                "run_minutes": "21.0000",
+                "is_outsourced": false,
+                "setup_minutes": "15.0000",
+                "total_minutes": "36.0000",
+                "materials_cost": "1735.9745",
+                "operation_code": "HMLF01-N-OP1494329",
+                "operation_name": "HML FIX-01 Operacao criada 494329",
+                "outsourced_cost": "0.0000",
+                "setup_breakdown": {
+                  "mode": "stage",
+                  "stage": {
+                    "amount": "40.0000",
+                    "charged": true,
+                    "declared": true,
+                    "per_batch": "40.0000"
+                  },
+                  "batches": 1,
+                  "resources": {
+                    "count": 1,
+                    "amount": "22.7500",
+                    "charged": false,
+                    "per_batch": "22.7500"
+                  },
+                  "mode_label": "Somente custo da etapa",
+                  "charged_total": "40.0000",
+                  "not_charged_total": "22.7500"
+                },
+                "setup_cost_mode": "stage",
+                "setup_cost_stage": "40.0000",
+                "setup_cost_declared": "40.0000",
+                "setup_cost_resource": "0.0000",
+                "outsourced_cost_basis": null,
+                "setup_cost_mode_label": "Somente custo da etapa",
+                "productive_operation_id": 5,
+                "outsourced_cost_basis_label": null
+              }
+            ],
+            "status": "active",
+            "totals": {
+              "time": "115.4400",
+              "setup": "40.0000",
+              "total": "1891.4145",
+              "materials": "1735.9745",
+              "unit_cost": "225.168387",
+              "outsourced": "0.0000",
+              "setup_stage": "40.0000",
+              "setup_resource": "0.0000"
+            },
+            "version": 2,
+            "quantity": "8.4000",
+            "base_unit": "square_meter",
+            "cost_hash": "75f03807961a3529da2843cc1e4f692a0a9775d672c79a42d27a3de66a7619cd",
+            "status_label": "Ativa",
+            "applied_rules": [],
+            "base_quantity": "100.0000",
+            "calculated_at": "2026-12-03T08:22:24-03:00",
+            "setup_batches": 1,
+            "base_unit_label": "Metro quadrado (m²)",
+            "commercial_unit": "square_meter",
+            "composition_hash": "3077e0fe6fb80385d73c816a24215511250f73bfab3e82000fb7d411c82f6631",
+            "rule_substitutions": [],
+            "technical_sheet_id": 31,
+            "commercial_quantity": null,
+            "commercial_unit_label": "Metro quadrado (m²)",
+            "commercial_unit_factor": null,
+            "technical_sheet_version_id": 1300
+          },
+          "cost_hash": "75f03807961a3529da2843cc1e4f692a0a9775d672c79a42d27a3de66a7619cd",
+          "composition_hash": "3077e0fe6fb80385d73c816a24215511250f73bfab3e82000fb7d411c82f6631",
+          "calculated_at": "2026-12-03T08:22:24-03:00"
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/cost-snapshots/240"
+    },
+    {
+      "seq": 36,
+      "step": "S7",
+      "requestId": "65580.311",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "body": {
+        "data": {
+          "configuration_id": 18,
+          "catalog_item_id": 5,
+          "technical_sheet_id": 32,
+          "technical_sheet_version_id": 37,
+          "quantity": "1.0000",
+          "persisted": false,
+          "cost": {
+            "ready": true,
+            "status": "active",
+            "blockers": [],
+            "total": "456.5600",
+            "unit_cost": "456.560000",
+            "calculated_at": "2026-12-03T08:22:27-03:00",
+            "measures": {
+              "width_m": "1.5000",
+              "height_m": "0.5000",
+              "area_m2": "0.7500",
+              "source": "line"
+            }
+          },
+          "price": {
+            "pricing_policy_version_id": 1,
+            "pricing_policy_version": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "570.70",
+            "unit_price": "570.700000",
+            "commercial_unit_price": null,
+            "base_quantity": "1.0000",
+            "base_unit": "unit",
+            "commercial_factor": null,
+            "currency": "BRL"
+          }
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview"
+    },
+    {
+      "seq": 37,
+      "step": "S7",
+      "requestId": "65580.312",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview",
+      "status": 200,
+      "body": {
+        "data": {
+          "configuration_id": 18,
+          "catalog_item_id": 5,
+          "technical_sheet_id": 32,
+          "technical_sheet_version_id": 37,
+          "quantity": "1.0000",
+          "persisted": false,
+          "cost": {
+            "ready": true,
+            "status": "active",
+            "blockers": [],
+            "total": "456.5600",
+            "unit_cost": "456.560000",
+            "calculated_at": "2026-12-03T08:22:27-03:00",
+            "measures": {
+              "width_m": "1.5000",
+              "height_m": "0.5000",
+              "area_m2": "0.7500",
+              "source": "line"
+            }
+          },
+          "price": {
+            "pricing_policy_version_id": 1,
+            "pricing_policy_version": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "570.70",
+            "unit_price": "570.700000",
+            "commercial_unit_price": null,
+            "base_quantity": "1.0000",
+            "base_unit": "unit",
+            "commercial_factor": null,
+            "currency": "BRL"
+          }
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/preview"
+    },
+    {
+      "seq": 38,
+      "step": "S7",
+      "requestId": "65580.313",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/items",
+      "status": 201,
+      "body": {
+        "data": {
+          "quote": {
+            "id": 96,
+            "customer_id": 1,
+            "status": "draft",
+            "currency": "BRL",
+            "subtotal": "3334.91",
+            "total": "3334.91",
+            "created_at": "2026-12-03T08:22:16-03:00",
+            "updated_at": "2026-12-03T08:22:28-03:00",
+            "items": [
+              {
+                "id": 51,
+                "catalog_item_id": 4,
+                "quote_item_configuration_id": 570,
+                "quote_item_cost_snapshot_id": 239,
+                "quote_item_price_snapshot_id": 59,
+                "quantity": "1.0800",
+                "width_m": null,
+                "height_m": null,
+                "area_m2": null,
+                "measure_source": "none",
+                "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+                "price_hash": "eaccdc855f8a74079de92b0483ef0f235687f12151b137cb1f5e2b8c34662534",
+                "pricing_policy_version_id": 1,
+                "markup_percent": "25.0000",
+                "markup_source": "policy_default",
+                "total_price": "399.94",
+                "unit_price": "370.314815",
+                "commercial_unit_price": null,
+                "cost_created_at": "2026-12-03T08:22:20-03:00",
+                "cost_calculated_at": "2026-12-03T08:22:20-03:00",
+                "price_calculated_at": "2026-12-03T08:22:20-03:00"
+              },
+              {
+                "id": 52,
+                "catalog_item_id": 4,
+                "quote_item_configuration_id": 570,
+                "quote_item_cost_snapshot_id": 240,
+                "quote_item_price_snapshot_id": 60,
+                "quantity": "8.4000",
+                "width_m": null,
+                "height_m": null,
+                "area_m2": null,
+                "measure_source": "none",
+                "cost_hash": "75f03807961a3529da2843cc1e4f692a0a9775d672c79a42d27a3de66a7619cd",
+                "price_hash": "2f4ad72fee5e1088b3ca2350cf6aa7e3e1e5aacf0369451918cad521795f501a",
+                "pricing_policy_version_id": 1,
+                "markup_percent": "25.0000",
+                "markup_source": "policy_default",
+                "total_price": "2364.27",
+                "unit_price": "281.460714",
+                "commercial_unit_price": null,
+                "cost_created_at": "2026-12-03T08:22:24-03:00",
+                "cost_calculated_at": "2026-12-03T08:22:24-03:00",
+                "price_calculated_at": "2026-12-03T08:22:24-03:00"
+              },
+              {
+                "id": 53,
+                "catalog_item_id": 5,
+                "quote_item_configuration_id": 18,
+                "quote_item_cost_snapshot_id": 241,
+                "quote_item_price_snapshot_id": 61,
+                "quantity": "1.0000",
+                "width_m": "1.5000",
+                "height_m": "0.5000",
+                "area_m2": "0.7500",
+                "measure_source": "line",
+                "cost_hash": "cb296ceb0a6b77d74ca56942fcbcde229b2328eb6511a8fc83f21094d88ac48c",
+                "price_hash": "46905300f62128eb922decf4cce326921d95a6f85b369d780d162d1f3b13e788",
+                "pricing_policy_version_id": 1,
+                "markup_percent": "25.0000",
+                "markup_source": "policy_default",
+                "total_price": "570.70",
+                "unit_price": "570.700000",
+                "commercial_unit_price": null,
+                "cost_created_at": "2026-12-03T08:22:28-03:00",
+                "cost_calculated_at": "2026-12-03T08:22:28-03:00",
+                "price_calculated_at": "2026-12-03T08:22:28-03:00"
+              }
+            ]
+          },
+          "item": {
+            "id": 53,
+            "catalog_item_id": 5,
+            "quote_item_configuration_id": 18,
+            "quote_item_cost_snapshot_id": 241,
+            "quote_item_price_snapshot_id": 61,
+            "quantity": "1.0000",
+            "width_m": "1.5000",
+            "height_m": "0.5000",
+            "area_m2": "0.7500",
+            "measure_source": "line",
+            "cost_hash": "cb296ceb0a6b77d74ca56942fcbcde229b2328eb6511a8fc83f21094d88ac48c",
+            "price_hash": "46905300f62128eb922decf4cce326921d95a6f85b369d780d162d1f3b13e788",
+            "pricing_policy_version_id": 1,
+            "markup_percent": "25.0000",
+            "markup_source": "policy_default",
+            "total_price": "570.70",
+            "unit_price": "570.700000",
+            "commercial_unit_price": null,
+            "cost_created_at": "2026-12-03T08:22:28-03:00",
+            "cost_calculated_at": "2026-12-03T08:22:28-03:00",
+            "price_calculated_at": "2026-12-03T08:22:28-03:00"
+          }
+        },
+        "message": "Item incluído no orçamento."
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/items"
+    },
+    {
+      "seq": 39,
+      "step": "S7",
+      "requestId": "65580.314",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 96,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 3,
+            "subtotal": "3334.91",
+            "total": "3334.91",
+            "created_at": "2026-12-03T08:22:16-03:00",
+            "updated_at": "2026-12-03T08:22:28-03:00"
+          },
+          {
+            "id": 80,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-26T09:09:17-03:00",
+            "updated_at": "2026-11-26T09:09:33-03:00"
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-25T15:49:30-03:00",
+            "updated_at": "2026-11-25T15:49:34-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 50,
+          "total": 3,
+          "last_page": 1,
+          "from": 1,
+          "to": 3
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "seq": 40,
+      "step": "S7",
+      "requestId": "65580.315",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/cost-snapshots/241",
+      "status": 200,
+      "body": {
+        "data": {
+          "id": 241,
+          "quote_item_configuration_id": 18,
+          "technical_sheet_version_id": 37,
+          "quantity": "1.0000",
+          "result": {
+            "stages": [
+              {
+                "id": 30,
+                "label": "Letreiro luminoso em LED",
+                "total": "456.5600",
+                "sequence": 1,
+                "materials": [
+                  {
+                    "id": 37,
+                    "cost": "156.0600",
+                    "unit": "unit",
+                    "unit_cost": "12.7500",
+                    "unit_label": "Unidade (un)",
+                    "material_id": 4,
+                    "material_code": "HML04B-LED",
+                    "material_name": "Modulo LED branco (04.B)",
+                    "material_unit": "unit",
+                    "waste_percent": "2.00",
+                    "consumption_mode": "per_unit",
+                    "declared_quantity": "12.0000",
+                    "material_unit_label": "Unidade (un)",
+                    "material_unit_factor": null,
+                    "consumed_base_quantity": "12.000000",
+                    "consumption_mode_label": "Por unidade produzida",
+                    "consumed_material_quantity": "12.000000",
+                    "consumed_with_waste_quantity": "12.240000"
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": 30,
+                    "code": "HML-BASE02",
+                    "cost": "240.5000",
+                    "name": "Impressora digital HML",
+                    "minutes": "75.0000",
+                    "quantity": "1.0000",
+                    "is_primary": true,
+                    "setup_cost": "22.7500",
+                    "hourly_cost": "192.4000",
+                    "setup_per_batch": "22.7500",
+                    "fixed_setup_cost": "22.7500",
+                    "setup_cost_charged": false,
+                    "productive_resource_id": 1
+                  }
+                ],
+                "time_cost": "240.5000",
+                "setup_cost": "60.0000",
+                "run_minutes": "45.0000",
+                "is_outsourced": false,
+                "setup_minutes": "30.0000",
+                "total_minutes": "75.0000",
+                "materials_cost": "156.0600",
+                "operation_code": "HMLF01-N-OP1494329",
+                "operation_name": "HML FIX-01 Operacao criada 494329",
+                "outsourced_cost": "0.0000",
+                "setup_breakdown": {
+                  "mode": "stage",
+                  "stage": {
+                    "amount": "60.0000",
+                    "charged": true,
+                    "declared": true,
+                    "per_batch": "60.0000"
+                  },
+                  "batches": 1,
+                  "resources": {
+                    "count": 1,
+                    "amount": "22.7500",
+                    "charged": false,
+                    "per_batch": "22.7500"
+                  },
+                  "mode_label": "Somente custo da etapa",
+                  "charged_total": "60.0000",
+                  "not_charged_total": "22.7500"
+                },
+                "setup_cost_mode": "stage",
+                "setup_cost_stage": "60.0000",
+                "setup_cost_declared": "60.0000",
+                "setup_cost_resource": "0.0000",
+                "outsourced_cost_basis": null,
+                "setup_cost_mode_label": "Somente custo da etapa",
+                "productive_operation_id": 5,
+                "outsourced_cost_basis_label": null
+              }
+            ],
+            "status": "active",
+            "totals": {
+              "time": "240.5000",
+              "setup": "60.0000",
+              "total": "456.5600",
+              "materials": "156.0600",
+              "unit_cost": "456.560000",
+              "outsourced": "0.0000",
+              "setup_stage": "60.0000",
+              "setup_resource": "0.0000"
+            },
+            "version": 1,
+            "quantity": "1.0000",
+            "base_unit": "unit",
+            "cost_hash": "cb296ceb0a6b77d74ca56942fcbcde229b2328eb6511a8fc83f21094d88ac48c",
+            "status_label": "Ativa",
+            "applied_rules": [],
+            "base_quantity": "1.0000",
+            "calculated_at": "2026-12-03T08:22:28-03:00",
+            "setup_batches": 1,
+            "base_unit_label": "Unidade (un)",
+            "commercial_unit": "unit",
+            "composition_hash": "24de641bef1d0bc57ed6b287e622679984e217dfa64de84fed2154d63cc5393b",
+            "rule_substitutions": [],
+            "technical_sheet_id": 32,
+            "commercial_quantity": null,
+            "commercial_unit_label": "Unidade (un)",
+            "commercial_unit_factor": null,
+            "technical_sheet_version_id": 37
+          },
+          "cost_hash": "cb296ceb0a6b77d74ca56942fcbcde229b2328eb6511a8fc83f21094d88ac48c",
+          "composition_hash": "24de641bef1d0bc57ed6b287e622679984e217dfa64de84fed2154d63cc5393b",
+          "calculated_at": "2026-12-03T08:22:28-03:00"
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/cost-snapshots/241"
+    },
+    {
+      "seq": 41,
+      "step": "S9",
+      "requestId": "65580.316",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/discard",
+      "status": 200,
+      "body": {
+        "data": {
+          "id": 96,
+          "customer_id": 1,
+          "status": "discarded",
+          "currency": "BRL",
+          "subtotal": "3334.91",
+          "total": "3334.91",
+          "created_at": "2026-12-03T08:22:16-03:00",
+          "updated_at": "2026-12-03T08:22:30-03:00",
+          "items": [
+            {
+              "id": 51,
+              "catalog_item_id": 4,
+              "quote_item_configuration_id": 570,
+              "quote_item_cost_snapshot_id": 239,
+              "quote_item_price_snapshot_id": 59,
+              "quantity": "1.0800",
+              "width_m": null,
+              "height_m": null,
+              "area_m2": null,
+              "measure_source": "none",
+              "cost_hash": "7108f2726629e57aea9d2c3ddefd329754cbd358805e7bc1b3c732e94ebb9220",
+              "price_hash": "eaccdc855f8a74079de92b0483ef0f235687f12151b137cb1f5e2b8c34662534",
+              "pricing_policy_version_id": 1,
+              "markup_percent": "25.0000",
+              "markup_source": "policy_default",
+              "total_price": "399.94",
+              "unit_price": "370.314815",
+              "commercial_unit_price": null,
+              "cost_created_at": "2026-12-03T08:22:20-03:00",
+              "cost_calculated_at": "2026-12-03T08:22:20-03:00",
+              "price_calculated_at": "2026-12-03T08:22:20-03:00"
+            },
+            {
+              "id": 52,
+              "catalog_item_id": 4,
+              "quote_item_configuration_id": 570,
+              "quote_item_cost_snapshot_id": 240,
+              "quote_item_price_snapshot_id": 60,
+              "quantity": "8.4000",
+              "width_m": null,
+              "height_m": null,
+              "area_m2": null,
+              "measure_source": "none",
+              "cost_hash": "75f03807961a3529da2843cc1e4f692a0a9775d672c79a42d27a3de66a7619cd",
+              "price_hash": "2f4ad72fee5e1088b3ca2350cf6aa7e3e1e5aacf0369451918cad521795f501a",
+              "pricing_policy_version_id": 1,
+              "markup_percent": "25.0000",
+              "markup_source": "policy_default",
+              "total_price": "2364.27",
+              "unit_price": "281.460714",
+              "commercial_unit_price": null,
+              "cost_created_at": "2026-12-03T08:22:24-03:00",
+              "cost_calculated_at": "2026-12-03T08:22:24-03:00",
+              "price_calculated_at": "2026-12-03T08:22:24-03:00"
+            },
+            {
+              "id": 53,
+              "catalog_item_id": 5,
+              "quote_item_configuration_id": 18,
+              "quote_item_cost_snapshot_id": 241,
+              "quote_item_price_snapshot_id": 61,
+              "quantity": "1.0000",
+              "width_m": "1.5000",
+              "height_m": "0.5000",
+              "area_m2": "0.7500",
+              "measure_source": "line",
+              "cost_hash": "cb296ceb0a6b77d74ca56942fcbcde229b2328eb6511a8fc83f21094d88ac48c",
+              "price_hash": "46905300f62128eb922decf4cce326921d95a6f85b369d780d162d1f3b13e788",
+              "pricing_policy_version_id": 1,
+              "markup_percent": "25.0000",
+              "markup_source": "policy_default",
+              "total_price": "570.70",
+              "unit_price": "570.700000",
+              "commercial_unit_price": null,
+              "cost_created_at": "2026-12-03T08:22:28-03:00",
+              "cost_calculated_at": "2026-12-03T08:22:28-03:00",
+              "price_calculated_at": "2026-12-03T08:22:28-03:00"
+            }
+          ]
+        },
+        "message": "Orçamento descartado."
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes/96/discard"
+    },
+    {
+      "seq": 42,
+      "step": "S9",
+      "requestId": "65580.317",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50",
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": 80,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-26T09:09:17-03:00",
+            "updated_at": "2026-11-26T09:09:33-03:00"
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "customer_name": "Douglas Jones Lopes",
+            "status": "draft",
+            "currency": "BRL",
+            "item_count": 1,
+            "subtotal": "118821.43",
+            "total": "118821.43",
+            "created_at": "2026-11-25T15:49:30-03:00",
+            "updated_at": "2026-11-25T15:49:34-03:00"
+          }
+        ],
+        "meta": {
+          "current_page": 1,
+          "per_page": 50,
+          "total": 2,
+          "last_page": 1,
+          "from": 1,
+          "to": 2
+        }
+      },
+      "responseUrl": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    }
+  ],
+  "unexpectedWrites": [],
+  "consoleErrors": [],
+  "findings": [
+    {
+      "step": "S1",
+      "title": "o item 4 está pinado na versão 1300 (banco)",
+      "assertions": [
+        {
+          "label": "versão 1300 existe na ficha 31",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "versão 1300 está ativa",
+          "ok": true,
+          "actual": "active",
+          "expected": "active"
+        },
+        {
+          "label": "versão 1300 é a v2",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "versão 1300 opera em 100 m²",
+          "ok": true,
+          "actual": "100.0000",
+          "expected": "100.0000"
+        },
+        {
+          "label": "versão 36 está inativa",
+          "ok": true,
+          "actual": "inactive",
+          "expected": "inactive"
+        },
+        {
+          "label": "versão 36 tem data de inativação",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "existe uma única versão ativa",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "a versão ativa é a 1300",
+          "ok": true,
+          "actual": "1300",
+          "expected": "1300"
+        },
+        {
+          "label": "configuração 570 está fixada na 1300",
+          "ok": true,
+          "actual": "1300",
+          "expected": "1300"
+        },
+        {
+          "label": "configuração 570 é do item 4",
+          "ok": true,
+          "actual": "4",
+          "expected": "4"
+        },
+        {
+          "label": "configuração 570 está em rascunho",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        },
+        {
+          "label": "configuração 570 não declara medida",
+          "ok": true,
+          "actual": "NULL/NULL",
+          "expected": "NULL/NULL"
+        },
+        {
+          "label": "configuração 570 não nasceu de linha de orçamento (permanece editável)",
+          "ok": true,
+          "actual": "0",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "step": "S2",
+      "title": "Login real na aplicação",
+      "assertions": [
+        {
+          "label": "saiu de /login após autenticar",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sessão guardada no navegador",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "S3",
+      "title": "a linha 570 mostra o pino \"HML04B-ACM-407447 · v2\"",
+      "assertions": [
+        {
+          "label": "listagem de configurações carregou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a linha da configuração 570 apareceu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "coluna \"Ficha fixada\" mostra código da ficha + versão",
+          "ok": true,
+          "actual": "HML04B-ACM-407447 · v2",
+          "expected": "HML04B-ACM-407447 · v2"
+        },
+        {
+          "label": "coluna \"Situação\" mostra rascunho",
+          "ok": true,
+          "actual": "Rascunho",
+          "expected": "Rascunho"
+        },
+        {
+          "label": "coluna \"Medidas\" não declara medida (configuração sem geometria)",
+          "ok": true,
+          "actual": "Medidas não informadas",
+          "expected": "Medidas não informadas"
+        }
+      ]
+    },
+    {
+      "step": "S4",
+      "title": "Abrir o rascunho pela tela",
+      "assertions": [
+        {
+          "label": "cartão de abertura disponível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "cliente selecionado no seletor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "POST /quotes respondeu 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "rascunho #96 montado na tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "rascunho começa vazio",
+          "ok": true,
+          "actual": "0",
+          "expected": "0"
+        },
+        {
+          "label": "banco criou exatamente 1 orçamento",
+          "ok": true,
+          "actual": 18,
+          "expected": 18
+        }
+      ]
+    },
+    {
+      "step": "S5",
+      "title": "Linha 1 — item 4 pinado na v2, Q = 1.08 m²",
+      "assertions": [
+        {
+          "label": "configuração 570 oferecida",
+          "ok": true,
+          "actual": "Placa ACM 3mm sob medida (04.B)",
+          "expected": "Placa ACM 3mm sob medida (04.B)"
+        },
+        {
+          "label": "descrição traz o código do item",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "gatilho mostra o nome do item",
+          "ok": true,
+          "actual": "Placa ACM 3mm sob medida (04.B)",
+          "expected": "Placa ACM 3mm sob medida (04.B)"
+        },
+        {
+          "label": "gatilho mostra o código do item",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "política pré-selecionada na tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "gatilho da política mostra a versão",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "POST /quotes/preview respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "prévia não persiste",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "prévia calculou o custo",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "prévia renderizada na tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "quantidade da prévia",
+          "ok": true,
+          "actual": "1.0800",
+          "expected": 1.08
+        },
+        {
+          "label": "custo total da prévia = âncora da TAREFA 12",
+          "ok": true,
+          "actual": "319.9547",
+          "expected": "319.9547"
+        },
+        {
+          "label": "custo unitário da prévia = âncora da TAREFA 12",
+          "ok": true,
+          "actual": "296.254366",
+          "expected": "296.254366"
+        },
+        {
+          "label": "custo total na tela = API",
+          "ok": true,
+          "actual": "R$ 319,95",
+          "expected": "319.9547"
+        },
+        {
+          "label": "custo unitário na tela = API",
+          "ok": true,
+          "actual": "R$ 296,254366",
+          "expected": "296.254366"
+        },
+        {
+          "label": "preço total na tela = API",
+          "ok": true,
+          "actual": "R$ 399,94",
+          "expected": "399.94"
+        },
+        {
+          "label": "preço unitário na tela = API",
+          "ok": true,
+          "actual": "R$ 370,314815",
+          "expected": "370.314815"
+        },
+        {
+          "label": "markup da prévia = markup da versão de política",
+          "ok": true,
+          "actual": 25,
+          "expected": 25
+        },
+        {
+          "label": "markup na tela = API",
+          "ok": true,
+          "actual": 25,
+          "expected": 25
+        },
+        {
+          "label": "preço total = custo total × (1 + markup)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "prévia não criou snapshot de custo",
+          "ok": true,
+          "actual": 26,
+          "expected": 26
+        },
+        {
+          "label": "prévia não criou snapshot de preço",
+          "ok": true,
+          "actual": 26,
+          "expected": 26
+        },
+        {
+          "label": "prévia não criou linha",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "adicionar liberado (sem bloqueio de D-2)",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "botão de adicionar habilitado",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "POST /quotes/{id}/items respondeu 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "linha apareceu na grade",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "item gravado usa a configuração 570",
+          "ok": true,
+          "actual": 570,
+          "expected": 570
+        },
+        {
+          "label": "item gravado usa o item 4",
+          "ok": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "label": "quantidade gravada",
+          "ok": true,
+          "actual": "1.0800",
+          "expected": 1.08
+        },
+        {
+          "label": "quantidade no snapshot de custo",
+          "ok": true,
+          "actual": "1.0800",
+          "expected": 1.08
+        },
+        {
+          "label": "snapshot congelado da versão 1300",
+          "ok": true,
+          "actual": "1300",
+          "expected": "1300"
+        },
+        {
+          "label": "custo congelado = prévia",
+          "ok": true,
+          "actual": "319.9547",
+          "expected": "319.9547"
+        },
+        {
+          "label": "custo unitário congelado = prévia",
+          "ok": true,
+          "actual": "296.254366",
+          "expected": "296.254366"
+        },
+        {
+          "label": "preço congelado = prévia",
+          "ok": true,
+          "actual": "399.94",
+          "expected": "399.94"
+        },
+        {
+          "label": "preço unitário congelado = prévia",
+          "ok": true,
+          "actual": "370.314815",
+          "expected": "370.314815"
+        },
+        {
+          "label": "markup congelado = prévia",
+          "ok": true,
+          "actual": "25.0000",
+          "expected": "25.0000"
+        },
+        {
+          "label": "versão de política congelada = prévia",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "linha sem medida declarada",
+          "ok": true,
+          "actual": "NULL/NULL",
+          "expected": "NULL/NULL"
+        },
+        {
+          "label": "procedência da medida = none",
+          "ok": true,
+          "actual": "none",
+          "expected": "none"
+        },
+        {
+          "label": "área do snapshot nula",
+          "ok": true,
+          "actual": "NULL",
+          "expected": "NULL"
+        },
+        {
+          "label": "quantidade na grade",
+          "ok": true,
+          "actual": 1.08,
+          "expected": 1.08
+        },
+        {
+          "label": "medida na grade = \"Sem medida\"",
+          "ok": true,
+          "actual": "Sem medida",
+          "expected": "Sem medida"
+        },
+        {
+          "label": "custo na grade = snapshot",
+          "ok": true,
+          "actual": "R$ 319,95",
+          "expected": "319.9547"
+        },
+        {
+          "label": "preço total na grade = banco",
+          "ok": true,
+          "actual": "R$ 399,94",
+          "expected": "399.94"
+        },
+        {
+          "label": "preço unitário na grade = banco",
+          "ok": true,
+          "actual": "R$ 370,314815",
+          "expected": "370.314815"
+        },
+        {
+          "label": "contador de itens = 1",
+          "ok": true,
+          "actual": "1",
+          "expected": "1"
+        },
+        {
+          "label": "total do orçamento = preço da linha",
+          "ok": true,
+          "actual": "399.94",
+          "expected": "399.94"
+        },
+        {
+          "label": "total exibido = banco",
+          "ok": true,
+          "actual": "R$ 399,94",
+          "expected": "399.94"
+        },
+        {
+          "label": "orçamento segue em rascunho",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        }
+      ]
+    },
+    {
+      "step": "S6",
+      "title": "Linha 2 — mesmo item 4, Q = 8.4 m²",
+      "assertions": [
+        {
+          "label": "POST /quotes/preview respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "prévia renderizada na tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "quantidade da prévia",
+          "ok": true,
+          "actual": "8.4000",
+          "expected": 8.4
+        },
+        {
+          "label": "custo total da prévia = âncora da TAREFA 12",
+          "ok": true,
+          "actual": "1891.4145",
+          "expected": "1891.4145"
+        },
+        {
+          "label": "custo unitário da prévia = âncora da TAREFA 12",
+          "ok": true,
+          "actual": "225.168387",
+          "expected": "225.168387"
+        },
+        {
+          "label": "custo total na tela = API",
+          "ok": true,
+          "actual": "R$ 1.891,41",
+          "expected": "1891.4145"
+        },
+        {
+          "label": "custo unitário na tela = API",
+          "ok": true,
+          "actual": "R$ 225,168387",
+          "expected": "225.168387"
+        },
+        {
+          "label": "preço total na tela = API",
+          "ok": true,
+          "actual": "R$ 2.364,27",
+          "expected": "2364.27"
+        },
+        {
+          "label": "preço unitário na tela = API",
+          "ok": true,
+          "actual": "R$ 281,460714",
+          "expected": "281.460714"
+        },
+        {
+          "label": "a prévia reaproveitou a configuração da linha 1 (gatilho)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "prévia não criou snapshot de custo",
+          "ok": true,
+          "actual": 27,
+          "expected": 27
+        },
+        {
+          "label": "prévia não criou linha",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "POST /quotes/{id}/items respondeu 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "grade passou a ter 2 linhas",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "item gravado usa a configuração 570",
+          "ok": true,
+          "actual": 570,
+          "expected": 570
+        },
+        {
+          "label": "quantidade gravada",
+          "ok": true,
+          "actual": "8.4000",
+          "expected": 8.4
+        },
+        {
+          "label": "snapshot congelado da versão 1300",
+          "ok": true,
+          "actual": "1300",
+          "expected": "1300"
+        },
+        {
+          "label": "custo congelado = prévia",
+          "ok": true,
+          "actual": "1891.4145",
+          "expected": "1891.4145"
+        },
+        {
+          "label": "custo unitário congelado = prévia",
+          "ok": true,
+          "actual": "225.168387",
+          "expected": "225.168387"
+        },
+        {
+          "label": "preço congelado = prévia",
+          "ok": true,
+          "actual": "2364.27",
+          "expected": "2364.27"
+        },
+        {
+          "label": "preço unitário congelado = prévia",
+          "ok": true,
+          "actual": "281.460714",
+          "expected": "281.460714"
+        },
+        {
+          "label": "procedência da medida = none",
+          "ok": true,
+          "actual": "none",
+          "expected": "none"
+        },
+        {
+          "label": "quantidade na grade",
+          "ok": true,
+          "actual": 8.4,
+          "expected": 8.4
+        },
+        {
+          "label": "custo na grade = snapshot",
+          "ok": true,
+          "actual": "R$ 1.891,41",
+          "expected": "1891.4145"
+        },
+        {
+          "label": "preço unitário na grade = banco",
+          "ok": true,
+          "actual": "R$ 281,460714",
+          "expected": "281.460714"
+        },
+        {
+          "label": "contador de itens = 2",
+          "ok": true,
+          "actual": "2",
+          "expected": "2"
+        },
+        {
+          "label": "total do orçamento = soma das duas linhas",
+          "ok": true,
+          "actual": "2764.21",
+          "expected": 2764.21
+        },
+        {
+          "label": "total exibido = banco",
+          "ok": true,
+          "actual": "R$ 2.764,21",
+          "expected": "2764.21"
+        }
+      ]
+    },
+    {
+      "step": "S7",
+      "title": "Linha 3 — item 5 (config 18), 1,5 × 0,5 m, Q = 1",
+      "assertions": [
+        {
+          "label": "configuração 18 oferecida",
+          "ok": true,
+          "actual": "Letreiro luminoso em LED (04.B)",
+          "expected": "Letreiro luminoso em LED (04.B)"
+        },
+        {
+          "label": "descrição traz o código do item 5",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "referência de medida da configuração = 0,3825 m²",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "POST /quotes/preview respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "prévia renderizada na tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "quantidade da prévia",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": 1
+        },
+        {
+          "label": "custo total da prévia = âncora da TAREFA 11",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "custo total na tela = API",
+          "ok": true,
+          "actual": "R$ 456,56",
+          "expected": "456.5600"
+        },
+        {
+          "label": "preço total na tela = API",
+          "ok": true,
+          "actual": "R$ 570,70",
+          "expected": "570.70"
+        },
+        {
+          "label": "prévia não criou snapshot de custo",
+          "ok": true,
+          "actual": 28,
+          "expected": 28
+        },
+        {
+          "label": "POST /quotes/{id}/items respondeu 201",
+          "ok": true,
+          "actual": 201,
+          "expected": 201
+        },
+        {
+          "label": "grade passou a ter 3 linhas",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "item gravado usa a configuração 18",
+          "ok": true,
+          "actual": 18,
+          "expected": 18
+        },
+        {
+          "label": "item gravado usa o item 5",
+          "ok": true,
+          "actual": 5,
+          "expected": 5
+        },
+        {
+          "label": "quantidade gravada",
+          "ok": true,
+          "actual": "1.0000",
+          "expected": 1
+        },
+        {
+          "label": "largura congelada na linha",
+          "ok": true,
+          "actual": "1.5000",
+          "expected": 1.5
+        },
+        {
+          "label": "altura congelada na linha",
+          "ok": true,
+          "actual": "0.5000",
+          "expected": 0.5
+        },
+        {
+          "label": "procedência da medida = linha",
+          "ok": true,
+          "actual": "line",
+          "expected": "line"
+        },
+        {
+          "label": "área congelada no snapshot = 0,7500 m²",
+          "ok": true,
+          "actual": "0.7500",
+          "expected": 0.75
+        },
+        {
+          "label": "snapshot congelado da versão 37",
+          "ok": true,
+          "actual": "37",
+          "expected": "37"
+        },
+        {
+          "label": "custo congelado = prévia",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "preço congelado = prévia",
+          "ok": true,
+          "actual": "570.70",
+          "expected": "570.70"
+        },
+        {
+          "label": "medida na grade",
+          "ok": true,
+          "actual": "1,5 × 0,5 m",
+          "expected": "1,5 × 0,5 m"
+        },
+        {
+          "label": "área na grade = \"0,75 m²\"",
+          "ok": true,
+          "actual": "0,75 m²",
+          "expected": "0,75 m²"
+        },
+        {
+          "label": "procedência na grade = \"medida da linha\"",
+          "ok": true,
+          "actual": "medida da linha",
+          "expected": "medida da linha"
+        },
+        {
+          "label": "custo na grade = snapshot",
+          "ok": true,
+          "actual": "R$ 456,56",
+          "expected": "456.5600"
+        },
+        {
+          "label": "contador de itens = 3",
+          "ok": true,
+          "actual": "3",
+          "expected": "3"
+        },
+        {
+          "label": "total do orçamento = soma das três linhas",
+          "ok": true,
+          "actual": "3334.91",
+          "expected": 3334.91
+        },
+        {
+          "label": "total exibido = banco",
+          "ok": true,
+          "actual": "R$ 3.334,91",
+          "expected": "3334.91"
+        },
+        {
+          "label": "orçamento segue em rascunho",
+          "ok": true,
+          "actual": "draft",
+          "expected": "draft"
+        }
+      ]
+    },
+    {
+      "step": "S8",
+      "title": "As três linhas no banco (validação tripla fechada)",
+      "assertions": [
+        {
+          "label": "exatamente 3 linhas no rascunho",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "linha 1 = item 4 na versão 1300",
+          "ok": true,
+          "actual": "4/1300",
+          "expected": "4/1300"
+        },
+        {
+          "label": "linha 2 = item 4 na versão 1300",
+          "ok": true,
+          "actual": "4/1300",
+          "expected": "4/1300"
+        },
+        {
+          "label": "linha 3 = item 5 na versão 37",
+          "ok": true,
+          "actual": "5/37",
+          "expected": "5/37"
+        },
+        {
+          "label": "custo da linha 1 = âncora",
+          "ok": true,
+          "actual": "319.9547",
+          "expected": "319.9547"
+        },
+        {
+          "label": "custo da linha 2 = âncora",
+          "ok": true,
+          "actual": "1891.4145",
+          "expected": "1891.4145"
+        },
+        {
+          "label": "custo da linha 3 = âncora",
+          "ok": true,
+          "actual": "456.5600",
+          "expected": "456.5600"
+        },
+        {
+          "label": "nenhuma linha herdou medida da configuração",
+          "ok": true,
+          "actual": "none",
+          "expected": "none"
+        },
+        {
+          "label": "a linha 3 declara a própria medida",
+          "ok": true,
+          "actual": "line/1.0000",
+          "expected": "line/1.0000"
+        },
+        {
+          "label": "mesmo markup nas três linhas",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "step": "S9",
+      "title": "Descartar o rascunho",
+      "assertions": [
+        {
+          "label": "diálogo de confirmação apareceu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "PATCH /quotes/{id}/discard respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "tela refletiu o descarte",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "status no banco = discarded",
+          "ok": true,
+          "actual": "discarded",
+          "expected": "discarded"
+        },
+        {
+          "label": "status na tela = Descartado",
+          "ok": true,
+          "actual": "Descartado",
+          "expected": "Descartado"
+        },
+        {
+          "label": "as 3 linhas continuam no banco após o descarte",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "os 3 snapshots de custo continuam no banco",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "os 3 snapshots de preço continuam no banco",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "o rascunho tinha 3 linhas antes do descarte",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        }
+      ]
+    },
+    {
+      "step": "S10",
+      "title": "Higiene: nada fora do produto, nada além das três linhas",
+      "assertions": [
+        {
+          "label": "nenhuma escrita inesperada",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhuma chamada de API com erro",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "exatamente 3 inclusões de linha",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "label": "prévia executada em todas as linhas",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "1 orçamento criado na rodada",
+          "ok": true,
+          "actual": 18,
+          "expected": 18
+        },
+        {
+          "label": "3 snapshots de custo criados",
+          "ok": true,
+          "actual": 29,
+          "expected": 29
+        },
+        {
+          "label": "3 snapshots de preço criados",
+          "ok": true,
+          "actual": 29,
+          "expected": 29
+        },
+        {
+          "label": "3 linhas de item criadas",
+          "ok": true,
+          "actual": 24,
+          "expected": 24
+        },
+        {
+          "label": "nenhuma configuração criada ou alterada",
+          "ok": true,
+          "actual": 15,
+          "expected": 15
+        },
+        {
+          "label": "nenhuma versão criada",
+          "ok": true,
+          "actual": 14,
+          "expected": 14
+        },
+        {
+          "label": "nenhuma regra de custo criada",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "a versão 36 continua inativa",
+          "ok": true,
+          "actual": "0",
+          "expected": "0"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "steps": 10,
+    "assertions": 166,
+    "passed": 166,
+    "failed": 0
+  }
+}
