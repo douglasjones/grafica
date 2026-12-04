@@ -1,0 +1,34 @@
+
+[F1] login real na aplicação — 2/2 OK
+
+[F2] formulário do item: medida no lugar e quantidade sem produto — 7/7 OK
+
+[F2b] régua da rodada lida da API — 7/7 OK
+
+[F3] seletor de Produto: opção = produto + medida + #id — 8/8 OK
+
+[F4] Letreiro escolhido — 8 configuração(ões) no produto — 6/6 OK
+
+[F5] captura 1 — Letreiro com o seletor aberto e a quantidade à vista — 8/8 OK
+
+[F6] captura 2 — Placa ACM 3mm sob medida (04.B) (1 configuração(ões)) — 8/8 OK
+
+[F7] captura 3 — Cartao de visita 4/4 - impressao digital (04.B) (6 configuração(ões)) — 8/8 OK
+
+[F8] higiene da rodada de leitura — 4/4 OK
+
+=========== TAREFA 16 — seletor de produto legível + quantidade por unidade ===========
+F1 2/2 — login real na aplicação
+F2 7/7 — formulário do item: medida no lugar e quantidade sem produto
+F2b 7/7 — régua da rodada lida da API
+F3 8/8 — seletor de Produto: opção = produto + medida + #id
+F4 6/6 — Letreiro escolhido — 8 configuração(ões) no produto
+F5 8/8 — captura 1 — Letreiro com o seletor aberto e a quantidade à vista
+F6 8/8 — captura 2 — Placa ACM 3mm sob medida (04.B) (1 configuração(ões))
+F7 8/8 — captura 3 — Cartao de visita 4/4 - impressao digital (04.B) (6 configuração(ões))
+F8 4/4 — higiene da rodada de leitura
+cliques: 8 | chamadas de API: 17 | escritas inesperadas: 0
+TOTAL 58/58 asserções — allOk=true
+evidência: /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/docs/reports/evidence/TAREFA-16/t16-formulario.json
+=======================================================================================
+run_exit=0

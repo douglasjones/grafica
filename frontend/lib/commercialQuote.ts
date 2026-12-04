@@ -1019,6 +1019,121 @@ export const QUOTE_PRODUCT_CREATE_LABEL = 'Cadastrar produto'
 
 export const QUOTE_PRODUCT_CREATE_PATH = '/configuracoes-comerciais/nova'
 
+/* ── Opções legíveis do seletor de produto (TAREFA 16) ─────────────────────── */
+
+/**
+ * O seletor mostrava código interno e situação do cadastro
+ * (`HML04B-LUM · Rascunho`), o que não ajuda o operador a escolher. A opção passou
+ * a mostrar a **medida cadastrada** e o **identificador** da configuração: duas
+ * configurações do mesmo produto só diferem pela medida real, e o `#id` é o que
+ * permite citar a escolha numa conversa sem repetir o nome do produto.
+ */
+export const QUOTE_PRODUCT_MEASURE_ABSENT = 'sem medida cadastrada'
+
+/** Separador entre a medida e o identificador da configuração. */
+export const QUOTE_PRODUCT_OPTION_SEPARATOR = ' · '
+
+/** Origem mínima de uma opção: a configuração comercial publicada pela API. */
+export interface QuoteProductOptionSource {
+  id: number
+  width_m: string | null
+  height_m: string | null
+  created_at: string | null
+  catalog_item: { name: string } | null
+}
+
+/** Uma opção do seletor: rótulo = produto, metadado = medida + `#id`. */
+export interface QuoteProductOption {
+  value: number
+  label: string
+  description: string
+}
+
+/** Medida só existe quando o par largura × altura está publicado e é positivo. */
+const hasPublishedMeasure = (value: string | null): boolean =>
+  value !== null && value !== '' && Number(value) > 0
+
+/** Medida da configuração em metros (`0,85 × 0,45 m`) ou o texto de ausência. */
+export const quoteProductMeasureText = (configuration: QuoteProductOptionSource): string => {
+  if (!hasPublishedMeasure(configuration.width_m) || !hasPublishedMeasure(configuration.height_m)) {
+    return QUOTE_PRODUCT_MEASURE_ABSENT
+  }
+
+  const width = formatQuoteMeasure(configuration.width_m)
+  const height = formatQuoteMeasure(configuration.height_m)
+
+  return `${width} × ${height} m`
+}
+
+/** Metadado da opção: `0,85 × 0,45 m · #16`. */
+export const quoteProductOptionDescription = (configuration: QuoteProductOptionSource): string =>
+  `${quoteProductMeasureText(configuration)}${QUOTE_PRODUCT_OPTION_SEPARATOR}#${configuration.id}`
+
+/**
+ * Desempate por data de criação: entra **só** quando dois produtos ficam com
+ * rótulo *e* metadado idênticos. Como o metadado carrega o `#id`, o caso é
+ * impossível no cadastro atual; a guarda existe para o texto nunca ficar ambíguo
+ * se o formato do metadado mudar.
+ */
+export const appendCreationDateOnCollision = (
+  options: QuoteProductOption[],
+  createdAtById: Map<number, string | null>,
+): QuoteProductOption[] => {
+  const keyOf = (option: QuoteProductOption): string => `${option.label}|${option.description}`
+  const counts = new Map<string, number>()
+
+  options.forEach((option) => {
+    const key = keyOf(option)
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  })
+
+  return options.map((option) => {
+    if ((counts.get(keyOf(option)) ?? 0) < 2) return option
+
+    const createdAt = formatQuoteDate(createdAtById.get(option.value) ?? null)
+
+    return { ...option, description: `${option.description} · criado em ${createdAt}` }
+  })
+}
+
+/**
+ * Opções do seletor de produto: nome do produto no rótulo, medida + `#id` no
+ * metadado, ordenadas por nome (sem diferenciar caixa nem acento) e, no empate,
+ * pelo id — a data de criação fica como último critério.
+ *
+ * Configuração sem item de catálogo não vira opção: não há produto a nomear (o
+ * formulário já barra esse caso com `QUOTE_PRODUCT_CATALOG_MISSING`).
+ */
+export const quoteProductOptions = (
+  configurations: QuoteProductOptionSource[],
+): QuoteProductOption[] => {
+  const options = configurations.flatMap((configuration): QuoteProductOption[] => {
+    const name = configuration.catalog_item?.name ?? null
+
+    if (name === null || name.trim() === '') return []
+
+    return [
+      {
+        value: configuration.id,
+        label: name,
+        description: quoteProductOptionDescription(configuration),
+      },
+    ]
+  })
+
+  const sorted = [...options].sort((left, right) => {
+    const byName = left.label.localeCompare(right.label, 'pt-BR', { sensitivity: 'base' })
+
+    return byName !== 0 ? byName : left.value - right.value
+  })
+
+  const createdAtById = new Map(
+    configurations.map((configuration) => [configuration.id, configuration.created_at] as const),
+  )
+
+  return appendCreationDateOnCollision(sorted, createdAtById)
+}
+
 export const QUOTE_ITEM_POLICY_LABEL = 'Tabela de preço'
 
 export const QUOTE_ITEM_POLICY_PLACEHOLDER = 'Selecione a tabela'
@@ -1078,6 +1193,44 @@ export const quoteQuantityFieldLabel = (unit: string | null | undefined): string
   if (unit === 'thousand') return 'Quantidade (milheiros)'
 
   return QUOTE_ITEM_QUANTITY_LABEL
+}
+
+/**
+ * Dica da quantidade na unidade do produto (TAREFA 16).
+ *
+ * O rótulo já nomeia a unidade; a dica existe para o operador não converter nada
+ * de cabeça — ela mostra, em linguagem simples, **o número que se digita** num
+ * exemplo do dia a dia. Nada é convertido na tela: só se nomeia a unidade que o
+ * servidor publica (`CatalogItem::UNITS`).
+ */
+export const QUOTE_ITEM_QUANTITY_HINT_SQUARE_METER =
+  'Digite a área total em m², com até 4 casas decimais (uma placa de 1,08 m² → 1,08).'
+
+export const QUOTE_ITEM_QUANTITY_HINT_LINEAR_METER =
+  'Digite o comprimento em metros, com até 4 casas decimais (uma faixa de 2,5 m → 2,5).'
+
+export const QUOTE_ITEM_QUANTITY_HINT_THOUSAND =
+  'Digite a quantidade em milheiros, com até 4 casas decimais (dois milheiros → 2).'
+
+export const QUOTE_ITEM_QUANTITY_HINT_UNIT =
+  'Digite a quantidade de unidades, com até 4 casas decimais (três placas → 3).'
+
+export const QUOTE_ITEM_QUANTITY_HINT_SERVICE =
+  'Digite a quantidade de serviços, com até 4 casas decimais (um serviço executado → 1).'
+
+/**
+ * Dica do campo de quantidade: a mesma unidade do rótulo, agora com exemplo.
+ * Unidade desconhecida (ou nenhum produto escolhido) cai na dica genérica — a
+ * tela não inventa unidade que o servidor não publica.
+ */
+export const quoteQuantityHint = (unit: string | null | undefined): string => {
+  if (unit === 'square_meter') return QUOTE_ITEM_QUANTITY_HINT_SQUARE_METER
+  if (unit === 'linear_meter') return QUOTE_ITEM_QUANTITY_HINT_LINEAR_METER
+  if (unit === 'thousand') return QUOTE_ITEM_QUANTITY_HINT_THOUSAND
+  if (unit === 'unit') return QUOTE_ITEM_QUANTITY_HINT_UNIT
+  if (unit === 'service') return QUOTE_ITEM_QUANTITY_HINT_SERVICE
+
+  return QUOTE_ITEM_QUANTITY_HINT
 }
 
 /* ── Medida da linha (Task 5 / Pacote 1A) ──────────────────────────────────── */

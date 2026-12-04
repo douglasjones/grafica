@@ -1,0 +1,35 @@
+Banco antes da rodada: {"baseline":{"quotes":26,"items":36,"costSnapshots":41,"priceSnapshots":41,"configurations":15},"config4":["570","4","HML04B-ACM","Placa ACM 3mm sob medida (04.B)","draft","1300","NULL","NULL"],"config5":["18","5","HML04B-LUM","Letreiro luminoso em LED (04.B)","draft","37","0.8500","0.4500"],"customerName":"Douglas Jones Lopes"}
+
+[S1] Login real na aplicação — 2/2 OK
+
+[S2] lista primeiro: grid + ação única "Novo orçamento" — 9/9 OK
+
+[S3] "Novo orçamento" abre o formulário sem gravar no servidor — 6/6 OK
+
+[S4] cliente escolhido no editor — 3/3 OK
+
+[S5] linha 1 — Placa ACM 3mm sob medida (04.B) · Q = 1.08 — 9/9 OK
+
+[S6] linha 2 — Letreiro luminoso em LED (04.B) · 1,5 × 0,5 m — 18/18 OK
+
+[S7] total da tela é o total da API (nenhum recálculo) — 5/5 OK
+
+[S8] voltar para a lista não grava e a linha aparece — 5/5 OK
+
+[S9] reabrir pela linha devolve o mesmo orçamento com as duas linhas — 7/7 OK
+
+[S10] descarte exige confirmação e encerra o orçamento — 10/10 OK
+
+[S11] higiene da rodada: banco e rede — 16/16 OK
+
+================ TAREFA 15 — resumo ================
+orçamento exercitado: #105
+total na tela: R$ 970,64 | total da API: 970.64 | total reaberto: R$ 970,64
+cliques: 15 | preenchimentos: 6 | interações: 24
+asserções: 90/90
+chamadas de API: {"GET /api/v1/health":2,"POST /api/v1/auth/login":1,"GET /api/v1/me/modules":3,"GET /api/v1/auth/me":2,"GET /api/v1/customers?status=active&per_page=100":2,"GET /api/v1/commercial/configurations?exclude_archived=1&per_page=100":2,"GET /api/v1/commercial/pricing-policies":2,"GET /api/v1/commercial/quotes?per_page=50":7,"POST /api/v1/commercial/quotes/preview":3,"POST /api/v1/commercial/quotes":1,"POST /api/v1/commercial/quotes/105/items":2,"GET /api/v1/commercial/quotes/105":1,"PATCH /api/v1/commercial/quotes/105/discard":1}
+escritas inesperadas: 0 | erros de console inesperados: 0
+contadores: {"baseline":{"quotes":26,"items":36,"costSnapshots":41,"priceSnapshots":41,"configurations":15},"after":{"quotes":27,"items":38,"costSnapshots":43,"priceSnapshots":43,"configurations":15},"delta":{"quotes":1,"items":2,"costSnapshots":2,"priceSnapshots":2,"configurations":0}}
+evidência: /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/docs/reports/evidence/TAREFA-15/t15-qa.json
+====================================================
+run_exit=0

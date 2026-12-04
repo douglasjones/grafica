@@ -1,0 +1,852 @@
+{
+  "task": "TAREFA-16",
+  "run": "formulario",
+  "generatedAt": "2026-12-04T17:32:32.959Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "viewport": {
+    "width": 1600,
+    "height": 913
+  },
+  "api": {
+    "endpoint": "/api/v1/commercial/configurations?per_page=100&exclude_archived=1",
+    "status": 200,
+    "message": null,
+    "total": 15,
+    "configurations": 15,
+    "withCatalogItem": 15
+  },
+  "selector": {
+    "expectedOptions": [
+      {
+        "value": 1,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #1",
+        "unit": "thousand"
+      },
+      {
+        "value": 8,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #8",
+        "unit": "thousand"
+      },
+      {
+        "value": 9,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #9",
+        "unit": "thousand"
+      },
+      {
+        "value": 10,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #10",
+        "unit": "thousand"
+      },
+      {
+        "value": 11,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #11",
+        "unit": "thousand"
+      },
+      {
+        "value": 12,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #12",
+        "unit": "thousand"
+      },
+      {
+        "value": 6,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #6",
+        "unit": "unit"
+      },
+      {
+        "value": 7,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #7",
+        "unit": "unit"
+      },
+      {
+        "value": 13,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #13",
+        "unit": "unit"
+      },
+      {
+        "value": 14,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #14",
+        "unit": "unit"
+      },
+      {
+        "value": 15,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #15",
+        "unit": "unit"
+      },
+      {
+        "value": 16,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #16",
+        "unit": "unit"
+      },
+      {
+        "value": 17,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #17",
+        "unit": "unit"
+      },
+      {
+        "value": 18,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #18",
+        "unit": "unit"
+      },
+      {
+        "value": 570,
+        "label": "Placa ACM 3mm sob medida (04.B)",
+        "description": "sem medida cadastrada · #570",
+        "unit": "square_meter"
+      }
+    ],
+    "renderedOptions": [
+      {
+        "order": 0,
+        "id": "quote-item-product-listbox-option-1",
+        "value": 1,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #1"
+      },
+      {
+        "order": 1,
+        "id": "quote-item-product-listbox-option-8",
+        "value": 8,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #8"
+      },
+      {
+        "order": 2,
+        "id": "quote-item-product-listbox-option-9",
+        "value": 9,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #9"
+      },
+      {
+        "order": 3,
+        "id": "quote-item-product-listbox-option-10",
+        "value": 10,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #10"
+      },
+      {
+        "order": 4,
+        "id": "quote-item-product-listbox-option-11",
+        "value": 11,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #11"
+      },
+      {
+        "order": 5,
+        "id": "quote-item-product-listbox-option-12",
+        "value": 12,
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #12"
+      },
+      {
+        "order": 6,
+        "id": "quote-item-product-listbox-option-6",
+        "value": 6,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #6"
+      },
+      {
+        "order": 7,
+        "id": "quote-item-product-listbox-option-7",
+        "value": 7,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #7"
+      },
+      {
+        "order": 8,
+        "id": "quote-item-product-listbox-option-13",
+        "value": 13,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #13"
+      },
+      {
+        "order": 9,
+        "id": "quote-item-product-listbox-option-14",
+        "value": 14,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #14"
+      },
+      {
+        "order": 10,
+        "id": "quote-item-product-listbox-option-15",
+        "value": 15,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #15"
+      },
+      {
+        "order": 11,
+        "id": "quote-item-product-listbox-option-16",
+        "value": 16,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #16"
+      },
+      {
+        "order": 12,
+        "id": "quote-item-product-listbox-option-17",
+        "value": 17,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #17"
+      },
+      {
+        "order": 13,
+        "id": "quote-item-product-listbox-option-18",
+        "value": 18,
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #18"
+      },
+      {
+        "order": 14,
+        "id": "quote-item-product-listbox-option-570",
+        "value": 570,
+        "label": "Placa ACM 3mm sob medida (04.B)",
+        "description": "sem medida cadastrada · #570"
+      }
+    ],
+    "renderedOrder": [
+      1,
+      8,
+      9,
+      10,
+      11,
+      12,
+      6,
+      7,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      570
+    ],
+    "forbiddenHits": []
+  },
+  "quantity": {
+    "emptyState": {
+      "label": "Quantidade",
+      "hint": "Na unidade do produto, com até 4 casas decimais.",
+      "labelVisible": true,
+      "hintVisible": true,
+      "labelInViewport": true,
+      "hintInViewport": true,
+      "inputUncovered": true,
+      "viewportHeight": 913
+    },
+    "letreiro": {
+      "label": "Quantidade",
+      "hint": "Digite a quantidade de unidades, com até 4 casas decimais (três placas → 3).",
+      "labelVisible": true,
+      "hintVisible": true,
+      "labelInViewport": true,
+      "hintInViewport": true,
+      "inputUncovered": true,
+      "viewportHeight": 913
+    },
+    "placa": {
+      "label": "Área total (m²)",
+      "hint": "Digite a área total em m², com até 4 casas decimais (uma placa de 1,08 m² → 1,08).",
+      "labelVisible": true,
+      "hintVisible": true,
+      "labelInViewport": true,
+      "hintInViewport": true,
+      "inputUncovered": true,
+      "viewportHeight": 913
+    },
+    "cartao": {
+      "label": "Quantidade (milheiros)",
+      "hint": "Digite a quantidade em milheiros, com até 4 casas decimais (dois milheiros → 2).",
+      "labelVisible": true,
+      "hintVisible": true,
+      "labelInViewport": true,
+      "hintInViewport": true,
+      "inputUncovered": true,
+      "viewportHeight": 913
+    }
+  },
+  "prints": [
+    {
+      "file": "t16-01-letreiro-seletor-aberto.png",
+      "moment": "seletor aberto com as opções do letreiro",
+      "quantity": {
+        "label": "Quantidade",
+        "hint": "Digite a quantidade de unidades, com até 4 casas decimais (três placas → 3).",
+        "labelVisible": true,
+        "hintVisible": true,
+        "labelInViewport": true,
+        "hintInViewport": true,
+        "inputUncovered": true,
+        "viewportHeight": 913
+      }
+    },
+    {
+      "file": "t16-02-placa-acm.png",
+      "moment": "Placa ACM 3mm sob medida (04.B)",
+      "quantity": {
+        "label": "Área total (m²)",
+        "hint": "Digite a área total em m², com até 4 casas decimais (uma placa de 1,08 m² → 1,08).",
+        "labelVisible": true,
+        "hintVisible": true,
+        "labelInViewport": true,
+        "hintInViewport": true,
+        "inputUncovered": true,
+        "viewportHeight": 913
+      }
+    },
+    {
+      "file": "t16-03-cartao-visita.png",
+      "moment": "Cartao de visita 4/4 - impressao digital (04.B)",
+      "quantity": {
+        "label": "Quantidade (milheiros)",
+        "hint": "Digite a quantidade em milheiros, com até 4 casas decimais (dois milheiros → 2).",
+        "labelVisible": true,
+        "hintVisible": true,
+        "labelInViewport": true,
+        "hintInViewport": true,
+        "inputUncovered": true,
+        "viewportHeight": 913
+      }
+    }
+  ],
+  "menus": {
+    "letreiro": {
+      "open": true,
+      "options": 8,
+      "measureTop": 511,
+      "quantityLabelTop": 395,
+      "quantityLabelLeft": 959,
+      "viewportHeight": 913
+    }
+  },
+  "counters": {
+    "baseline": {
+      "quotes": 26,
+      "items": 36,
+      "costSnapshots": 41,
+      "priceSnapshots": 41,
+      "configurations": 15
+    },
+    "after": {
+      "quotes": 26,
+      "items": 36,
+      "costSnapshots": 41,
+      "priceSnapshots": 41,
+      "configurations": 15
+    }
+  },
+  "interactions": {
+    "clicks": 8
+  },
+  "apiCalls": [
+    {
+      "step": "F1",
+      "method": "GET",
+      "url": "/api/v1/health"
+    },
+    {
+      "step": "F1",
+      "method": "GET",
+      "url": "/api/v1/health"
+    },
+    {
+      "step": "F1",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "F1",
+      "method": "GET",
+      "url": "/api/v1/me/modules"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/auth/me"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/auth/me"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/me/modules"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/me/modules"
+    },
+    {
+      "step": "F2b",
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?per_page=100&exclude_archived=1"
+    }
+  ],
+  "consoleErrors": [],
+  "unexpectedWrites": [],
+  "findings": [
+    {
+      "step": "F1",
+      "title": "login real na aplicação",
+      "assertions": [
+        {
+          "label": "saiu de /login após autenticar",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sessão guardada no navegador",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F2",
+      "title": "formulário do item: medida no lugar e quantidade sem produto",
+      "assertions": [
+        {
+          "label": "o formulário do item abriu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de medidas segue dentro do formulário (TAREFA 15)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco se chama \"Medidas (opcional)\"",
+          "ok": true,
+          "actual": "Medidas (opcional)",
+          "expected": "Medidas (opcional)"
+        },
+        {
+          "label": "os detalhes continuam fechados por padrão",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a etiqueta da quantidade está na tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sem produto a etiqueta é a genérica",
+          "ok": true,
+          "actual": "Quantidade",
+          "expected": "Quantidade"
+        },
+        {
+          "label": "sem produto a dica é a genérica",
+          "ok": true,
+          "actual": "Na unidade do produto, com até 4 casas decimais.",
+          "expected": "Na unidade do produto, com até 4 casas decimais."
+        }
+      ]
+    },
+    {
+      "step": "F2b",
+      "title": "régua da rodada lida da API",
+      "assertions": [
+        {
+          "label": "a API respondeu 200",
+          "ok": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "label": "a API publicou configurações",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "toda configuração publicada tem produto no catálogo",
+          "ok": true,
+          "actual": 15,
+          "expected": 15
+        },
+        {
+          "label": "a página cobre o total publicado (nada truncado)",
+          "ok": true,
+          "actual": 15,
+          "expected": 15
+        },
+        {
+          "label": "alguma configuração publica medida (largura × altura)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "alguma configuração não publica medida",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "as unidades publicadas cabem no vocabulário da etiqueta",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F3",
+      "title": "seletor de Produto: opção = produto + medida + #id",
+      "assertions": [
+        {
+          "label": "a lista traz uma opção por configuração publicada",
+          "ok": true,
+          "actual": 15,
+          "expected": 15
+        },
+        {
+          "label": "os rótulos são os nomes do catálogo, na ordem da tela",
+          "ok": true,
+          "actual": "[\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Placa ACM 3mm sob medida (04.B)\"]",
+          "expected": "[\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Cartao de visita 4/4 - impressao digital (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Letreiro luminoso em LED (04.B)\",\"Placa ACM 3mm sob medida (04.B)\"]"
+        },
+        {
+          "label": "os metadados são medida + #id, na ordem da tela",
+          "ok": true,
+          "actual": "[\"sem medida cadastrada · #1\",\"sem medida cadastrada · #8\",\"sem medida cadastrada · #9\",\"sem medida cadastrada · #10\",\"sem medida cadastrada · #11\",\"sem medida cadastrada · #12\",\"0,9 × 0,5 m · #6\",\"0,9 × 0,5 m · #7\",\"0,9 × 0,5 m · #13\",\"0,9 × 0,5 m · #14\",\"0,9 × 0,5 m · #15\",\"0,85 × 0,45 m · #16\",\"0,85 × 0,45 m · #17\",\"0,85 × 0,45 m · #18\",\"sem medida cadastrada · #570\"]",
+          "expected": "[\"sem medida cadastrada · #1\",\"sem medida cadastrada · #8\",\"sem medida cadastrada · #9\",\"sem medida cadastrada · #10\",\"sem medida cadastrada · #11\",\"sem medida cadastrada · #12\",\"0,9 × 0,5 m · #6\",\"0,9 × 0,5 m · #7\",\"0,9 × 0,5 m · #13\",\"0,9 × 0,5 m · #14\",\"0,9 × 0,5 m · #15\",\"0,85 × 0,45 m · #16\",\"0,85 × 0,45 m · #17\",\"0,85 × 0,45 m · #18\",\"sem medida cadastrada · #570\"]"
+        },
+        {
+          "label": "os valores são os ids das configurações",
+          "ok": true,
+          "actual": "[1,8,9,10,11,12,6,7,13,14,15,16,17,18,570]",
+          "expected": "[1,8,9,10,11,12,6,7,13,14,15,16,17,18,570]"
+        },
+        {
+          "label": "nenhum rótulo/metadado carrega código interno ou situação",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhuma opção depende da data de criação para se distinguir",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "toda descrição é única (duas configurações do mesmo produto se distinguem)",
+          "ok": true,
+          "actual": 15,
+          "expected": 15
+        },
+        {
+          "label": "com o menu aberto a quantidade segue legível e descoberta",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F4",
+      "title": "Letreiro escolhido — 8 configuração(ões) no produto",
+      "assertions": [
+        {
+          "label": "o gatilho mostra o nome do produto",
+          "ok": true,
+          "actual": "Letreiro luminoso em LED (04.B)",
+          "expected": "Letreiro luminoso em LED (04.B)"
+        },
+        {
+          "label": "o gatilho mostra a medida + #id da configuração",
+          "ok": true,
+          "actual": "0,9 × 0,5 m · #6",
+          "expected": "0,9 × 0,5 m · #6"
+        },
+        {
+          "label": "a etiqueta da quantidade nomeia a unidade do letreiro",
+          "ok": true,
+          "actual": "Quantidade",
+          "expected": "Quantidade"
+        },
+        {
+          "label": "a dica da quantidade segue na tela",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a dica nomeia a unidade publicada pela API",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a dica começa por \"Digite\" e declara a escala de 4 casas",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F5",
+      "title": "captura 1 — Letreiro com o seletor aberto e a quantidade à vista",
+      "assertions": [
+        {
+          "label": "o menu do seletor está aberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a busca pelo produto devolve só as configurações dele",
+          "ok": true,
+          "actual": 8,
+          "expected": 8
+        },
+        {
+          "label": "o menu renderiza as mesmas opções",
+          "ok": true,
+          "actual": 8,
+          "expected": 8
+        },
+        {
+          "label": "cada opção do menu traz medida + #id (nenhuma repetida)",
+          "ok": true,
+          "actual": "[\"0,9 × 0,5 m · #6\",\"0,9 × 0,5 m · #7\",\"0,9 × 0,5 m · #13\",\"0,9 × 0,5 m · #14\",\"0,9 × 0,5 m · #15\",\"0,85 × 0,45 m · #16\",\"0,85 × 0,45 m · #17\",\"0,85 × 0,45 m · #18\"]",
+          "expected": "[\"0,9 × 0,5 m · #6\",\"0,9 × 0,5 m · #7\",\"0,9 × 0,5 m · #13\",\"0,9 × 0,5 m · #14\",\"0,9 × 0,5 m · #15\",\"0,85 × 0,45 m · #16\",\"0,85 × 0,45 m · #17\",\"0,85 × 0,45 m · #18\"]"
+        },
+        {
+          "label": "nenhuma opção do menu mostra código interno ou situação",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "a etiqueta da quantidade está na tela com o menu aberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o menu aberto não cobre o campo de quantidade",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de medidas segue dentro da tela com o menu aberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F6",
+      "title": "captura 2 — Placa ACM 3mm sob medida (04.B) (1 configuração(ões))",
+      "assertions": [
+        {
+          "label": "o gatilho mostra o nome do produto",
+          "ok": true,
+          "actual": "Placa ACM 3mm sob medida (04.B)",
+          "expected": "Placa ACM 3mm sob medida (04.B)"
+        },
+        {
+          "label": "o gatilho mostra a medida + #id da configuração",
+          "ok": true,
+          "actual": "sem medida cadastrada · #570",
+          "expected": "sem medida cadastrada · #570"
+        },
+        {
+          "label": "a etiqueta da quantidade nomeia a unidade (\"Área total (m²)\")",
+          "ok": true,
+          "actual": "Área total (m²)",
+          "expected": "Área total (m²)"
+        },
+        {
+          "label": "a dica da quantidade está visível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a dica nomeia a unidade publicada pela API",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a etiqueta e a dica cabem na captura",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o campo de quantidade está descoberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "as configurações deste produto se distinguem pelo metadado",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "step": "F7",
+      "title": "captura 3 — Cartao de visita 4/4 - impressao digital (04.B) (6 configuração(ões))",
+      "assertions": [
+        {
+          "label": "o gatilho mostra o nome do produto",
+          "ok": true,
+          "actual": "Cartao de visita 4/4 - impressao digital (04.B)",
+          "expected": "Cartao de visita 4/4 - impressao digital (04.B)"
+        },
+        {
+          "label": "o gatilho mostra a medida + #id da configuração",
+          "ok": true,
+          "actual": "sem medida cadastrada · #1",
+          "expected": "sem medida cadastrada · #1"
+        },
+        {
+          "label": "a etiqueta da quantidade nomeia a unidade (\"Quantidade (milheiros)\")",
+          "ok": true,
+          "actual": "Quantidade (milheiros)",
+          "expected": "Quantidade (milheiros)"
+        },
+        {
+          "label": "a dica da quantidade está visível",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a dica nomeia a unidade publicada pela API",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a etiqueta e a dica cabem na captura",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o campo de quantidade está descoberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "as configurações deste produto se distinguem pelo metadado",
+          "ok": true,
+          "actual": 6,
+          "expected": 6
+        }
+      ]
+    },
+    {
+      "step": "F8",
+      "title": "higiene da rodada de leitura",
+      "assertions": [
+        {
+          "label": "nenhuma escrita de negócio (só o login)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum erro de console inesperado",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "contadores do banco inalterados",
+          "ok": true,
+          "actual": "{\"quotes\":26,\"items\":36,\"costSnapshots\":41,\"priceSnapshots\":41,\"configurations\":15}",
+          "expected": "{\"quotes\":26,\"items\":36,\"costSnapshots\":41,\"priceSnapshots\":41,\"configurations\":15}"
+        },
+        {
+          "label": "nenhum orçamento foi criado",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "steps": 9,
+    "assertions": 58,
+    "passed": 58,
+    "failed": 0,
+    "allOk": true
+  }
+}

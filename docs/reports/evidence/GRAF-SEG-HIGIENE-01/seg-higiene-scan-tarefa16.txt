@@ -1,0 +1,5 @@
+# Varredura do conteudo exato do commit da TAREFA 16
+# revisao = git commit-tree da arvore em stage (commit solto, igual ao commit sem este arquivo)
+revisao=dce4161b5bb0578d751d12f68c156178e6e25365
+arquivos_versionados=2350 varridos=1806 binarios_ignorados=0 grandes_ignorados=0
+arquivos_com_achado=0 achados=0

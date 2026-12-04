@@ -1,0 +1,25 @@
+
+[F1] login real na aplicação — 2/2 OK
+
+[F2] medidas no formulário, sem abrir "Ver detalhes" — 13/13 OK
+
+[F3] seletor de Produto aberto com as 8 configurações do letreiro — 8/8 OK
+
+[F4] placa (1) e cartão (6): quantas opções se repetem na tela — 8/8 OK
+
+[F5] "Ver detalhes" tem só a tabela de preço; a medida segue no formulário — 8/8 OK
+
+[F6] higiene da rodada de layout — 4/4 OK
+
+=========== TAREFA 15 — medidas no formulário + seletor de produto ===========
+F1 2/2 — login real na aplicação
+F2 13/13 — medidas no formulário, sem abrir "Ver detalhes"
+F3 8/8 — seletor de Produto aberto com as 8 configurações do letreiro
+F4 8/8 — placa (1) e cartão (6): quantas opções se repetem na tela
+F5 8/8 — "Ver detalhes" tem só a tabela de preço; a medida segue no formulário
+F6 4/4 — higiene da rodada de layout
+cliques: 4 | chamadas de API: 16 | escritas inesperadas: 0
+TOTAL 43/43 asserções — allOk=true
+evidência: /Volumes/MACWORK/gpros-workspace/02-products/gpros-grafica/docs/reports/evidence/TAREFA-15/t15-formulario.json
+=============================================================================
+run_exit=0

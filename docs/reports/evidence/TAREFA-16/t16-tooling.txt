@@ -1,0 +1,37 @@
+### npm run test:commercial-quote
+  ---
+  duration_ms: 0.200583
+  type: 'test'
+  ...
+1..92
+# tests 92
+# suites 0
+# pass 92
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 213.7805
+test_exit=0
+
+### npx tsc --noEmit
+tsc_exit=0
+
+### npm run build (exit)
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+build_exit=0
+
+### node --test tests/commercialQuoteProductOption.test.mjs
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.134042

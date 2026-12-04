@@ -479,13 +479,28 @@ const menuGeometry = await evaluate(`(() => {
 })()`)
 
 const uniqueOf = (list, key) => new Set(list.map((option) => option[key])).size
+/* Contrato do T16: cada opção se identifica por `medida · #id`, logo o metadado
+ * deixa de ser constante dentro do grupo e passa a ser único por configuração.
+ * O `id` lido aqui é o do elemento (`…listbox-option-<valor>`), então o valor da
+ * configuração sai do sufixo numérico do próprio id. */
+const optionValueOf = (option) => {
+  const match = /option-(\d+)$/.exec(String(option.id ?? ''))
+  return match === null ? null : Number(match[1])
+}
+const everyDescriptionHasOwnId = (list) =>
+  list.length > 0
+  && list.every((option) => {
+    const value = optionValueOf(option)
+    return value !== null && (option.description ?? '').endsWith(`· #${value}`)
+  })
 
 record('F3', 'seletor de Produto aberto com as 8 configurações do letreiro', [
   okTrue('o menu do seletor está aberto', menuGeometry !== null && menuGeometry.open),
   ok('a busca "Letreiro" devolveu 8 configurações', letreiroOptions.length, 8),
   ok('o menu renderiza 8 opções', menuGeometry?.options, 8),
   ok('as 8 opções têm o mesmo rótulo na tela', uniqueOf(letreiroOptions, 'label'), 1),
-  ok('as 8 opções têm o mesmo metadado na tela', uniqueOf(letreiroOptions, 'description'), 1),
+  ok('cada opção traz a própria medida + #id (T16)', everyDescriptionHasOwnId(letreiroOptions), true),
+  ok('as 8 descrições são distintas entre si', uniqueOf(letreiroOptions, 'description'), 8),
   ok('as opções são distinguíveis pelo valor do seletor', uniqueOf(letreiroOptions, 'id'), 8),
   okTrue(
     'o bloco de medidas segue dentro da tela com o menu aberto',
@@ -544,8 +559,15 @@ record('F4', 'placa (1) e cartão (6): quantas opções se repetem na tela', [
   ok('a busca "Placa" devolveu 1 configuração', placaOptions.length, 1),
   ok('a busca "Cartao" devolveu 6 configurações', cartaoOptions.length, 6),
   ok('o cartão tem 6 opções com o mesmo rótulo', uniqueOf(cartaoOptions, 'label'), 1),
-  ok('o cartão tem 6 opções com o mesmo metadado', uniqueOf(cartaoOptions, 'description'), 1),
+  ok('as 6 opções do cartão trazem a própria identificação (T16)', everyDescriptionHasOwnId(cartaoOptions), true),
+  ok('as 6 descrições do cartão são distintas entre si', uniqueOf(cartaoOptions, 'description'), 6),
+  ok(
+    'o cartão não tem medida cadastrada e diz isso na opção',
+    cartaoOptions.every((option) => (option.description ?? '').startsWith('sem medida cadastrada')),
+    true,
+  ),
   ok('a placa tem 1 configuração (sem repetição)', uniqueOf(placaOptions, 'label'), 1),
+  ok('a placa traz a própria identificação (T16)', everyDescriptionHasOwnId(placaOptions), true),
 ])
 
 /* ------------------------------------------------------------------------- */

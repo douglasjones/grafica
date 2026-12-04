@@ -1,7 +1,7 @@
 {
   "task": "TAREFA-15",
   "run": "formulario",
-  "generatedAt": "2026-12-04T13:44:48.807Z",
+  "generatedAt": "2026-12-04T17:39:02.366Z",
   "baseUrl": "http://127.0.0.1:8090",
   "viewport": {
     "width": 1600,
@@ -45,83 +45,83 @@
   "optionTexts": {
     "letreiro": [
       {
-        "id": "quote-item-product-listbox-option-18",
+        "id": "quote-item-product-listbox-option-6",
         "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-17",
-        "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-16",
-        "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-15",
-        "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-14",
-        "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-13",
-        "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
+        "description": "0,9 × 0,5 m · #6"
       },
       {
         "id": "quote-item-product-listbox-option-7",
         "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
+        "description": "0,9 × 0,5 m · #7"
       },
       {
-        "id": "quote-item-product-listbox-option-6",
+        "id": "quote-item-product-listbox-option-13",
         "label": "Letreiro luminoso em LED (04.B)",
-        "description": "HML04B-LUM · Rascunho"
+        "description": "0,9 × 0,5 m · #13"
+      },
+      {
+        "id": "quote-item-product-listbox-option-14",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #14"
+      },
+      {
+        "id": "quote-item-product-listbox-option-15",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,9 × 0,5 m · #15"
+      },
+      {
+        "id": "quote-item-product-listbox-option-16",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #16"
+      },
+      {
+        "id": "quote-item-product-listbox-option-17",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #17"
+      },
+      {
+        "id": "quote-item-product-listbox-option-18",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "0,85 × 0,45 m · #18"
       }
     ],
     "placa": [
       {
         "id": "quote-item-product-listbox-option-570",
         "label": "Placa ACM 3mm sob medida (04.B)",
-        "description": "HML04B-ACM · Rascunho"
+        "description": "sem medida cadastrada · #570"
       }
     ],
     "cartao": [
       {
-        "id": "quote-item-product-listbox-option-12",
+        "id": "quote-item-product-listbox-option-1",
         "label": "Cartao de visita 4/4 - impressao digital (04.B)",
-        "description": "HML04B-DIG · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-11",
-        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
-        "description": "HML04B-DIG · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-10",
-        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
-        "description": "HML04B-DIG · Rascunho"
-      },
-      {
-        "id": "quote-item-product-listbox-option-9",
-        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
-        "description": "HML04B-DIG · Rascunho"
+        "description": "sem medida cadastrada · #1"
       },
       {
         "id": "quote-item-product-listbox-option-8",
         "label": "Cartao de visita 4/4 - impressao digital (04.B)",
-        "description": "HML04B-DIG · Rascunho"
+        "description": "sem medida cadastrada · #8"
       },
       {
-        "id": "quote-item-product-listbox-option-1",
+        "id": "quote-item-product-listbox-option-9",
         "label": "Cartao de visita 4/4 - impressao digital (04.B)",
-        "description": "HML04B-DIG · Rascunho"
+        "description": "sem medida cadastrada · #9"
+      },
+      {
+        "id": "quote-item-product-listbox-option-10",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #10"
+      },
+      {
+        "id": "quote-item-product-listbox-option-11",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #11"
+      },
+      {
+        "id": "quote-item-product-listbox-option-12",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "sem medida cadastrada · #12"
       }
     ]
   },
@@ -129,41 +129,41 @@
     {
       "term": "Letreiro",
       "label": "Letreiro luminoso em LED (04.B)",
-      "description": "HML04B-LUM · Rascunho",
+      "description": "0,9 × 0,5 m · #6",
       "count": 8,
       "uniqueLabels": 1,
-      "uniqueDescriptions": 1,
+      "uniqueDescriptions": 8,
       "ids": [
-        "quote-item-product-listbox-option-18",
-        "quote-item-product-listbox-option-17",
-        "quote-item-product-listbox-option-16",
-        "quote-item-product-listbox-option-15",
-        "quote-item-product-listbox-option-14",
-        "quote-item-product-listbox-option-13",
+        "quote-item-product-listbox-option-6",
         "quote-item-product-listbox-option-7",
-        "quote-item-product-listbox-option-6"
+        "quote-item-product-listbox-option-13",
+        "quote-item-product-listbox-option-14",
+        "quote-item-product-listbox-option-15",
+        "quote-item-product-listbox-option-16",
+        "quote-item-product-listbox-option-17",
+        "quote-item-product-listbox-option-18"
       ]
     },
     {
       "term": "Cartao",
       "label": "Cartao de visita 4/4 - impressao digital (04.B)",
-      "description": "HML04B-DIG · Rascunho",
+      "description": "sem medida cadastrada · #1",
       "count": 6,
       "uniqueLabels": 1,
-      "uniqueDescriptions": 1,
+      "uniqueDescriptions": 6,
       "ids": [
-        "quote-item-product-listbox-option-12",
-        "quote-item-product-listbox-option-11",
-        "quote-item-product-listbox-option-10",
-        "quote-item-product-listbox-option-9",
+        "quote-item-product-listbox-option-1",
         "quote-item-product-listbox-option-8",
-        "quote-item-product-listbox-option-1"
+        "quote-item-product-listbox-option-9",
+        "quote-item-product-listbox-option-10",
+        "quote-item-product-listbox-option-11",
+        "quote-item-product-listbox-option-12"
       ]
     },
     {
       "term": "Placa",
       "label": "Placa ACM 3mm sob medida (04.B)",
-      "description": "HML04B-ACM · Rascunho",
+      "description": "sem medida cadastrada · #570",
       "count": 1,
       "uniqueLabels": 1,
       "uniqueDescriptions": 1,
@@ -174,17 +174,17 @@
   ],
   "counters": {
     "baseline": {
-      "quotes": 25,
-      "items": 34,
-      "costSnapshots": 39,
-      "priceSnapshots": 39,
+      "quotes": 26,
+      "items": 36,
+      "costSnapshots": 41,
+      "priceSnapshots": 41,
       "configurations": 15
     },
     "after": {
-      "quotes": 25,
-      "items": 34,
-      "costSnapshots": 39,
-      "priceSnapshots": 39,
+      "quotes": 26,
+      "items": 36,
+      "costSnapshots": 41,
+      "priceSnapshots": 41,
       "configurations": 15
     }
   },
@@ -407,10 +407,16 @@
           "expected": 1
         },
         {
-          "label": "as 8 opções têm o mesmo metadado na tela",
+          "label": "cada opção traz a própria medida + #id (T16)",
           "ok": true,
-          "actual": 1,
-          "expected": 1
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "as 8 descrições são distintas entre si",
+          "ok": true,
+          "actual": 8,
+          "expected": 8
         },
         {
           "label": "as opções são distinguíveis pelo valor do seletor",
@@ -449,16 +455,34 @@
           "expected": 1
         },
         {
-          "label": "o cartão tem 6 opções com o mesmo metadado",
+          "label": "as 6 opções do cartão trazem a própria identificação (T16)",
           "ok": true,
-          "actual": 1,
-          "expected": 1
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "as 6 descrições do cartão são distintas entre si",
+          "ok": true,
+          "actual": 6,
+          "expected": 6
+        },
+        {
+          "label": "o cartão não tem medida cadastrada e diz isso na opção",
+          "ok": true,
+          "actual": true,
+          "expected": true
         },
         {
           "label": "a placa tem 1 configuração (sem repetição)",
           "ok": true,
           "actual": 1,
           "expected": 1
+        },
+        {
+          "label": "a placa traz a própria identificação (T16)",
+          "ok": true,
+          "actual": true,
+          "expected": true
         }
       ]
     },
@@ -535,8 +559,8 @@
         {
           "label": "contadores do banco inalterados",
           "ok": true,
-          "actual": "{\"quotes\":25,\"items\":34,\"costSnapshots\":39,\"priceSnapshots\":39,\"configurations\":15}",
-          "expected": "{\"quotes\":25,\"items\":34,\"costSnapshots\":39,\"priceSnapshots\":39,\"configurations\":15}"
+          "actual": "{\"quotes\":26,\"items\":36,\"costSnapshots\":41,\"priceSnapshots\":41,\"configurations\":15}",
+          "expected": "{\"quotes\":26,\"items\":36,\"costSnapshots\":41,\"priceSnapshots\":41,\"configurations\":15}"
         },
         {
           "label": "nenhum orçamento foi criado",
@@ -549,8 +573,8 @@
   ],
   "totals": {
     "steps": 6,
-    "assertions": 39,
-    "passed": 39,
+    "assertions": 43,
+    "passed": 43,
     "failed": 0,
     "allOk": true
   }

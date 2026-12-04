@@ -69,7 +69,6 @@ import {
   QUOTE_ITEM_POLICY_VERSION_INVALID,
   QUOTE_ITEM_POLICY_VERSION_FIELD_LABEL,
   QUOTE_ITEM_POLICY_VERSION_MISSING,
-  QUOTE_ITEM_QUANTITY_HINT,
   QUOTE_ITEM_QUANTITY_PLACEHOLDER,
   QUOTE_ITEM_REMOVE_ERROR,
   QUOTE_ITEM_REMOVE_LABEL,
@@ -165,8 +164,10 @@ import {
   quoteMeasureSourceLabel,
   quotePolicyNeedsChoice,
   quotePolicyVersionLabel,
+  quoteProductOptions,
   quoteQuantityFieldLabel,
   quoteQuantityFromInput,
+  quoteQuantityHint,
   quoteStatusLabel,
   type CommercialQuote,
   type CommercialQuoteItem,
@@ -174,7 +175,7 @@ import {
   type CommercialQuoteSummary,
   type QuoteErrorInfo,
 } from '@/lib/commercialQuote'
-import { configurationStatusLabel, type ItemConfiguration } from '@/lib/itemConfiguration'
+import type { ItemConfiguration } from '@/lib/itemConfiguration'
 import type { PricingPolicySummary } from '@/lib/pricingPolicy'
 import { createQuotePreviewScheduler } from '@/lib/quotePreviewScheduler'
 import customerService, { type Customer } from '@/services/customerService'
@@ -566,6 +567,9 @@ export default function QuotesPage() {
   /** Rótulo da quantidade na unidade do produto (`m²`, metro linear, milheiro). */
   const quantityLabel = quoteQuantityFieldLabel(selectedUnit)
 
+  /** Dica da quantidade: mesma unidade do rótulo, com exemplo do que digitar. */
+  const quantityHint = quoteQuantityHint(selectedUnit)
+
   const measureReference = useMemo(
     () => quoteConfigurationMeasureReference(selectedConfiguration),
     [selectedConfiguration],
@@ -930,26 +934,13 @@ export default function QuotesPage() {
     [customers],
   )
 
+  /**
+   * TAREFA 16 — a opção do seletor é legível: produto no rótulo, **medida
+   * cadastrada + `#id`** no metadado, ordenada por nome. O código interno e a
+   * situação do cadastro saíram daqui (não ajudam a escolher).
+   */
   const configurationOptions: SearchableSelectOption[] = useMemo(
-    () =>
-      configurations.flatMap((configuration) => {
-        const catalogItem = configuration.catalog_item
-
-        if (catalogItem === null) return []
-
-        // O rótulo é o **nome**; código e situação vão como metadado (D-04) e
-        // continuam participando da busca.
-        return [
-          {
-            value: configuration.id,
-            label: catalogItem.name,
-            description:
-              configuration.status === 'ready'
-                ? catalogItem.code
-                : `${catalogItem.code} · ${configurationStatusLabel(configuration.status)}`,
-          },
-        ]
-      }),
+    () => quoteProductOptions(configurations),
     [configurations],
   )
 
@@ -1360,7 +1351,7 @@ export default function QuotesPage() {
                       {itemErrors.quantity}
                     </p>
                   ) : (
-                    <p className="form-hint">{QUOTE_ITEM_QUANTITY_HINT}</p>
+                    <p className="form-hint">{quantityHint}</p>
                   )}
                 </div>
 

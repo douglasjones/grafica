@@ -716,9 +716,15 @@ record('S4', 'cliente escolhido no editor', [
 
 currentStep = 'S5'
 
-/** Escolhe a configuração pelo id (o `SearchableSelect` numera as opções). */
+/**
+ * Escolhe a configuração pelo id (o `SearchableSelect` numera as opções).
+ *
+ * T16: o texto da opção passou a ser `produto` + `medida · #id` — o **código
+ * interno** deixou de aparecer no seletor, então a busca usa o nome do produto
+ * (o que o vendedor vê) e a escolha continua sendo pelo id exato da opção.
+ */
 async function pickConfiguration(configId) {
-  const term = configId === CONFIG4_ID ? (config4?.[2] ?? 'ACM') : (config5?.[2] ?? 'LUM')
+  const term = configId === CONFIG4_ID ? (config4?.[3] ?? 'Placa') : (config5?.[3] ?? 'Letreiro')
   const options = await searchOptions('quote-item-product', term)
   const option = options.find((entry) => entry.id === `quote-item-product-listbox-option-${configId}`) ?? null
   if (option === null) throw new Error(`configuração ${configId} não oferecida entre ${options.length} opções`)

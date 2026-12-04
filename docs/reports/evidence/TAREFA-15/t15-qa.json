@@ -1,8 +1,8 @@
 {
   "task": "TAREFA-15",
   "status": "concluído",
-  "startedAt": "2026-12-04T13:49:37.288Z",
-  "finishedAt": "2026-12-04T13:50:01.602Z",
+  "startedAt": "2026-12-04T17:43:20.864Z",
+  "finishedAt": "2026-12-04T17:43:41.981Z",
   "baseUrl": "http://127.0.0.1:8090",
   "lastStep": "S11",
   "inputs": {
@@ -33,32 +33,32 @@
   },
   "counters": {
     "baseline": {
-      "quotes": 25,
-      "items": 34,
-      "costSnapshots": 39,
-      "priceSnapshots": 39,
-      "configurations": 15
-    },
-    "after": {
       "quotes": 26,
       "items": 36,
       "costSnapshots": 41,
       "priceSnapshots": 41,
       "configurations": 15
+    },
+    "after": {
+      "quotes": 27,
+      "items": 38,
+      "costSnapshots": 43,
+      "priceSnapshots": 43,
+      "configurations": 15
     }
   },
   "totals": {
-    "quoteId": 104,
+    "quoteId": 105,
     "screen": "R$ 970,64",
     "api": "970.64",
     "reopened": "R$ 970,64",
     "listRow": [
-      "#104",
+      "#105",
       "Douglas Jones Lopes",
       "2",
       "R$ 970,64",
       "Em elaboração",
-      "04/12/2026, 10:49",
+      "04/12/2026, 14:43",
       "Abrir"
     ]
   },
@@ -198,7 +198,7 @@
       "seq": 19,
       "step": "S5",
       "method": "POST",
-      "url": "/api/v1/commercial/quotes/104/items",
+      "url": "/api/v1/commercial/quotes/105/items",
       "status": 201
     },
     {
@@ -233,7 +233,7 @@
       "seq": 24,
       "step": "S6",
       "method": "POST",
-      "url": "/api/v1/commercial/quotes/104/items",
+      "url": "/api/v1/commercial/quotes/105/items",
       "status": 201
     },
     {
@@ -254,14 +254,14 @@
       "seq": 27,
       "step": "S8",
       "method": "GET",
-      "url": "/api/v1/commercial/quotes/104",
+      "url": "/api/v1/commercial/quotes/105",
       "status": 200
     },
     {
       "seq": 28,
       "step": "S10",
       "method": "PATCH",
-      "url": "/api/v1/commercial/quotes/104/discard",
+      "url": "/api/v1/commercial/quotes/105/discard",
       "status": 200
     },
     {
@@ -708,8 +708,8 @@
         {
           "label": "o orçamento reaberto é o mesmo id",
           "ok": true,
-          "actual": "Orçamento #104",
-          "expected": "Orçamento #104"
+          "actual": "Orçamento #105",
+          "expected": "Orçamento #105"
         }
       ]
     },
