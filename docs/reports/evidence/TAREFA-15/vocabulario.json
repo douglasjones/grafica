@@ -1,0 +1,1009 @@
+{
+  "task": "TAREFA-15",
+  "capturedAt": "2026-12-04T13:47:35.153Z",
+  "terms": [
+    "rascunho",
+    "identificação interna",
+    "congelad",
+    "configuração",
+    "snapshot",
+    "markup",
+    "política",
+    "BRL"
+  ],
+  "toleratedOnlyInside": [
+    "markup",
+    "política"
+  ],
+  "scope": "innerText de <main> em /orcamentos (o menu lateral fica fora) + arquivos de tela",
+  "sources": [
+    "lib/commercialQuote.ts",
+    "app/(main)/orcamentos/page.tsx",
+    "services/quoteService.ts",
+    "lib/quotePreviewScheduler.ts"
+  ],
+  "consoleErrors": [],
+  "states": [
+    {
+      "name": "lista",
+      "captured": true,
+      "chars": 514,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nNovo orçamento\nTodos os orçamentos\n\nAbra um orçamento para continuar de onde parou.\n\nTodas as situações\nEm elaboração\nDescartados\n2 registro(s)\nNº\n↕\n\t\nCLIENTE\n↕\n\t\nITENS\n↕\n\t\nTOTAL\n↕\n\tSITUAÇÃO\t\nATUALIZADO\n↕\n\tABRIR\n\n#80\n\tDouglas Jones Lopes\t1\tR$ 118.821,43\tEm elaboração\t26/11/2026, 09:09\tAbrir\n\n#1\n\tDouglas Jones Lopes\t1\tR$ 118.821,43\tEm elaboração\t25/11/2026, 15:49\tAbrir\nMostrando 4 de 4 orçamentos.\nMostrar os sem produtos (2)"
+    },
+    {
+      "name": "lista-vazia",
+      "captured": true,
+      "chars": 424,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nNovo orçamento\nTodos os orçamentos\n\nAbra um orçamento para continuar de onde parou.\n\nTodas as situações\nEm elaboração\nDescartados\n0 registro(s)\nNº\n↕\n\t\nCLIENTE\n↕\n\t\nITENS\n↕\n\t\nTOTAL\n↕\n\tSITUAÇÃO\t\nATUALIZADO\n↕\n\tABRIR\nNenhum orçamento ainda. Clique em \"Novo orçamento\" para começar.\nMostrando 4 de 4 orçamentos.\nMostrar os sem produtos (2)"
+    },
+    {
+      "name": "editor-com-itens 1/2 (/orcamentos?orcamento=80)",
+      "captured": true,
+      "chars": 1412,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #80\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nEm elaboração\nAtualizar orçamento\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nAdicionar produto\n\nEscolha o produto, informe a quantidade e confira o valor antes de adicionar.\n\nProduto\nEscolha um produto\n▾\n\nQuantidade\n\nNa unidade do produto, com até 4 casas decimais.\n\nVALOR\n—\nCalculado pelo servidor para a "
+    },
+    {
+      "name": "editor-com-itens 2/2 (/orcamentos?orcamento=1)",
+      "captured": true,
+      "chars": 1411,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #1\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nEm elaboração\nAtualizar orçamento\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nAdicionar produto\n\nEscolha o produto, informe a quantidade e confira o valor antes de adicionar.\n\nProduto\nEscolha um produto\n▾\n\nQuantidade\n\nNa unidade do produto, com até 4 casas decimais.\n\nVALOR\n—\nCalculado pelo servidor para a q"
+    },
+    {
+      "name": "editor-ver-detalhes",
+      "captured": true,
+      "chars": 80,
+      "scoped": "#quote-item-details",
+      "hits": [],
+      "preview": "Tabela de preço\nTabela de preço\nHOMOLOG B2-DEV-05 - 20/11/2026 11:30\nTabela v1\n▾"
+    },
+    {
+      "name": "descartado 1/15 (/orcamentos?orcamento=103) nota=true",
+      "captured": true,
+      "chars": 824,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #103\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n2 itens no orçamento\n\n2 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_me"
+    },
+    {
+      "name": "descartado 2/15 (/orcamentos?orcamento=102) nota=true",
+      "captured": true,
+      "chars": 824,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #102\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n2 itens no orçamento\n\n2 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_me"
+    },
+    {
+      "name": "descartado 3/15 (/orcamentos?orcamento=101) nota=true",
+      "captured": true,
+      "chars": 824,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #101\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n2 itens no orçamento\n\n2 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_me"
+    },
+    {
+      "name": "descartado 4/15 (/orcamentos?orcamento=100) nota=true",
+      "captured": true,
+      "chars": 824,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #100\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n2 itens no orçamento\n\n2 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_me"
+    },
+    {
+      "name": "descartado 5/15 (/orcamentos?orcamento=99) nota=true",
+      "captured": true,
+      "chars": 823,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #99\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n2 itens no orçamento\n\n2 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_met"
+    },
+    {
+      "name": "descartado 6/15 (/orcamentos?orcamento=96) nota=true",
+      "captured": true,
+      "chars": 918,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #96\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n3 itens no orçamento\n\n3 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_met"
+    },
+    {
+      "name": "descartado 7/15 (/orcamentos?orcamento=95) nota=true",
+      "captured": true,
+      "chars": 918,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #95\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n3 itens no orçamento\n\n3 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_met"
+    },
+    {
+      "name": "descartado 8/15 (/orcamentos?orcamento=94) nota=true",
+      "captured": true,
+      "chars": 918,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #94\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n3 itens no orçamento\n\n3 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_met"
+    },
+    {
+      "name": "descartado 9/15 (/orcamentos?orcamento=93) nota=true",
+      "captured": true,
+      "chars": 918,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #93\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n3 itens no orçamento\n\n3 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nPlaca ACM 3mm sob medida (04.B)\n#4\n\t\n—\nsem medida\n\t\n1,08\nsquare_met"
+    },
+    {
+      "name": "descartado 10/15 (/orcamentos?orcamento=92) nota=true",
+      "captured": true,
+      "chars": 940,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #92\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n3 itens no orçamento\n\n3 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nLetreiro luminoso em LED (04.B)\n#5\n\t\n0,85 × 0,45 m\nmedida do produt"
+    },
+    {
+      "name": "descartado 11/15 (/orcamentos?orcamento=91) nota=true",
+      "captured": true,
+      "chars": 940,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #91\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n3 itens no orçamento\n\n3 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nLetreiro luminoso em LED (04.B)\n#5\n\t\n0,85 × 0,45 m\nmedida do produt"
+    },
+    {
+      "name": "descartado 12/15 (/orcamentos?orcamento=84) nota=true",
+      "captured": true,
+      "chars": 735,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #84\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n1 item no orçamento\n\n1 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nCartao de visita 4/4 - impressao digital (04.B)\n#3\n\t\n—\nmedida do pro"
+    },
+    {
+      "name": "descartado 13/15 (/orcamentos?orcamento=83) nota=true",
+      "captured": true,
+      "chars": 735,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #83\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n1 item no orçamento\n\n1 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nCartao de visita 4/4 - impressao digital (04.B)\n#3\n\t\n—\nmedida do pro"
+    },
+    {
+      "name": "descartado 14/15 (/orcamentos?orcamento=82) nota=true",
+      "captured": true,
+      "chars": 735,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #82\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n1 item no orçamento\n\n1 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nCartao de visita 4/4 - impressao digital (04.B)\n#3\n\t\n—\nmedida do pro"
+    },
+    {
+      "name": "descartado 15/15 (/orcamentos?orcamento=81) nota=true",
+      "captured": true,
+      "chars": 735,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nVoltar para a lista\nOrçamento #81\n\nInclua os produtos abaixo: o total é recalculado a cada item incluído.\n\nDescartado\nAtualizar orçamento\nOrçamento descartado: somente leitura.\nCliente deste orçamento\n\nDouglas Jones Lopes\n\nO cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.\n\nItens do orçamento\n\n1 item no orçamento\n\n1 registro(s)\nPRODUTO\n↕\n\tMEDIDAS\t\nQUANTIDADE\n↕\n\t\nVALOR UNITÁRIO\n↕\n\t\nTOTAL\n↕\n\tAÇÕES\n\nCartao de visita 4/4 - impressao digital (04.B)\n#3\n\t\n—\nmedida do pro"
+    },
+    {
+      "name": "lista-erro",
+      "captured": true,
+      "chars": 295,
+      "hits": [],
+      "preview": "Comercial / Orçamentos\nOrçamentos\n\nInclua os produtos e acompanhe o total do orçamento enquanto monta.\n\nNovo orçamento\nTodos os orçamentos\n\nAbra um orçamento para continuar de onde parou.\n\nTodas as situações\nEm elaboração\nDescartados\nNão foi possível carregar a lista de orçamentos.\nTentar novamente"
+    }
+  ],
+  "screenViolations": [],
+  "triage": {
+    "total": 99,
+    "comment": 68,
+    "identifier": 30,
+    "text": 1,
+    "perFile": [
+      {
+        "file": "lib/commercialQuote.ts",
+        "total": 71,
+        "comment": 48,
+        "identifier": 23,
+        "text": 0
+      },
+      {
+        "file": "app/(main)/orcamentos/page.tsx",
+        "total": 10,
+        "comment": 4,
+        "identifier": 5,
+        "text": 1
+      },
+      {
+        "file": "services/quoteService.ts",
+        "total": 17,
+        "comment": 15,
+        "identifier": 2,
+        "text": 0
+      },
+      {
+        "file": "lib/quotePreviewScheduler.ts",
+        "total": 1,
+        "comment": 1,
+        "identifier": 0,
+        "text": 0
+      }
+    ]
+  },
+  "fileHits": [
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 8,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* | `POST /api/v1/commercial/quotes` | abre o rascunho | `201 {data, message}` |"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 9,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* | `GET /api/v1/commercial/quotes/{id}` | lê o rascunho e as linhas | `200 {data}` |"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 12,
+      "term": "markup",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Nada aqui calcula preço, markup ou total: os valores são lidos do envelope e"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 19,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* valor): a tela lê o snapshot congelado já existente em"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 19,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* valor): a tela lê o snapshot congelado já existente em"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 20,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* `GET /api/v1/commercial/cost-snapshots/{id}`, apontado por"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 21,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": true,
+      "excerpt": "* `quote_item_cost_snapshot_id`. Nenhuma fórmula é aplicada — o valor exibido é"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 29,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Linha com os valores **congelados** (`QuotePresenter::itemToArray`). */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 34,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "quote_item_cost_snapshot_id: number"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 35,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "quote_item_price_snapshot_id: number"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 36,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Escala do snapshot de custo (`decimal(12,4)`), como string. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 39,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Medida **efetiva** da linha, publicada a partir do snapshot de custo"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 40,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": true,
+      "excerpt": "* (`cost_snapshot.measures`) — a que o motor realmente usou, não a coluna"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 49,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* (herdada da configuração) ou `none`. Snapshots anteriores ao Pacote 1A não"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 49,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* (herdada da configuração) ou `none`. Snapshots anteriores ao Pacote 1A não"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 57,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_percent: string | null"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 58,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_source: string | null"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 63,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* `D-AUD-11` — quando o custo foi congelado e quando custo/preço foram"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 65,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* rascunho antigo exibe preço sobre custo velho com a mesma aparência de um"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 147,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** `cost` da **prévia** (`POST /quotes/preview`) — nada é congelado. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 165,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_percent: string | null"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 166,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_source: string | null"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 188,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Custo lido do snapshot congelado — só os dois totais de §3.9. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 188,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Custo lido do snapshot congelado — só os dois totais de §3.9. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 241,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": true,
+      "excerpt": "* `quote_item_configuration_id`, `quote_item_cost_snapshot_id`) são"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 252,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "const costSnapshotId = positiveId(record.quote_item_cost_snapshot_id)"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 253,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "const priceSnapshotId = positiveId(record.quote_item_price_snapshot_id)"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 259,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "costSnapshotId === null ||"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 260,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "priceSnapshotId === null"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 269,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "quote_item_cost_snapshot_id: costSnapshotId,"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 270,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "quote_item_price_snapshot_id: priceSnapshotId,"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 281,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_percent: asString(record.markup_percent),"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 282,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_source: asString(record.markup_source),"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 296,
+      "term": "BRL",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* nem `BRL` — ela exibe o que a API publicou (esta etapa só produz esses dois"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 467,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_percent: asString(price.markup_percent),"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 468,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "markup_source: asString(price.markup_source),"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 502,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* `result.totals` do snapshot (envelope do motor, §3.9) — só os dois totais."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 504,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Snapshot com `result` nulo (bloqueio de custo D-2) devolve os dois campos em"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 559,
+      "term": "markup",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Markup publicado (`decimal(9,4)`) em percentual legível: `12.5000` → `12,5%`. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 560,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "export const formatQuoteMarkup = (value: string | number | null | undefined): string => {"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 566,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Quantidade na escala do snapshot (`decimal(12,4)`): `1000.0000` → `1.000`. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 585,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Procedência da geometria, como o snapshot gravou."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 602,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* O que a configuração escolhida traz de medida — texto de referência do"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 605,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Não é decoração: quando a configuração **não** tem o par completo, a área não"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 710,
+      "term": "markup",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Origem do markup aplicado (`PriceResult::markupSource`), sem inferência."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 716,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "export const markupSourceLabel = (source: string | null | undefined): string => {"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 719,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "if (source === 'item_override') return QUOTE_MARKUP_SOURCE_ITEM"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 720,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "if (source === 'policy_default') return QUOTE_MARKUP_SOURCE_POLICY"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 772,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* É o mesmo vocabulário da medida da configuração — depois de resolvidas, as"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 773,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* duas medidas são indistinguíveis no snapshot."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 800,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* **não declarar** — a linha herda a configuração (ou fica sem medida)."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 803,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* como a tela da configuração faz: o que sai daqui é o que o servidor congela."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 831,
+      "term": "identificação interna",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Identificação interna de consulta: inteiro positivo. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 850,
+      "term": "política",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* seria enviar um campo que o contrato trata como ausente, e a política é"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 855,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* herança da configuração é resolvida no servidor, não aqui."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 889,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* `409` aqui é `quote.not_draft` (o rascunho deixou de aceitar itens) e `422`"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 890,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* cobre `quote.*`, `pricing.*` e os campos de configuração. A tela não traduz"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1000,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** O produto é a escolha do operador; a configuração comercial vem com ele. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1085,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Valores de `measure_source` no snapshot — os mesmos do resolvedor do servidor. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1132,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* configuração e linha que **declarou** a própria (`Task 5`, `Pacote 1A`). A"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1141,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Linhas que herdaram a medida da configuração. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1223,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Configuração **sem** largura e **sem** altura."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1227,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* consequência de a configuração não ter medida — ele nasce de"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1237,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* Configuração com **metade** do par (`width_m` ou `height_m`, nunca os dois)."
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1328,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* A cópia fala a língua do operador: \"rascunho\" virou \"em elaboração\","
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1329,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* \"política de precificação\" virou \"tabela de preço\" e \"configuração\""
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1329,
+      "term": "política",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* \"política de precificação\" virou \"tabela de preço\" e \"configuração\""
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1335,
+      "term": "markup",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** `PriceResult::markupSource` — origem do percentual aplicado, sem inferência. */"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1336,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "export const QUOTE_MARKUP_SOURCE_ITEM = 'ajustado neste item'"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1337,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "export const QUOTE_MARKUP_SOURCE_POLICY = 'padrão da tabela'"
+    },
+    {
+      "file": "lib/commercialQuote.ts",
+      "line": 1407,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "export const QUOTE_PREVIEW_MARKUP = 'Percentual aplicado'"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 116,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "QUOTE_PREVIEW_MARKUP,"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 150,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "formatQuoteMarkup,"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 154,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": false,
+      "excerpt": "markupSourceLabel,"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 290,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "// `D-AUD-01`: configuração arquivada não é oferecida — a recusa real está na"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 436,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* com `persisted = false`, nenhum snapshot nasce. E a rota é `/quotes/preview`,"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 908,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Configuração por id: a linha do orçamento guarda o id, não o nome. */"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 914,
+      "term": "configuração",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "/** Nome do produto da linha, lido da configuração; sem ela, o id do catálogo. */"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 1656,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "<dt className=\"quote-fact-label\">{QUOTE_PREVIEW_MARKUP}</dt>"
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 1658,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "{`${formatQuoteMarkup(previewCurrent.price?.markup_percent)} · ${markupSourceLabel("
+    },
+    {
+      "file": "app/(main)/orcamentos/page.tsx",
+      "line": 1659,
+      "term": "markup",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "previewCurrent.price?.markup_source,"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 25,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* - `POST /api/v1/commercial/quotes` (`CB2-E01`) — abre o rascunho;"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 35,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* A única leitura **fora** do recurso `quotes` é o snapshot congelado já"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 35,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* A única leitura **fora** do recurso `quotes` é o snapshot congelado já"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 36,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* publicado por `GET /api/v1/commercial/cost-snapshots/{id}`: a linha do"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 39,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": true,
+      "excerpt": "* navegador. A chamada usa o `quote_item_cost_snapshot_id` da própria linha —"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 48,
+      "term": "BRL",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* - `currency` não é enviada: `BRL` é o padrão do servidor e a moeda exibida é a"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 51,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "*   (o rascunho não edita cliente nesta entrega) e o descarte é lógico — não há"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 93,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* `POST /commercial/quotes` (`CB2-E01`) — abre o rascunho."
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 96,
+      "term": "BRL",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* cria com `status = draft`, `currency = BRL` e totais zero; a tela não envia"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 118,
+      "term": "política",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* política é decisão de preço e a tela oferece o CTA a partir do `code`."
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 150,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* já recalculados pelo servidor e a linha criada com os snapshots congelados."
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 150,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* já recalculados pelo servidor e a linha criada com os snapshots congelados."
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 167,
+      "term": "congelad",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* `GET /commercial/cost-snapshots/{id}` — custo congelado da linha."
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 167,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* `GET /commercial/cost-snapshots/{id}` — custo congelado da linha."
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 170,
+      "term": "snapshot",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* motor (memória de cálculo, bloqueios) não é usado por esta tela. Snapshot com"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 174,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "async getCost(snapshotId: number): Promise<CommercialQuoteCost> {"
+    },
+    {
+      "file": "services/quoteService.ts",
+      "line": 175,
+      "term": "snapshot",
+      "isComment": false,
+      "isIdentifier": true,
+      "excerpt": "const response = await api.get(`/commercial/cost-snapshots/${snapshotId}`)"
+    },
+    {
+      "file": "lib/quotePreviewScheduler.ts",
+      "line": 11,
+      "term": "rascunho",
+      "isComment": true,
+      "isIdentifier": false,
+      "excerpt": "* 3. **vazamento** — a resposta de um rascunho já trocado cai na tela do novo."
+    }
+  ],
+  "fileViolations": [],
+  "ok": true
+}

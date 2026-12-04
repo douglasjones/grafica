@@ -1,0 +1,14 @@
+1. S1 | Login real na aplicação | assercoes=2 | falhas=0
+2. S2 | lista primeiro: grid + ação única "Novo orçamento" | assercoes=9 | falhas=0
+3. S3 | "Novo orçamento" abre o formulário sem gravar no servidor | assercoes=6 | falhas=0
+4. S4 | cliente escolhido no editor | assercoes=3 | falhas=0
+5. S5 | linha 1 — Placa ACM 3mm sob medida (04.B) · Q = 1.08 | assercoes=9 | falhas=0
+6. S6 | linha 2 — Letreiro luminoso em LED (04.B) · 1,5 × 0,5 m | assercoes=18 | falhas=0
+7. S7 | total da tela é o total da API (nenhum recálculo) | assercoes=5 | falhas=0
+8. S8 | voltar para a lista não grava e a linha aparece | assercoes=5 | falhas=0
+9. S9 | reabrir pela linha devolve o mesmo orçamento com as duas linhas | assercoes=7 | falhas=0
+10. S10 | descarte exige confirmação e encerra o orçamento | assercoes=10 | falhas=0
+11. S11 | higiene da rodada: banco e rede | assercoes=16 | falhas=0
+TOTAL assercoes 90 falhas 0
+interactions {"clicks": 15, "fills": 6, "total": 24}
+counters {"baseline":{"quotes":25,"items":34,"costSnapshots":39,"priceSnapshots":39,"configurations":15},"after":{"quotes":26,"items":36,"costSnapshots":41,"priceSnapshots":41,"configurations":15}}

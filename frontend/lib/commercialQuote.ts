@@ -919,10 +919,16 @@ export const QUOTE_BREADCRUMB = 'Comercial / Orçamentos'
 export const QUOTE_PAGE_TITLE = 'Orçamentos'
 
 export const QUOTE_PAGE_SUBTITLE =
-  'Abra o rascunho, inclua itens configurados e consulte os valores congelados pelo servidor.'
+  'Inclua os produtos e acompanhe o total do orçamento enquanto monta.'
 
-/** Estado único desta etapa: a tela não oferece mudança de situação. */
-export const QUOTE_STATUS_DRAFT_LABEL = 'Rascunho'
+/** Ato principal da tela: abre um orçamento novo direto no formulário. */
+export const QUOTE_NEW_LABEL = 'Novo orçamento'
+
+/** Volta do formulário para a lista; o orçamento aberto continua na lista. */
+export const QUOTE_EDITOR_BACK_LABEL = 'Voltar para a lista'
+
+/** Estado do orçamento em elaboração (`Quote::STATUSES`). */
+export const QUOTE_STATUS_DRAFT_LABEL = 'Em elaboração'
 
 /**
  * Valores de `status` que o orçamento publica (`Quote::STATUSES`).
@@ -934,15 +940,7 @@ export const QUOTE_STATUS_DRAFT = 'draft'
 export const QUOTE_STATUS_DISCARDED = 'discarded'
 
 export const QUOTE_DRAFT_NOTE =
-  'Esta etapa trabalha apenas com rascunho: sem desconto, vigência, numeração comercial ou aprovação.'
-
-export const QUOTE_CURRENCY_NOTE =
-  'Moeda BRL. Custo, preço e totais vêm do backend; nada é recalculado nesta tela.'
-
-export const QUOTE_INTERNAL_ID_LABEL = 'Identificação interna'
-
-export const QUOTE_INTERNAL_ID_NOTE =
-  'Sem número comercial nesta etapa: a identificação do orçamento é o registro interno.'
+  'Inclua os produtos abaixo: o total é recalculado a cada item incluído.'
 
 export const QUOTE_LOADING_DESCRIPTION = 'Carregando o orçamento e os itens.'
 
@@ -958,51 +956,33 @@ export const QUOTE_RESTRICTED_TEXT =
 export const QUOTE_RESTRICTED_OWNER = 'Fale com o gestor para solicitar a liberação do escopo.'
 
 export const QUOTE_RESTRICTED_HELP =
-  'Nenhum orçamento é exibido enquanto a permissão não existir: consultar dado comercial exige o escopo.'
+  'Nenhum orçamento é exibido enquanto a permissão não existir.'
 
-export const QUOTE_BACK_LABEL = 'Voltar ao catálogo'
-
-export const QUOTE_OPEN_TITLE = 'Abrir orçamento'
-
-export const QUOTE_OPEN_TEXT =
-  'O rascunho nasce vazio, com total zero, moeda BRL e situação de rascunho.'
-
-export const QUOTE_OPEN_SUBMIT = 'Abrir rascunho'
-
-export const QUOTE_OPENING = 'Abrindo...'
-
-export const QUOTE_OPEN_ERROR = 'Não foi possível abrir o orçamento.'
+export const QUOTE_OPEN_ERROR = 'Não foi possível iniciar o orçamento.'
 
 export const QUOTE_CUSTOMER_LABEL = 'Cliente'
 
-export const QUOTE_CUSTOMER_NONE = 'Sem cliente definido'
+export const QUOTE_CUSTOMER_OPTIONAL_LABEL = 'Cliente (opcional)'
+
+export const QUOTE_CUSTOMER_NONE = 'Sem cliente'
 
 export const QUOTE_CUSTOMER_HINT =
-  'O cliente é opcional: a composição pode começar antes do cadastro e o vínculo não bloqueia o rascunho.'
+  'O cliente pode ser escolhido depois: ele não bloqueia a inclusão dos produtos.'
 
 export const QUOTE_CUSTOMER_LOADING = 'Carregando clientes...'
 
 export const QUOTE_CUSTOMER_UNAVAILABLE =
-  'Lista de clientes indisponível. O rascunho pode ser aberto sem cliente.'
+  'Lista de clientes indisponível: o orçamento segue sem cliente.'
 
-export const QUOTE_LOOKUP_TITLE = 'Consultar orçamento salvo'
+export const QUOTE_CUSTOMER_BOUND_LABEL = 'Cliente deste orçamento'
 
-export const QUOTE_LOOKUP_TEXT =
-  'Informe a identificação interna para carregar o cabeçalho, os itens e os valores congelados.'
+export const QUOTE_CUSTOMER_NONE_BOUND = 'Sem cliente definido'
 
-export const QUOTE_LOOKUP_LABEL = 'Identificação interna'
+export const QUOTE_LOOKUP_REQUIRED = 'Informe o número do orçamento.'
 
-export const QUOTE_LOOKUP_PLACEHOLDER = 'Ex.: 12'
+export const QUOTE_LOOKUP_INVALID = 'O número do orçamento deve ser um inteiro maior que zero.'
 
-export const QUOTE_LOOKUP_SUBMIT = 'Consultar'
-
-export const QUOTE_LOOKING_UP = 'Consultando...'
-
-export const QUOTE_LOOKUP_REQUIRED = 'Informe a identificação interna do orçamento.'
-
-export const QUOTE_LOOKUP_INVALID = 'A identificação interna é um número inteiro maior que zero.'
-
-export const QUOTE_LOOKUP_ERROR = 'Não foi possível consultar o orçamento.'
+export const QUOTE_LOOKUP_ERROR = 'Não foi possível abrir o orçamento.'
 
 export const QUOTE_NOT_FOUND = 'Orçamento não encontrado nesta empresa.'
 
@@ -1010,79 +990,95 @@ export const QUOTE_LOAD_ERROR = 'Não foi possível carregar o orçamento.'
 
 export const QUOTE_ITEMS_TITLE = 'Itens do orçamento'
 
-export const QUOTE_ITEM_COUNT_LABEL = 'Itens incluídos'
+export const QUOTE_ITEMS_EMPTY = 'Nenhum item ainda. Escolha um produto abaixo.'
 
-export const QUOTE_ITEMS_EMPTY = 'Nenhum item incluído ainda.'
-
-export const QUOTE_ITEMS_EMPTY_HINT =
-  'Inclua um item pela configuração comercial: o servidor congela custo e preço no mesmo ato.'
-
-export const QUOTE_ITEM_ADD_TITLE = 'Incluir item'
+export const QUOTE_ITEM_ADD_TITLE = 'Adicionar produto'
 
 export const QUOTE_ITEM_ADD_TEXT =
-  'A configuração define o item do catálogo e a ficha; o servidor congela o custo e forma o preço.'
+  'Escolha o produto, informe a quantidade e confira o valor antes de adicionar.'
 
-export const QUOTE_ITEM_CONFIGURATION_LABEL = 'Configuração do item'
+/** O produto é a escolha do operador; a configuração comercial vem com ele. */
+export const QUOTE_PRODUCT_LABEL = 'Produto'
 
-export const QUOTE_ITEM_CONFIGURATION_PLACEHOLDER = 'Selecione a configuração'
+export const QUOTE_PRODUCT_PLACEHOLDER = 'Escolha um produto'
 
-export const QUOTE_ITEM_CONFIGURATION_REQUIRED = 'Selecione a configuração do item.'
+export const QUOTE_PRODUCT_REQUIRED = 'Escolha o produto.'
 
-export const QUOTE_ITEM_CONFIGURATION_CATALOG_MISSING =
-  'A configuração escolhida não publica o item de catálogo: refaça a configuração antes de incluir itens.'
+export const QUOTE_PRODUCT_CATALOG_MISSING =
+  'Este produto não tem item de catálogo: refaça o cadastro antes de adicionar.'
 
-export const QUOTE_ITEM_CONFIGURATION_LOADING = 'Carregando configurações...'
+export const QUOTE_PRODUCT_LOADING = 'Carregando produtos...'
 
-export const QUOTE_ITEM_CONFIGURATION_EMPTY =
-  'Nenhuma configuração disponível. Crie uma configuração comercial antes de incluir itens.'
+export const QUOTE_PRODUCT_EMPTY = 'Nenhum produto cadastrado ainda.'
 
-export const QUOTE_ITEM_CONFIGURATION_UNAVAILABLE =
-  'Configurações indisponíveis para este perfil: sem elas não há item configurado para incluir.'
+export const QUOTE_PRODUCT_UNAVAILABLE = 'Não foi possível carregar os produtos.'
 
-export const QUOTE_ITEM_POLICY_LABEL = 'Política de precificação'
+export const QUOTE_PRODUCT_TRUNCATED = 'A lista traz os produtos mais recentes.'
 
-export const QUOTE_ITEM_POLICY_PLACEHOLDER = 'Selecione a política'
+export const QUOTE_PRODUCT_CREATE_LABEL = 'Cadastrar produto'
+
+export const QUOTE_PRODUCT_CREATE_PATH = '/configuracoes-comerciais/nova'
+
+export const QUOTE_ITEM_POLICY_LABEL = 'Tabela de preço'
+
+export const QUOTE_ITEM_POLICY_PLACEHOLDER = 'Selecione a tabela'
 
 export const QUOTE_ITEM_POLICY_REQUIRED =
-  'Selecione a política de precificação: sem ela o servidor recusa o item com pricing.policy_missing.'
+  'Selecione a tabela de preço para calcular o valor.'
 
-export const QUOTE_ITEM_POLICY_LOADING = 'Carregando políticas...'
+export const QUOTE_ITEM_POLICY_LOADING = 'Carregando tabelas de preço...'
 
-export const QUOTE_ITEM_POLICY_EMPTY =
-  'Nenhuma política publicada. Crie uma política de precificação antes de incluir itens.'
+export const QUOTE_ITEM_POLICY_EMPTY = 'Nenhuma tabela de preço publicada.'
 
-export const QUOTE_ITEM_POLICY_UNAVAILABLE =
-  'Políticas indisponíveis para este perfil. Informe a versão pelo identificador interno.'
-
-export const QUOTE_ITEM_POLICY_VERSION_LABEL = 'Versão da política (identificação interna)'
-
-export const QUOTE_ITEM_POLICY_VERSION_PLACEHOLDER = 'Ex.: 3'
-
-export const QUOTE_ITEM_POLICY_VERSION_INVALID =
-  'A versão da política é um número inteiro maior que zero.'
+export const QUOTE_ITEM_POLICY_UNAVAILABLE = 'Não foi possível carregar as tabelas de preço.'
 
 export const QUOTE_ITEM_POLICY_VERSION_REQUIRED =
-  'Selecione a política ou informe a versão pelo identificador interno.'
+  'A tabela de preço escolhida ainda não tem versão publicada.'
 
 export const QUOTE_ITEM_POLICY_VERSION_MISSING =
-  'A política escolhida não tem versão publicada. Publique uma versão antes de incluir itens.'
+  'A tabela de preço escolhida não tem versão publicada.'
 
-export const QUOTE_ITEM_POLICY_NOTE =
-  'A tela envia a versão publicada escolhida; a precificação não escolhe política por conta própria.'
+/** Alternativa manual (§5.7) quando a lista de tabelas não está disponível. */
+export const QUOTE_ITEM_POLICY_VERSION_INVALID =
+  'O número da versão da tabela deve ser um inteiro maior que zero.'
+
+/**
+ * Campo manual da versão da tabela (`§5.7`).
+ *
+ * Existe para o perfil que não pode **listar** tabelas de preço: sem a lista, o
+ * número da versão publicada é a única porta para o item sair com preço. Só
+ * aparece quando a lista está indisponível ou não há versão publicada nela.
+ */
+export const QUOTE_ITEM_POLICY_VERSION_FIELD_LABEL = 'Nº da versão publicada'
 
 export const QUOTE_ITEM_QUANTITY_LABEL = 'Quantidade'
 
-export const QUOTE_ITEM_QUANTITY_PLACEHOLDER = 'Ex.: 1000'
+export const QUOTE_ITEM_QUANTITY_PLACEHOLDER = 'Ex.: 10'
 
-export const QUOTE_ITEM_QUANTITY_HINT =
-  'Na unidade-base da ficha da configuração, com até 4 casas decimais.'
+export const QUOTE_ITEM_QUANTITY_HINT = 'Na unidade do produto, com até 4 casas decimais.'
 
-export const QUOTE_ITEM_QUANTITY_REQUIRED = 'Informe a quantidade a produzir do item.'
+export const QUOTE_ITEM_QUANTITY_REQUIRED = 'Informe a quantidade do item.'
 
 export const QUOTE_ITEM_QUANTITY_INVALID =
-  'A quantidade deve ser um número decimal com até 4 casas (ex.: 1000 ou 250.5).'
+  'A quantidade deve ser um número decimal com até 4 casas (ex.: 10 ou 2,5).'
 
 export const QUOTE_ITEM_QUANTITY_ZERO = 'A quantidade deve ser maior que zero.'
+
+/**
+ * Rótulo da quantidade conforme a unidade do produto (`CatalogItem::UNITS`).
+ *
+ * `m²` e metro linear não são contagem: pedir "quantidade" nesses casos deixa o
+ * operador sem saber se digita peças ou metros. Milheiro deixa explícito que o
+ * número é de milhares. Unidade desconhecida cai no rótulo genérico — a tela não
+ * inventa nome para unidade que o servidor não publica.
+ */
+export const quoteQuantityFieldLabel = (unit: string | null | undefined): string => {
+  if (unit === 'square_meter') return 'Área total (m²)'
+  if (unit === 'linear_meter') return 'Comprimento (m)'
+  if (unit === 'thousand') return 'Quantidade (milheiros)'
+
+  return QUOTE_ITEM_QUANTITY_LABEL
+}
 
 /* ── Medida da linha (Task 5 / Pacote 1A) ──────────────────────────────────── */
 
@@ -1093,13 +1089,14 @@ export const QUOTE_MEASURE_SOURCE_CONFIGURATION = 'configuration'
 
 export const QUOTE_MEASURE_SOURCE_NONE = 'none'
 
-export const QUOTE_MEASURE_LINE_LABEL = 'medida da linha'
+export const QUOTE_MEASURE_LINE_LABEL = 'medida informada neste item'
 
-export const QUOTE_MEASURE_CONFIGURATION_LABEL = 'medida da configuração'
+export const QUOTE_MEASURE_CONFIGURATION_LABEL = 'medida do produto'
 
 export const QUOTE_MEASURE_NONE_LABEL = 'sem medida'
 
-export const QUOTE_MEASURE_ABSENT = 'Sem medida'
+/** Célula de medida vazia na grade (mesmo traço do valor ausente). */
+export const QUOTE_MEASURE_ABSENT = '—'
 
 export const QUOTE_ITEM_WIDTH_LABEL = 'Largura (m)'
 
@@ -1109,18 +1106,24 @@ export const QUOTE_ITEM_WIDTH_PLACEHOLDER = 'Ex.: 0,9'
 
 export const QUOTE_ITEM_HEIGHT_PLACEHOLDER = 'Ex.: 0,5'
 
-export const QUOTE_ITEM_MEASURE_LEGEND = 'Medida da linha (opcional)'
+/**
+ * Rótulo do bloco de medida do item.
+ *
+ * `TAREFA 15`: o bloco deixou de viver dentro de "Ver detalhes" e passou a
+ * aparecer no próprio formulário, logo abaixo de Produto — o rótulo precisa se
+ * explicar sozinho, então diz o que são os campos e que são opcionais.
+ */
+export const QUOTE_ITEM_MEASURE_LEGEND = 'Medidas (opcional)'
 
 export const QUOTE_ITEM_MEASURE_HINT =
-  'Informe largura e altura para a linha usar esta medida no lugar da medida da configuração. Em branco, a linha herda a configuração.'
+  'Informe largura e altura para este item usar a sua própria medida. Em branco, o item usa a medida do produto.'
 
 export const QUOTE_ITEM_MEASURE_PRECEDENCE =
-  'Precedência resolvida no servidor: medida da linha > medida da configuração > sem medida.'
+  'A medida informada aqui vale mais que a medida do produto.'
 
-export const QUOTE_ITEM_MEASURE_CLEAR = 'Usar a medida da configuração'
+export const QUOTE_ITEM_MEASURE_CLEAR = 'Limpar medidas'
 
-export const QUOTE_MEASURE_CELL_NOTE =
-  'Medida efetiva congelada no snapshot da linha; a origem diz se veio da linha, da configuração ou de nenhuma das duas.'
+export const QUOTE_MEASURE_CELL_NOTE = 'Medida usada no cálculo deste item.'
 
 /**
  * Procedência da medida somada nas linhas do orçamento.
@@ -1170,15 +1173,13 @@ export const readQuoteMeasureProvenance = (
 }
 
 export const QUOTE_MEASURE_PROVENANCE_MIXED =
-  'Este orçamento mistura medida própria e medida herdada.'
+  'Este orçamento mistura medida informada e medida do produto.'
 
-export const QUOTE_MEASURE_PROVENANCE_HEAD =
-  'Procedência da medida nas linhas:'
+export const QUOTE_MEASURE_PROVENANCE_HEAD = 'Medidas nas linhas:'
 
-export const QUOTE_MEASURE_PROVENANCE_LINE = '{count} com medida da linha'
+export const QUOTE_MEASURE_PROVENANCE_LINE = '{count} com medida informada'
 
-export const QUOTE_MEASURE_PROVENANCE_CONFIGURATION =
-  '{count} herdando a medida da configuração'
+export const QUOTE_MEASURE_PROVENANCE_CONFIGURATION = '{count} com a medida do produto'
 
 export const QUOTE_MEASURE_PROVENANCE_NONE = '{count} sem medida'
 
@@ -1216,7 +1217,7 @@ export const quoteMeasureProvenanceNote = (provenance: QuoteMeasureProvenance): 
 }
 
 export const QUOTE_ITEM_MEASURE_REFERENCE_EMPTY =
-  'Selecione a configuração para ver a medida que ela traz.'
+  'Escolha o produto para ver a medida cadastrada.'
 
 /**
  * Configuração **sem** largura e **sem** altura.
@@ -1230,7 +1231,7 @@ export const QUOTE_ITEM_MEASURE_REFERENCE_EMPTY =
  * não tem esse dado: a frase diz o risco, não o veredito.
  */
 export const QUOTE_ITEM_MEASURE_REFERENCE_NONE =
-  'A configuração #{id} não tem medida informada. Se o custo deste item depender de área, a inclusão é recusada até a medida ser declarada (configuration.measure_missing).'
+  'O produto #{id} não tem medida informada. Se o custo deste item depender de área, informe largura e altura.'
 
 /**
  * Configuração com **metade** do par (`width_m` ou `height_m`, nunca os dois).
@@ -1240,7 +1241,7 @@ export const QUOTE_ITEM_MEASURE_REFERENCE_NONE =
  * aqui seria impreciso: uma das dimensões está lá. A frase nomeia o que falta.
  */
 export const QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL =
-  'A configuração #{id} tem medida incompleta: {informed} informada e {missing} em falta, então a área não é calculada. Se o custo deste item depender de área, declare largura e altura na linha (configuration.measure_missing).'
+  'O produto #{id} tem medida incompleta: {informed} informada e {missing} em falta, então a área não é calculada. Se o custo deste item depender de área, informe largura e altura.'
 
 /**
  * Nome do campo de medida como o formulário o chama (`quote_items.width_m`).
@@ -1253,10 +1254,10 @@ export const QUOTE_MEASURE_WIDTH_FIELD_LABEL = 'largura'
 export const QUOTE_MEASURE_HEIGHT_FIELD_LABEL = 'altura'
 
 export const QUOTE_ITEM_MEASURE_REFERENCE_WITH =
-  'A configuração #{id} traz {measure}; declarar a medida aqui a sobrepõe.'
+  'O produto #{id} traz {measure}; a medida informada aqui a substitui.'
 
 export const QUOTE_ITEM_MEASURE_REFERENCE_WITH_AREA =
-  'A configuração #{id} traz {measure} ({area}); declarar a medida aqui a sobrepõe.'
+  'O produto #{id} traz {measure} ({area}); a medida informada aqui a substitui.'
 
 export const QUOTE_MEASURE_PAIR_REQUIRED =
   'Informe largura e altura juntas, ou nenhuma das duas.'
@@ -1266,155 +1267,162 @@ export const QUOTE_MEASURE_INVALID =
 
 export const QUOTE_MEASURE_ZERO = 'A medida deve ser maior que zero.'
 
-export const QUOTE_ITEM_SUBMIT = 'Incluir item'
+export const QUOTE_ITEM_SUBMIT = 'Adicionar ao orçamento'
 
-export const QUOTE_ITEM_SUBMITTING = 'Incluindo...'
+export const QUOTE_ITEM_SUBMITTING = 'Adicionando...'
 
-export const QUOTE_ITEM_ERROR = 'Não foi possível incluir o item.'
+export const QUOTE_ITEM_ERROR = 'Não foi possível adicionar o produto ao orçamento.'
 
-export const QUOTE_SUBTOTAL_LABEL = 'Subtotal'
-
-export const QUOTE_TOTAL_LABEL = 'Total'
+export const QUOTE_TOTAL_LABEL = 'Total do orçamento'
 
 export const QUOTE_TOTALS_NOTE =
-  'Subtotal e total são a soma gravada pelo servidor sobre os preços congelados das linhas.'
-
-export const QUOTE_CREATED_LABEL = 'Aberto em'
-
-export const QUOTE_UPDATED_LABEL = 'Atualizado em'
-
-export const QUOTE_CURRENCY_LABEL = 'Moeda'
+  'O total é a soma que o servidor calculou a partir do valor de cada item.'
 
 export const QUOTE_STATUS_LABEL = 'Situação'
 
-export const QUOTE_CUSTOMER_BOUND_LABEL = 'Cliente vinculado'
-
-export const QUOTE_CUSTOMER_NONE_BOUND = 'Sem cliente vinculado'
-
 export const QUOTE_COLUMNS = {
-  item: 'Item',
+  item: 'Produto',
+  measure: 'Medidas',
   quantity: 'Quantidade',
-  measure: 'Medida',
-  cost: 'Custo',
-  markup: 'Markup',
-  unitPrice: 'Preço unitário',
+  unitPrice: 'Valor unitário',
   totalPrice: 'Total',
   actions: 'Ações',
 } as const
 
-export const QUOTE_COST_NOTE =
-  'Custo lido do snapshot congelado da linha (result.totals), sem recálculo na tela.'
-
-export const QUOTE_COST_UNAVAILABLE =
-  'Custo indisponível: o snapshot da linha não foi lido para este perfil.'
-
-export const QUOTE_COST_LOADING = 'Carregando custos...'
-
-export const QUOTE_ITEM_LABEL_PREFIX = 'Item de catálogo'
-
-export const QUOTE_SEARCH_PLACEHOLDER = 'Buscar item do orçamento'
-
-export const QUOTE_NEW_DRAFT_LABEL = 'Abrir outro rascunho'
+export const QUOTE_SEARCH_PLACEHOLDER = 'Buscar produto'
 
 export const QUOTE_RELOAD_LABEL = 'Atualizar orçamento'
 
-export const QUOTE_ITEM_ADDED_NOTE =
-  'Cada inclusão congela um snapshot novo de custo e de preço; o item anterior não é reescrito.'
+/** Valor do item em destaque no formulário. */
+export const QUOTE_ITEM_VALUE_LABEL = 'Valor'
+
+export const QUOTE_ITEM_VALUE_HINT =
+  'Calculado pelo servidor para a quantidade informada neste produto.'
+
+export const QUOTE_ITEM_VALUE_LOADING = 'Calculando...'
+
+/**
+ * Alternância dos detalhes do item.
+ *
+ * `TAREFA 15`: sobrou **só a tabela de preço** aqui dentro — a medida própria
+ * subiu para o formulário e custo/percentual são resultado da prévia, não
+ * campo de entrada. O rótulo continua neutro ("detalhes") porque é isso que o
+ * operador vê: o que não é do caminho comum.
+ */
+export const QUOTE_ITEM_DETAILS_SHOW = 'Ver detalhes'
+
+export const QUOTE_ITEM_DETAILS_HIDE = 'Ocultar detalhes'
+
+/** Rodapé da grade de itens. */
+export const quoteItemCountNote = (count: number): string =>
+  count === 1 ? '1 item no orçamento' : `${count} itens no orçamento`
 
 /* ---------------------------------------------------------------------------
- * GRAF-COM-B2-ORC-FINAL-01 — ciclo completo do rascunho
+ * Ciclo de vida do orçamento
  *
- * Vocabulário das operações que a auditoria `GRAF-COM-B2-ORC-AUD-01` registrou
- * como ausentes: listar (`D-AUD-04`), remover linha (`D-AUD-05`), descartar
- * (`D-AUD-06`), simular (`D-AUD-07`/`08`), mostrar a data do custo (`D-AUD-11`)
- * e a origem do markup (`D-AUD-12`) e oferecer o próximo passo quando falta
- * pré-requisito (`D-AUD-02`).
+ * Vocabulário das operações da tela: listar (`D-AUD-04`), remover linha
+ * (`D-AUD-05`), descartar (`D-AUD-06`), conferir o cálculo (`D-AUD-07`/`08`),
+ * mostrar a data do custo (`D-AUD-11`) e a origem do percentual (`D-AUD-12`) e
+ * oferecer o próximo passo quando falta pré-requisito (`D-AUD-02`).
+ *
+ * A cópia fala a língua do operador: "rascunho" virou "em elaboração",
+ * "política de precificação" virou "tabela de preço" e "configuração"
+ * desapareceu da tela — o produto é o que se escolhe.
  * ------------------------------------------------------------------------ */
 
 export const QUOTE_STATUS_DISCARDED_LABEL = 'Descartado'
 
-/** `PriceResult::markupSource` — origem do markup, sem inferência. */
-export const QUOTE_MARKUP_SOURCE_ITEM = 'markup do item'
-export const QUOTE_MARKUP_SOURCE_POLICY = 'markup padrão'
+/** `PriceResult::markupSource` — origem do percentual aplicado, sem inferência. */
+export const QUOTE_MARKUP_SOURCE_ITEM = 'ajustado neste item'
+export const QUOTE_MARKUP_SOURCE_POLICY = 'padrão da tabela'
 
 /** Lista de orçamentos (`GET /quotes`). */
-export const QUOTE_LIST_TITLE = 'Orçamentos da empresa'
-export const QUOTE_LIST_TEXT =
-  'Retome um rascunho pela lista: não é mais necessário anotar a identificação interna.'
+export const QUOTE_LIST_TITLE = 'Todos os orçamentos'
+export const QUOTE_LIST_TEXT = 'Abra um orçamento para continuar de onde parou.'
 export const QUOTE_LIST_LOADING = 'Carregando orçamentos...'
 export const QUOTE_LIST_UNAVAILABLE = 'Não foi possível carregar a lista de orçamentos.'
-export const QUOTE_LIST_EMPTY = 'Nenhum orçamento nesta situação.'
-export const QUOTE_LIST_CONTINUE = 'Continuar'
+export const QUOTE_LIST_EMPTY = 'Nenhum orçamento ainda. Clique em "Novo orçamento" para começar.'
+
+export const QUOTE_LIST_SEARCH_PLACEHOLDER = 'Buscar por cliente ou número'
+export const QUOTE_LIST_OPEN = 'Abrir'
 export const QUOTE_LIST_STATUS_LABEL = 'Situação'
-export const QUOTE_LIST_STATUS_ALL = 'Rascunhos e anteriores'
-export const QUOTE_LIST_STATUS_DRAFT = 'Somente rascunhos'
-export const QUOTE_LIST_STATUS_DISCARDED = 'Somente descartados'
+export const QUOTE_LIST_STATUS_ALL = 'Todas as situações'
+export const QUOTE_LIST_STATUS_DRAFT = 'Em elaboração'
+export const QUOTE_LIST_STATUS_DISCARDED = 'Descartados'
 
 /** `meta.total` maior que o que veio: a lista está incompleta e a tela avisa. */
 export const quoteListCountNote = (total: number, shown: number): string =>
   `Mostrando ${shown} de ${total} orçamentos.`
 
+/**
+ * Orçamento **sem produto** não é trabalho em andamento: ele nasce a cada
+ * abertura do formulário e morre no descarte. A lista esconde esse caso por
+ * padrão e diz o que está oculto, com o botão que revela.
+ */
+export const quoteListHiddenNote = (count: number): string =>
+  count === 1
+    ? '1 orçamento sem produtos está oculto.'
+    : `${count} orçamentos sem produtos estão ocultos.`
+
+export const QUOTE_LIST_SHOW_EMPTY = 'Mostrar os sem produtos'
+export const QUOTE_LIST_HIDE_EMPTY = 'Ocultar os sem produtos'
+
 export const QUOTE_LIST_COLUMNS = {
-  id: 'Orçamento',
+  id: 'Nº',
   customer: 'Cliente',
-  status: 'Situação',
   items: 'Itens',
   total: 'Total',
-  updatedAt: 'Atualizado em',
-  actions: 'Ações',
+  status: 'Situação',
+  actions: 'Abrir',
 } as const
 
 /** Remoção de linha (`DELETE /quotes/{id}/items/{item}`). */
 export const QUOTE_ITEM_REMOVE_LABEL = 'Remover'
+
+/** Enquanto o `DELETE` da linha está em curso. */
+export const QUOTE_ITEM_REMOVING = 'Removendo...'
 export const QUOTE_ITEM_REMOVE_ERROR = 'Não foi possível remover o item.'
 export const QUOTE_ITEM_REMOVED_NOTE =
-  'Item removido: o total acima é a soma que o servidor recalculou.'
+  'Produto removido: o total acima é a soma que o servidor recalculou.'
 
 /** Descarte lógico (`PATCH /quotes/{id}/discard`). */
-export const QUOTE_DISCARD_LABEL = 'Descartar rascunho'
-export const QUOTE_DISCARD_CONFIRM_LABEL = 'Confirmar descarte'
+export const QUOTE_DISCARD_LABEL = 'Descartar orçamento'
+export const QUOTE_DISCARD_CONFIRM_LABEL = 'Descartar'
 export const QUOTE_DISCARD_CANCEL_LABEL = 'Cancelar'
-export const QUOTE_DISCARD_TEXT =
-  'O orçamento sai da lista e não aceita mais itens; o registro continua consultável pela identificação interna.'
+export const QUOTE_DISCARD_TEXT = 'O orçamento sai da lista e não aceita novos itens.'
 export const QUOTE_DISCARD_ERROR = 'Não foi possível descartar o orçamento.'
-export const QUOTE_DISCARDED_NOTE =
-  'Orçamento descartado: consulta permitida, alteração bloqueada.'
+export const QUOTE_DISCARDED_NOTE = 'Orçamento descartado: somente leitura.'
 
-/** Prévia (`POST /quotes/preview`) — custo e preço sem gravar. */
-export const QUOTE_PREVIEW_TITLE = 'Simular custo e preço'
-export const QUOTE_PREVIEW_TEXT =
-  'A simulação roda o mesmo motor da inclusão e não grava nada no orçamento.'
-export const QUOTE_PREVIEW_SUBMIT = 'Simular'
-export const QUOTE_PREVIEW_RUNNING = 'Simulando...'
-export const QUOTE_PREVIEW_CLEAR = 'Limpar simulação'
-export const QUOTE_PREVIEW_ERROR = 'Não foi possível simular o item.'
-export const QUOTE_PREVIEW_NOT_PERSISTED = 'Simulação: nada foi gravado.'
-export const QUOTE_PREVIEW_QUANTITY = 'Quantidade simulada'
+/** Conferência do cálculo (`POST /quotes/preview`) — custo e valor sem gravar. */
+export const QUOTE_PREVIEW_TITLE = 'Cálculo deste item'
+export const QUOTE_PREVIEW_RUNNING = 'Calculando...'
+export const QUOTE_PREVIEW_ERROR = 'Não foi possível calcular o valor deste item.'
+export const QUOTE_PREVIEW_NOT_PERSISTED = 'Conferência do cálculo: nada foi gravado.'
+export const QUOTE_PREVIEW_QUANTITY = 'Quantidade'
 export const QUOTE_PREVIEW_COST_TOTAL = 'Custo do lote'
 export const QUOTE_PREVIEW_COST_UNIT = 'Custo por unidade'
-export const QUOTE_PREVIEW_COST_DATE = 'Custo calculado em'
-export const QUOTE_PREVIEW_PRICE_TOTAL = 'Preço do lote'
-export const QUOTE_PREVIEW_PRICE_UNIT = 'Preço unitário'
-export const QUOTE_PREVIEW_MARKUP = 'Markup aplicado'
-export const QUOTE_PREVIEW_POLICY = 'Versão da política'
-export const QUOTE_PREVIEW_BLOCKED_TITLE = 'Custo bloqueado: não há preço a simular'
-/** Simulação automática: a tela simula sozinha depois da última alteração. */
+export const QUOTE_PREVIEW_COST_DATE = 'Calculado em'
+export const QUOTE_PREVIEW_PRICE_TOTAL = 'Valor do lote'
+export const QUOTE_PREVIEW_PRICE_UNIT = 'Valor unitário'
+export const QUOTE_PREVIEW_MARKUP = 'Percentual aplicado'
+export const QUOTE_PREVIEW_POLICY = 'Tabela de preço'
+/** O cálculo do valor é automático: roda depois da última alteração. */
 export const QUOTE_PREVIEW_AUTO_NOTE =
-  'A simulação é automática: roda 0,4 s depois da última alteração e cancela a anterior.'
+  'O valor é recalculado automaticamente a cada alteração.'
 /** Número na tela de uma seleção que já mudou — correto, mas não é o atual. */
 export const QUOTE_PREVIEW_STALE_NOTE =
-  'Esta simulação é de uma seleção anterior: complete os campos para simular de novo.'
+  'Este cálculo é de uma seleção anterior: complete os campos para calcular de novo.'
 
 /**
- * Inclusão recusada **antes** da requisição: a simulação atual da própria
+ * Inclusão recusada **antes** da requisição: o cálculo atual da própria
  * seleção já disse que o custo está bloqueado.
  *
- * Sem este portão o operador clicava em "Incluir item" com o custo bloqueado e
- * só descobria o motivo depois de um `422` que fala do mesmo bloqueio — o
- * número não existiria e a linha não seria criada.
+ * Sem este portão o operador clicava em "Adicionar ao orçamento" com o custo
+ * bloqueado e só descobria o motivo depois de um `422` que fala do mesmo
+ * bloqueio — o valor não existiria e a linha não seria criada.
  */
 export const QUOTE_ITEM_BLOCKED_ADD =
-  'Inclusão indisponível: a simulação desta seleção não conseguiu calcular o custo.'
+  'Inclusão indisponível: o valor deste item não foi calculado.'
 
 /** Motivo do bloqueio como a tela mostra: a mensagem do motor e o código. */
 export const quoteBlockerLabel = (blocker: { code: string; message: string }): string =>
@@ -1426,12 +1434,12 @@ export const quoteBlockersSummary = (
 ): string => blockers.map(quoteBlockerLabel).join('; ')
 
 /**
- * Política inicial do formulário de item.
+ * Tabela de preço inicial do formulário de item.
  *
- * A lista pode trazer política sem versão publicada (a que ainda não pode
+ * A lista pode trazer tabela sem versão publicada (a que ainda não pode
  * precificar). Pré-selecionar essa deixaria o operador com um erro de
  * `pricing.policy_version_missing` que ele não causou; por isso o padrão é a
- * **primeira política com versão publicada**, e a escolha do operador sempre
+ * **primeira tabela com versão publicada**, e a escolha do operador sempre
  * vence (o chamador só aplica o padrão quando nada foi escolhido).
  */
 export const defaultQuotePolicyId = (
@@ -1443,29 +1451,39 @@ export const defaultQuotePolicyId = (
 }
 
 /**
+ * Quantas tabelas de preço o operador precisa ver.
+ *
+ * Uma só publicada não é escolha: mostrar o seletor com uma opção única ocupa
+ * espaço do formulário e sugere uma decisão que não existe. O selecionador
+ * aparece quando há mais de uma tabela com versão publicada.
+ */
+export const quotePolicyNeedsChoice = (
+  policies: readonly { id: number; latest_version: { id: number } | null }[],
+): boolean => policies.filter((policy) => policy.latest_version !== null).length > 1
+
+/**
  * O que fazer quando a inclusão do item falha (§ `D-AUD-05`/`D-AUD-06`).
  *
  * `403` tira a capacidade — a tela inteira sai. Qualquer outro erro deixa o
- * rascunho **aberto e vazio, como estava**: nada foi gravado, a seleção
+ * orçamento **aberto e vazio, como estava**: nada foi gravado, a seleção
  * digitada continua no formulário e o operador corrige e reenvia sem reabrir o
  * orçamento do zero.
  */
 export const quoteItemFailureAction = (info: QuoteErrorInfo): 'keep-draft' | 'leave-quote' =>
   info.isForbidden ? 'leave-quote' : 'keep-draft'
 
-/** Aviso de que a falha não descartou o rascunho nem a seleção. */
+/** Aviso de que a falha não descartou o orçamento nem a seleção. */
 export const QUOTE_ITEM_KEPT_DRAFT =
-  'O rascunho continua aberto e a seleção foi mantida: nada foi gravado. Corrija o motivo acima e inclua de novo.'
+  'O orçamento continua aberto e o produto não entrou: nada foi gravado. Corrija o motivo acima e adicione de novo.'
 
 /** Rótulo do reenvio depois de uma falha — a mesma ação, sem reabrir nada. */
-export const QUOTE_ITEM_RETRY = 'Tentar incluir de novo'
+export const QUOTE_ITEM_RETRY = 'Adicionar de novo'
 
+/** Data do custo na grade de itens (`D-AUD-11`). */
+export const QUOTE_COST_DATE_PREFIX = 'Custo calculado em'
+export const QUOTE_POLICY_VERSION_PREFIX = 'Tabela'
 
-/** Data do congelamento na grade de itens (`D-AUD-11`). */
-export const QUOTE_COST_DATE_PREFIX = 'Congelado em'
-export const QUOTE_POLICY_VERSION_PREFIX = 'Política'
-
-/** `Politica X · versão N` — o rótulo mínimo que a grade consegue montar. */
+/** `Tabela v{n}` — o rótulo mínimo que a grade consegue montar. */
 export const quotePolicyVersionLabel = (versionId: number | null, version: number | null): string => {
   if (version !== null) return `${QUOTE_POLICY_VERSION_PREFIX} v${version}`
 
@@ -1475,13 +1493,9 @@ export const quotePolicyVersionLabel = (versionId: number | null, version: numbe
 }
 
 /** Próximo passo quando falta pré-requisito (`D-AUD-02`, `P-UX-7`). */
-export const QUOTE_CONFIGURATION_CREATE_LABEL = 'Criar configuração comercial'
-export const QUOTE_CONFIGURATION_CREATE_PATH = '/configuracoes-comerciais/nova'
-export const QUOTE_POLICY_CREATE_LABEL = 'Criar política de precificação'
+export const QUOTE_POLICY_CREATE_LABEL = 'Criar tabela de preço'
 export const QUOTE_POLICY_CREATE_PATH = '/configuracoes-comerciais/precificacao'
-export const QUOTE_ITEM_CONFIGURATION_TRUNCATED =
-  'A lista traz as configurações mais recentes; configurações mais antigas não aparecem aqui.'
 export const QUOTE_ITEM_POLICY_MISSING_CTA =
-  'Sem política publicada não há preço: crie ou publique uma versão antes de incluir itens.'
+  'Sem tabela de preço publicada não há valor: crie ou publique uma versão antes de adicionar produtos.'
 
 

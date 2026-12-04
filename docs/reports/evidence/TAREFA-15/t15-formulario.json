@@ -1,0 +1,557 @@
+{
+  "task": "TAREFA-15",
+  "run": "formulario",
+  "generatedAt": "2026-12-04T13:44:48.807Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "viewport": {
+    "width": 1600,
+    "height": 913
+  },
+  "measure": {
+    "id": "quote-item-measure",
+    "legend": "Medidas (opcional)",
+    "geometry": {
+      "top": 511,
+      "height": 149,
+      "productTop": 418,
+      "toggleTop": 676
+    },
+    "hints": [
+      "Informe largura e altura para este item usar a sua própria medida. Em branco, o item usa a medida do produto.",
+      "A medida informada aqui vale mais que a medida do produto.",
+      "Escolha o produto para ver a medida cadastrada."
+    ],
+    "fields": {
+      "width": {
+        "visible": true,
+        "disabled": false,
+        "type": "text"
+      },
+      "height": {
+        "visible": true,
+        "disabled": false,
+        "type": "text"
+      }
+    }
+  },
+  "menu": {
+    "open": true,
+    "boxTop": 515,
+    "boxBottom": 735,
+    "measureTop": 511,
+    "viewportHeight": 913,
+    "options": 8
+  },
+  "optionTexts": {
+    "letreiro": [
+      {
+        "id": "quote-item-product-listbox-option-18",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-17",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-16",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-15",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-14",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-13",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-7",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-6",
+        "label": "Letreiro luminoso em LED (04.B)",
+        "description": "HML04B-LUM · Rascunho"
+      }
+    ],
+    "placa": [
+      {
+        "id": "quote-item-product-listbox-option-570",
+        "label": "Placa ACM 3mm sob medida (04.B)",
+        "description": "HML04B-ACM · Rascunho"
+      }
+    ],
+    "cartao": [
+      {
+        "id": "quote-item-product-listbox-option-12",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "HML04B-DIG · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-11",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "HML04B-DIG · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-10",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "HML04B-DIG · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-9",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "HML04B-DIG · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-8",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "HML04B-DIG · Rascunho"
+      },
+      {
+        "id": "quote-item-product-listbox-option-1",
+        "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+        "description": "HML04B-DIG · Rascunho"
+      }
+    ]
+  },
+  "duplicateGroups": [
+    {
+      "term": "Letreiro",
+      "label": "Letreiro luminoso em LED (04.B)",
+      "description": "HML04B-LUM · Rascunho",
+      "count": 8,
+      "uniqueLabels": 1,
+      "uniqueDescriptions": 1,
+      "ids": [
+        "quote-item-product-listbox-option-18",
+        "quote-item-product-listbox-option-17",
+        "quote-item-product-listbox-option-16",
+        "quote-item-product-listbox-option-15",
+        "quote-item-product-listbox-option-14",
+        "quote-item-product-listbox-option-13",
+        "quote-item-product-listbox-option-7",
+        "quote-item-product-listbox-option-6"
+      ]
+    },
+    {
+      "term": "Cartao",
+      "label": "Cartao de visita 4/4 - impressao digital (04.B)",
+      "description": "HML04B-DIG · Rascunho",
+      "count": 6,
+      "uniqueLabels": 1,
+      "uniqueDescriptions": 1,
+      "ids": [
+        "quote-item-product-listbox-option-12",
+        "quote-item-product-listbox-option-11",
+        "quote-item-product-listbox-option-10",
+        "quote-item-product-listbox-option-9",
+        "quote-item-product-listbox-option-8",
+        "quote-item-product-listbox-option-1"
+      ]
+    },
+    {
+      "term": "Placa",
+      "label": "Placa ACM 3mm sob medida (04.B)",
+      "description": "HML04B-ACM · Rascunho",
+      "count": 1,
+      "uniqueLabels": 1,
+      "uniqueDescriptions": 1,
+      "ids": [
+        "quote-item-product-listbox-option-570"
+      ]
+    }
+  ],
+  "counters": {
+    "baseline": {
+      "quotes": 25,
+      "items": 34,
+      "costSnapshots": 39,
+      "priceSnapshots": 39,
+      "configurations": 15
+    },
+    "after": {
+      "quotes": 25,
+      "items": 34,
+      "costSnapshots": 39,
+      "priceSnapshots": 39,
+      "configurations": 15
+    }
+  },
+  "interactions": {
+    "clicks": 4
+  },
+  "apiCalls": [
+    {
+      "step": "F1",
+      "method": "GET",
+      "url": "/api/v1/health"
+    },
+    {
+      "step": "F1",
+      "method": "GET",
+      "url": "/api/v1/health"
+    },
+    {
+      "step": "F1",
+      "method": "POST",
+      "url": "/api/v1/auth/login"
+    },
+    {
+      "step": "F1",
+      "method": "GET",
+      "url": "/api/v1/me/modules"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/auth/me"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/auth/me"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/me/modules"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "F2",
+      "method": "GET",
+      "url": "/api/v1/me/modules"
+    }
+  ],
+  "consoleErrors": [],
+  "unexpectedWrites": [],
+  "findings": [
+    {
+      "step": "F1",
+      "title": "login real na aplicação",
+      "assertions": [
+        {
+          "label": "saiu de /login após autenticar",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sessão guardada no navegador",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F2",
+      "title": "medidas no formulário, sem abrir \"Ver detalhes\"",
+      "assertions": [
+        {
+          "label": "o formulário do item abriu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de medidas pertence ao formulário",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco se chama \"Medidas (opcional)\"",
+          "ok": true,
+          "actual": "Medidas (opcional)",
+          "expected": "Medidas (opcional)"
+        },
+        {
+          "label": "largura visível e habilitada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "altura visível e habilitada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "largura é campo de texto (aceita vírgula pt-BR)",
+          "ok": true,
+          "actual": "text",
+          "expected": "text"
+        },
+        {
+          "label": "altura é campo de texto",
+          "ok": true,
+          "actual": "text",
+          "expected": "text"
+        },
+        {
+          "label": "os detalhes continuam fechados por padrão",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "o bloco de medidas fica abaixo de Produto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de medidas fica acima de \"Ver detalhes\"",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco mostra as duas dicas do contrato",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a dica da medida própria vem antes da precedência",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sem produto a única linha extra é a orientação \"Escolha o produto\"",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F3",
+      "title": "seletor de Produto aberto com as 8 configurações do letreiro",
+      "assertions": [
+        {
+          "label": "o menu do seletor está aberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a busca \"Letreiro\" devolveu 8 configurações",
+          "ok": true,
+          "actual": 8,
+          "expected": 8
+        },
+        {
+          "label": "o menu renderiza 8 opções",
+          "ok": true,
+          "actual": 8,
+          "expected": 8
+        },
+        {
+          "label": "as 8 opções têm o mesmo rótulo na tela",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "as 8 opções têm o mesmo metadado na tela",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "as opções são distinguíveis pelo valor do seletor",
+          "ok": true,
+          "actual": 8,
+          "expected": 8
+        },
+        {
+          "label": "o bloco de medidas segue dentro da tela com o menu aberto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F4",
+      "title": "placa (1) e cartão (6): quantas opções se repetem na tela",
+      "assertions": [
+        {
+          "label": "a busca \"Placa\" devolveu 1 configuração",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "a busca \"Cartao\" devolveu 6 configurações",
+          "ok": true,
+          "actual": 6,
+          "expected": 6
+        },
+        {
+          "label": "o cartão tem 6 opções com o mesmo rótulo",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "o cartão tem 6 opções com o mesmo metadado",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "a placa tem 1 configuração (sem repetição)",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "step": "F5",
+      "title": "\"Ver detalhes\" tem só a tabela de preço; a medida segue no formulário",
+      "assertions": [
+        {
+          "label": "os detalhes abriram",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o título do painel é \"Tabela de preço\"",
+          "ok": true,
+          "actual": "Tabela de preço",
+          "expected": "Tabela de preço"
+        },
+        {
+          "label": "o painel não tem mais o campo de largura",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "o painel não tem mais o campo de altura",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "o texto do painel não fala em medida",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a medida continua visível com os detalhes abertos",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nenhum nó usa a classe antiga `.form-section-title`",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "a tela usa a classe nova `.quote-form-section-title`",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "F6",
+      "title": "higiene da rodada de layout",
+      "assertions": [
+        {
+          "label": "nenhuma escrita de negócio (só o login)",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum erro de console inesperado",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "contadores do banco inalterados",
+          "ok": true,
+          "actual": "{\"quotes\":25,\"items\":34,\"costSnapshots\":39,\"priceSnapshots\":39,\"configurations\":15}",
+          "expected": "{\"quotes\":25,\"items\":34,\"costSnapshots\":39,\"priceSnapshots\":39,\"configurations\":15}"
+        },
+        {
+          "label": "nenhum orçamento foi criado",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "steps": 6,
+    "assertions": 39,
+    "passed": 39,
+    "failed": 0,
+    "allOk": true
+  }
+}

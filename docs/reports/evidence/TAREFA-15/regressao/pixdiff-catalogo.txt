@@ -1,0 +1,13 @@
+01-catalogo-antes.png × 01-catalogo-depois.png
+{
+  "sameSize": true,
+  "size": [
+    1600,
+    913
+  ],
+  "totalPixels": 1460800,
+  "diffPixels": 0,
+  "diffPercent": 0,
+  "maxDelta": 0,
+  "region": null
+}

@@ -114,6 +114,16 @@
   border-bottom: 0;
 }
 
+/* TAREFA 15 — linha com ação primária: o alvo do clique é a linha inteira. */
+.rowClickable {
+  cursor: pointer;
+}
+
+.rowClickable:focus-visible {
+  outline: 2px solid var(--accent, #3b6cf5);
+  outline-offset: -2px;
+}
+
 .alignCenter {
   text-align: center;
 }

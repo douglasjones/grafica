@@ -1,0 +1,886 @@
+{
+  "task": "TAREFA-15",
+  "status": "concluído",
+  "startedAt": "2026-12-04T13:49:37.288Z",
+  "finishedAt": "2026-12-04T13:50:01.602Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "lastStep": "S11",
+  "inputs": {
+    "config4": {
+      "id": 570,
+      "catalogItemId": 4,
+      "code": "HML04B-ACM",
+      "name": "Placa ACM 3mm sob medida (04.B)",
+      "status": "draft"
+    },
+    "config5": {
+      "id": 18,
+      "catalogItemId": 5,
+      "code": "HML04B-LUM",
+      "name": "Letreiro luminoso em LED (04.B)",
+      "status": "draft"
+    },
+    "customer": {
+      "id": 1,
+      "name": "Douglas Jones Lopes"
+    },
+    "quantity1": "1.08",
+    "quantity2": "1",
+    "measure2": {
+      "width": "1,5",
+      "height": "0,5"
+    }
+  },
+  "counters": {
+    "baseline": {
+      "quotes": 25,
+      "items": 34,
+      "costSnapshots": 39,
+      "priceSnapshots": 39,
+      "configurations": 15
+    },
+    "after": {
+      "quotes": 26,
+      "items": 36,
+      "costSnapshots": 41,
+      "priceSnapshots": 41,
+      "configurations": 15
+    }
+  },
+  "totals": {
+    "quoteId": 104,
+    "screen": "R$ 970,64",
+    "api": "970.64",
+    "reopened": "R$ 970,64",
+    "listRow": [
+      "#104",
+      "Douglas Jones Lopes",
+      "2",
+      "R$ 970,64",
+      "Em elaboração",
+      "04/12/2026, 10:49",
+      "Abrir"
+    ]
+  },
+  "interactions": {
+    "clicks": 15,
+    "fills": 6,
+    "total": 24
+  },
+  "apiCalls": [
+    {
+      "seq": 1,
+      "step": "S1",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "seq": 2,
+      "step": "S1",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "seq": 3,
+      "step": "S1",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "seq": 4,
+      "step": "S1",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "seq": 5,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "seq": 6,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "seq": 7,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "seq": 8,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200
+    },
+    {
+      "seq": 9,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200
+    },
+    {
+      "seq": 10,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 200
+    },
+    {
+      "seq": 11,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200
+    },
+    {
+      "seq": 12,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/customers?status=active&per_page=100",
+      "status": 200
+    },
+    {
+      "seq": 13,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/commercial/configurations?exclude_archived=1&per_page=100",
+      "status": 200
+    },
+    {
+      "seq": 14,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/commercial/pricing-policies",
+      "status": 200
+    },
+    {
+      "seq": 15,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200
+    },
+    {
+      "seq": 16,
+      "step": "S2",
+      "method": "GET",
+      "url": "/api/v1/me/modules",
+      "status": 200
+    },
+    {
+      "seq": 17,
+      "step": "S5",
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200
+    },
+    {
+      "seq": 18,
+      "step": "S5",
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes",
+      "status": 201
+    },
+    {
+      "seq": 19,
+      "step": "S5",
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/104/items",
+      "status": 201
+    },
+    {
+      "seq": 20,
+      "step": "S5",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200
+    },
+    {
+      "seq": 21,
+      "step": "S5",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200
+    },
+    {
+      "seq": 22,
+      "step": "S5",
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200
+    },
+    {
+      "seq": 23,
+      "step": "S6",
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/preview",
+      "status": 200
+    },
+    {
+      "seq": 24,
+      "step": "S6",
+      "method": "POST",
+      "url": "/api/v1/commercial/quotes/104/items",
+      "status": 201
+    },
+    {
+      "seq": 25,
+      "step": "S6",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200
+    },
+    {
+      "seq": 26,
+      "step": "S8",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200
+    },
+    {
+      "seq": 27,
+      "step": "S8",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes/104",
+      "status": 200
+    },
+    {
+      "seq": 28,
+      "step": "S10",
+      "method": "PATCH",
+      "url": "/api/v1/commercial/quotes/104/discard",
+      "status": 200
+    },
+    {
+      "seq": 29,
+      "step": "S10",
+      "method": "GET",
+      "url": "/api/v1/commercial/quotes?per_page=50",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [],
+  "unexpectedWrites": [],
+  "findings": [
+    {
+      "step": "S1",
+      "title": "Login real na aplicação",
+      "assertions": [
+        {
+          "label": "saiu de /login após autenticar",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sessão guardada no navegador",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "S2",
+      "title": "lista primeiro: grid + ação única \"Novo orçamento\"",
+      "assertions": [
+        {
+          "label": "listagem de orçamentos carregou",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o grid da lista existe",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a lista é o estado inicial (editor ausente)",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a ação \"Novo orçamento\" está no cabeçalho da página",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a abertura por diálogo (TAREFA 14) não existe mais",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "o cliente não é perguntado na lista (só no editor)",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a lista tem filtro de situação",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a lista tem busca",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "tempo até a lista ficar utilizável (ms)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "S3",
+      "title": "\"Novo orçamento\" abre o formulário sem gravar no servidor",
+      "assertions": [
+        {
+          "label": "o formulário do produto apareceu",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nenhum POST /quotes antes da primeira inclusão",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "o editor não tem orçamento persistido ainda (título)",
+          "ok": true,
+          "actual": "Novo orçamento",
+          "expected": "Novo orçamento"
+        },
+        {
+          "label": "o bloco de itens não aparece sem orçamento",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "o foco vai para o seletor de produto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "tempo até o formulário (ms)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "S4",
+      "title": "cliente escolhido no editor",
+      "assertions": [
+        {
+          "label": "cliente apareceu na lista do seletor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "cliente ficou selecionado no gatilho",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nenhuma gravação só por escolher cliente",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "step": "S5",
+      "title": "linha 1 — Placa ACM 3mm sob medida (04.B) · Q = 1.08",
+      "assertions": [
+        {
+          "label": "o produto ACM foi oferecido na busca",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a prévia do servidor devolveu valor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a prévia executou no servidor (nada local)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a linha entrou no grid",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o orçamento foi criado na primeira inclusão",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a inclusão respondeu 201",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o editor passou a mostrar o número do orçamento",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a linha mostra o produto do catálogo",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a linha mostra a quantidade digitada",
+          "ok": true,
+          "actual": 1.08,
+          "expected": 1.08
+        }
+      ]
+    },
+    {
+      "step": "S6",
+      "title": "linha 2 — Letreiro luminoso em LED (04.B) · 1,5 × 0,5 m",
+      "assertions": [
+        {
+          "label": "o letreiro foi oferecido na busca",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de medidas existe sem abrir os detalhes",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco se chama \"Medidas (opcional)\"",
+          "ok": true,
+          "actual": "Medidas (opcional)",
+          "expected": "Medidas (opcional)"
+        },
+        {
+          "label": "largura e altura estão visíveis e habilitadas no formulário",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de medidas fica acima da ação \"Ver detalhes\"",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "os detalhes continuam fechados por padrão",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a prévia da linha com medida devolveu valor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a prévia executou no servidor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a segunda linha entrou no grid",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a inclusão respondeu 201",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o grid tem duas linhas",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "a linha 2 mostra a medida declarada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a API marcou a medida como declarada na linha",
+          "ok": true,
+          "actual": "line",
+          "expected": "line"
+        },
+        {
+          "label": "os detalhes abriram sob demanda",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "os detalhes mostram a tabela de preço",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "os detalhes não têm mais o campo de largura",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "os detalhes não têm mais o campo de altura",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "a medida continua no formulário com os detalhes abertos",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "S7",
+      "title": "total da tela é o total da API (nenhum recálculo)",
+      "assertions": [
+        {
+          "label": "o orçamento tem id",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o total na tela é o `total` da API",
+          "ok": true,
+          "actual": 970.64,
+          "expected": 970.64
+        },
+        {
+          "label": "o total não é zero",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a nota diz que o total é do servidor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de total existe",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "S8",
+      "title": "voltar para a lista não grava e a linha aparece",
+      "assertions": [
+        {
+          "label": "voltou para a lista",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o orçamento aparece na lista",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a linha mostra a situação Em elaboração",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a linha mostra o mesmo total",
+          "ok": true,
+          "actual": "R$ 970,64",
+          "expected": "970.64"
+        },
+        {
+          "label": "nenhuma gravação ao voltar",
+          "ok": true,
+          "actual": 3,
+          "expected": 3
+        }
+      ]
+    },
+    {
+      "step": "S9",
+      "title": "reabrir pela linha devolve o mesmo orçamento com as duas linhas",
+      "assertions": [
+        {
+          "label": "a linha foi clicada",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o editor reabriu com duas linhas",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o total reaberto é o mesmo",
+          "ok": true,
+          "actual": "R$ 970,64",
+          "expected": "970.64"
+        },
+        {
+          "label": "a leitura do servidor confirma o total reaberto",
+          "ok": true,
+          "actual": "R$ 970,64",
+          "expected": "970.64"
+        },
+        {
+          "label": "o servidor devolve as duas linhas",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "as duas linhas continuam no grid",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "o orçamento reaberto é o mesmo id",
+          "ok": true,
+          "actual": "Orçamento #104",
+          "expected": "Orçamento #104"
+        }
+      ]
+    },
+    {
+      "step": "S10",
+      "title": "descarte exige confirmação e encerra o orçamento",
+      "assertions": [
+        {
+          "label": "o botão de descarte abriu a confirmação",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nenhum PATCH só por abrir a confirmação",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "a confirmação explica a consequência",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o descarte foi aceito pelo servidor",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a tela passou a mostrar o aviso de somente leitura",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o aviso diz \"somente leitura\"",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o formulário de produto saiu de cena",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "o botão de descarte não se repete",
+          "ok": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "label": "as duas linhas continuam listadas",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "o total do orçamento descartado não muda",
+          "ok": true,
+          "actual": "R$ 970,64",
+          "expected": "970.64"
+        }
+      ]
+    },
+    {
+      "step": "S11",
+      "title": "higiene da rodada: banco e rede",
+      "assertions": [
+        {
+          "label": "nenhuma escrita inesperada",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum erro de console inesperado",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "exatamente 1 orçamento criado",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "exatamente 2 linhas criadas",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "exatamente 2 custos congelados (1 por linha)",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "exatamente 2 preços congelados (1 por linha)",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "nenhuma configuração de produto foi criada",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "o orçamento está descartado no banco",
+          "ok": true,
+          "actual": "discarded",
+          "expected": "discarded"
+        },
+        {
+          "label": "o total do banco é o total que a tela mostrou",
+          "ok": true,
+          "actual": "970.64",
+          "expected": "R$ 970,64"
+        },
+        {
+          "label": "a linha 1 gravou a quantidade que a API publicou",
+          "ok": true,
+          "actual": 1.08,
+          "expected": 1.08
+        },
+        {
+          "label": "a linha 2 gravou a quantidade que a API publicou",
+          "ok": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "label": "a linha 1 não declara medida própria",
+          "ok": true,
+          "actual": "NULL",
+          "expected": "NULL"
+        },
+        {
+          "label": "a largura da linha 2 é a digitada",
+          "ok": true,
+          "actual": 1.5,
+          "expected": 1.5
+        },
+        {
+          "label": "a altura da linha 2 é a digitada",
+          "ok": true,
+          "actual": 0.5,
+          "expected": 0.5
+        },
+        {
+          "label": "a soma dos itens gravados é o total do orçamento",
+          "ok": true,
+          "actual": 970.6400000000001,
+          "expected": "970.64"
+        },
+        {
+          "label": "a prévia rodou no servidor (>= 2 chamadas)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    }
+  ],
+  "failed": []
+}

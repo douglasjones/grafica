@@ -2067,11 +2067,156 @@ tbody td.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: var(-
   gap: 2px;
 }
 
+/* Coluna numérica: o metadado acompanha o alinhamento à direita. */
+.quote-item-cell-end { align-items: flex-end; }
+
 .quote-item-meta {
   display: block;
   font-size: var(--fs-xs);
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+ * [22.1] Lista → editor (TAREFA 15)
+ * ------------------------------------------------------------------------ */
+
+/* Rodapé da lista: contagem à esquerda, revelar/ocultar à direita. */
+.quote-list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+  margin-top: var(--sp-md);
+}
+
+/* Linha do formulário do produto: produto largo, quantidade curta, valor e ação. */
+.quote-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(180px, 0.9fr);
+  gap: var(--sp-md);
+  align-items: start;
+}
+
+.quote-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+  margin-top: var(--sp-md);
+}
+
+/* Valor do item: o número que o operador confere antes de gravar. */
+.quote-value-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-sm) var(--sp-md);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted, #f8fafc);
+}
+
+.quote-value-label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.quote-value-amount {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Detalhes (tabela de preço): bloco, não campo solto. A medida própria saiu
+   daqui na TAREFA 15 e vive no formulário do item. */
+.quote-details {
+  margin-top: var(--sp-md);
+  padding: var(--sp-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Medida do item: bloco do próprio formulário, logo abaixo da linha de
+   Produto/Quantidade/Valor (TAREFA 15). */
+.quote-measure-fieldset {
+  margin: var(--sp-md) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote-measure-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-md);
+  align-items: end;
+}
+
+/* O botão "Limpar medidas" acompanha a base dos campos, não o topo. */
+.quote-measure-clear { align-self: end; }
+
+/* Prévia do cálculo: painel próprio, separado do formulário. */
+.quote-preview {
+  margin-top: var(--sp-lg);
+  padding: var(--sp-md);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+.quote-preview-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-sm);
+}
+
+/* Total do orçamento: a última coisa que a tela mostra. */
+.quote-total {
+  margin-top: var(--sp-md);
+  padding-top: var(--sp-md);
+  border-top: 1px solid var(--border);
+}
+
+.quote-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+}
+
+.quote-total-label {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.quote-total-amount {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Título de bloco dentro de um form-card do **orçamento** (formulário do item,
+   detalhes e prévia). Prefixo `quote-` porque a classe nasceu aqui: nada fora
+   de /orcamentos usa este token (TAREFA 15). */
+.quote-form-section-title {
+  margin: 0 0 var(--sp-sm);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .quote-form-row { grid-template-columns: minmax(0, 1fr); }
+  .quote-form-actions { justify-content: stretch; }
 }
 
 

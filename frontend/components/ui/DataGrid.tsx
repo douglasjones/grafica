@@ -36,6 +36,17 @@ type DataGridProps<T> = {
   pageSizeOptions?: number[]
   emptyMessage?: string
   maxBodyHeight?: string
+  /**
+   * TAREFA 15 — linha com ação primária (ex.: abrir o registro).
+   *
+   * Aditivo e opcional: sem o prop o grid continua exatamente como antes. Com
+   * ele, a linha inteira vira alvo de clique **e** de teclado (`Enter`/`Espaço`
+   * quando o foco está nela), porque uma listagem que só abre no botão da última
+   * coluna obriga o operador a mirar um alvo pequeno. Botões dentro da linha
+   * continuam funcionando: quem os usa chama `stopPropagation`, e o clique na
+   * célula não deve disparar duas ações.
+   */
+  onRowClick?: (row: T) => void
 }
 
 function normalizeValue(value: Primitive | Date) {
@@ -72,6 +83,7 @@ export default function DataGrid<T>({
   pageSizeOptions = [10, 25, 50, 100],
   emptyMessage = 'Nenhum registro encontrado.',
   maxBodyHeight = '720px',
+  onRowClick,
 }: DataGridProps<T>) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
@@ -233,7 +245,36 @@ export default function DataGrid<T>({
               </tr>
             ) : (
               visibleRows.map((row) => (
-                <tr key={rowKey(row)}>
+                <tr
+                  key={rowKey(row)}
+                  className={onRowClick ? styles.rowClickable : undefined}
+                  tabIndex={onRowClick ? 0 : undefined}
+                  onClick={
+                    onRowClick
+                      ? (event) => {
+                          // Botão/select dentro da linha age sozinho: sem isto o
+                          // clique na célula abriria o registro **e** dispararia
+                          // a ação local.
+                          if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea')) {
+                            return
+                          }
+
+                          onRowClick(row)
+                        }
+                      : undefined
+                  }
+                  onKeyDown={
+                    onRowClick
+                      ? (event) => {
+                          if (event.target !== event.currentTarget) return
+                          if (event.key !== 'Enter' && event.key !== ' ') return
+
+                          event.preventDefault()
+                          onRowClick(row)
+                        }
+                      : undefined
+                  }
+                >
                   {columns.map((column) => (
                     <td key={column.key} className={alignClassName(column.align)}>
                       {column.render(row)}

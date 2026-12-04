@@ -1,0 +1,669 @@
+{
+  "generatedAt": "2026-12-04T13:45:20.013Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "viewport": {
+    "width": 1600,
+    "height": 913
+  },
+  "steps": [
+    {
+      "step": "T1",
+      "title": "login real na aplicação",
+      "assertions": [
+        {
+          "label": "saiu de /login após autenticar",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "sessão guardada no navegador",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "T2",
+      "title": "a linha do grid entra na ordem de foco por Tab",
+      "assertions": [
+        {
+          "label": "a lista tem linhas de dados",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "todas as linhas têm tabindex=\"0\"",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "todas as linhas têm a classe rowClickable",
+          "ok": true,
+          "actual": 2,
+          "expected": 2
+        },
+        {
+          "label": "Tab a partir do documento alcança uma linha (TR)",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a linha focada pertence ao grid de /orcamentos",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "T3",
+      "title": "Enter na linha focada abre o orçamento",
+      "assertions": [
+        {
+          "label": "o foco estava na linha antes da tecla",
+          "ok": true,
+          "actual": "TR",
+          "expected": "TR"
+        },
+        {
+          "label": "o editor abriu com Enter",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o editor tem título de orçamento",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o editor carregou as linhas do orçamento",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "T4",
+      "title": "Espaço na linha focada abre o orçamento",
+      "assertions": [
+        {
+          "label": "o foco estava na linha antes da tecla",
+          "ok": true,
+          "actual": "TR",
+          "expected": "TR"
+        },
+        {
+          "label": "o editor abriu com Espaço",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o editor carregou as linhas do orçamento",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "T5",
+      "title": "fora de /orcamentos nenhuma linha entra na ordem de foco",
+      "assertions": [
+        {
+          "label": "/catalogo tem linhas medidas",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "/catalogo sem linha com tabindex",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "/clientes tem linhas medidas",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "/clientes sem linha com tabindex",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "step": "T6",
+      "title": "a medida do item é alcançável por teclado, sem abrir detalhes",
+      "assertions": [
+        {
+          "label": "o foco partiu do seletor de produto",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o formulário do item abriu pelo teclado",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o editor abriu pela linha focada",
+          "ok": true,
+          "actual": "TR",
+          "expected": "TR"
+        },
+        {
+          "label": "Tab alcança o campo de largura",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Tab alcança o campo de altura",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "largura vem antes da altura",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "Tab alcança a ação \"Ver detalhes\"",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "a medida está antes de \"Ver detalhes\" na ordem de foco",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "o bloco de medidas está no formulário, sem clique",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "label": "nada foi aberto nos detalhes durante o caminho",
+          "ok": true,
+          "actual": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "step": "T7",
+      "title": "higiene da rodada de teclado",
+      "assertions": [
+        {
+          "label": "nenhuma chamada não segura fora do login",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "nenhum erro de console",
+          "ok": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "label": "contadores do banco inalterados",
+          "ok": true,
+          "actual": "25,34,39,39,15",
+          "expected": "25,34,39,39,15"
+        },
+        {
+          "label": "nenhum orçamento teve updated_at alterado",
+          "ok": true,
+          "actual": "2026-12-04 08:37:16",
+          "expected": "2026-12-04 08:37:16"
+        }
+      ]
+    }
+  ],
+  "tabWalk": {
+    "limit": 120,
+    "reachedAtPress": 21,
+    "focused": {
+      "tag": "TR",
+      "id": null,
+      "role": null,
+      "text": "#80Douglas Jones Lopes1R$ 118.821,43Em elaboração26/11/2026,",
+      "inGrid": true
+    },
+    "visited": [
+      {
+        "tag": "A",
+        "id": null,
+        "text": "Ir para o conteúdo principal"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": ""
+      },
+      {
+        "tag": "SELECT",
+        "id": "tenant-selector",
+        "text": "GPROS Gráfica (Teste)"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "text": "Meu Trabalho"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Comercial"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "text": "Clientes"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "text": "Catálogo"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "text": "Orçamentos"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Recursos produtivos"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "ADM SaaS"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Super AgenteDemonstração"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "quote-new",
+        "text": "Novo orçamento"
+      },
+      {
+        "tag": "SELECT",
+        "id": "quote-list-status",
+        "text": "Todas as situaçõesEm elaboraçãoDescartados"
+      },
+      {
+        "tag": "INPUT",
+        "id": null,
+        "text": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Nº↕"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Cliente↕"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Itens↕"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Total↕"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Atualizado↕"
+      },
+      {
+        "tag": "TR",
+        "id": null,
+        "text": "#80Douglas Jones Lopes1R$ 118.821,43Em elaboração26/11/2026,"
+      }
+    ]
+  },
+  "tabWalkSpace": {
+    "reachedAtPress": 8,
+    "focused": {
+      "tag": "TR",
+      "id": null,
+      "role": null,
+      "text": "#80Douglas Jones Lopes1R$ 118.821,43Em elaboração26/11/2026,",
+      "inGrid": true
+    }
+  },
+  "focusOrderForm": [
+    "quote-item-quantity",
+    "quote-item-width",
+    "quote-item-height",
+    "quote-item-details-toggle"
+  ],
+  "rows": {
+    "total": 2,
+    "tabbable": 2,
+    "withRowClickableClass": 2
+  },
+  "others": {
+    "catalogo": {
+      "rows": 6,
+      "tabbable": 0
+    },
+    "clientes": {
+      "rows": 1,
+      "tabbable": 0
+    }
+  },
+  "consoleErrors": [],
+  "unsafeCalls": [],
+  "apiCalls": [
+    {
+      "step": "T1",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/health"
+    },
+    {
+      "step": "T1",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/health"
+    },
+    {
+      "step": "T1",
+      "method": "POST",
+      "url": "http://127.0.0.1:8090/api/v1/auth/login"
+    },
+    {
+      "step": "T1",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "T2",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T3",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/80"
+    },
+    {
+      "step": "T4",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "T4",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/80"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/catalog/items/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/catalog/items/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/catalog/items/options"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/catalog/items?sort=name&direction=asc&page=1&per_page=10"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/catalog/items/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/catalog/items/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?sort=name&direction=asc&page=1&per_page=10"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T5",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers/permissions"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/auth/me"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/customers?status=active&per_page=100"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/configurations?exclude_archived=1&per_page=100"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/pricing-policies"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes?per_page=50"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/me/modules"
+    },
+    {
+      "step": "T6",
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/api/v1/commercial/quotes/80"
+    }
+  ],
+  "totals": {
+    "steps": 7,
+    "assertions": 32,
+    "passed": 32,
+    "failed": 0,
+    "allOk": true
+  }
+}

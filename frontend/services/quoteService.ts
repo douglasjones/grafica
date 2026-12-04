@@ -130,7 +130,7 @@ const quoteService = {
     const preview = readCommercialQuotePreview(response.data?.data)
 
     if (preview === null) {
-      throw new Error('Resposta de simulação sem custo ou configuração identificáveis.')
+      throw new Error('Resposta de simulação sem custo e valor esperados.')
     }
 
     return preview

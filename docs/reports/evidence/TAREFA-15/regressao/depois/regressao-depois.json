@@ -1,0 +1,443 @@
+{
+  "task": "TAREFA-15",
+  "phase": "depois",
+  "measuredAt": "2026-12-04T13:48:06.628Z",
+  "baseUrl": "http://127.0.0.1:8090",
+  "viewport": {
+    "width": 1600,
+    "height": 913
+  },
+  "sharedFiles": [
+    "frontend/components/ui/DataGrid.tsx",
+    "frontend/components/ui/DataGrid.module.css",
+    "frontend/styles/ui-kit.css"
+  ],
+  "consoleErrors": [],
+  "screens": [
+    {
+      "slug": "catalogo",
+      "path": "/catalogo",
+      "ready": true,
+      "file": "01-catalogo-depois.png",
+      "sha256": "64317b41f08bbcf2fcbc52f794eab2fede13564aed2328a9fba08c73e6c9e0a5",
+      "signature": {
+        "url": "/catalogo",
+        "text": "Comercial / Catálogo Catálogo comercial Itens padronizados e personalizáveis com características técnicas e opções de acabamento. Super Agente nesta tela DEMONSTRAÇÃO Categorias Precificação Orçamentos Configurações salvas Novo item Itens do catálogo Categorias Status Ativo Inativo Modalidade Padronizado Personalizável Unidade Unidade Milheiro Metro quadrado (m²) Metro linear (m) Serviço Categoria Comunicação Visual teste ITEM CATEGORIA MODALIDADE UNIDADE CARACTERÍSTICAS STATUS AÇÕES Adesivação de fachada existente ADES-FACH-001 · Adesivação de fachada existente com adesivo Imprimax nacional, incluindo aplicação. Comunicação Visual Personalizável m² 2 características Ativo Adesivacao veicular completa (04.B) HML04B-ADE · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Unidade Sem características Ativo Cartao de visita 4/4 - impressao digital (04.B) HML04B-DIG · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Milheiro 2 características Ativo Letreiro luminoso em LED (04.B) HML04B-LUM · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Unidade Sem características Ativo Placa ACM 3mm sob medida (04.B) HML04B-ACM · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado m² Sem características Ativo Ptoduto teste 0001 · tesgte teste Padronizado Unidade Sem características Inativo Mostrando 1-6 de 6 registro(s) Anterior Página 1 de 1 Próxima 10 / página 25 / página 50 / página 100 / página",
+        "textMasked": "Comercial / Catálogo Catálogo comercial Itens padronizados e personalizáveis com características técnicas e opções de acabamento. Super Agente nesta tela DEMONSTRAÇÃO Categorias Precificação Orçamentos Configurações salvas Novo item Itens do catálogo Categorias Status Ativo Inativo Modalidade Padronizado Personalizável Unidade Unidade Milheiro Metro quadrado (m²) Metro linear (m) Serviço Categoria Comunicação Visual teste ITEM CATEGORIA MODALIDADE UNIDADE CARACTERÍSTICAS STATUS AÇÕES Adesivação de fachada existente ADES-FACH-001 · Adesivação de fachada existente com adesivo Imprimax nacional, incluindo aplicação. Comunicação Visual Personalizável m² 2 características Ativo Adesivacao veicular completa (04.B) HML04B-ADE · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Unidade Sem características Ativo Cartao de visita 4/4 - impressao digital (04.B) HML04B-DIG · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Milheiro 2 características Ativo Letreiro luminoso em LED (04.B) HML04B-LUM · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado Unidade Sem características Ativo Placa ACM 3mm sob medida (04.B) HML04B-ACM · Item de homologacao da SPEC GRAF-BASE-04.B. teste Padronizado m² Sem características Ativo Ptoduto teste 0001 · tesgte teste Padronizado Unidade Sem características Inativo Mostrando 1-6 de 6 registro(s) Anterior Página 1 de 1 Próxima 10 / página 25 / página 50 / página 100 / página",
+        "tables": [
+          {
+            "headers": [
+              "Item",
+              "Categoria",
+              "Modalidade",
+              "Unidade",
+              "Características",
+              "Status",
+              "Ações"
+            ],
+            "rows": [
+              [
+                "Adesivação de fachada existenteADES-FACH-001 · Adesivação de fachada existente com adesivo Imprimax nacional, incluindo aplicação.",
+                "Comunicação Visual",
+                "Personalizável",
+                "m²",
+                "2 características",
+                "Ativo",
+                ""
+              ],
+              [
+                "Adesivacao veicular completa (04.B)HML04B-ADE · Item de homologacao da SPEC GRAF-BASE-04.B.",
+                "teste",
+                "Padronizado",
+                "Unidade",
+                "Sem características",
+                "Ativo",
+                ""
+              ],
+              [
+                "Cartao de visita 4/4 - impressao digital (04.B)HML04B-DIG · Item de homologacao da SPEC GRAF-BASE-04.B.",
+                "teste",
+                "Padronizado",
+                "Milheiro",
+                "2 características",
+                "Ativo",
+                ""
+              ],
+              [
+                "Letreiro luminoso em LED (04.B)HML04B-LUM · Item de homologacao da SPEC GRAF-BASE-04.B.",
+                "teste",
+                "Padronizado",
+                "Unidade",
+                "Sem características",
+                "Ativo",
+                ""
+              ],
+              [
+                "Placa ACM 3mm sob medida (04.B)HML04B-ACM · Item de homologacao da SPEC GRAF-BASE-04.B.",
+                "teste",
+                "Padronizado",
+                "m²",
+                "Sem características",
+                "Ativo",
+                ""
+              ],
+              [
+                "Ptoduto teste0001 · tesgte",
+                "teste",
+                "Padronizado",
+                "Unidade",
+                "Sem características",
+                "Inativo",
+                ""
+              ]
+            ],
+            "columnWidths": [
+              319,
+              196,
+              160,
+              160,
+              147,
+              86,
+              160
+            ],
+            "box": {
+              "x": 330,
+              "y": 365,
+              "w": 1228,
+              "h": 648
+            }
+          }
+        ],
+        "rowsWithTabindex": 0,
+        "tableBoxes": [
+          {
+            "x": 330,
+            "y": 365,
+            "w": 1228,
+            "h": 648
+          }
+        ]
+      }
+    },
+    {
+      "slug": "catalogo-categorias",
+      "path": "/catalogo/categorias",
+      "ready": true,
+      "file": "02-catalogo-categorias-depois.png",
+      "sha256": "8908ef085ef15a5a3e87e75ec52604ded251ea51f67e06b58265ff009ef44fe6",
+      "signature": {
+        "url": "/catalogo/categorias",
+        "text": "Comercial / Catálogo / Categorias Categorias do catálogo Agrupe os itens do catálogo comercial. Inativar uma categoria não altera o status dos itens vinculados. Super Agente nesta tela DEMONSTRAÇÃO Nova categoria Itens do catálogo Categorias Status Ativo Inativo CATEGORIA ITENS VINCULADOS STATUS AÇÕES Comunicação Visual Produtos e serviços de comunicação visual, incluindo fachadas, adesivação, letreiros, impressão digital, sinalização e instalação. 1 item Ativo teste sfsdfsdfsdfsdfsdfsdfsdf 5 itens Ativo Mostrando 1-2 de 2 registro(s) Anterior Página 1 de 1 Próxima 10 / página 25 / página 50 / página 100 / página",
+        "textMasked": "Comercial / Catálogo / Categorias Categorias do catálogo Agrupe os itens do catálogo comercial. Inativar uma categoria não altera o status dos itens vinculados. Super Agente nesta tela DEMONSTRAÇÃO Nova categoria Itens do catálogo Categorias Status Ativo Inativo CATEGORIA ITENS VINCULADOS STATUS AÇÕES Comunicação Visual Produtos e serviços de comunicação visual, incluindo fachadas, adesivação, letreiros, impressão digital, sinalização e instalação. 1 item Ativo teste sfsdfsdfsdfsdfsdfsdfsdf 5 itens Ativo Mostrando 1-2 de 2 registro(s) Anterior Página 1 de 1 Próxima 10 / página 25 / página 50 / página 100 / página",
+        "tables": [
+          {
+            "headers": [
+              "Categoria",
+              "Itens vinculados",
+              "Status",
+              "Ações"
+            ],
+            "rows": [
+              [
+                "Comunicação VisualProdutos e serviços de comunicação visual, incluindo fachadas, adesivação, letreiros, impressão digital, sinalização e instalação.",
+                "1 item",
+                "Ativo",
+                ""
+              ],
+              [
+                "testesfsdfsdfsdfsdfsdfsdfsdf",
+                "5 itens",
+                "Ativo",
+                ""
+              ]
+            ],
+            "columnWidths": [
+              491,
+              246,
+              184,
+              307
+            ],
+            "box": {
+              "x": 330,
+              "y": 328,
+              "w": 1228,
+              "h": 204
+            }
+          }
+        ],
+        "rowsWithTabindex": 0,
+        "tableBoxes": [
+          {
+            "x": 330,
+            "y": 328,
+            "w": 1228,
+            "h": 204
+          }
+        ]
+      }
+    },
+    {
+      "slug": "clientes",
+      "path": "/clientes",
+      "ready": true,
+      "file": "03-clientes-depois.png",
+      "sha256": "0ca09dfd33d4fd70bd30d7a3d5866bd953ca65e00488690673dfaa3623fb7fda",
+      "signature": {
+        "url": "/clientes",
+        "text": "Comercial / Clientes Clientes Cadastro comercial de clientes pessoa física e jurídica, com endereço e contatos. Super Agente nesta tela DEMONSTRAÇÃO Novo cliente Status Ativo Inativo Tipo Pessoa física Pessoa jurídica CLIENTE TIPO CONTATO CIDADE / UF CONTATOS STATUS AÇÕES Douglas Jones Lopes 277.457.258-44 Pessoa física douglas.jones.lopes@gmail.com 11994503033 Piracicaba / SP 1 contato Ativo Mostrando 1-1 de 1 registro(s) Anterior Página 1 de 1 Próxima 10 / página 25 / página 50 / página 100 / página",
+        "textMasked": "Comercial / Clientes Clientes Cadastro comercial de clientes pessoa física e jurídica, com endereço e contatos. Super Agente nesta tela DEMONSTRAÇÃO Novo cliente Status Ativo Inativo Tipo Pessoa física Pessoa jurídica CLIENTE TIPO CONTATO CIDADE / UF CONTATOS STATUS AÇÕES Douglas Jones Lopes 277.457.258-44 Pessoa física douglas.jones.lopes@gmail.com 11994503033 Piracicaba / SP 1 contato Ativo Mostrando 1-1 de 1 registro(s) Anterior Página 1 de 1 Próxima 10 / página 25 / página 50 / página 100 / página",
+        "tables": [
+          {
+            "headers": [
+              "Cliente",
+              "Tipo",
+              "Contato",
+              "Cidade / UF",
+              "Contatos",
+              "Status",
+              "Ações"
+            ],
+            "rows": [
+              [
+                "Douglas Jones Lopes277.457.258-44",
+                "Pessoa física",
+                "douglas.jones.lopes@gmail.com11994503033",
+                "Piracicaba / SP",
+                "1 contato",
+                "Ativo",
+                ""
+              ]
+            ],
+            "columnWidths": [
+              295,
+              123,
+              270,
+              172,
+              111,
+              86,
+              172
+            ],
+            "box": {
+              "x": 330,
+              "y": 278,
+              "w": 1228,
+              "h": 113
+            }
+          }
+        ],
+        "rowsWithTabindex": 0,
+        "tableBoxes": [
+          {
+            "x": 330,
+            "y": 278,
+            "w": 1228,
+            "h": 113
+          }
+        ]
+      }
+    },
+    {
+      "slug": "configuracoes-comerciais",
+      "path": "/configuracoes-comerciais",
+      "ready": true,
+      "file": "04-configuracoes-comerciais-depois.png",
+      "sha256": "1f0a91e626de7b4ec4601648c46ac4da370219f5b37d21504285ae18a9d7af34",
+      "signature": {
+        "url": "/configuracoes-comerciais",
+        "text": "Comercial / Configurações de item Configurações de item Configurações comerciais salvas pela empresa. Abra uma para consultar ou continuar o preenchimento. Atualizar Voltar ao catálogo Configurações salvas da empresa Lista consolidada das configurações de item da empresa. As arquivadas ficam fora da lista e da contagem. 15 configurações Todas as situações Rascunho Pronta 15 registro(s) ITEM ↕ CONFIGURAÇÃO ↕ SITUAÇÃO ↕ MEDIDAS ÁREA ↕ FICHA FIXADA CRIADA EM ↕ AÇÕES HML04B-ACM Placa ACM 3mm sob medida (04.B) #570 Rascunho Medidas não informadas — HML04B-ACM-407447 · v2 03/12/2026 07:58 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #18 Rascunho 0,8500 × 0,4500 m 0,3825 m² HML04B-LUM-407447 · v1 18/11/2026 13:10 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #17 Rascunho 0,8500 × 0,4500 m 0,3825 m² HML04B-LUM-407447 · v1 18/11/2026 13:10 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #16 Rascunho 0,8500 × 0,4500 m 0,3825 m² HML04B-LUM-407447 · v1 18/11/2026 13:03 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #15 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 18/11/2026 12:35 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #14 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 18/11/2026 12:28 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #13 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 18/11/2026 12:13 Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #12 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 18/11/2026 08:46 Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #11 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 18/11/2026 08:45 Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #10 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 18/11/2026 08:38 Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #9 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 18/11/2026 08:36 Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #8 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 18/11/2026 08:34 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #7 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 18/11/2026 08:09 Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #6 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 18/11/2026 08:03 Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #1 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 17/11/2026 12:48 Abrir",
+        "textMasked": "Comercial / Configurações de item Configurações de item Configurações comerciais salvas pela empresa. Abra uma para consultar ou continuar o preenchimento. Atualizar Voltar ao catálogo Configurações salvas da empresa Lista consolidada das configurações de item da empresa. As arquivadas ficam fora da lista e da contagem. 15 configurações Todas as situações Rascunho Pronta 15 registro(s) ITEM ↕ CONFIGURAÇÃO ↕ SITUAÇÃO ↕ MEDIDAS ÁREA ↕ FICHA FIXADA CRIADA EM ↕ AÇÕES HML04B-ACM Placa ACM 3mm sob medida (04.B) #570 Rascunho Medidas não informadas — HML04B-ACM-407447 · v2 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #18 Rascunho 0,8500 × 0,4500 m 0,3825 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #17 Rascunho 0,8500 × 0,4500 m 0,3825 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #16 Rascunho 0,8500 × 0,4500 m 0,3825 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #15 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #14 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #13 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #12 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 <DATA> Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #11 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 <DATA> Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #10 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 <DATA> Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #9 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 <DATA> Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #8 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #7 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-LUM Letreiro luminoso em LED (04.B) #6 Rascunho 0,9000 × 0,5000 m 0,4500 m² HML04B-LUM-407447 · v1 <DATA> Abrir HML04B-DIG Cartao de visita 4/4 - impressao digital (04.B) #1 Rascunho Medidas não informadas — HML04B-DIG-407447 · v1 <DATA> Abrir",
+        "tables": [
+          {
+            "headers": [
+              "Item↕",
+              "Configuração↕",
+              "Situação↕",
+              "Medidas",
+              "Área↕",
+              "Ficha fixada",
+              "Criada em↕",
+              "Ações"
+            ],
+            "rows": [
+              [
+                "HML04B-ACMPlaca ACM 3mm sob medida (04.B)",
+                "#570",
+                "Rascunho",
+                "Medidas não informadas",
+                "—",
+                "HML04B-ACM-407447 · v2",
+                "03/12/2026 07:58",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#18",
+                "Rascunho",
+                "0,8500 × 0,4500 m",
+                "0,3825 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 13:10",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#17",
+                "Rascunho",
+                "0,8500 × 0,4500 m",
+                "0,3825 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 13:10",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#16",
+                "Rascunho",
+                "0,8500 × 0,4500 m",
+                "0,3825 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 13:03",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#15",
+                "Rascunho",
+                "0,9000 × 0,5000 m",
+                "0,4500 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 12:35",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#14",
+                "Rascunho",
+                "0,9000 × 0,5000 m",
+                "0,4500 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 12:28",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#13",
+                "Rascunho",
+                "0,9000 × 0,5000 m",
+                "0,4500 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 12:13",
+                "Abrir"
+              ],
+              [
+                "HML04B-DIGCartao de visita 4/4 - impressao digital (04.B)",
+                "#12",
+                "Rascunho",
+                "Medidas não informadas",
+                "—",
+                "HML04B-DIG-407447 · v1",
+                "18/11/2026 08:46",
+                "Abrir"
+              ],
+              [
+                "HML04B-DIGCartao de visita 4/4 - impressao digital (04.B)",
+                "#11",
+                "Rascunho",
+                "Medidas não informadas",
+                "—",
+                "HML04B-DIG-407447 · v1",
+                "18/11/2026 08:45",
+                "Abrir"
+              ],
+              [
+                "HML04B-DIGCartao de visita 4/4 - impressao digital (04.B)",
+                "#10",
+                "Rascunho",
+                "Medidas não informadas",
+                "—",
+                "HML04B-DIG-407447 · v1",
+                "18/11/2026 08:38",
+                "Abrir"
+              ],
+              [
+                "HML04B-DIGCartao de visita 4/4 - impressao digital (04.B)",
+                "#9",
+                "Rascunho",
+                "Medidas não informadas",
+                "—",
+                "HML04B-DIG-407447 · v1",
+                "18/11/2026 08:36",
+                "Abrir"
+              ],
+              [
+                "HML04B-DIGCartao de visita 4/4 - impressao digital (04.B)",
+                "#8",
+                "Rascunho",
+                "Medidas não informadas",
+                "—",
+                "HML04B-DIG-407447 · v1",
+                "18/11/2026 08:34",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#7",
+                "Rascunho",
+                "0,9000 × 0,5000 m",
+                "0,4500 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 08:09",
+                "Abrir"
+              ],
+              [
+                "HML04B-LUMLetreiro luminoso em LED (04.B)",
+                "#6",
+                "Rascunho",
+                "0,9000 × 0,5000 m",
+                "0,4500 m²",
+                "HML04B-LUM-407447 · v1",
+                "18/11/2026 08:03",
+                "Abrir"
+              ],
+              [
+                "HML04B-DIGCartao de visita 4/4 - impressao digital (04.B)",
+                "#1",
+                "Rascunho",
+                "Medidas não informadas",
+                "—",
+                "HML04B-DIG-407447 · v1",
+                "17/11/2026 12:48",
+                "Abrir"
+              ]
+            ],
+            "columnWidths": [
+              276,
+              138,
+              115,
+              161,
+              115,
+              161,
+              115,
+              92
+            ],
+            "box": {
+              "x": 358,
+              "y": 374,
+              "w": 1172,
+              "h": 1286
+            }
+          }
+        ],
+        "rowsWithTabindex": 0,
+        "tableBoxes": [
+          {
+            "x": 358,
+            "y": 374,
+            "w": 1172,
+            "h": 1286
+          }
+        ]
+      }
+    }
+  ]
+}

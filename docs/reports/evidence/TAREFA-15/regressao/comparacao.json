@@ -1,0 +1,194 @@
+{
+  "task": "TAREFA-15",
+  "comparedAt": "2026-12-04T13:48:10.232Z",
+  "viewport": {
+    "width": 1600,
+    "height": 913
+  },
+  "sharedFiles": [
+    "frontend/components/ui/DataGrid.tsx",
+    "frontend/components/ui/DataGrid.module.css",
+    "frontend/styles/ui-kit.css"
+  ],
+  "consoleErrors": {
+    "antes": 0,
+    "depois": 0
+  },
+  "allOk": true,
+  "screens": [
+    {
+      "slug": "catalogo",
+      "path": "/catalogo",
+      "ok": true,
+      "checks": {
+        "tabelas": true,
+        "textoMascarado": true,
+        "cabecalhos": true,
+        "linhas": true,
+        "larguraColunas": true,
+        "geometria": true,
+        "semLinhasTabindex": true,
+        "pngIdentico": true
+      },
+      "linhas": 6,
+      "colunas": [
+        7
+      ],
+      "larguraColunas": [
+        [
+          319,
+          196,
+          160,
+          160,
+          147,
+          86,
+          160
+        ]
+      ],
+      "geometria": [
+        {
+          "x": 330,
+          "y": 365,
+          "w": 1228,
+          "h": 648
+        }
+      ],
+      "png": {
+        "antes": "01-catalogo-antes.png",
+        "depois": "01-catalogo-depois.png",
+        "sha256Antes": "64317b41f08bbcf2fcbc52f794eab2fede13564aed2328a9fba08c73e6c9e0a5",
+        "sha256Depois": "64317b41f08bbcf2fcbc52f794eab2fede13564aed2328a9fba08c73e6c9e0a5"
+      }
+    },
+    {
+      "slug": "catalogo-categorias",
+      "path": "/catalogo/categorias",
+      "ok": true,
+      "checks": {
+        "tabelas": true,
+        "textoMascarado": true,
+        "cabecalhos": true,
+        "linhas": true,
+        "larguraColunas": true,
+        "geometria": true,
+        "semLinhasTabindex": true,
+        "pngIdentico": true
+      },
+      "linhas": 2,
+      "colunas": [
+        4
+      ],
+      "larguraColunas": [
+        [
+          491,
+          246,
+          184,
+          307
+        ]
+      ],
+      "geometria": [
+        {
+          "x": 330,
+          "y": 328,
+          "w": 1228,
+          "h": 204
+        }
+      ],
+      "png": {
+        "antes": "02-catalogo-categorias-antes.png",
+        "depois": "02-catalogo-categorias-depois.png",
+        "sha256Antes": "8908ef085ef15a5a3e87e75ec52604ded251ea51f67e06b58265ff009ef44fe6",
+        "sha256Depois": "8908ef085ef15a5a3e87e75ec52604ded251ea51f67e06b58265ff009ef44fe6"
+      }
+    },
+    {
+      "slug": "clientes",
+      "path": "/clientes",
+      "ok": true,
+      "checks": {
+        "tabelas": true,
+        "textoMascarado": true,
+        "cabecalhos": true,
+        "linhas": true,
+        "larguraColunas": true,
+        "geometria": true,
+        "semLinhasTabindex": true,
+        "pngIdentico": false
+      },
+      "linhas": 1,
+      "colunas": [
+        7
+      ],
+      "larguraColunas": [
+        [
+          295,
+          123,
+          270,
+          172,
+          111,
+          86,
+          172
+        ]
+      ],
+      "geometria": [
+        {
+          "x": 330,
+          "y": 278,
+          "w": 1228,
+          "h": 113
+        }
+      ],
+      "png": {
+        "antes": "03-clientes-antes.png",
+        "depois": "03-clientes-depois.png",
+        "sha256Antes": "a64d8b8cf98a42ee84eedbee9388d9cc8103c1d137061093c80510f9ab0bb2fd",
+        "sha256Depois": "0ca09dfd33d4fd70bd30d7a3d5866bd953ca65e00488690673dfaa3623fb7fda"
+      }
+    },
+    {
+      "slug": "configuracoes-comerciais",
+      "path": "/configuracoes-comerciais",
+      "ok": true,
+      "checks": {
+        "tabelas": true,
+        "textoMascarado": true,
+        "cabecalhos": true,
+        "linhas": true,
+        "larguraColunas": true,
+        "geometria": true,
+        "semLinhasTabindex": true,
+        "pngIdentico": true
+      },
+      "linhas": 15,
+      "colunas": [
+        8
+      ],
+      "larguraColunas": [
+        [
+          276,
+          138,
+          115,
+          161,
+          115,
+          161,
+          115,
+          92
+        ]
+      ],
+      "geometria": [
+        {
+          "x": 358,
+          "y": 374,
+          "w": 1172,
+          "h": 1286
+        }
+      ],
+      "png": {
+        "antes": "04-configuracoes-comerciais-antes.png",
+        "depois": "04-configuracoes-comerciais-depois.png",
+        "sha256Antes": "1f0a91e626de7b4ec4601648c46ac4da370219f5b37d21504285ae18a9d7af34",
+        "sha256Depois": "1f0a91e626de7b4ec4601648c46ac4da370219f5b37d21504285ae18a9d7af34"
+      }
+    }
+  ]
+}

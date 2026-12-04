@@ -21,6 +21,7 @@ import {
   QUOTE_COLUMNS,
   QUOTE_ITEM_HEIGHT_LABEL,
   QUOTE_ITEM_MEASURE_HINT,
+  QUOTE_ITEM_MEASURE_LEGEND,
   QUOTE_ITEM_MEASURE_REFERENCE_EMPTY,
   QUOTE_ITEM_MEASURE_REFERENCE_NONE,
   QUOTE_ITEM_MEASURE_REFERENCE_PARTIAL,
@@ -160,7 +161,26 @@ test('quoteMeasureSourceLabel: os três valores do resolvedor e o desconhecido c
 test('vocabulário: rótulos do formulário em pt-BR', () => {
   assert.equal(QUOTE_ITEM_WIDTH_LABEL, 'Largura (m)')
   assert.equal(QUOTE_ITEM_HEIGHT_LABEL, 'Altura (m)')
-  assert.match(QUOTE_ITEM_MEASURE_HINT, /herda a configuração/)
+  // TAREFA 15: a tela fala em **produto**; em branco, a medida é a do produto.
+  assert.match(QUOTE_ITEM_MEASURE_HINT, /medida do produto/)
+})
+
+/*
+ * TAREFA 15 — a medida do item saiu de "Ver detalhes" e virou bloco do próprio
+ * formulário. O rótulo do bloco deixou de poder contar com o contexto do painel
+ * (que agora só tem a tabela de preço), então passa a nomear o que são os
+ * campos e a dizer que são opcionais.
+ */
+test('vocabulário: bloco de medida se nomeia sozinho fora dos detalhes', () => {
+  assert.equal(QUOTE_ITEM_MEASURE_LEGEND, 'Medidas (opcional)')
+
+  // O rótulo diz "medidas" (plural) e "(opcional)" — as duas informações que o
+  // painel dava pelo contexto e que o formulário não dá.
+  assert.match(QUOTE_ITEM_MEASURE_LEGEND, /^Medidas\b/)
+  assert.match(QUOTE_ITEM_MEASURE_LEGEND, /\(opcional\)$/)
+
+  // E não promete obrigatoriedade: é opcional por contrato (par ou nenhuma).
+  assert.doesNotMatch(QUOTE_ITEM_MEASURE_LEGEND, /obrigat/i)
 })
 
 /* -------------------------------------------------------------------------
@@ -289,14 +309,14 @@ test('buildQuoteItemPayload: `measures: null` é ausência, não par vazio', () 
 })
 
 /* -------------------------------------------------------------------------
- * Texto de referência do formulário — o que a configuração traz de medida
+ * Texto de referência do formulário — o que o produto traz de medida
  * ---------------------------------------------------------------------- */
 
-test('quoteConfigurationMeasureReference: sem configuração escolhida, pede a escolha', () => {
+test('quoteConfigurationMeasureReference: sem produto escolhido, pede a escolha', () => {
   assert.equal(quoteConfigurationMeasureReference(null), QUOTE_ITEM_MEASURE_REFERENCE_EMPTY)
   assert.equal(
     quoteConfigurationMeasureReference(null),
-    'Selecione a configuração para ver a medida que ela traz.',
+    'Escolha o produto para ver a medida cadastrada.',
   )
 })
 
@@ -310,7 +330,7 @@ test('quoteConfigurationMeasureReference: medida completa sai pt-BR e com a áre
 
   assert.equal(
     text,
-    'A configuração #12 traz 0,9 × 0,5 m (0,45 m²); declarar a medida aqui a sobrepõe.',
+    'O produto #12 traz 0,9 × 0,5 m (0,45 m²); a medida informada aqui a substitui.',
   )
 })
 
@@ -322,11 +342,11 @@ test('quoteConfigurationMeasureReference: sem área, o texto não inventa parên
       height_m: '0.5000',
       area_m2: null,
     }),
-    'A configuração #12 traz 0,9 × 0,5 m; declarar a medida aqui a sobrepõe.',
+    'O produto #12 traz 0,9 × 0,5 m; a medida informada aqui a substitui.',
   )
 })
 
-test('quoteConfigurationMeasureReference: configuração sem medida avisa o risco, sem prometer recusa', () => {
+test('quoteConfigurationMeasureReference: produto sem medida avisa o risco, sem prometer recusa', () => {
   const withoutMeasure = quoteConfigurationMeasureReference({
     id: 12,
     width_m: null,
@@ -336,17 +356,17 @@ test('quoteConfigurationMeasureReference: configuração sem medida avisa o risc
 
   assert.equal(
     withoutMeasure,
-    'A configuração #12 não tem medida informada. Se o custo deste item depender de área, a inclusão é recusada até a medida ser declarada (configuration.measure_missing).',
+    'O produto #12 não tem medida informada. Se o custo deste item depender de área, informe largura e altura.',
   )
 
-  // O aviso continua antes do clique, e continua citando o código do `422`…
-  assert.ok(withoutMeasure.includes('configuration.measure_missing'))
+  // O aviso continua antes do clique e diz o que fazer…
+  assert.ok(withoutMeasure.includes('informe largura e altura'))
 
   // …mas de forma **condicional**: `requireArea()` só roda para regra com
-  // `measure_field`, então "a inclusão é recusada" sem o "se" seria falso para
-  // item cujo custo não depende de geometria.
+  // `measure_field`, então "é recusada" sem o "se" seria falso para item cujo
+  // custo não depende de geometria.
   assert.ok(withoutMeasure.includes('Se o custo deste item depender de área'))
-  assert.ok(!withoutMeasure.includes('a inclusão é recusada ('))
+  assert.ok(!withoutMeasure.includes('recusada'))
 
   assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_NONE.includes('{id}'))
   assert.ok(QUOTE_ITEM_MEASURE_REFERENCE_NONE.includes('Se o custo deste item depender de área'))
@@ -364,7 +384,7 @@ test('quoteConfigurationMeasureReference: medida meio publicada é dita incomple
   // impreciso com uma das duas declarada.
   assert.equal(
     halfWidth,
-    'A configuração #12 tem medida incompleta: largura informada e altura em falta, então a área não é calculada. Se o custo deste item depender de área, declare largura e altura na linha (configuration.measure_missing).',
+    'O produto #12 tem medida incompleta: largura informada e altura em falta, então a área não é calculada. Se o custo deste item depender de área, informe largura e altura.',
   )
   assert.ok(halfWidth.includes('altura em falta'))
   assert.ok(!halfWidth.includes('não tem medida informada'))
@@ -395,10 +415,10 @@ test('quoteConfigurationMeasureReference: medida meio publicada é dita incomple
   )
 })
 
-test('QUOTE_COLUMNS: a medida tem coluna própria e a nota aponta o snapshot', () => {
-  assert.equal(QUOTE_COLUMNS.measure, 'Medida')
-  assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('snapshot da linha'))
-  assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('origem'))
+test('QUOTE_COLUMNS: a medida tem coluna própria e a nota aponta o cálculo do item', () => {
+  assert.equal(QUOTE_COLUMNS.measure, 'Medidas')
+  assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('cálculo deste item'))
+  assert.ok(QUOTE_MEASURE_CELL_NOTE.includes('Medida usada'))
 })
 
 
@@ -437,7 +457,7 @@ test('readQuoteMeasureProvenance: duas linhas com origens diferentes no mesmo or
   // Frase única e determinística: a mistura é dita antes da contagem.
   assert.equal(
     quoteMeasureProvenanceNote(provenance),
-    'Este orçamento mistura medida própria e medida herdada. Procedência da medida nas linhas: 1 com medida da linha · 1 herdando a medida da configuração.',
+    'Este orçamento mistura medida informada e medida do produto. Medidas nas linhas: 1 com medida informada · 1 com a medida do produto.',
   )
 
   // A origem continua legível **por linha**, que é o que a coluna mostra.
@@ -461,7 +481,7 @@ test('readQuoteMeasureProvenance: uma origem só não é mistura', () => {
   assert.equal(allInherited.configuration, 2)
   assert.equal(
     quoteMeasureProvenanceNote(allInherited),
-    'Procedência da medida nas linhas: 2 herdando a medida da configuração.',
+    'Medidas nas linhas: 2 com a medida do produto.',
   )
 
   const allOwn = readQuoteMeasureProvenance([
@@ -471,7 +491,7 @@ test('readQuoteMeasureProvenance: uma origem só não é mistura', () => {
   assert.equal(allOwn.mixed, false)
   assert.equal(
     quoteMeasureProvenanceNote(allOwn),
-    'Procedência da medida nas linhas: 1 com medida da linha.',
+    'Medidas nas linhas: 1 com medida informada.',
   )
 })
 

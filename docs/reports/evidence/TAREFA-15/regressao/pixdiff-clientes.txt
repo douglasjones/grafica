@@ -1,0 +1,18 @@
+03-clientes-antes.png × 03-clientes-depois.png
+{
+  "sameSize": true,
+  "size": [
+    1600,
+    913
+  ],
+  "totalPixels": 1460800,
+  "diffPixels": 15,
+  "diffPercent": 0.001027,
+  "maxDelta": 10,
+  "region": {
+    "x": 27,
+    "y": 274,
+    "w": 18,
+    "h": 8
+  }
+}

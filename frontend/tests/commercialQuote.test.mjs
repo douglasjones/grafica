@@ -22,8 +22,6 @@ import { test } from 'node:test'
 
 import {
   QUOTE_COLUMNS,
-  QUOTE_COST_UNAVAILABLE,
-  QUOTE_CURRENCY_NOTE,
   QUOTE_DISMISS_LABEL,
   QUOTE_EMPTY_VALUE,
   QUOTE_ITEM_BLOCKED_ADD,
@@ -58,6 +56,7 @@ import {
   quoteQuantityFromInput,
   quoteStatusLabel,
   QUOTE_ITEM_RETRY,
+  QUOTE_PREVIEW_NOT_PERSISTED,
   readCommercialQuote,
   readCommercialQuoteItem,
   readCommercialQuoteItemRemoval,
@@ -432,28 +431,24 @@ test('describeQuoteError: erro sem `response` (defeito local) não inventa statu
  * Vocabulário — o que a tela afirma
  * ---------------------------------------------------------------------- */
 
-test('vocabulário: o grid cobre composição, medida, valores, custo e ação, nessa ordem', () => {
+test('vocabulário: o grid cobre produto, medida, quantidade, valores e ação, nessa ordem', () => {
   assert.deepEqual(Object.keys(QUOTE_COLUMNS), [
     'item',
-    'quantity',
-    // Pacote 1B: a medida efetiva da linha tem coluna própria.
     'measure',
-    'cost',
-    'markup',
+    'quantity',
     'unitPrice',
     'totalPrice',
     // GRAF-COM-B2-ORC-FINAL-01 (`D-AUD-05`): a linha ganhou remoção.
     'actions',
   ])
-  assert.equal(QUOTE_COLUMNS.measure, 'Medida')
+  assert.equal(QUOTE_COLUMNS.measure, 'Medidas')
   assert.equal(QUOTE_COLUMNS.totalPrice, 'Total')
   assert.equal(QUOTE_COLUMNS.actions, 'Ações')
 })
 
-test('vocabulário: moeda, totais e custo são declarados como do servidor', () => {
-  assert.match(QUOTE_CURRENCY_NOTE, /backend/)
+test('vocabulário: totais e prévia são declarados como do servidor', () => {
   assert.match(QUOTE_TOTALS_NOTE, /servidor/)
-  assert.match(QUOTE_COST_UNAVAILABLE, /snapshot/)
+  assert.match(QUOTE_PREVIEW_NOT_PERSISTED, /nada foi gravado/)
   assert.ok(QUOTE_DISMISS_LABEL.trim() !== '')
   assert.match(QUOTE_ITEM_POLICY_VERSION_REQUIRED, /versão/)
   assert.match(QUOTE_ITEM_POLICY_VERSION_MISSING, /versão publicada/)
@@ -597,8 +592,8 @@ test('rótulos: `discarded` tem nome próprio e estado desconhecido vem cru', ()
 })
 
 test('markupSourceLabel (`D-AUD-12`): origem do markup vem do valor publicado', () => {
-  assert.equal(markupSourceLabel('item_override'), 'markup do item')
-  assert.equal(markupSourceLabel('policy_default'), 'markup padrão')
+  assert.equal(markupSourceLabel('item_override'), 'ajustado neste item')
+  assert.equal(markupSourceLabel('policy_default'), 'padrão da tabela')
   assert.equal(markupSourceLabel('outro'), 'outro')
   assert.equal(markupSourceLabel(null), QUOTE_EMPTY_VALUE)
 })
@@ -610,8 +605,8 @@ test('formatQuoteDate: data do congelamento sem hora e sem inventar valor', () =
 })
 
 test('quotePolicyVersionLabel: usa a versão publicada e cai no id quando não há', () => {
-  assert.equal(quotePolicyVersionLabel(3, 4), 'Política v4')
-  assert.equal(quotePolicyVersionLabel(3, null), 'Política #3')
+  assert.equal(quotePolicyVersionLabel(3, 4), 'Tabela v4')
+  assert.equal(quotePolicyVersionLabel(3, null), 'Tabela #3')
   assert.equal(quotePolicyVersionLabel(null, null), QUOTE_EMPTY_VALUE)
 })
 
@@ -696,7 +691,8 @@ test('quoteItemFailureAction: só 403 abandona o rascunho do 2º passo', () => {
   assert.equal(quoteItemFailureAction(info(404)), 'keep-draft')
   assert.equal(quoteItemFailureAction(describeQuoteError(new Error('rede'), 'falha')), 'keep-draft')
 
-  assert.ok(QUOTE_ITEM_KEPT_DRAFT.includes('rascunho continua aberto'))
-  assert.equal(QUOTE_ITEM_RETRY, 'Tentar incluir de novo')
+  assert.ok(QUOTE_ITEM_KEPT_DRAFT.includes('continua aberto'))
+  assert.ok(QUOTE_ITEM_KEPT_DRAFT.includes('nada foi gravado'))
+  assert.equal(QUOTE_ITEM_RETRY, 'Adicionar de novo')
 })
 
